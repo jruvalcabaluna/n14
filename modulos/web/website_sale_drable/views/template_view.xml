@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="tienda" name="Tienda en línea">
+        <t name="tienda" t-name="drable.tienda">
+            <t t-call="website_sale.products">
+                
+            </t>
+        </t>
+    </template>
+
+    
+
+    <template id="cursos" name="Cursos en línea">
+        <t name="cursos" t-name="drable.cursos">
+            <t t-call="website_sale.products">
+                <xpath expr="//div[@id='wsale_products_categories_collapse']" position="replace">
+                    <ul class="nav nav-pills flex-column mb-2">
+                        <li class="nav-item">
+                            <a t-att-href="keep('/shop', category=0)" t-attf-class="nav-link #{'' if category else 'active'} o_not_editable">Todos los cursos</a>
+                        </li>
+                        <t t-foreach="categories" t-as="c">
+                            <t t-call="website_sale.categories_recursive"/>
+                        </t>
+                    </ul>
+                </xpath>
+            </t>
+        </t>
+    </template>
+
+    <template id="products_categories_drable" inherit_id="website_sale.products_categories" active="True" customize_show="True" name="Categorías">
+        <xpath expr="//div[@id='wsale_products_categories_collapse']" position="replace">
+            
+            <div class="collapse d-lg-block" id="wsale_products_categories_collapse">
+                <input type="hidden" name="page_type" t-att-value="page_type"/><br/><br/>
+                <ul class="nav nav-pills flex-column mb-2" style="color: black; font-family: Montserrat; font-size: 14px">
+                    <t t-if="page_type == 'c'">
+                        <li class="nav-item">
+                            <a t-att-href="keep('/cursos', category=0)" style="color: black; font-weight: bold; border-left: 6px solid #01BF9B;">Cursos</a>
+                        </li>
+                        <t t-foreach="categories" t-as="c">
+                            <li class="nav-item"><a t-att-href="keep('/shop/category/' + slug(c), category=0)" style="color: black; font-weight: bold;  border-left: 6px solid transparent;"><span t-esc="c.name"></span></a></li>
+                            <ul t-if="c.child_id" class="nav nav-pills flex-column nav-hierarchy">
+                                <t t-foreach="c.child_id" t-as="c">
+                                    <t t-if="not search or c.id in search_categories_ids">
+                                        <t t-call="website_sale.categories_recursive" />
+                                    </t>
+                                </t>
+                            </ul>
+                        </t>
+                    </t>
+                    <t t-if="page_type == 'p'">
+                        <li class="nav-item">
+                            <a t-att-href="keep('/tienda', category=0)" style="color: black;">CATEGORÍAS</a>
+                        </li>
+                        <t t-foreach="categories" t-as="c">
+                            <t t-call="website_sale.categories_recursive" style="color: black;"/>
+                        </t>
+
+                    </t>
+                </ul>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="cursos_drable" inherit_id="website_sale.products" active="True" customize_show="True" name="Cursos">
+        <xpath expr="//div[@id='products_grid']" position="replace">
+            <div id="products_grid" t-attf-class="col #{'o_wsale_layout_list' if layout_mode == 'list' else ''}">
+                <h1>Cursos Dr. able</h1>
+                            <t t-if="category">
+                                <t t-set="editor_msg">Drag building blocks here to customize the header for "<t t-esc="category.name"/>" category.</t>
+                                <div class="mb16" id="category_header" t-att-data-editor-message="editor_msg" t-field="category.website_description"/>
+                            </t>
+                            <div t-if="bins" class="o_wsale_products_grid_table_wrapper">
+                                <table class="table table-borderless m-0" t-att-data-ppg="ppg" t-att-data-ppr="ppr" style="background-color: transparent">
+                                    <colgroup t-ignore="true">
+                                        <!-- Force the number of columns (useful when only one row of (x < ppr) products) -->
+                                        <col t-foreach="ppr" t-as="p"/>
+                                    </colgroup>
+                                    <tbody style="background-color: transparent">
+                                        <tr t-foreach="bins" t-as="tr_product" style="background-color: transparent">
+                                            <t t-foreach="tr_product" t-as="td_product">
+                                                <t t-if="td_product">
+                                                    <t t-set="product" t-value="td_product['product']"/>
+                                                    <!-- We use t-attf-class here to allow easier customization -->
+                                                    <td t-att-colspan="td_product['x'] != 1 and td_product['x']" t-att-rowspan="td_product['y'] != 1 and td_product['y']" t-attf-class="oe_product" t-att-data-ribbon-id="td_product['ribbon'].id" style="background-color: transparent">
+                                                        <div t-attf-class="o_wsale_product_grid_wrapper o_wsale_product_grid_wrapper_#{td_product['x']}_#{td_product['y']}" style="background: transparent">
+                                                            <t t-call="website_sale.products_item">
+                                                                <t t-set="product_image_big" t-value="td_product['x'] + td_product['y'] &gt; 2"/>
+                                                            </t>
+                                                        </div>
+                                                    </td>
+                                                </t>
+                                                <td t-else=""/>
+                                            </t>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <t t-else="">
+                                <div class="text-center text-muted">
+                                    <t t-if="not search">
+                                        <h3 class="mt8">No product defined</h3>
+                                        <p t-if="category">No product defined in category "<strong t-esc="category.display_name"/>".</p>
+                                    </t>
+                                    <t t-else="">
+                                        <h3 class="mt8">No results</h3>
+                                        <p>No results for "<strong t-esc="search"/>"<t t-if="category"> in category "<strong t-esc="category.display_name"/>"</t>.</p>
+                                    </t>
+                                    <p t-ignore="true" groups="sales_team.group_sale_manager">Click <i>'New'</i> in the top-right corner to create your first product.</p>
+                                </div>
+                            </t>
+                        </div>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="account_move_daydiff_tree_view" model="ir.ui.view">
+            <field name="name">account.move.daydiff.tree.view</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_invoice_tree"/>
+            <field name="arch" type="xml">
+                <field name="invoice_date_due" position="after">
+                    <field name="daydiff"/>
+                </field>
+                <field name="invoice_date_due" position="replace">
+                    <field name="invoice_date_due"/>
+                </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,466 @@
+code	name
+01	Productos agrícolas
+011	Cultivos de campo
+0112	Algodón en bruto
+01131	Cebada
+01132	Maíz
+01133	Avena
+01134	Arroz
+01135	Centeno
+01136	Sorgo
+01137	Trigo
+01139	Grano
+0114	Semillas oleaginosas, nueces y granos
+01144	Soja
+0115	Semillas de campo excluidas semillas oleaginosas
+0119	Cultivos de campo misceláneos
+01193	Tabaco de hoja
+01195	Patatas distintas de las dulces
+01197	Remolacha azucarera
+012	Frutas frescas y nueces de árbol
+0121	Frutas cítricas
+0122	Frutos caducifolios
+01221	Manzanas
+01224	Uvas
+01226	Melocotones
+0123	Frutas tropicales excluidos cítricos
+01232	Plátanos
+0129	Varias frutas frescas y nueces
+01295	Café verde
+013	Vegetales frescos
+0131	Bulbos, raíces y tubérculos
+01318	Cebollas secas
+0133	Verduras frescas de hoja
+01334	Apio
+01335	Lechuga
+0134	Semillas de verduras maduras secas, etc.
+01341	Frijoles maduros secos
+01342	Guisantes secos
+0139	Verduras frescas varias
+01392	Sandías
+01394	Tomates
+01398	Melones excluyendo sandías
+014	Ganadería y ganadería
+0141	Ganado
+01411	Vacas
+01413	Porcinos, jabalíes y cerdos
+01414	Ovejas y corderos
+0142	Granja lechera
+0143	Fibras animales
+01431	Lana
+015	Aves de corral
+0151	Aves de corral vivas
+0152	Huevos de aves de corral
+019	Productos agrícolas varios
+0191	Especialidades hortícolas
+0192	Especialidades animales
+08	Productos extranjeros
+084	Gomas y cortezas, crudas
+08423	Látex y encías afines
+086	Productos forestales diversos
+09	Pescado fresco
+091	Pescado fresco y productos marinos
+0912	Pescado y ballena
+09131	Conchas (ostras, cangrejos, etc.)
+098	Criaderos de peces, granjas
+10	Minerales metálicos
+101	Minerales de hierro
+10112	Beneficio de mineral de grado
+102	Minerales de cobre
+103	Minerales de plomo y zinc
+1031	Minerales de plomo
+1032	Minerales de zinc
+104	Minerales de oro y plata
+105	Minerales de bauxita y aluminio
+106	Minerales de manganeso
+107	Minerales de tungsteno
+108	Minerales de cromo
+109	Minerales metálicos misceláneos
+11	Carbón
+111	Antracita
+11111	Antracita cruda
+11112	Antracita limpia
+112	Carbón bituminoso y lignito
+1121	Carbón bituminoso
+13	Petróleo crudo y gasolina natural
+131	Petróleo crudo y GNL
+132	Gasolina natural
+14	Minerales no metálicos
+141	Piedra de dimensión, cantera
+142	Piedra triturada y rota
+14211	Caliza agrícola
+14212	Piedra fundente o cales
+14219	Piedra triturada y rota
+144	Arena y grava
+14411	Arena (agregado y lastre)
+14412	Grava (agregado y lastre)
+14413	Arena industrial cruda
+145	Arcilla, cerámica y refractaria
+14511	Bentonita bruta
+14512	Arcilla de fuego cruda
+14514	Bola bruta y arcilla de caolín
+147	Minerales químicos y fertilizantes
+14711	Barita cruda
+14713	Borato crudo, potasa y soda
+14714	Roca de apatita y fosfato
+14715	Sal de roca bruta
+14716	Azufre crudo
+149	Minerales no metálicos misceláneos
+14911	Anhidrita bruta y yeso
+14913	Asfalto y betunes nativos
+14914	Piedra pómez y pumicita cruda
+19	Artillería
+191	Armas, obuses y morteros
+192	Municiones, más de 30 mm
+193	Vehículos de combate con orugas completas
+194	Equipo de avistamiento y control de incendios
+195	Brazos pequeños, LTE 30 mm
+196	Munición para armas pequeñas, LTE 30 mm
+199	Miscelánea de municiones y accesorios
+20	Productos alimenticios
+201	Carne y aves de corral
+2011	Carne, fresca o refrigerada
+2012	Carne fresca congelada
+2013	Productos de carne
+2014	Subproductos animales no comestibles
+20141	Cueros y pieles, sin curtir
+2015	Aves frescas aliñadas
+2016	Aves de corral congeladas
+2017	Aves procesadas y caza menor
+202	Productos lácteos
+2021	Crema de mantequilla
+2023	Evaporar leche en polvo condensada
+2024	Helados y postres helados
+2025	Queso y lácteos especiales prd
+2026	Leche y nata procesadas
+203	Alimentos enlatados y en conserva
+2031	Mariscos enlatados y curados
+2032	Especialidades enlatadas
+2033	Frutas, verduras y mermeladas enlatadas
+2034	Frutas y verduras secas y deshidratadas
+2035	Frutas y verduras en escabeche, salsas
+2036	Pescado envasado
+2037	Frutas, jugos y verduras congeladas
+2038	Especialidades congeladas
+2039	Frutas y verduras enlatadas y en conserva
+204	Productos de molino de grano
+2041	Molino de harina y otros granos prd
+20411	Harina de trigo excl. Mezclada
+20412	Salvado de trigo
+20421	Pienso preparado para animales
+20423	Alimentos enlatados para animales
+2043	Preparaciones de cereales
+2044	Harina, harina y arroz molidos
+2045	Harina mezclada y preparada
+2046	Productos de molienda de maíz húmedo
+20461	Jarabe de maíz
+20462	Maicena
+20463	Azúcar de maíz
+20471	Alimentos para mascotas no enlatados
+20472	Alimentos enlatados para mascotas
+205	Productos de panadería
+206	Azúcar
+2061	Prd y subproductos de molino de azúcar
+20611	Azúcar crudo de caña y remolacha
+20616	Melazas de azúcar, exc blackstrap
+20617	Melaza
+2062	Azúcar refinado de caña y remolacha
+20625	Subproductos del refino de azúcar
+20626	Pulpa, melaza, remolacha
+207	Confitería y prd relacionados
+208	Bebidas y extractos
+20821	Cerveza, ale, porter, grueso
+20823	Cerveceros granos gastados
+2083	Malta
+2084	Vinos, brandy, licores
+20851	Licores destilados y mezclados
+20859	Destilados de licor
+2086	Refrescos enlatados
+2087	Extractos misceláneos sin chocolate
+209	Preparaciones alimenticias diversas
+20911	Aceite de algodón
+20914	Pastel o harina de semillas de algodón
+20921	Aceite de soja
+20923	Pastel o harina de soja
+2093	Aceites vegetales y de nueces
+2094	Grasas y aceites marinos
+2095	Café tostado
+2096	Manteca, aceites de mesa, etc.
+2097	Hielo, natural o elaborado
+2098	Macarrones, espaguetis, etc.
+21	Productos de tabaco
+211	Cigarrillos
+212	Puros
+213	Mascar y fumar tabaco
+214	Tabaco despalillado y resecado
+22	Productos textiles para fábricas
+221	Tejidos anchos de algodón
+222	Fibra y seda artificiales
+223	Tejidos anchos de lana
+224	Tejidos estrechos
+225	Tejidos de punto
+227	Revestimientos de suelo, textiles
+228	Hilo e hilo
+229	Productos textiles diversos
+2296	Cordones y tejidos para neumáticos
+2297	Lana y mohair
+2298	Cordaje y bramante
+23	Ropa y otros textiles acabados
+231	Ropa para hombres y niños
+233	Ropa para mujeres, niñas y bebés
+235	Sombrerería, sombreros y gorras
+237	Artículos de piel
+238	Ropa y accesorios misceláneos
+239	Textil fabricado misceláneo
+24	Madera y productos de madera
+241	Productos forestales primarios
+24114	Troncos de madera para pasta
+24115	Astillas de madera
+24116	Postes, postes y pilotes de madera
+242	Aserradero y cepillado prd
+2421	Stock de madera y dimensiones
+24212	Corbatas aserradas
+2429	Varios aserradores y plng mill prd
+243	Carpintería, chapa, madera contrachapada
+2431	Carpintería
+2432	Chapa y madera contrachapada
+244	Contenedores de madera
+249	Productos de madera diversos
+2491	Madera creosotada o tratada con aceite
+25	Muebles y Accesorios
+251	Mobiliario de hogar y oficina
+253	Edificio público y mobiliario rltd
+254	Tabiques, estanterías, taquillas
+259	Mobiliario y accesorios varios
+26	Productos de pulpa y papel
+261	Productos de pulpa y plantas de celulosa
+26111	Pulpa
+262	Papel, excepto papel de construcción
+26211	Papel prensa
+26212	Papel para madera molida, sin revestimiento
+26213	Papel para imprimir
+26214	Papel de regalo
+26217	Papel industrial especial
+26218	Stock de tejido sanitario
+263	Cartón, pulpbrd y fiberbrd
+264	Papel y papel convertidos brd prd
+2643	Bolsas de papel
+26471	Tejidos sanitarios / salud prd
+265	Envases de cartón
+266	Papel de construcción y cartón para edificios
+26613	Tablero
+27	Impresos
+271	Periódicos
+272	Publicaciones periódicas
+273	Libros
+274	Material impreso misceláneo
+276	Formularios comerciales múltiples
+277	Tarjetas de felicitación, sellos, etiquetas.
+278	Libros en blanco, carpetas de hojas sueltas
+279	Productos de industrias de servicios
+28	Químicos
+281	Productos químicos industriales, org / inorg
+2812	Sodio, ptsm y otros químicos inorgánicos
+28123	Sodio cpd, exc alcalinos
+2813	Gases industriales comprimidos
+2814	Prd crudo de alquitrán de carbón
+2816	Pigmentos inorgánicos
+2818	Sustancias químicas orgánicas diversas
+28184	Alcoholes
+2819	Varios productos químicos de inorg industriales
+28193	Ácido sulfurico
+282	Plásticos y resinas sintéticas
+28212	Caucho sintético
+28213	Fibras sintéticas
+283	Medicamentos y farmacéuticos prd
+284	Preparaciones de limpieza y jabón
+2841	Jabón y otros detergentes
+285	Pinturas, barnices y lacas
+286	Productos químicos de goma y madera
+287	Químicos agriculturales
+2871	Fertilizantes
+289	Productos químicos misceláneos
+2892	Explosivos
+28991	Sal común
+29	Productos de petróleo y carbón
+291	Productos de refino de petróleo
+29111	Gasolina, combustible para aviones, etc.
+29112	Queroseno
+29113	Aceite combustible destilado
+29114	Aceites lubricantes y similares
+29115	Grasas lubricantes
+29116	Asfalto, alquitrán y brea
+29117	Aceite combustible residual
+29119	Prd de refino de gasolina, nec
+2912	Gases licuados del petróleo
+295	Materiales de pavimentación y techado
+2951	Bloques y mezclas de pavimento de asfalto
+2952	Fieltro y revestimientos asfálticos
+299	Varios petróleo y carbón
+29911	Briquetas de carbón y coque
+29913	Coque de gasolina sin briquetas
+29914	Coque producido a partir del carbón
+30	Productos de caucho y plástico
+301	Neumáticos y cámaras de aire
+302	Calzado de caucho y plástico
+303	Caucho recuperado
+304	Mangueras y correas de caucho y plástico
+306	Caucho fabricado misceláneo
+307	Productos diversos de plástico
+31	Cuero y productos de cuero
+311	Cuero
+312	Cinturones de cuero industriales
+313	Stock de corte de bota y zapato
+314	Calzado, excepto caucho o plástico
+315	Guantes y manoplas de cuero
+316	Equipaje, bolsos
+319	Marroquinería miscelánea
+32	Productos de piedra, arcilla y vidrio
+321	Vidrio plano
+322	Vidrio y cristalería
+3221	Contenedores de vidrio
+324	Cemento hidráulico
+32411	Cemento, hydlc, portland, nat
+325	Productos de arcilla estructural
+3251	Ladrillos y teja de arcilla estructural
+32511	Ladrillos y bloques, arcilla y pizarra
+3253	Baldosas y baldosas de cerámica
+3255	Refractarios, arcilla y no arcilla.
+3259	Productos misceláneos de arcilla estructural
+32594	Teja de arcilla
+326	Cerámica y productos relacionados
+327	Hormigón, yeso y yeso prd
+3271	Prd de hormigón
+3274	Yeso de cal y cal
+3275	Productos de yeso
+328	Cortar piedra y productos de piedra
+329	Abrasivos, amianto y misceláneas
+3291	Productos abrasivos
+3295	Tierras o minerales no metidos
+33	Productos de metales primarios
+331	Acerías y laminación prd
+33111	Arrabio
+33112	Escoria de horno
+33119	Horno de coque y blast furn prd
+3312	Prd de hierro y acero primario
+33121	Lingote de acero y semiacabado
+3313	Prd electrometalúrgico
+3315	Alambre de acero, clavos y púas
+332	Fundiciones de hierro y acero
+33211	Tubo de fundición de hierro y acero
+333	Productos de fundición no ferrosos
+3331	Cobre, latón o bronce
+3332	Productos de fundición de plomo
+3333	Productos de fundición de zinc
+3334	Productos de fundición de aluminio
+335	Formas básicas de metales no ferrosos
+3351	Cobre, latón o bronce
+3352	Aluminio
+3357	Metal no ferroso y aislado
+336	Piezas fundidas no ferrosas
+3361	Aleación a base de aluminio y alumbre
+3362	Latón, bronce, cobre y cba
+339	Productos varios de metales primarios
+3391	Forjas de hierro y acero
+3392	Forjas de metales no ferrosos
+34	Productos de metal fabricados
+341	Latas de metal
+342	Cubiertos, herramientas manuales y ferretería
+343	Fontanería fxtrs y calefacción
+3433	Equipo de calefacción, exc eléctrico
+344	Prd metal estructural fabricado
+3441	Productos metálicos estructurales fabricados
+34411	Hierro o acero estructural fabricado
+345	Pernos, tuercas, tornillos, remaches
+346	Estampado de metal
+348	Productos diversos de alambre fabricado
+349	Productos metálicos diversos
+3491	Contenedores de transporte metálicos
+3494	Válvulas y accesorios de tubería
+35	Maquinaria, excepto eléctrica
+351	Motores y turbinas
+352	Maquinaria y equipo agrícola
+3524	Tractores y equipos de jardín
+353	Construcción, minería y materiales hndlng
+3531	Maquinaria y equipo de construcción
+3532	Maquinaria y equipo para minería
+3533	Maquinaria y equipo para campos petroleros
+3537	Camiones y tractores industriales
+354	Maquinaria y equipo para metalurgia
+355	Maquinaria industrial especial
+356	Maquinaria industrial general
+357	Equipo de oficina e informática
+358	Máquinas de la industria de servicios
+359	Maquinaria no eléctrica, nec
+36	Maquina eléctrica, equipo y alimentación
+361	Equipo de transmisión y distribución eléctrica
+362	Aparatos industriales eléctricos
+363	Electrodomésticos
+3631	Equipo de cocina para el hogar
+3632	Refrigeradores y congeladores domésticos
+3633	Equipo de lavandería para el hogar
+364	Equipo de iluminación y cableado eléctrico
+365	Aparatos de radio y televisión
+366	Equipo de comunicación
+367	Componentes electrónicos
+369	Varios equipos eléctricos
+37	Equipo de transporte
+371	Vehículos de motor y equipar
+3711	Vehículos de motor ensamblados
+37111	Carros pasajeros
+37112	Camiones tractores y camiones
+37113	Autocares, asd, departamento de bomberos
+3712	Carrocerías de turismos
+3713	Carrocerías de camiones y autobuses
+3714	Piezas de vehículos de motor
+37147	Partes de carrocería de vehículos de motor
+3715	Remolques de camiones
+372	Aeronaves y piezas
+373	Barcos y embarcaciones
+374	Equipo de ferrocarril
+37422	Vagones de tren de mercancías
+375	Motocicletas, bicicletas y repuestos
+376	Piezas de vehículos espaciales
+379	Transporte misceláneo
+38	Instrumentos y artículos ópticos
+381	Instrucción de ingeniería, laboratorio y ciencias
+382	Manómetros, medidores y controles
+383	Instrumentos ópticos y lentes
+384	Instrucción quirúrgica, médica y dental
+385	Productos oftálmicos u ópticos
+386	Equipo y suministros fotográficos
+387	Relojes, relojes, dispositivos y piezas
+39	Productos de fabricación misceláneos
+391	Joyas, platería y baño
+393	Instrumentos musicales y partes
+394	Juguetes, diversión y equipamiento deportivo
+3949	Artículos deportivos y deportivos
+395	Bolígrafos, lápices y matl de oficina
+396	Bisutería, novedades
+399	Productos manufacturados misceláneos
+40	Materiales de desecho y desecho
+401	Despojos mortales
+402	Desperdicios y desechos, excepto cenizas
+4021	Chatarra, desechos y relaves de metal
+40211	Desechos, desechos de hierro y acero
+4022	Desechos y desechos textiles
+4024	Desechos y desperdicios de papel
+4026	Residuos y desechos de caucho y plástico
+41	Envíos de carga misceláneos
+411	Envíos de carga misceláneos
+41111	Conjuntos o kits
+41114	Artículos, usados, excl códigos
+41115	Artículos, usados, rtd para reparación
+412	Productos varios
+42	Contenedores y remolques vacíos
+421	Envases vacíos nonrev
+422	Remolques vacíos
+423	Ingresos remolques vacíos
+44	Tráfico de transporte de carga
+441	Tráfico de transitarios
+45	Transporte asociado o tráfico similar
+451	Remitente de tráfico
+46	Envíos mixtos misceláneos
+461	Envíos mixtos misceláneos
+462	Envíos varios mixtos, 2 productos
+48	Residuos peligrosos

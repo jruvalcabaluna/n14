@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openerp>
+	<data>
+
+		<!-- Tree view -->
+		<record id="medical_insurance_tree_view" model="ir.ui.view">
+			<field name="name">medical.insurance.tree.view</field>
+			<field name="model">medical.insurance</field>
+			<field name="priority">2</field>
+			<field name="arch" type="xml">
+				<tree string="Insurance List">
+					<field name="name"/>
+				    <field name="number"/>
+                    <field name="medical_insurance_partner_id"/>
+                    <field name="type"/>
+                    <field name="insurance_company_id"/>
+                    <field name="category"/>
+                    <field name="member_since"/>
+                    <field name="member_exp"/></tree>
+			</field>
+		</record>
+
+		<!-- Form view -->
+		<record id="medical_insurance_form_view" model="ir.ui.view">
+			<field name="name">medical.insurance.form.view</field>
+			<field name="model">medical.insurance</field>
+			<field name="arch" type="xml">
+			<form string="Insurances">
+                        <sheet>
+                            <group>
+                            	<field name="is_doctor" invisible="1"/>
+                                <field name="medical_insurance_partner_id" invisible="1"/>
+                            	<label for="name" attrs="{'invisible': [('is_doctor','=',True)]}"/>
+                                <field name="name" attrs="{'invisible': [('is_doctor','=',True)], 'required': [('is_doctor','=',False)]}"/>
+                                <group>
+                                    <field name="insurance_company_id" required="1" widget="selection"/>
+                                    <field name="agreement_type" string="Tipo de convenio" required="1"/>
+                                    <field name="other_agreement" attrs="{'invisible': [('agreement_type','!=','3')]}"/>
+                                    <field name="number" required="1"/>
+                                    <field name="member_exp"/>
+
+                                </group>
+                                <group>
+                                    <field name="phone"/>
+                                    <field name="email"/>
+                                </group>
+                                <label for="contact_ids"/>
+                                <field name="contact_ids" string="Contactos" domain="[('contact_type','in',['invoice','pago','pm'])]" context="{'default_insurance_id': active_id}">
+                                   	<tree>
+                                   		<field name="name"/>
+                                   		<field name="contact_type"/>
+	                                    <field name="phone"/>
+	                                    <field name="email"/>
+                                   	</tree>
+                                   	<form>
+	                                   	<sheet>
+	                                   		<group>
+	                                   			<group>
+			                                   		<field name="name"/>
+                                    				<field name="phone"/>
+			                                   	</group>
+			                                   	<group>
+			                                   		<field name="contact_type"/>
+                                    				<field name="email"/>
+			                                   	</group>
+	                                   		</group>
+                                   		</sheet>
+                                   	</form>
+                                </field>
+                                <label for="clinic_ids" string="Hospitales, sanatorios y clínicas en convenio"/>
+                                <field name="clinic_ids" widget="many2many_tags" domain="[('is_institution','=',True)]" options="{'no_create': True, 'no_open': True}"/> 
+                                <label for="notes"/>
+                                <field name="notes"/>
+                            </group>
+                        </sheet>
+                    </form>
+
+			</field>
+		</record>
+
+		<!-- Search View -->
+		<record id="medical_insurance_search_view" model="ir.ui.view">
+			<field name="name">Plan de seguro</field>
+			<field name="model">medical.insurance</field>
+			<field name="type">search</field>
+			<field name="priority" eval="8" />
+			<field name="arch" type="xml">
+				<search string="Search Insurances">
+					<separator orientation="vertical" />
+					<field name="name"/>
+					<field name="number" />
+					<field name="insurance_company_id" />
+					<newline />
+				</search>
+			</field>
+		</record>
+
+		<record model="ir.actions.act_window" id="action_medical_insurance">
+			<field name="name">Plan de seguro</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">medical.insurance</field>
+			<field name="view_mode">tree,form</field>
+			<field name="search_view_id" ref="medical_insurance_search_view" />
+			<field name="domain">[]</field>
+			<field name="context">{}</field>
+		</record>
+
+		<menuitem id="menu_sub_insurance" 
+			action="action_medical_insurance" 
+			sequence="1" parent="menu_insurance"/>
+
+	</data>
+</openerp>

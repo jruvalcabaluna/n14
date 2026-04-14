@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="account_fiscal_inpc_form">
+            <field name="name">account.fiscal.inpc.form</field>
+            <field name="model">account.fiscal.inpc</field>
+            <field name="arch" type="xml">
+                <form string="INPC">
+                    <sheet>
+                        <header>
+                            <button name="get_inpc" string="Obtener INPC" type="object"/>
+                        </header>
+                        <group>
+                            <group>
+                                <field name="name" autocomplete="off"/>
+                                <field name="value" autocomplete="off"/>
+                            </group>
+                            <group>
+                                <field name="period"/>
+                                <field name="fiscalyear"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="account_fiscal_inpc_tree">
+            <field name="name">account.fiscal.inpc.tree</field>
+            <field name="model">account.fiscal.inpc</field>
+            <field name="arch" type="xml">
+                <tree string="INPC">
+                    <field name="name"/>
+                    <field name="value"/>
+                    <field name="period"/>
+                    <field name="fiscalyear"/>
+                </tree>
+            </field>
+        </record>
+        
+        <record id="action_account_fiscal_inpc_form" model="ir.actions.act_window">
+            <field name="name">INPC</field>
+            <field name="res_model">account.fiscal.inpc</field>
+            <field name="type">ir.actions.act_window</field>
+            <!--<field name="view_type">form</field>-->
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="account_fiscal_inpc_tree"/>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Añade un Nuevo valor INPC
+              </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="act_account_fiscal_inpc_tree">
+            <field name="sequence" eval="0"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="account_fiscal_inpc_tree"/>
+            <field name="act_window_id" ref="action_account_fiscal_inpc_form"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="act_account_fiscal_inpc_form">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="account_fiscal_inpc_form"/>
+            <field name="act_window_id" ref="action_account_fiscal_inpc_form"/>
+        </record>
+
+    <!-- View Tree - INPC -->
+        <record id="view_account_fiscal_inpc_report_view_tree" model="ir.ui.view">
+            <field name="name">account.fiscal.inpc.report.view.tree</field>
+            <field name="model">account.fiscal.inpc.report.view</field>
+            <field name="arch" type="xml">
+                <tree string="INPC" >
+                    <field name="fiscalyear"/>
+                    <field name="value_01"/>
+                    <field name="value_02"/>
+                    <field name="value_03"/>
+                    <field name="value_04"/>
+                    <field name="value_05"/>
+                    <field name="value_06"/>
+                    <field name="value_07"/>
+                    <field name="value_08"/>
+                    <field name="value_09"/>
+                    <field name="value_10"/>
+                    <field name="value_11"/>
+                    <field name="value_12"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Action - INPC -->
+        <record id="action_account_fiscal_inpc_report_view" model="ir.actions.act_window">
+            <field name="name">Tabla de INPC Anual</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">account.fiscal.inpc.report.view</field>
+            <!--<field name="view_type">form</field>-->
+            <field name="view_mode">tree</field>
+            <field name="context">{}</field>
+            <field name="domain">[]</field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="act_account_fiscal_inpc_report_tree">
+            <field name="sequence" eval="0"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_account_fiscal_inpc_report_view_tree"/>
+            <field name="act_window_id" ref="action_account_fiscal_inpc_report_view"/>
+        </record>
+        
+    </data>
+</odoo>

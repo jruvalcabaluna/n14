@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <act_window id="action_view_priscription_id2" name="Recetas"
+            res_model="medical.prescription.order" 
+            view_mode="tree" domain="[('patient_id', '=', active_id)]" /><!-- src_model="medical.patient" -->
+
+        <act_window id="action_view_priscription_id2" name="Recetas"
+            res_model="medical.prescription.order" 
+            view_mode="tree,form" domain="[('patient_id', '=', active_id)]" /><!-- src_model="medical.patient" -->
+
+        <!-- Tree view -->
+        <record id="medical_prescription_order_tree_view" model="ir.ui.view">
+            <field name="name">medical.prescription.order.tree.view</field>
+            <field name="model">medical.prescription.order</field>
+            <field name="priority">2</field>
+            <field name="arch" type="xml">
+                <tree string="Recetas">
+                    <field name="name" string="Nombre"/>
+                    <field name="patient_id" string="Paciente"/>
+                    <field name="user_id" string="Usuario"/>
+                    <field name="prescription_date" string="Fecha"/>
+                    <field name="doctor_id" string="Medico"/>
+
+                </tree>
+            </field>
+        </record>
+
+        <record id="medical_prescription_order_form_view" model="ir.ui.view">
+            <field name="name">medical.prescription.order.form.view</field>
+            <field name="model">medical.prescription.order</field>
+            <field name="arch" type="xml">
+                <form string="Receta">
+                    <header>
+                        <button name="prescription_report" type="object"
+                            string="Imprimir Prescripcion" class="oe_highlight" invisible="0"/>
+                        <button
+                            name="%(action_create_prescription_invoice1)d"
+                            type="action" string="Crear Factura" class="oe_highlight" invisible="1"/>
+
+                    </header>
+                    <sheet>
+                        <group string="Si desea puede acceder al portal de la COFEPRIS para generar su receta (registrarse en caso de ser nuevo usuario de cofepris)">
+                            <field name="register_url" widget="url"/>
+                            <field name="access_url" widget="url"/>
+                        </group> 
+                        <group string="Info. Paciente y Medico" >
+                            <group>
+                                <field name="clinic_id" groups="base.group_system"/>
+                                <field name="patient_id" string="Paciente" required="0"
+                                    options="{&quot;always_reload&quot;: 1}" invisible="0"/>
+                                <field name="treatment_ids" widget="many2many_tags" domain="[('patient_id','=',patient_id)]" context="{'default_patient_id': patient_id}"/>
+                                <field name="prescription_date"
+                                    required="1" string="Fecha" invisible="1"/>
+                                <field name="pharmacy_partner_id" string="Socio de Farmacia" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="name" readonly="1" string="Nombre" invisible="1"/>
+                                <field name="user_id" string="Usuario" invisible="1"/>
+                                <field name="doctor_id" required="1" string="Medico" invisible="1"/>
+                                <field name="invoice_to_insurer" string="Facturar Seguro" invisible="1"/>
+                                <field name="insurer_id"
+                                    attrs="{'invisible': [('invoice_to_insurer','=', False)]}" string="Seguro" invisible="1"/>
+                            </group>
+                        </group>
+                        <group string="Prescripcion Detallada">
+                            <field name="prescription_line_ids"
+                                nolabel="1" widget="one2many_list" context="{'default_name': active_id}">
+
+                                <tree editable="bottom" string="Prescripción detallada">
+                                    <field name="name" invisible="1"/>
+                                    <field name="prnt" string="Impreso"/>
+                                    <field name="medicament_id" string="Medicamento"/>
+                                    <field name="indication" string="Indicaciones"/>
+                                    <field name="dose" string="Dosis"/>
+                                    <field name="dose_unit_id" string="Unidad"/>
+                                    <field name="frequency" string="Frecuencía"/>
+                                    <field name="frequency_unit" string="Cada"/>
+                                    <field name="form" string="Formulario" invisible="1"/>
+                                    <field name="medication_dosage_id" string="Dosificacion Medica" invisible="1"/>
+                                    <field name="quantity" string="Cantidad" invisible="1"/>
+                                    <field name="duration" string="Durante"/>
+                                    <field name="duration_period" string="Periodo"/>
+                                    <field name="allow_substitution" string="Permite Sustituciones" invisible="1"/>
+                                    <field name="short_comment" string="Comentario"/>
+                                </tree>
+                            </field>
+                        </group>
+                        <group string="Notas">
+                            <field name="notes" nolabel="1" />
+                        </group>
+                    </sheet>
+                </form>
+
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="medical_prescription_order_search_view" model="ir.ui.view">
+            <field name="name">medical.prescription.order.search.view</field>
+            <field name="model">medical.prescription.order</field>
+            <field name="type">search</field>
+            <field name="priority" eval="8" />
+            <field name="arch" type="xml">
+                <search string="Search Patient Prescriptions">
+                    <separator orientation="vertical" />
+                    <field name="name" />
+                    <field name="patient_id" />
+                    <field name="prescription_date" />
+                    <field name="pharmacy_partner_id" />
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_medical_prescription_order">
+            <field name="name">Recetas</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">medical.prescription.order</field>
+            <!--<field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>-->
+            <field name="view_id" ref="medical_prescription_order_tree_view"/>
+            <field name="search_view_id" ref="medical_prescription_order_search_view" />
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+
+<!--         <record id="action_medical_prescription_invoice" model="ir.actions.act_window"> -->
+<!--             <field name="name">Prescriptions to be invoiced</field> -->
+<!--             <field name="res_model">medical.prescription.order</field> -->
+<!--             <field name="view_type">form</field> -->
+<!--             <field name="view_mode">tree,form</field> -->
+<!--         </record> -->
+
+<!--          <menuitem id="prescription_to_be_invoice" -->
+<!--                   action="action_medical_prescription_invoice" -->
+<!--                   string="Prescription To Be Invoice" -->
+<!--                   parent="Invoice" -->
+<!--                   sequence="4"/> -->
+                        
+
+        <menuitem id="dental_prescription_child" action="action_medical_prescription_order"
+            name="Recetas" parent="menu_patients" sequence="2" />
+
+        <menuitem id="medical_prescription_order_menu" action="action_medical_prescription_order"
+            name="Recetas" web_icon="drable_tools,static/description/prescription.png" sequence="6" />
+
+    </data>
+</odoo>

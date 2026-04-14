@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_payslip_form_inherit" model="ir.ui.view">
+        <field name="name">hr.payslip.form.inherit.mx</field>
+        <field name="model">hr.payslip</field>
+        <field name="priority" eval="100"/>
+        <field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
+        <field name='arch' type='xml'>
+            <xpath expr='//sheet' position="after">
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </xpath>
+            <xpath expr="//button[@name='refund_sheet']" position="after">
+                <button string="Cancel Payslip" name="cancel_done_sheet" states="done" type="object" confirm="Are you sure you want to cancel this payslip?"/>
+            </xpath>
+            <xpath expr="/form/sheet/group/field[@name='number']" position="replace"/>
+            <xpath expr="/form/sheet/div/label" position="before">
+                <h1>
+                    <span class="o_form_label" attrs="{'invisible': [('state','not in', ('draft'))]}">Draft payroll</span>
+                    <span class="o_form_label" attrs="{'invisible': [('state','in', ('draft'))]}">Payroll</span>
+                    <field name="number" readonly="1" class="oe_inline"/>
+                </h1>
+                <h4 collspan="2">
+                    <field string="Fiscal Number" name="cfdi_folio_fiscal"
+                           placeholder="Fiscal Number" readonly="1"
+                           attrs="{'invisible': [('state', '=', 'draft')]}" />
+                </h4>
+            </xpath>
+            <field name="name" position="after">
+                <field name="payment_type"/>
+                <field name="currency_id" groups="base.group_multi_currency"/>
+                <field name="source_resource"/>
+                <field name="amount_sncf"/>
+            </field>
+            <field name="contract_id" position="before">
+                <field name="date_payroll"/>
+            </field>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="view_hr_payslip_run_form_inherit_sign">
+        <field name="name">view.hr.payslip.run.form.inherit.sign</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="hr_payroll.hr_payslip_run_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='draft_payslip_run']" position="after">
+                <button name="action_payslips_done" type="object" string="Confirm payslips" class="oe_highlight"/>
+            </xpath>
+            <field name="journal_id" position="after">
+                <field name="source_resource"/>
+            </field>
+        </field>
+    </record>
+</odoo>

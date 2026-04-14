@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+
+        <!--Account Invoice CFDI v3.3-->
+        <!-- Modificacion de la vista formulario del Diario -->
+        <record model="ir.ui.view" id="account_move_invoice_cancelation_form_view">
+            <field name="name">account.move.invoice.cancelation.form.view</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account_edi.view_move_form_inherit"/>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+
+                <field name="edi_state" position="after">
+                    <field name="motivo_cancelacion"/>
+                    <field name="mx_cfdi_uuid_replacement" attrs="{'invisible': [('motivo_cancelacion','!=','01')]}"/>
+                </field>
+            	<!--<button name="button_cancel_posted_moves" position="after">
+            		<button name="button_cancelation" type="object" string="Cancelar CFDI" attrs="{'invisible': [('edi_state','!=','sent')]}"/>
+            	</button>
+            	<button name="button_cancel_posted_moves" position="attributes">
+            		<attribute name="invisible">1</attribute>
+				</button>-->
+			</field>
+		</record>
+
+        <record model="ir.ui.view" id="account_payment_cancelation_form_view">
+            <field name="name">account.payment.cancelation.form.view</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="account_edi.view_payment_form_inherit"/>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+
+                <field name="edi_state" position="after">
+                    <field name="motivo_cancelacion"/>
+                    <field name="mx_cfdi_uuid_replacement" attrs="{'invisible': [('motivo_cancelacion','!=','01')]}"/>
+                </field>
+                <!--<button name="button_cancel_posted_moves" position="after">
+                    <button name="button_cancelation" type="object" string="Cancelar CFDI" attrs="{'invisible': [('edi_state','!=','sent')]}"/>
+                </button>
+                <button name="button_cancel_posted_moves" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </button>-->
+            </field>
+        </record>
+
+		<!--<record model="ir.ui.view" id="account_edi_cancelation_form_view">
+            <field name="name">account.edi.cancelation.form.view</field>
+            <field name="model">account.edi.cancelation</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+            	<form>
+            		<group>
+            			<group>
+            				<field name="motivo_cancelacion" required="1"/>
+            				<field name="move_id" invisible="1"/>
+            			</group>
+            			<group>
+            				<field name="mx_cfdi_uuid_replacement" attrs="{'invisible': [('motivo_cancelacion','!=','02')]}"/>
+            			</group>
+            		</group>
+            		<footer>
+            			<button name="action_cancel" type="object" class="oe_highlight" string="Proceder a la cancelación"/>
+                    	<button string="Cancel" class="btn-secondary" special="cancel"/>
+            		</footer>
+            	</form>
+			</field>
+		</record>-->
+
+	
+	</data>
+</odoo>

@@ -1,0 +1,551 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="stock_picking_traslado_form_view">
+            <field name="name">stock.picking.traslado.form.view</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <field name="picking_type_id" position="after">
+                    <field name="ptype" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                </field>
+                <xpath expr="//form/sheet/notebook/page[@name='operations']/field[@name='move_ids_without_package']/tree/field[@name='quantity_done']" position="before">
+                    <field name="price_unit" string="Precio"/>
+                    <field name="pesokg"/>
+                    <field name="sat_code_digit" invisible="1"/>
+                    <field name="material_peligroso" attrs="{'readonly':[('sat_code_digit','not in',['0','1'])]}"/>
+                </xpath>
+                <xpath expr="//page[5]" position="after">
+                    <page string="CFDI" name="cfdi" attrs="{'invisible': [('ptype','!=','outgoing')]}"><!--'|',('state','!=','done'),-->
+                        <group>
+                            <group>
+                                <button name="button_generate_cfdi_traslado" type="object" string="Generar cfdi" class="oe_highlight" attrs="{'invisible': [('mx_cfdi_traslado_pac_status','=','signed')]}"/>
+                            </group>
+                            <group></group>
+                            <group>
+                                <field name="mx_cfdi_payment_method_id" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')]}"/>
+                                <field name="mx_cfdi_payment_policy" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')]}"/>
+                                <field name="serie" groups="base.group_system" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="mx_cfdi_usage" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')]}"/>
+                                <field name="invoice_date" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')]}"/>
+                                <field name="folio" groups="base.group_system" invisible="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="cfdi_traslado" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')]}"/>
+                                <field name="tipo_transporte" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')],'invisible': [('cfdi_traslado','!=',True)]}"/>
+                                <field name="total_merc" string="Total mercancias" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('cfdi_traslado','!=',True)]}" invisible="1"/>
+                                <field name="unidad_peso" groups="base.group_system" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')],'invisible': [('cfdi_traslado','!=',True)]}" domain="[('code','in',['Tu', 'X1A', 'X1B', 'X1D', 'X1F', 'X1G', 'X1w', 'X2C', 'X3A', 'X3H', 'X43', 'X44', 'X4A', 'X4B', 'X4C', 'X4D', 'X4F', 'X4G', 'X4H', 'X5H', 'X5L', 'X5M', 'X6H', 'X6P', 'X7A', 'X7B', 'X8A', 'X8B', 'X8C', 'XAA', 'XAB', 'XAC', 'XAD', 'XAE', 'XAF', 'XAG', 'XAH', 'XAI', 'XAJ', 'XAL', 'XAM', 'XAP', 'XAT', 'XAV', 'XB4', 'XBA', 'XBB', 'XBC', 'XBD', 'XBE', 'XBF', 'XBG', 'XBH', 'XBI', 'XBJ', 'XBK', 'XBL', 'XBM', 'XBN', 'XBO', 'XBP', 'XBQ', 'XBR', 'XBS', 'XBT', 'XBU', 'XBV', 'XBW', 'XBX', 'XBY', 'XBZ', 'XCA', 'XCB', 'XCC', 'XCD', 'XCE', 'XCF', 'XCG', 'XCH', 'XCI', 'XCJ', 'XCK', 'XCL', 'XCM', 'XCN', 'XCO', 'XCP', 'XCQ', 'XCR', 'XCS', 'XCT', 'XCU', 'XCV', 'XCW', 'XCX', 'XCY', 'XCZ', 'XDA', 'XDB', 'XDC', 'XDG', 'XDH', 'XDI', 'XDJ', 'XDK', 'XDL', 'XDM', 'XDN', 'XDP', 'XDR', 'XDS', 'XDT', 'XDU', 'XDV', 'XDW', 'XDX', 'XDY', 'XEC', 'XED', 'XEE', 'XEF', 'XEG', 'XEH', 'XEI', 'XEN', 'XFB', 'XFC', 'XFD', 'XFE', 'XFI', 'XFL', 'XFO', 'XFP', 'XFR', 'XFT', 'XFW', 'XFX', 'XGB', 'XGI', 'XGL', 'XGR', 'XGU', 'XGY', 'XGZ', 'XHA', 'XHB', 'XHC', 'XHG', 'XHN', 'XHR', 'XIA', 'XIB', 'XIC', 'XID', 'XIE', 'XIF', 'XIG', 'XIH', 'XIK', 'XIL', 'XIN', 'XIZ', 'XJB', 'XJC', 'XJG', 'XJR', 'XJT', 'XJY', 'XKG', 'XKI', 'XLE', 'XLG', 'XLT', 'XLU', 'XLV', 'XLZ', 'XMA', 'XMB', 'XMC', 'XME', 'XMR', 'XMS', 'XMT', 'XMW', 'XMX', 'XNA', 'XNE', 'XNF', 'XNG', 'XNS', 'XNT', 'XNU', 'XNV', 'XOA', 'XOB', 'XOC', 'XOD', 'XOE', 'XOF', 'XOK', 'XOT', 'XP2', 'XPA', 'XPB', 'XPC', 'XPD', 'XPE', 'XPF', 'XPG', 'XPH', 'XPI', 'XPJ', 'XPK', 'XPL', 'XPN', 'XPO', 'XPR', 'XPT', 'XPU', 'XPV', 'XPX', 'XPY', 'XPZ', 'XQA', 'XQB', 'XQC', 'XQD', 'XQF', 'XQG', 'XQH', 'XQJ', 'XQK', 'XQL', 'XQM', 'XQN', 'XQP', 'XQQ', 'XQR', 'XQS', 'XRD', 'XRG', 'XRJ', 'XRK', 'XRL', 'XRO', 'XRT', 'XRZ', 'XSA', 'XSB', 'XSC', 'XSD', 'XSE', 'XSH', 'XSI', 'XSK', 'XSL', 'XSM', 'XSO', 'XSP', 'XSS', 'XSU', 'XSV', 'XSW', 'XSY', 'XSZ', 'XT1', 'XTB', 'XTC', 'XTD', 'XTG', 'XTI', 'XTK', 'XTL', 'XTN', 'XTO', 'XTR', 'XTS', 'XTT', 'XTU', 'XTV', 'XTW', 'XTY', 'XTZ', 'XUC', 'XUN', 'XVA', 'XVG', 'XVI', 'XVK', 'XVL', 'XVN', 'XVO', 'XVP', 'XVQ', 'XVR', 'XVS', 'XVY', 'XWA', 'XWB', 'XWC', 'XWD', 'XWF', 'XWG', 'XWH', 'XWJ', 'XWK', 'XWL', 'XWM', 'XWN', 'XWP', 'XWQ', 'XWR', 'XWS', 'XWT', 'XWU', 'XWV', 'XWW', 'XWX', 'XWY', 'XWZ', 'XXA', 'XXB', 'XXC', 'XXD', 'XXF', 'XXG', 'XXH', 'XXJ', 'XXK', 'XYA', 'XYB', 'XYC', 'XYD', 'XYF', 'XYG', 'XYH', 'XYJ', 'XYK', 'XYL', 'XYM', 'XYN', 'XYP', 'XYQ', 'XYR', 'XYS', 'XYT', 'Xyv', 'XYW', 'XYX', 'XYY', 'XYZ', 'XZA', 'XZB', 'XZC', 'XZD', 'XZF', 'XZG', 'XZH', 'XZJ', 'XZK', 'XZL', 'XZM', 'XZN', 'XZP', 'XZQ', 'XZR', 'XZS', 'XZT', 'XZU', 'XZV', 'XZW', 'XZX', 'XZY', 'KGM', 'MC', 'DJ', 'DG', 'GRM', 'CGM', 'TNE', 'DTN', 'MGM', 'HGM', 'KTN', '2U', 'LBR', 'GRN', 'ONZ', 'CWI', 'CWA', 'LTN', 'STI', 'STN', 'APZ', 'F13', 'K64', 'L69', 'L87', 'M85', 'M86', 'J33', 'L32', 'NA', 'M29', 'M91', 'Q29', 'MTQ', 'MAL', 'LTR', 'MMQ', 'CMQ', 'DMQ', 'MLT', 'HLT', 'CLT', 'DMA', 'H19', 'H20', 'M71', 'DLT', '4G', 'K6', 'A44', 'G94', 'G95', 'G96', 'G97', '5I', 'INQ', 'FTQ', 'YDQ', 'GLI', 'GLL', 'PT', 'PTI', 'QTI', 'PTL', 'QTL', 'PTD', 'OZI', 'QT', 'J57', 'K21', 'K23', 'L43', 'L61', 'L62', 'L84', 'L86', 'M11', 'M14', 'OZA', 'BUI', 'BUA', 'BLL', 'BLD', 'GLD', 'QTD', 'G26', 'G21', 'G24', 'G25', 'G23', 'M67', 'M68', 'M69', 'M70', 'Q32', 'Q33', 'Q34', 'NM3', 'SM3'])]"/>
+                            </group>
+                            <group>
+                                <field name="mx_cfdi_traslado_pac_status"/>
+                                <field name="operator_id" string="Operador" context="{'form_view_ref': 'mx_cfdi_traslado_cp.figura_transporte_form_view', 'default_operador': True}" domain="[('operador','=',True)]" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')]}"/>
+                                <field name="mx_cfdi_traslado_uuid"/>
+                                <field name="currency_id" attrs="{'invisible': [('cfdi_traslado','!=',True)]}" invisible="1"/>
+                                <field name="peso_total" attrs="{'invisible': [('cfdi_traslado','!=',True)]}" invisible="1"/>
+                                <field name="totaldist_rec" groups="base.group_system" attrs="{'invisible': [('cfdi_traslado','!=',True)]}" invisible="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Ubicaciones" attrs="{'invisible': [('cfdi_traslado','=',False)]}">
+                                <field name="ubicacion_ids" context="{'default_tipo_transporte': tipo_transporte}" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')]}">
+                                    <tree>
+                                        <control>
+                                            <create string="Agregar ubicación"/>
+                                        </control>
+                                        <field name="move_id" invisible="1"/>
+                                        <field name="tipo_transporte" invisible="1"/>
+                                        <field name="tipo_ubicacion" required="1"/>
+                                        <field name="partner_id" required="1"/>
+                                        <field name="num_estacion" required="1"/>
+                                        <field name="nom_estacion" required="1"/>
+                                        <field name="nacional" required="1"/>
+                                        <field name="mx_cfdi_traslado_tipo_estacion" required="1"/>
+                                        <field name="dist_rec" attrs="{'invisible': [('tipo_ubicacion','!=','Destino')], 'required': [('tipo_ubicacion','=','Destino')]}"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            
+                            <page string="Transporte" attrs="{'invisible': [('cfdi_traslado','=',False)]}"><!--,('tipo_transporte','!=','01'),-->
+                                <h7 attrs="{'invisible': [('tipo_transporte','!=','01')]}">Autotransporte</h7>
+                                <h7 attrs="{'invisible': [('tipo_transporte','!=','02')]}">Maritimo</h7>
+                                <h7 attrs="{'invisible': [('tipo_transporte','!=','03')]}">Aereo</h7>
+                                <h7 attrs="{'invisible': [('tipo_transporte','!=','04')]}">Ferroviario</h7>
+                                <group>
+                                    <group>
+                                        <field name="permsct" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'required': [('cfdi_traslado','=',True),('tipo_transporte','in',['01','02','03'])]}"/>
+                                        <!-- Maritimo -->
+                                        <field name="tipoemb" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','02')],'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="omi" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','02')],'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="arqueo" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','02')],'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="an_name" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','02')],'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="itc" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','02')],'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="nomemb" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','02')]}"/>
+                                        <field name="manga" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','02')]}"/>
+                                        <field name="linanav" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','02')]}"/>
+                                        <field name="numconemb" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','02')]}"/>
+                                        <!-- Aereo -->
+                                        <field name="numguia" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','03')], 'required': [('cfdi_traslado','=',True),('tipo_transporte','=','03')]}"/>
+                                        <field name="matricula" string="Matricula aeronave" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','03')]}"/>
+                                        <field name="embarcador_id" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','03')]}"/>
+                                        <!-- Ferroviario -->
+                                        <field name="tiposervicio" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','04')], 'required': [('cfdi_traslado','=',True),('tipo_transporte','=','04')]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="numpermsct" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'required': [('cfdi_traslado','=',True),('tipo_transporte','in',['01','02','03'])]}"/>
+                                        <!-- Maritimo -->
+                                        <field name="matricula" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','02')],'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="nacemb" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','02')],'required': [('tipo_transporte','=','02')]}"/>
+                                        <field name="tipocarga" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','02')],'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="numautnav" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','02')],'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="embyear" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','02')]}"/>
+                                        <field name="eslora" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','02')]}"/>
+                                        <field name="calado" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','02')]}"/>
+                                        <field name="numviaje" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','02')]}"/>
+                                        <!-- Aereo -->
+                                        <field name="codetrans" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','03')], 'required': [('cfdi_traslado','=',True),('tipo_transporte','=','03')]}"/>
+                                        <field name="lcontrato" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','03')]}"/>
+                                        <!-- Ferroviario -->
+                                        <field name="tipotrafico" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'invisible': [('tipo_transporte','!=','04')], 'required': [('cfdi_traslado','=',True),('tipo_transporte','=','04')]}"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page string="Seguro">
+                                        <group>
+                                            <group>
+                                                <field name="aseguradora" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'required': [('cfdi_traslado','=',True),('tipo_transporte','=','01')]}"/>
+                                                <field name="aseguradora_ma" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')]}"/>
+                                                <field name="aseguradora_carga" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')]}"/>
+                                                <field name="prima_seguro" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')]}"/>
+                                            </group>
+                                            <group>
+                                                <field name="poliza_seguro" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'required': [('cfdi_traslado','=',True),('tipo_transporte','=','01')]}"/>
+                                                <field name="poliza_ma" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')]}"/>
+                                                <field name="poliza_carga" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')]}"/>
+                                            </group>
+                                        </group>
+                                    </page>
+                                    <page string="Identificación vehicular" attrs="{'invisible': [('tipo_transporte','!=','01')]}">
+                                        <group>
+                                            <group>
+                                                <field name="cvehicular" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'required': [('cfdi_traslado','=',True),('tipo_transporte','=','01')]}"/>
+                                                <field name="amvm" placeholder="2022" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'required': [('cfdi_traslado','=',True),('tipo_transporte','=','01')]}"/>
+                                            </group>
+                                            <group>
+                                                <field name="placavm" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')], 'required': [('cfdi_traslado','=',True),('tipo_transporte','=','01')]}"/>
+                                            </group>
+                                        </group>
+                                    </page>
+                                    <page string="Remolques" attrs="{'invisible': [('tipo_transporte','!=','01')]}">
+                                        <field name="remolque_ids" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')]}">
+                                            <tree editable="bottom">
+                                                <control>
+                                                    <create string="Agregar"/>
+                                                </control>
+                                                <field name="subtipo_id"/>
+                                                <field name="name"/>
+                                                <field name="move_id" invisible="1"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                    <page string="Contenedores" attrs="{'invisible': [('tipo_transporte','!=','02')]}">
+                                        <field name="contenedor_ids" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')]}">
+                                            <tree editable="bottom">
+                                                <control>
+                                                    <create string="Agregar"/>
+                                                </control>
+                                                <field name="name" required="1"/>
+                                                <field name="tipo" required="1"/>
+                                                <field name="precinto"/>
+                                                <field name="move_id" invisible="1"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                    <page string="Derecho de paso" attrs="{'invisible': [('tipo_transporte','!=','04')]}">
+                                        <field name="derecho_ids" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')]}">
+                                            <tree editable="bottom">
+                                                <control>
+                                                    <create string="Agregar"/>
+                                                </control>
+                                                <field name="tipoderecho" required="1"/>
+                                                <field name="kilometrajef" required="1"/>
+                                                <field name="move_id" invisible="1"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                    <page string="Carro" attrs="{'invisible': [('tipo_transporte','!=','04')]}">
+                                        <field name="carro_ids" attrs="{'readonly': [('mx_cfdi_traslado_pac_status','=','signed')]}">
+                                            <tree>
+                                                <control>
+                                                    <create string="Agregar"/>
+                                                </control>
+                                                <field name="tipocarro"/>
+                                                <field name="matcarro"/>
+                                                <field name="guiacarro"/>
+                                                <field name="tncarro"/>
+                                                <field name="move_id" invisible="1"/>
+                                            </tree>
+                                            <form>
+                                                <group>
+                                                    <group>
+                                                        <field name="tipocarro" required="1"/>
+                                                        <field name="guiacarro" required="1"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="matcarro" required="1"/>
+                                                        <field name="tncarro" required="1"/>
+                                                        <field name="move_id" invisible="1"/>
+                                                    </group>
+                                                </group>
+                                                <notebook>
+                                                    <page string="Contenedor">
+                                                        <field name="contenedor_ids">
+                                                            <tree editable="bottom">
+                                                                <control>
+                                                                    <create string="Agregar"/>
+                                                                </control>
+                                                                <field name="tipo2" required="1"/>
+                                                                <field name="pesoc" required="1"/>
+                                                                <field name="pesomerc" required="1"/>
+                                                                <field name="carro_id" invisible="1"/>
+                                                            </tree>
+                                                        </field>
+                                                    </page>
+                                                </notebook>
+                                            </form>
+                                        </field>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <!--<page string="Maritimo" attrs="{'invisible': ['|',('cfdi_traslado','=',False),('tipo_transporte','!=','02')]}">
+                                <group>
+                                    <group>
+                                        <field name="permsct" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="tipoemb" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="omi" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="arqueo" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="an_name" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="itc" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="nomemb"/>
+                                        <field name="manga"/>
+                                        <field name="linanav"/>
+                                        <field name="numconemb"/>
+                                    </group>
+                                    <group>
+                                        <field name="numpermsct" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="matricula" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="nacemb" attrs="{'required': [('tipo_transporte','=','02')]}"/>
+                                        <field name="tipocarga" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="numautnav" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="embyear"/>
+                                        <field name="eslora"/>
+                                        <field name="calado"/>
+                                        <field name="numviaje"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page string="Seguro">
+                                        <group>
+                                            <group>
+                                                <field name="aseguradora" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                                <field name="aseguradora_ma"/>
+                                                <field name="aseguradora_carga"/>
+                                                <field name="prima_seguro"/>
+                                            </group>
+                                            <group>
+                                                <field name="poliza_seguro" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                                <field name="poliza_ma"/>
+                                                <field name="poliza_carga"/>
+                                            </group>
+                                        </group>
+                                    </page>
+                                    <page string="Contenedores">
+                                        <field name="contenedor_ids">
+                                            <tree editable="bottom">
+                                                <control>
+                                                    <create string="Agregar"/>
+                                                </control>
+                                                <field name="name" required="1"/>
+                                                <field name="tipo" required="1"/>
+                                                <field name="precinto"/>
+                                                <field name="move_id" invisible="1"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page string="Aereo" attrs="{'invisible': ['|',('cfdi_traslado','=',False),('tipo_transporte','!=','03')]}">
+                                <group>
+                                    <group>
+                                        <field name="permsct" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','03')]}"/>
+                                        <field name="numguia" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','03')]}"/>
+                                        <field name="matricula" string="Matricula aeronave"/>
+                                        <field name="embarcador_id"/>
+                                    </group>
+                                    <group>
+                                        <field name="numpermsct" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','03')]}"/>
+                                        <field name="codetrans" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','03')]}"/>
+                                        <field name="lcontrato"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page string="Seguro">
+                                        <group>
+                                            <group>
+                                                <field name="aseguradora" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','03')]}"/>
+                                                <field name="aseguradora_ma"/>
+                                                <field name="aseguradora_carga"/>
+                                                <field name="prima_seguro"/>
+                                            </group>
+                                            <group>
+                                                <field name="poliza_seguro" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','03')]}"/>
+                                                <field name="poliza_ma"/>
+                                                <field name="poliza_carga"/>
+                                            </group>
+                                        </group>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page string="Ferroviario" attrs="{'invisible': ['|',('cfdi_traslado','=',False),('tipo_transporte','!=','04')]}">
+                                <group>
+                                    <group>
+                                        <field name="tiposervicio" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','04')]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="tipotrafico" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','04')]}"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page string="Derecho de paso">
+                                        <field name="derecho_ids">
+                                            <tree editable="bottom">
+                                                <control>
+                                                    <create string="Agregar"/>
+                                                </control>
+                                                <field name="tipoderecho" required="1"/>
+                                                <field name="kilometrajef" required="1"/>
+                                                <field name="move_id" invisible="1"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                    <page string="Carro">
+                                        <field name="carro_ids">
+                                            <tree>
+                                                <control>
+                                                    <create string="Agregar"/>
+                                                </control>
+                                                <field name="tipocarro"/>
+                                                <field name="matcarro"/>
+                                                <field name="guiacarro"/>
+                                                <field name="tncarro"/>
+                                                <field name="move_id" invisible="1"/>
+                                            </tree>
+                                            <form>
+                                                <group>
+                                                    <group>
+                                                        <field name="tipocarro" required="1"/>
+                                                        <field name="guiacarro" required="1"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="matcarro" required="1"/>
+                                                        <field name="tncarro" required="1"/>
+                                                        <field name="move_id" invisible="1"/>
+                                                    </group>
+                                                </group>
+                                                <notebook>
+                                                    <page string="Contenedor">
+                                                        <field name="contenedor_ids">
+                                                            <tree editable="bottom">
+                                                                <control>
+                                                                    <create string="Agregar"/>
+                                                                </control>
+                                                                <field name="tipo2" required="1"/>
+                                                                <field name="pesoc" required="1"/>
+                                                                <field name="pesomerc" required="1"/>
+                                                                <field name="carro_id" invisible="1"/>
+                                                            </tree>
+                                                        </field>
+                                                    </page>
+                                                </notebook>
+                                            </form>
+                                        </field>
+                                    </page>
+                                    <page string="Seguro">
+                                        <group>
+                                            <group>
+                                                <field name="aseguradora" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','01')]}"/>
+                                                <field name="aseguradora_ma"/>
+                                                <field name="aseguradora_carga"/>
+                                                <field name="prima_seguro"/>
+                                            </group>
+                                            <group>
+                                                <field name="poliza_seguro" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','01')]}"/>
+                                                <field name="poliza_ma"/>
+                                                <field name="poliza_carga"/>
+                                            </group>
+                                        </group>
+                                    </page>
+                                </notebook>
+                            </page>-->
+                            <!--<page string="Figura transporte" attrs="{'invisible': [('cfdi_traslado','=',False)]}">
+                                <field name="tf_ids">
+                                    <tree editable="bottom">
+                                        <control>
+                                            <create string="Agregar"/>
+                                        </control>
+                                        <field name="operator_id" required="1" domain="[('operador','=',True)]"/>
+                                        <field name="tipofigura" required="1"/>
+                                        <field name="parte" required="1"/>
+                                        <field name="numlic"/>
+                                        <field name="move_id" invisible="1"/>
+                                    </tree>
+                                    <form>
+                                        <group>
+                                            <group>
+                                                <field name="operator_id" required="1"/>
+                                                <field name="tipofigura" required="1"/>
+                                                <field name="country_id" invisible="1"/>
+                                                <field name="country_code" invisible="1"/>
+                                            </group>
+                                            <group>
+                                                <field name="parte" required="1"/>
+                                                <field name="numlic"/>
+                                                <field name="vatf" attrs="{'invisible': [('country_code','=','MX')]}"/>
+                                            </group>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>-->
+                        </notebook>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="translado_ubicaciones_form_view">
+            <field name="name">translado.ubicaciones.form.view</field>
+            <field name="model">translado.ubicaciones</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="move_id" invisible="1"/>
+                            <field name="tipo_transporte" invisible="1"/>
+                            <field name="tipo_ubicacion" required="1"/>
+                            <field name="partner_id" required="1"/>
+                            <field name="num_estacion" attrs="{'invisible': [('tipo_transporte','not in',['02','03','04'])], 'required': [('tipo_transporte','in',['02','03','04'])]}"/>
+                            <field name="departure_date" required="1"/>
+                            <!--<field name="landing_date" attrs="{'invisible': [('tipo_ubicacion','!=','Destino')], 'required': [('tipo_ubicacion','=','Destino')]}"/>-->
+                            <field name="navegacion_trafico" attrs="{'invisible': [('tipo_transporte','!=','02')], 'required': [('tipo_transporte','=','02')]}"/>
+                            <field name="dist_rec" attrs="{'invisible': [('tipo_ubicacion','!=','Destino')], 'required': [('tipo_ubicacion','=','Destino')]}"/>
+                        </group>
+                        <group>
+                            <field name="nacional" required="1"/>
+                            <field name="mx_cfdi_traslado_tipo_estacion" required="1"/> 
+                            <field name="nom_estacion" attrs="{'invisible': [('tipo_transporte','not in',['02','03','04'])], 'required': [('tipo_transporte','in',['02','03','04'])]}"/>
+                            <field name="departure_str" groups="base.group_system"/>
+                            <!--<field name="landing_str" groups="base.group_system"/>-->
+                            <field name="reference" attrs="{'invisible': [('tipo_ubicacion','!=','Destino')], 'required': [('tipo_ubicacion','=','Destino')]}"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="figura_transporte_form_view">
+            <field name="name">figura.transporte.form.view</field>
+            <field name="model">res.partner</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="tipofigura" required="1"/>
+                            <field name="vat" string="RFC"/>
+                            <field name="state_id" string="Estado"/>
+                            <field name="zip" string="CP"/>
+                        </group>
+                        <group>
+                            <field name="parte" required="1"/>
+                            <field name="numlic"/>
+                            <field name="mx_cfdi_curp" string="Registro tributario extrajero"/>
+                            <field name="country_id" string="Pais"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="catalogo_estaciones_form_view">
+            <field name="name">catalogo.estaciones.form.view</field>
+            <field name="model">catalogo.estaciones</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="tipo_transporte"/>
+                            <field name="linea_ferrea" attrs="{'invisible': [('tipo_transporte','=','04')]}"/>
+                        </group>
+                        <group>
+                            <field name="code"/>
+                            <field name="country_id"/>
+                            <field name="iata"/> 
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="catalogo_estaciones_tree_view">
+            <field name="name">catalogo.estaciones.tree.view</field>
+            <field name="model">catalogo.estaciones</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="tipo_transporte"/>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="country_id"/>
+                    <field name="iata"/>
+                    <field name="linea_ferrea" attrs="{'invisible': [('tipo_transporte','=','04')]}"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_catalogo_estaciones" model="ir.actions.act_window">
+            <field name="name">Estaciones</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">catalogo.estaciones</field>
+            <field name="view_mode">tree,form,graph,pivot,kanban,activity</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Estaciones
+              </p>
+            </field>
+        </record>
+
+        <record id="action_catalogo_estaciones_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="catalogo_estaciones_tree_view"/>
+            <field name="act_window_id" ref="action_catalogo_estaciones"/>
+        </record>
+
+        <record id="action_catalogo_estaciones_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="catalogo_estaciones_form_view"/>
+            <field name="act_window_id" ref="action_catalogo_estaciones"/>
+        </record>
+
+    </data>
+</odoo>

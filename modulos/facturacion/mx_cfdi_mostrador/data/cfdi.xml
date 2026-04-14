@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <template id="cfdiv33_mostrador" inherit_id="mx_cfdi.cfdiv33">
+
+            <!-- External Trade -->
+            <xpath expr="//*[name()='cfdi:Receptor']" position="attributes">
+                <t t-if="record.mostrador">
+                    <attribute name="t-att-Nombre">record.mostrador_name</attribute>
+                </t>
+            </xpath>
+
+        </template>
+
+        <template id="cfdiv4_mostrador" inherit_id="mx_cfdi_4.cfdiv4">
+
+            <!-- External Trade -->
+            <xpath expr="//*[name()='cfdi:Receptor']" position="attributes">
+                <t t-if="record.mostrador">
+                    <attribute name="t-att-Nombre">record.mostrador_name</attribute>
+                </t>
+            </xpath>
+            
+        </template>
+    </data>
+</odoo>

@@ -1,0 +1,25 @@
+id,name,apply_balance,if_apply2,if_apply,apply,operator2,condition_value,code,sign,factor
+afc1,Ajuste Anual por Inflacion Acumulable,False,False,True,Actual,Igual,,AAIA,1,Suma
+afc2,Ajuste Anual por Inflacion Deducible PTU,False,False,True,Actual,Igual,,,-1,Suma
+afc3,Procesos Mensuales,False,False,False,Actual,Igual,,PER,1,Suma
+afc4,Procesos Anuales,False,False,False,Actual,Igual,,ANUAL,1,Suma
+afc5,ISR Causado del Periodo,False,False,False,Actual,Igual,,ISRCAUPER,1,Suma
+afc6,Utilidad Fiscal del Periodo,False,False,False,Actual,Igual,,UTIPER,1,Suma
+afc7,Ingresos Nominales del Periodo,False,False,False,Actual,Igual,,INPER,1,Suma
+afc8,Pago Provisional Mensual,True,False,True,Actual,Igual,,PP,1,Nulo
+afc9,Declaracion ISR Anual,False,False,True,Actual,Igual,,ISR,1,Nulo
+afc10,Ajuste Anual por Inflacion Deducible,False,False,True,Actual,Igual,,AAID,-1,Suma
+afc11,Base Gravable PTU,False,False,False,Actual,Igual,,,1,Suma
+afc12,Ajuste Anual por Inflacion Acumulable PTU,False,False,True,Actual,Igual,,,1,Suma
+afc13,Ventas Totales del Periodo,False,False,False,Actual,Igual,,VENPER,1,Suma
+afc14,Resultado Fiscal Anual,False,False,False,Actual,Igual,,RESFISMOR,1,Suma
+afc15,Utilidad Fiscal Amortizable,False,False,False,Actual,Igual,,UTILIDAD,1,Suma
+afc16,Utilidad/Perdida Fiscal,False,False,False,Actual,Igual,,UTILIDAD,1,Suma
+afc17,Ingresos Acumulables Anuales,False,False,False,Actual,Igual,,INGRES,1,Suma
+afc18,Deducciones Autorizadas Anuales,False,False,False,Actual,Igual,,DEDUC,1,Resta
+afc19,Resultado Fiscal del Periodo,False,False,False,Actual,Igual,,RESFISPER,1,Suma
+afc20,Total de Ingresos PTU,False,False,False,Actual,Igual,,PTUINGR,1,Suma
+afc21,Otros Ingresos,False,False,False,Actual,Igual,,OTRINGREPER,1,Suma
+afc22,Total de Deducciones PTU,False,False,False,Actual,Igual,,PTUDEDUC,1,Resta
+afc23,Pagos Provisionales del Año,True,False,False,Actual,Mayor,,PPANUAL,1,Resta
+afc24,PTU,False,False,True,Actual,Igual,,UTILIDAD,1,Nulo

@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="century_sale_form_view" model="ir.ui.view">
+            <field name="name">century.sale.form.view</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+            	<!-- <xpath expr="//sheet/group/group[2]" position="after">
+	                <group>
+	              		<field name="funeral_home"/>
+	              	    <field name="cementery_name"/>  
+	                </group>
+	                <group>
+	                    <field name="decease_person_name1"/>
+	                    <field name="decease_person_name2"/>  
+	                </group>
+            	</xpath> -->
+                <xpath expr="//sheet/notebook/page[1]/field[@name='order_line']/form/group[1]/group[1]/field[@name='product_id']" position="after">
+                    <field name="have_design" invisible="1"/>
+                    <field name="headstone_design_id" readonly="1"/><!-- attrs="{'invisible': [('have_design','=',False)]}"/> -->
+                    <button name="add_design" string="Add design" type="object" class="oe_highlight" attrs="{'invisible': [('have_design','=',True)]}"/>
+                    <!-- <field name="stone_size" widget="selection"/>
+                    <field name="size_type" invisible="1"/>
+                    <field name="other_size" attrs="{'invisible': [('size_type','!=','Other')]}"/>
+                    <field name="stone_color" widget="selection"/>
+                    <field name="color_type" invisible="1"/>
+                    <field name="other_color" attrs="{'invisible': [('size_type','!=','Other')]}"/>
+                    <field name="stone_cut" widget="selection"/>
+                    <field name="cut_type" invisible="1"/>
+                    <field name="other_cut" attrs="{'invisible': [('size_type','!=','Other')]}"/>
+                    <field name="photo_type1"/>
+                    <field name="photo_type2"/>  -->
+                </xpath>
+                <xpath expr="//sheet/notebook/page[1]/field[@name='order_line']/tree/field[@name='product_id']" position="after">
+                    <field name="have_design" invisible="1"/>
+                    <field name="headstone_design_id" readonly="1"/><!-- attrs="{'invisible': [('have_design','=',False)]}"/> -->
+                    <button name="add_design" string="Add design" type="object" class="oe_highlight" attrs="{'invisible': [('have_design','=',True)]}"/>
+                    <!-- <field name="stone_size" widget="selection"/>
+                    <field name="size_type" invisible="1"/>
+                    <field name="other_size" attrs="{'invisible': [('size_type','!=','Other')]}"/>
+                    <field name="stone_color" widget="selection"/>
+                    <field name="color_type" invisible="1"/>
+                    <field name="other_color" attrs="{'invisible': [('size_type','!=','Other')]}"/>
+                    <field name="stone_cut" widget="selection"/>
+                    <field name="cut_type" invisible="1"/>
+                    <field name="other_cut" attrs="{'invisible': [('size_type','!=','Other')]}"/>
+                    <field name="photo_type1"/>
+                    <field name="photo_type2"/> --> 
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="stone_design_form_view" model="ir.ui.view">
+            <field name="name">stone.design.form.view</field>
+            <field name="model">stone.design</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="funeral_home"/>
+                                <field name="cementery_name"/>  
+                            </group>
+                            <group>
+                                <field name="decease_person_name1"/>
+                                <field name="decease_person_name2"/>  
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="stone_size" /><!-- widget="selection"/>-->
+                                <!--<field name="size_type" invisible="1"/>
+                                <field name="other_size" attrs="{'invisible': [('size_type','!=','Other')]}"/>-->
+                                <field name="stone_color" /><!-- widget="selection"/>-->
+                                <!--<field name="color_type" invisible="1"/>
+                                <field name="other_color" attrs="{'invisible': [('size_type','!=','Other')]}"/>-->
+                                <field name="stone_cut" /><!--widget="selection"/>-->
+                                <!--<field name="cut_type" invisible="1"/>
+                                <field name="other_cut" attrs="{'invisible': [('size_type','!=','Other')]}"/>-->
+                            </group>
+                            <group>
+                                <field name="photo_type1" /><!-- widget="selection"/>-->
+                                <field name="photo_type2" /><!-- widget="selection"/>-->
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="act_stone_design">
+            <field name="name">Headstone design</field>
+            <field name="res_model">stone.design</field>
+        </record>
+    
+
+        <record id="stone_design_window_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="stone_design_form_view"/>
+            <field name="act_window_id" ref="act_stone_design"/>
+        </record>
+
+        <record id="stone_design_form_view_wizard" model="ir.ui.view">
+            <field name="name">stone.design.form.view.wizard</field>
+            <field name="model">stone.design.wizard</field>
+            <field name="arch" type="xml">
+                <form create="1" edit="0" delete="0">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="funeral_home"/>
+                                <field name="cementery_name"/>  
+                            </group>
+                            <group>
+                                <field name="decease_person_name1"/>
+                                <field name="decease_person_name2"/>  
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="stone_size" /><!-- widget="selection"/>-->
+                                <!--<field name="size_type" invisible="1"/>
+                                <field name="other_size" attrs="{'invisible': [('size_type','!=','Other')]}"/>-->
+                                <field name="stone_color" /><!-- widget="selection"/>-->
+                                <!--<field name="color_type" invisible="1"/>
+                                <field name="other_color" attrs="{'invisible': [('size_type','!=','Other')]}"/>-->
+                                <field name="stone_cut" /><!--widget="selection"/>-->
+                                <!--<field name="cut_type" invisible="1"/>
+                                <field name="other_cut" attrs="{'invisible': [('size_type','!=','Other')]}"/>-->
+                            </group>
+                            <group>
+                                <field name="photo_type1" /><!-- widget="selection"/>-->
+                                <field name="photo_type2" /><!-- widget="selection"/>-->
+                            </group>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="confirm" type="object" string="Confirm" class="oe_highlight"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="stone_design_tree_view_wizard" model="ir.ui.view">
+            <field name="name">stone.design.tree.view.wizard</field>
+            <field name="model">stone.design.wizard</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="stone_size" widget="selection"/>
+                    <field name="size_type" invisible="1"/>
+                    <field name="other_size" attrs="{'invisible': [('size_type','!=','Other')]}"/>
+                    <field name="stone_color" widget="selection"/>
+                    <field name="color_type" invisible="1"/>
+                    <field name="other_color" attrs="{'invisible': [('size_type','!=','Other')]}"/>
+                    <field name="stone_cut" widget="selection"/>
+                    <field name="cut_type" invisible="1"/>
+                    <field name="other_cut" attrs="{'invisible': [('size_type','!=','Other')]}"/>
+                    <field name="photo_type1"/>
+                    <field name="photo_type2"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="act_stone_design_wizard">
+            <field name="name">Headstone design wizard</field>
+            <field name="res_model">stone.design.wizard</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    
+
+        <record id="stone_design_window_tree_wizard" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="stone_design_tree_view_wizard"/>
+            <field name="act_window_id" ref="act_stone_design_wizard"/>
+        </record>
+
+        <record id="stone_design_window_form_wizard" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="stone_design_form_view_wizard"/>
+            <field name="act_window_id" ref="act_stone_design_wizard"/>
+        </record>
+
+
+        <record id="stone_attributes_form_view" model="ir.ui.view">
+            <field name="name">stone.attributes.form.view</field>
+            <field name="model">stone.attributes</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <field name="name" invisible="1"/>
+                        <group>
+                            <group>
+                                <field name="attrib"/>
+                                <field name="type"/>
+                            </group>
+                            <group>
+                                <field name="up" attrs="{'invisible': [('type','not in',['size','cut','photo'])]}"/>
+                                <field name="right" attrs="{'invisible': [('type','not in',['size','cut','photo'])]}"/>
+                                <field name="finish" attrs="{'invisible': [('type','!=','size')]}"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="stone_attributes_tree_view" model="ir.ui.view">
+            <field name="name">stone.attributes.tree.view</field>
+            <field name="model">stone.attributes</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="type"/>
+                    <field name="up" attrs="{'invisible': [('type','not in',['size','cut','photo'])]}"/>
+                    <field name="right" attrs="{'invisible': [('type','not in',['size','cut','photo'])]}"/>
+                    <field name="finish" attrs="{'invisible': [('type','!=','size')]}"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="act_stone_attributes">
+            <field name="name">Headstone attributes</field>
+            <field name="res_model">stone.attributes</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    
+
+        <record id="stone_attributes_window_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="stone_attributes_tree_view"/>
+            <field name="act_window_id" ref="act_stone_attributes"/>
+        </record>
+
+        <record id="stone_attributes_window_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="stone_attributes_form_view"/>
+            <field name="act_window_id" ref="act_stone_attributes"/>
+        </record>
+
+        <menuitem id="menu_headstone_attributes" 
+            name="Headstone attributes"
+            action="act_stone_attributes"
+            web_icon="new_century_headstones,static/description/headstone.jpg" 
+            sequence="0"/>
+
+    </data>
+</odoo>

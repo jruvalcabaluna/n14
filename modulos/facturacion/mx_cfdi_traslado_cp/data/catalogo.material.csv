@@ -1,0 +1,2308 @@
+code	name	clase	peligro	tecname
+0004	PICRATO DE AMONIO seco o humedecido con menos de 10%, en masa, de agua	1.1D		
+0005	CARTUCHOS PARA ARMAS, con carga explosiva	1.1F		
+0006	CARTUCHOS PARA ARMAS, con carga explosiva	1.1E		
+0007	CARTUCHOS PARA ARMAS, con carga explosiva	1.2F		
+0009	MUNICIONES INCENDIARIAS con o sin carga detonante, carga expulsora o carga propulsora	1.2G		
+0010	MUNICIONES INCENDIARIAS con o sin carga detonante carga expulsora o carga propulsora	1.3G		
+0012	CARTUCHOS PARA ARMAS, CON PROYECTIL INERTE, o CARTUCHOS PARA ARMAS DE PEQUEÑO CALIBRE	1.4S		
+0014	CARTUCHOS PARA ARMAS, SIN BALA, o CARTUCHOS PARA ARMAS DE PEQUEÑO CALIBRE, SIN BALA	1.4S		
+0015	MUNICIONES FUMIGENAS con o sin carga detonante carga expulsora o carga propulsora	1.2G		
+0016	MUNICIONES FUMIGENAS con o sin carga detonante, carga expulsora o carga propulsora	1.3G		
+0018	MUNICIONES LACRIMOGENAS con carga detonante, carga expulsora o carga propulsora	1.2G	6.1 8	
+0019	MUNICIONES LACRIMOGENAS con carga detonante, carga expulsora o carga propulsora	1.3G	6.1 8	
+0020	MUNICIONES TOXICAS con carga detonante, carga expulsora o carga propulsora	1.2K	6.1	"Substancias y objetos que presentan un riesgo de proyección, pero no de
+explosión de la totalidad de la masa."
+0021	MUNICIONES TOXICAS con carga detonante, carga expulsora o carga propulsora	1.3K	6.1	Substancias y objetos que presentan un riesgo de incendio y un riesgo de que se produzcan pequeños efectos de onda expansiva o de proyección o de ambos, pero no de explosión de la totalidad de la masa.
+0027	POLVORA NEGRA en forma de granos o de polvo	1.1D		
+0028	POLVORA NEGRA COMPRIMIDA o POLVORA NEGRA EN COMPRIMIDOS	1.1D		
+0029	DETONADORES NO ELECTRICOS para voladuras	1.1B		
+0030	DETONADORES ELECTRICOS para voladuras	1.1B		
+0033	BOMBAS con carga explosiva	1.1F		
+0034	BOMBAS con carga explosiva	1.1D		
+0035	BOMBAS con carga explosiva	1.2D		
+0037	BOMBAS DE ILUMINACION PARA FOTOGRAFIA	1.1F		
+0038	BOMBAS DE ILUMINACION PARA FOTOGRAFIA	1.1D		
+0039	BOMBAS DE ILUMINACION PARA FOTOGRAFIA	1.2G		
+0042	PETARDOS sin detonador	1.1D		
+0043	DETONADORES CON EXPLOSIVO	1.1D		
+0044	CEBOS TIPO CAPSULA	1.4S		
+0048	CARGAS DE DEMOLICION	1.1D		
+0049	CARTUCHOS FULGURANTES	1.1G		
+0050	CARTUCHOS FULGURANTES	1.3G		
+0054	CARTUCHOS DE SEÑALES	1.3G		
+0055	CARTUCHOS VACIOS CEBADOS(CON FULMINANTE)	1.4S		
+0056	CARGAS DE PROFUNDIDAD	1.1D		
+0059	CARGAS HUECAS sin detonador	1.1D		
+0060	CARGAS EXPLOSIVAS PARA PETARDOS MULTIPLICADORES 	1.1D		
+0065	MECHA DETONANTE flexible	1.1D		
+0066	MECHA DE ENCENDIDO	1.4G		
+0070	CIZALLAS CORTACABLES CON CARGA EXPLOSIVA	1.4S		
+0072	CICLOTRIMETILENTRINITRAMINA (CICLONITA; RDX; HEXOGENO) HUMEDECIDA con no menos de 15%, en masa, de agua	1.1D		
+0073	DETONADORES PARA MUNICIONES	1.1B		
+0074	DIAZODINITROFENOL HUMEDECIDO con no menos de 40%, en masa, de agua o de una mezcla de alcohol y agua	1.1A		
+0075	DINITRATO DE DIETILENGLICOL DESENSIBILIZADO con no menos de 25%, en masa, inhibidor no volátil insoluble en agua	1.1D		
+0076	DINITROFENOL seco o humedecido con menos de 15%, en masa, de agua	1.1D	6.1	
+0077	DINITROFENOLATOS de metales alcalinos, secos o humedecidos con menos de 15%, en masa, de agua	1.3C	6.1	
+0078	DINITRORRESORCINOL seco o humedecido con menos de 15%, en masa, de agua	1.1D		
+0079	HEXANITRODIFENILAMINA (DIPICRILAMINA; HEXILO)	1.1D		
+0081	EXPLOSIVOS PARA VOLADURAS, TIPO A	1.1D		
+0082	EXPLOSIVOS PARA VOLADURAS, TIPO B	1.1D		
+0083	EXPLOSIVOS PARA VOLADURAS, TIPO C	1.1D		
+0084	EXPLOSIVOS PARA VOLADURAS, TIPO D	1.1D		
+0092	BENGALAS DE SUPERFICIE	1.3G		
+0093	BENGALAS AEREAS	1.3G		
+0094	POLVORA DE DESTELLOS	1.1G		
+0099	CARTUCHOS DE AGRIETAMIENTO, EXPLOSIVOS, sin detonador, para pozos de petróleo	1.1D		
+0101	MECHA NO DETONANTE	1.3G		
+0102	MECHA DETONANTE con recubrimiento metálico	1.2D		
+0103	MECHA DE IGNICION o INFLAMACION, tubular, con recubrimiento metálico	1.4G		
+0104	MECHA DETONANTE DE EFECTO REDUCIDO, con recubrimiento metálico	1.4D		
+0105	MECHA DE SEGURIDAD  (MECHA LENTA O MECHA BICKFORD)	1.4S		
+0106	ESPOLETA DETONANTE	1.1B		
+0107	ESPOLETA DETONANTE	1.2B		
+0110	GRANADAS, PARA PRACTICAS de mano o de fusil	1.4S		
+0113	GUANILNITROSAMINO-GUANILIDENHIDRACINA HUMEDECIDA con no menos de 30%, en masa, de agua	1.1 A		
+0114	GUANILNITROSAMINOGUANILTETRACENO (TETRACENO) HUMEDECIDO con no menos de 30%, en masa, de agua o de una mezcla de alcohol y agua	1.1 A		
+0118	HEXOLITA (HEXOTOL) seca o humedecida con menos de 15%, en masa, de agua	1.1D		
+0121	INICIADORES	1.1G		
+0124	DISPOSITIVOS PORTADORES DE CARGAS HUECAS, CARGADOS, para perforación de pozos de petróleo, sin detonador 	1.1D		
+0129	AZIDA DE PLOMO HUMEDECIDA con no menos de 20%, en masa, de agua o de una mezcla de alcohol y agua	1.1 A		
+0130	ESTIFNATO DE PLOMO (TRINITRORRESORCINATO DE PLOMO) HUMEDECIDO con no menos de 20%, en masa, de agua o de una mezcla de alcohol y agua	1.1 A		
+0131	ENCENDEDORES PARA MECHA DE SEGURIDAD	1.4S		
+0132	SALES METALICAS DEFLAGRANTES DE NITRO-DERIVADOS AROMATICOS, N.E.P	1.3C		Substancias y objetos que presentan un riesgo de incendio y un riesgo de que se produzcan pequeños efectos de onda expansiva o de proyección o de ambos, pero no de explosión de la totalidad de la masa.
+0133	HEXANITRATO DE MANITOL (NITROMANITA) HUMEDECIDO con no menos de 40%, en masa, de agua o de una mezcla de alcohol y agua	1.1D		
+0135	FULMINATO DE MERCURIO HUMEDECIDO con no menos de 20%, en masa, de agua o de una mezcla de alcohol y agua	1.1 A		
+0136	MINAS con carga explosiva	1.1F		
+0137	MINAS con carga explosiva	1.1D		
+0138	MINAS con carga explosiva	1.2D		
+0143	NITROGLICERINA DESENSIBILIZADA con un mínimo del 40%, en masa, de inhibidor no volátil insoluble en agua	1.1D	6.1	
+0144	NITROGLICERINA EN SOLUCION ALCOHOLICA con más de 1% pero no más de 10% de nitroglicerina	1.1D		
+0146	NITROALMIDON seco o humedecido con menos de 20%, en masa, de agua	1.1D		
+0147	NITROUREA	1.1D		
+0150	TETRANITRATO DE PENTAERITRITA (TETRANITRATO DE PENTAERITRITOL; PENTRITA TNPE) HUMEDECIDO con no menos de 25%, en masa, de agua, o TETRANITRATO DE PENTAERITRITO (TETRANITRATO DE PENTAERITRITOL; TNPE) DESENSIBILIZADO con no menos de 15%, en masa, de flemador	1.1D		
+0151	PENTOLITA seca o humedecida con menos de 15%, en masa, de agua	1.1D		
+0153	TRINITROANILINA (PICRAMIDA)	1.1D		
+0154	TRINITROFENOL (ACIDO PICRICO) seco o humedecido con menos de 30%, en masa, de agua	1.1D		
+0155	TRINITROCLOROBENCENO (CLORURO DE PICRILO)	1.1D		
+0159	PASTA DE POLVORA HUMEDECIDA con no menos de 25%, en masa, de agua	1.3C		
+0160	POLVORA SIN HUMO	1.1C		
+0161	POLVORA SIN HUMO	1.3C		
+0167	PROYECTILES con carga explosiva	1.1F		
+0168	PROYECTILES con carga explosiva	1.1D		
+0169	PROYECTILES con carga explosiva	1.2D		
+0171	MUNICIONES DE ILUMINACION con o sin carga detonante, carga expulsora o carga propulsora	1.2G		
+0173	DISPOSITIVOS EXPLOSIVOS DE LIBERACION	1.4S		
+0174	REMACHES EXPLOSIVOS	1.4S		
+0180	COHETES con carga explosiva	1.1F		
+0181	COHETES con carga explosiva	1.1E		
+0182	COHETES con carga explosiva	1.2E		
+0183	COHETES con cabeza inerte	1.3C		
+0186	MOTORES DE COHETE	1.3C		
+0190	MUESTRAS DE EXPLOSIVOS, excepto los explosivos iniciadores			Explosivos.
+0191	ARTIFICIOS MANUALES DE PIROTECNIA PARA SEÑALES	1.4G		
+0192	PETARDOS DE SEÑALES EXPLOSIVAS PARA FERROCARRIL 	1.1G		
+0193	PETARDOS DE SEÑALES EXPLOSIVAS PARA FERROCARRIL	1.4S		
+0194	SEÑALES DE SOCORRO para barcos	1.1G		
+0195	SEÑALES DE SOCORRO para barcos	1.3G		
+0196	SEÑALES FUMIGENAS	1.1G		
+0197	SEÑALES FUMIGENAS	1.4G		
+0204	CARGAS EXPLOSIVAS PARA SONDEOS	1.2F		
+0207	TETRANITROANILINA	1.1D		
+0208	TRINITROFENILMETILNITRAMINA (TETRILO)	1.1D		
+0209	TRINITROTOLUENO (TNT) seco o humedecido con menos de 30%, en masa, de agua	1.1D		
+0212	TRAZADORES PARA MUNICIONES	1.3G		
+0213	TRINITROANISOL	1.1D		
+0214	TRINITROBENCENO seco o humedecido con menos de 30%, en masa, de agua	1.1D		
+0215	ACIDO TRINITROBENZOICO seco o humedecido con menos de 30%, en masa, de agua	1.1D		
+0216	TRINITRO-m-CRESOL	1.1D		
+0217	TRINITRONAFTALENO	1.1D		
+0218	TRINITROFENETOL	1.1D		
+0219	TRINITRORRESORCINOL  (TRINITRORRESORCINA, ACIDO ESTIFNICO) seco o humedecido con menos de 20%, en masa, de agua o de una mezcla de alcohol y agua	1.1D		
+0220	NITRATO DE UREA seco o humedecido con menos de 20%, en masa, de agua	1.1D		
+0221	CABEZAS DE COMBATE PARA TORPEDOS, con carga explosiva	1.1D		
+0222	NITRATO DE AMONIO con más de 0,2% de materias combustibles, incluyendo cualquier substancia orgánica calculada como carbono, con la exclusión de cualquier otra substancia añadida	1.1D		
+0224	AZIDA DE BARIO seca o humedecida con menos de 50%, en masa, de agua	1.1ª	6.1	
+0225	PETARDOS MULTIPLICADORES CON DETONADOR	1.1B		
+0226	CICLOTETRAMETILENTETRANITRA-MINA (OCTOGENO; HMX) HUMEDECIDA con no menos de 15%, en masa, de agua	1.1D		
+0234	DINITRO-o-CRESOLATO SODICO seco o humedecido con menos de 15%, en masa, de agua	1.3C		
+0235	PICRAMATO DE SODIO seco o humedecido con menos de 20%, en masa, de agua	1.3C		
+0236	PICRAMATO DE CIRCONIO seco o humedecido con menos de 20%, en masa, de agua	1.3C		
+0237	CARGAS PERFILADAS DE DISEÑO FLEXIBLE ALINEADAS (MECHA DETONANTE PERFILADA FLEXIBLE) 	1.4D		
+0238	COHETES LANZACABOS	1.2G		
+0240	COHETES LANZACABOS	1.3G		
+0241	EXPLOSIVOS PARA VOLADURAS, TIPO E	1.1D		
+0242	CARGAS PROPULSORAS DE ARTILLERIA	1.3C		
+0243	MUNICIONES INCENDIARIAS DE FOSFORO BLANCO, con carga detonante, carga expulsora o carga propulsora	1.2H		
+0244	MUNICIONES INCENDIARIAS DE FOSFORO BLANCO, con carga detonante, carga expulsora o carga propulsora	1.3H		
+0245	MUNICIONES FUMIGENAS CON FOSFORO BLANCO, con carga dispersora, carga expulsora o carga propulsora	1.2H		
+0246	MUNICIONES FUMIGENAS CON FOSFORO BLANCO, con carga detonante, carga expulsora o carga propulsora	1.3H		
+0247	MUNICIONES INCENDIARIAS en forma de líquido o de gel, con carga detonante, carga expulsora o carga propulsora	1.3J		
+0248	DISPOSITIVOS ACTIVADOS POR AGUA, con carga detonante carga expulsora o carga propulsora	1.2L		"Substancias y objetos que presentan un riesgo de proyección, pero no de
+explosión de la totalidad de la masa."
+0249	DISPOSITIVOS ACTIVADOS POR AGUA, con carga detonante carga expulsora o carga propulsora	1.3L		Substancias y objetos que presentan un riesgo de incendio y un riesgo de que se produzcan pequeños efectos de onda expansiva o de proyección o de ambos, pero no de explosión de la totalidad de la masa.
+0250	MOTORES DE COHETE CON LIQUIDOS HIPERGOLICOS, con o sin carga expulsora	1.3L		
+0254	MUNICIONES DE LUMINACIÓN con o sin carga detonante, carga expulsora o carga propulsora	1.3G		
+0255	DETONADORES ELECTRICOS para voladuras	1.4B		
+0257	ESPOLETAS DETONANTES	1.4B		
+0266	OCTOLITA (OCTOL) seca o humidificada con menos de 15%, en masa, de agua	1.1D		
+0267	DETONADORES NO ELECTRICOS para voladuras	1.4B		
+0268	PETARDOS MULTIPLICADORES CON DETONADOR	1.2B		
+0271	CARGAS PROPULSORAS	1.1C		
+0272	CARGAS PROPULSORAS	1.3C		
+0275	CARTUCHOS DE ACCIONAMIENTO	1.3C		
+0276	CARTUCHOS DE ACCIONAMIENTO	1.4C		
+0277	CARTUCHOS PARA PERFORACIÓN DE  POZOS PETROLÍFEROS	1.3C		
+0278	CARTUCHOS PARA PERFORACIÓN DE  POZOS PETROLÍFEROS	1.4C		
+0279	CARGAS PROPULSORAS DE ARTILLERIA	1.1C		
+0280	MOTORES DE COHETE	1.1C		
+0281	MOTORES DE COHETE	1.2C		
+0282	NITROGUANIDINA (PICRITA) seca o humedecida con menos de 20%, en masa, de agua	1.1D		
+0283	PETARDOS MULTIPLICADORES (CARTUCHOS) sin detonador	1.2D		
+0284	GRANADAS de mano o de fusil, con carga explosiva	1.1D		
+0285	GRANADAS de mano o de fusil, con carga explosiva	1.2D		
+0286	CABEZAS DE COMBATE PARA COHETES, con carga explosiva	1.1D		
+0287	CABEZAS DE COMBATE PARA COHETES, con carga explosiva	1.2D		
+0288	MECHA DETONANTE PERFILADA  FLEXIBLE	1.1D		
+0289	MECHA DETONANTE flexible	1.4D		
+0290	CORDON (MECHA) DETONANTE con recubrimiento metálico	1.1D		
+0291	BOMBAS con carga explosiva	1.2F		
+0292	GRANADAS de mano o de fusil, con carga explosiva	1.1F		
+0293	GRANADAS de mano o de fusil, con carga explosiva	1.2F		
+0294	MINAS con carga explosiva	1.2F		
+0295	COHETES con carga explosiva	1.2F		
+0296	CARGAS EXPLOSIVAS PARA SONDEOS 	1.1F		
+0297	MUNICIONES DE LUMINACIÓN con o sin carga detonante, carga expulsora o carga propulsora	1.4G		
+0299	BOMBAS DE LUMINACIÓN PARA FOTOGRAFIA	1.3G		
+0300	MUNICIONES INCENDIARIAS con o sin carga detonante, carga expulsora o carga propulsora	1.4G		
+0301	MUNICIONES LACRIMOGENAS con carga detonante, carga expulsora o carga propulsora	1.4G	6.1 8	
+0303	MUNICIONES FUMIGENAS con o sin carga detonante, carga expulsora o carga propulsora	1.4G		
+0305	POLVORA DE DESTELLOS	1.3G		
+0306	TRAZADORES PARA MUNICIONES	1.4G		
+0312	CARTUCHOS DE SEÑALES	1.4G		
+0313	SEÑALES FUMIGENAS	1.2G		
+0314	ENCENDEDORES	1.2G		
+0315	ENCENDEDORES	1.3G		
+0316	ESPOLETAS DE IGNICION	1.3G		
+0317	ESPOLETAS DE IGNICION	1.4G		
+0318	GRANADAS DE EJERCICIOS, de mano o de fusil	1.3G		
+0319	CEBOS TUBULARES	1.3G		
+0320	CEBOS TUBULARES	1.4G		
+0321	CARTUCHOS PARA ARMAS, con carga explosiva	1.2E		
+0322	MOTORES DE COHETE CON LIQUIDOS HIPERGOLICOS, con o sin carga expulsora	1.2L		
+0323	CARTUCHOS DE ACCIONAMIENTO	1.4S		
+0324	PROYECTILES con carga explosiva	1.2F		
+0325	ENCENDEDORES	1.4G		
+0326	CARTUCHOS PARA ARMAS, SIN BALA	1.1C		
+0327	CARTUCHOS PARA ARMAS, SIN BALA, o (CARTUCHOS PARA ARMAS DE PEQUEÑO CALIBRE, SIN BALA)	1.3C		
+0328	CARTUCHOS PARA ARMAS, CON PROYECTIL INERTE	1.2C		
+0329	TORPEDOS con carga explosiva	1.1E		
+0330	TORPEDOS con carga explosiva	1.1F		
+0331	EXPLOSIVOS PARA VOLADURAS, TIPO B	1.5D		
+0332	EXPLOSIVOS PARA VOLADURAS, TIPO E	1.5D		
+0333	ARTIFICIOS DE PIROTECNIA	1.1G		
+0334	ARTIFICIOS DE PIROTECNIA	1.2G		
+0335	ARTIFICIOS DE PIROTECNIA	1.3G		
+0336	ARTIFICIOS DE PIROTECNIA	1.4G		
+0337	ARTIFICIOS DE PIROTECNIA	1.4S		
+0338	CARTUCHOS PARA ARMAS, SIN BALA, o (CARTUCHOS PARA ARMAS DE PEQUEÑO CALIBRE, SIN BALA)	1.4C		
+0339	CARTUCHOS PARA ARMAS, CON PROYECTIL INERTE, o CARTUCHOS PARA ARMAS DE PEQUEÑO CALIBRE	1.4C		
+0340	NITROCELULOSA seca o humedecida con menos de 25%, en masa, de agua (o de alcohol)	1.1D		
+0341	NITROCELULOSA sin modificar o plastificada con menos de 18%, en masa, de substancia plastificante	1.1D		
+0342	NITROCELULOSA HUMEDECIDA con un mínimo de 25%, en masa, de alcohol	1.3C		
+0343	NITROCELULOSA PLASTIFICADA con un mínimo de 18%, en masa, de substancia plastificante	1.3C		
+0344	PROYECTILES con carga explosiva	1.4D		
+0345	PROYECTILES inertes con trazador	1.4S		
+0346	PROYECTILES con carga detonante o carga expulsora	1.2D		
+0347	PROYECTILES con carga detonante o carga expulsora	1.4D		
+0348	CARTUCHOS PARA ARMAS, con carga explosiva	1.4F		
+0349	OBJETOS EXPLOSIVOS. N.E.P.	1.4S		Substancias y objetos que no presentan un riesgo considerable.
+0350	OBJETOS EXPLOSIVOS. N.E.P.	1.4B		Substancias y objetos que no presentan un riesgo considerable.
+0351	OBJETOS EXPLOSIVOS. N.E.P.	1.4C		Substancias y objetos que no presentan un riesgo considerable.
+0352	OBJETOS EXPLOSIVOS. N.E.P.	1.4D		Substancias y objetos que no presentan un riesgo considerable.
+0353	OBJETOS EXPLOSIVOS. N.E.P.	1.4G		Substancias y objetos que no presentan un riesgo considerable.
+0354	OBJETOS EXPLOSIVOS. N.E.P.	1.1L		"Substancias y objetos que presentan un riesgo de explosión de la
+totalidad de la masa."
+0355	OBJETOS EXPLOSIVOS. N.E.P.	1.2L		"Substancias y objetos que presentan un riesgo de proyección, pero no de
+explosión de la totalidad de la masa."
+0356	OBJETOS EXPLOSIVOS. N.E.P.	1.3L		Substancias y objetos que presentan un riesgo de incendio y un riesgo de que se produzcan pequeños efectos de onda expansiva o de proyección o de ambos, pero no de explosión de la totalidad de la masa.
+0357	SUBSTANCIAS EXPLOSIVAS, N.E.P.	1.1L		"Substancias y objetos que presentan un riesgo de explosión de la
+totalidad de la masa."
+0358	SUBSTANCIAS EXPLOSIVAS, N.E.P.	1.2L		"Substancias y objetos que presentan un riesgo de proyección, pero no de
+explosión de la totalidad de la masa."
+0359	SUBSTANCIAS EXPLOSIVAS, N.E.P.	1.3L		Substancias y objetos que presentan un riesgo de incendio y un riesgo de que se produzcan pequeños efectos de onda expansiva o de proyección o de ambos, pero no de explosión de la totalidad de la masa.
+0360	CONJUNTOS DE DETONADORES NO ELECTRICOS para voladuras	1.1B		
+0361	CONJUNTOS DE DETONADORES NO ELECTRICOS para voladuras	1.4B		
+0362	MUNICIONES PARA PRACTICAS	1.4G		
+0363	MUNICIONES DE PRUEBA	1.4G		
+0364	DETONADORES PARA MUNICIONES	1.2B		
+0365	DETONADORES PARA MUNICIONES	1.4B		
+0366	DETONADORES PARA MUNICIONES	1.4S		
+0367	ESPOLETAS DETONANTES	1.4S		
+0368	ESPOLETAS DE IGNICION	1.4S		
+0369	CABEZAS DE COMBATE PARA COHETES, con carga explosiva	1.1F		
+0370	CABEZAS DE COMBATE PARA COHETES, con carga detonante o carga expulsora	1.4D		
+0371	CABEZAS DE COMBATE PARA COHETES, con carga detonante o carga expulsora	1.4F		
+0372	GRANADAS DE EJERCICIOS, de mano o de fusil	1.2G		
+0373	ARTIFICIOS MANUALES DE PIROTECNIA PARA SEÑALES	1.4S		
+0374	CARGAS EXPLOSIVAS PARA SONDEOS	1.1D		
+0375	CARGAS EXPLOSIVAS PARA SONDEOS	1.2D		
+0376	CEBOS TUBULARES	1.4S		
+0377	CEBOS TIPO CAPSULA	1.1B		
+0378	CEBOS TIPO CAPSULA	1.4B		
+0379	CARTUCHOS VACIOS CON FULMINANTE	1.4C		
+0380	OBJETOS PIROFORICOS	1.2L		
+0381	CARTUCHOS DE ACCIONAMIENTO	1.2C		
+0382	COMPONENTES PARA CADENAS EXPLOSIVAS, N.E.P.	1.2B		"Substancias y objetos que presentan un riesgo de proyección, pero no de
+explosión de la totalidad de la masa."
+0383	COMPONENTES PARA CADENAS EXPLOSIVAS, N.E.P.	1.4B		Substancias y objetos que no presentan un riesgo considerable.
+0384	COMPONENTES PARA CADENAS EXPLOSIVAS, N.E.P.	1.4S		Substancias y objetos que no presentan un riesgo considerable.
+0385	5-NITROBENZOTRIAZOL	1.1D		
+0386	ACIDO TRINITROBENCENOSULFONICO	1.1D		
+0387	TRINITROFLUORANONA	1.1D		
+0388	MEZCLAS DE TRINITROTOLUENO (TNT) Y TRINITROBENCENO o MEZCLAS DE TRINITROTOLUENO (TNT) Y HEXANITROETILBENCENO 	1.1D		
+0389	MEZCLAS DE TRINITROTOLUENO (TNT) CON TRINITROBENCENO Y HEXANITROESTILBENO	1.1D		
+0390	TRITONAL	1.1D		
+0391	MEZCLAS DE CICLOTRIMETILENTRINITRAMINA (CICLONITA, EXOGENO; RDX) Y CICLOTETRAMETILENTETRANITRAMINA (OCTOGENO, HMX) MEZCLAS HUMEDECIDAS con un mínimo de 15% en masa de agua, o MEZCLAS DE CICLOTETRAMETILENTRINITRAMINA (HMX; OCTOGENO) DESENSIBILIZADAS con no menos de10% en masa de inhibidor	1.1D		
+0392	HEXANITROESTILBENO	1.1D		
+0393	HEXOTONAL	1.1D		
+0394	TRINITRORRESORCINOL (ACIDO ESTIFNICO) HUMEDECIDO con no menos de 20% en masa de agua o de una mezcla de alcohol y agua	1.1D		
+0395	MOTORES DE COHETE, DE COMBUSTIBLE LIQUIDO	1.2J		
+0396	MOTORES DE COHETE, DE COMBUSTIBLE LIQUIDO	1.3J		
+0397	COHETES DE COMBUSTIBLE LIQUIDO, con carga explosiva	1.1J		
+0398	COHETES DE COMBUSTIBLE LIQUIDO, con carga explosiva	1.2J		
+0399	BOMBAS QUE CONTIENEN UN LIQUIDO INFLAMABLE, con carga explosiva	1.1J		
+0400	BOMBAS QUE CONTIENEN UN LIQUIDO INFLAMABLE, con carga explosiva	1.2J		
+0401	SULFURO DE DIPICRILO seco o humedecido con menos de 10%, en masa, de agua	1.1D		
+0402	PERCLORATO DE AMONIO	1.1D		
+0403	BENGALAS AEREAS	1.4G		
+0404	BENGALAS AEREAS	1.4S		
+0405	CARTUCHOS DE SEÑALES	1.4S		
+0406	DINITROSOBENCENO	1.3C		
+0407	ACIDO TETRAZOL-1-ACETICO	1.4C		
+0408	ESPOLETAS DETONANTES con dispositivos de protección	1.1D		
+0409	ESPOLETAS DETONANTES con dispositivos de protección	1.2D		
+0410	ESPOLETAS DETONANTES con dispositivos de protección	1.4D		
+0411	TETRANITRATO DE PENTAERITRITO (TETRANITRATO DE PENTAERITRITOL; TNPE) con un mínimo de 7%, en masa, de cera	1.1D		
+0412	CARTUCHOS PARA ARMAS, con carga explosiva	1.4E		
+0413	CARTUCHOS PARA ARMAS, SIN BALA	1.2C		
+0414	CARGAS PROPULSORAS DE ARTILLERIA	1.2C		
+0415	CARGAS PROPULSORAS	1.2C		
+0417	CARTUCHOS PARA ARMAS, CON PROYECTIL INERTE, o CARTUCHOS PARA ARMAS DE PEQUEÑO CALIBRE	1.3C		
+0418	BENGALAS DE SUPERFICIE	1.1G		
+0419	BENGALAS DE SUPERFICIE	1.2G		
+0420	BENGALAS AEREAS	1.1G		
+0421	BENGALAS AEREAS	1.2G		
+0424	PROYECTILES inertes con trazador	1.3G		
+0425	PROYECTILES inertes con trazador	1.4G		
+0426	PROYECTILES con carga detonante o carga expulsora	1.2F		
+0427	PROYECTILES con carga detonante o carga expulsora	1.4F		
+0428	OBJETOS PIROTECNICOS para usos técnicos	1.1G		
+0429	OBJETOS PIROTECNICOS para usos técnicos	1.2G		
+0430	OBJETOS PIROTECNICOS para usos técnicos	1.3G		
+0431	OBJETOS PIROTECNICOS para usos técnicos	1.4G		
+0432	OBJETOS PIROTECNICOS para usos técnicos	1.4S		
+0433	PASTA DE POLVORA HUMEDECIDA con un mínimo de 17%, en masa, de alcohol	1.1C		
+0434	PROYECTILES con carga detonante o carga expulsora	1.2G		
+0435	PROYECTILES con carga detonante o carga expulsora	1.4G		
+0436	COHETES con carga expulsora	1.2C		
+0437	COHETES con carga expulsora	1.3C		
+0438	COHETES con carga expulsora	1.4C		
+0439	CARGAS HUECAS sin detonador	1.2D		
+0440	CARGAS HUECAS sin detonador	1.4D		
+0441	CARGAS HUECAS sin detonador	1.4S		
+0442	CARGAS EXPLOSIVAS PARA USOS CIVILES sin detonador	1.1D		
+0443	CARGAS EXPLOSIVAS PARA USOS CIVILES sin detonador	1.2D		
+0444	CARGAS EXPLOSIVAS PARA USOS CIVILES sin detonador	1.4D		
+0445	CARGAS EXPLOSIVAS PARA USOS CIVILES, sin detonador	1.4S		
+0446	VAINAS COMBUSTIBLES VACIAS, SIN CEBO	1.4C		
+0447	VAINAS COMBUSTIBLES VACIAS, SIN CEBO	1.3C		
+0448	ACIDO 5-MERCAPTOTETRAZOL-1-ACETICO	1.4C		
+0449	TORPEDOS CON COMBUSTIBLE LIQUIDO, con o sin carga explosiva	1.1J		
+0450	TORPEDOS CON COMBUSTIBLE LIQUIDO, con cabeza inerte	1.3J		
+0451	TORPEDOS con carga explosiva	1.1D		
+0452	GRANADAS DE EJERCICIOS, de mano o de fusil	1.4G		
+0453	COHETES LANZACABOS	1.4G		
+0454	INICIADORES	1.4S		
+0455	DETONADORES NO ELECTRICOS para voladuras	1.4S		
+0456	DETONADORES ELECTRICOS para voladuras	1.4S		
+0457	CARGAS EXPLOSIVAS CON AGLUTINANTE PLASTICO	1.1D		
+0458	CARGAS EXPLOSIVAS CON AGLUTINANTE PLASTICO	1.2D		
+0459	CARGAS EXPLOSIVAS CON AGLUTINANTE PLASTICO	1.4D		
+0460	CARGAS EXPLOSIVAS CON AGLUTINANTE PLASTICO	1.4S		
+0461	COMPONENTES DE CADENAS DE EXPLOSIVOS N.E.P.	1.1B		"Substancias y objetos que presentan un riesgo de explosión de la
+totalidad de la masa."
+0462	OBJETOS EXPLOSIVOS, N.E.P.	1.1C		"Substancias y objetos que presentan un riesgo de explosión de la
+totalidad de la masa."
+0463	OBJETOS EXPLOSIVOS, N.E.P.	1.1D		"Substancias y objetos que presentan un riesgo de explosión de la
+totalidad de la masa."
+0464	OBJETOS EXPLOSIVOS, N.E.P.	1.1E		"Substancias y objetos que presentan un riesgo de explosión de la
+totalidad de la masa."
+0465	OBJETOS EXPLOSIVOS, N.E.P.	1.1F		"Substancias y objetos que presentan un riesgo de explosión de la
+totalidad de la masa."
+0466	OBJETOS EXPLOSIVOS, N.E.P.	1.2C		"Substancias y objetos que presentan un riesgo de proyección, pero no de
+explosión de la totalidad de la masa."
+0467	OBJETOS EXPLOSIVOS, N.E.P.	1.2D		"Substancias y objetos que presentan un riesgo de proyección, pero no de
+explosión de la totalidad de la masa."
+0468	OBJETOS EXPLOSIVOS, N.E.P.	1.2E		"Substancias y objetos que presentan un riesgo de proyección, pero no de
+explosión de la totalidad de la masa."
+0469	OBJETOS EXPLOSIVOS, N.E.P	1.2F		"Substancias y objetos que presentan un riesgo de proyección, pero no de
+explosión de la totalidad de la masa."
+0470	OBJETOS EXPLOSIVOS, N.E.P	1.3C		Substancias y objetos que presentan un riesgo de incendio y un riesgo de que se produzcan pequeños efectos de onda expansiva o de proyección o de ambos, pero no de explosión de la totalidad de la masa.
+0471	OBJETOS EXPLOSIVOS, N.E.P	1.4E		Substancias y objetos que no presentan un riesgo considerable.
+0472	OBJETOS EXPLOSIVOS, N.E.P	1.4F		Substancias y objetos que no presentan un riesgo considerable.
+0473	SUBSTANCIAS EXPLOSIVAS, N.E.P.	1.1A		"Substancias y objetos que presentan un riesgo de explosión de la
+totalidad de la masa."
+0474	SUBSTANCIAS EXPLOSIVAS, N.E.P.	1.1C		"Substancias y objetos que presentan un riesgo de explosión de la
+totalidad de la masa."
+0475	SUBSTANCIAS EXPLOSIVAS, N.E.P.	1.1D		"Substancias y objetos que presentan un riesgo de explosión de la
+totalidad de la masa."
+0476	SUBSTANCIAS EXPLOSIVAS, N.E.P.	1.1G		"Substancias y objetos que presentan un riesgo de explosión de la
+totalidad de la masa."
+0477	SUBSTANCIAS EXPLOSIVAS, N.E.P.	1.3C		Substancias y objetos que presentan un riesgo de incendio y un riesgo de que se produzcan pequeños efectos de onda expansiva o de proyección o de ambos, pero no de explosión de la totalidad de la masa.
+0478	SUBSTANCIAS EXPLOSIVAS, N.E.P.	1.3G		Substancias y objetos que presentan un riesgo de incendio y un riesgo de que se produzcan pequeños efectos de onda expansiva o de proyección o de ambos, pero no de explosión de la totalidad de la masa.
+0479	SUBSTANCIAS EXPLOSIVAS, N.E.P.	1.4C		Substancias y objetos que no presentan un riesgo considerable.
+0480	SUBSTANCIAS EXPLOSIVAS, N.E.P.	1.4D		Substancias y objetos que no presentan un riesgo considerable.
+0481	SUBSTANCIAS EXPLOSIVAS, N.E.P.	1.4S		Substancias y objetos que no presentan un riesgo considerable.
+0482	SUBSTANCIAS EXPLOSIVAS MUY INSENSIBLES (SUBSTANCIAS EMI), N.E.P.	1.5D		Substancias poco sensibles que presentan un riesgo de explosión de la totalidad de la masa, pero son tan insensibles que es poco probable que puedan incendiarse o que su combustión origine una detonación en condiciones normales de transporte.
+0483	CICLOTRIMETILENTRINITRAMINA (CICLONITA; HEXOGENO; RDX) DESENSIBILIZADA	1.1D		
+0484	CICLOTETRAMETILENTETRANITRA-MINA (OCTOGENO; HMX) DESENSIBILIZADA	1.1D		
+0485	SUBSTANCIAS EXPLOSIVAS, N.E.P.	1.4G		Substancias y objetos que no presentan un riesgo considerable.
+0486	OBJETOS EXPLOSIVOS EXTREMADAMENTE INSENSIBLES (ARTICULOS EEI)	1.6N		Objetos que no presentan un riesgo de explosión de la totalidad de la masa, que contienen substancias extremadamente insensibles a la detonación y muestran una probabilidad muy escasa de iniciación y propagación accidental.
+0487	SEÑALES FUMIGENAS	1.3G		
+0488	MUNICIONES PARA PRACTICAS	1.3G		
+0489	DINITROGLICOLURILO (DINGU)	1.1D		
+0490	NITROTRIAZOLONA (NTO)	1.1D		
+0491	CARGAS PROPULSORAS	1.4C		
+0492	PETARDOS DE SEÑALES EXPLOSIVAS PARA FERROCARRIL 	1.3G		
+0493	PETARDOS DE SEÑALES EXPLOSIVAS PARA FERROCARRIL 	1.4G		
+0494	DISPOSITIVOS PORTADORES DE CARGAS HUECAS, para perforación de pozos de petróleo	1.4D		
+0495	PROPULSANTE LIQUIDO	1.3C		Substancias y objetos que presentan un riesgo de incendio y un riesgo de que se produzcan pequeños efectos de onda expansiva o de proyección o de ambos, pero no de explosión de la totalidad de la masa.
+0496	OCTONAL (ALDEHIDO N OCTILICO)	1.1D		
+0497	PROPULSANTE LIQUIDO	1.1C		"Substancias y objetos que presentan un riesgo de explosión de la
+totalidad de la masa."
+0498	PROPULSANTE SOLIDO	1.1C		"Substancias y objetos que presentan un riesgo de explosión de la
+totalidad de la masa."
+0499	PROPULSANTE SOLIDO	1.3C		Substancias y objetos que presentan un riesgo de incendio y un riesgo de que se produzcan pequeños efectos de onda expansiva o de proyección o de ambos, pero no de explosión de la totalidad de la masa.
+0500	GRUPOS DE DETONADORES, NO ELECTRICOS para voladura	1.4S		
+0501	PROPULSANTE SOLIDO	1.4C		Substancias y objetos que no presentan un riesgo considerable.
+0502	COHETES con cabeza inerte	1.2C		
+0503	INFLADORES DE BOLSAS DE AIRE o MODULOS DE BOLSAS DE AIRE o PRETENSORES DE CINTURONES DE SEGURIDAD	1.4G		
+0504	1H-TETRAZOL	1.1D		
+0505	SEÑALES DE SOCORRO para barcos	i.4G		
+0506	SEÑALES DE SOCORRO PARA BARCOS	1.4S		
+0507	SEÑALES FUMIGENAS	1.4S		
+0508	1-HIDROXIBENZOTRIAZOL, ANHIDRO, seco o humedecido con menos del 20%, en masa, de agua	1.3C		
+0509	POLVORA SIN HUMO	1.4C		
+1001	ACETILENO DISUELTO	2.1		
+1002	AIRE COMPRIMIDO	2.2		
+1003	AIRE LIQUIDO REFRIGERADO	2.2	5.1	
+1005	AMONIACO, ANHIDRO	2.3	8	
+1006	ARGON COMPRIMIDO	2.2		
+1008	TRIFLUORURO DE BORO	2.3	8	
+1009	BROMOTRIFLUOROMETANO (GAS REFRIGERANTE R13B1)	2.2		
+1010	BUTADIENOS ESTABILIZADOS o MEZCLA ESTABILIZADA DE BUTADIENOS E HIDROCARBUROS, que contengan más del 40% de butadienos.	2.1		
+1011	BUTANO	2.1		
+1012	BUTILENO	2.1		
+1013	DIOXIDO DE CARBONO	2.2		
+1016	MONOXIDO DE CARBONO COMPRIMIDO	2.3	2.1	
+1017	CLORO	2.3	5.1 8	
+1018	CLORODIFLUOROMETANO (GAS REFRIGERANTE R 22)	2.2		
+1020	CLOROPENTAFLUOROETANO (GAS REFRIGERANTE R 115)	2.2		
+1021	1-CLORO-1,2,2,2 TETRAFLUOROETANO (GAS REFRIGERANTE R124)	2.2		
+1022	CLOROTRIFLUOROMETANO (GAS REFRIGERANTE R13)	2.2		
+1023	GAS DE HULLA COMPRIMIDO	2.3	2.1	
+1026	CIANOGENO	2.3	2.1	
+1027	CICLOPROPANO	2.1		
+1028	DICLORODIFLUOROMETANO (GAS REFRIGERANTE R 12)	2.2		
+1029	DICLOROFLUOROMETANO (GAS REFRIGERANTE R 21)	2.2		
+1030	1,1-DIFLUOROETANO (GAS REFRIGERANTE R 152a)	2.1		
+1032	DIMETILAMINA ANHIDRA	2.1		
+1033	ETER METILICO	2.1		
+1035	ETANO	2.1		
+1036	ETILAMINA	2.1		
+1037	CLORURO DE ETILO	2.1		
+1038	ETILENO LIQUIDO REFRIGERADO	2.1		
+1039	ETER ETIL METILICO	2.1		
+1040	OXIDO DE ETILENO u OXIDO DE ETILENO CON NITROGENO hasta una presión total de 1 MPa (10 bar) a 50°C	2.3	2.1	
+1041	MEZCLA DE OXIDO DE ETILENO Y DIOXIDO DE CARBONO que contenga más de 9% pero no más de 87% de óxido de etileno	2.1		
+1043	SOLUCIONES AMONIACALES FERTILIZANTES con amoniaco libre	2.2		
+1044	EXTINTORES DE INCENDIOS con gas comprimido o licuado	2.2		
+1045	FLUOR COMPRIMIDO	2.3	5.1 8	
+1046	HELIO COMPRIMIDO	2.2		
+1048	BROMURO DE HIDROGENO ANHIDRO (ACIDO BROMHIDRICO)	2.3	8	
+1049	HIDROGENO COMPRIMIDO	2.1		
+1050	CLORURO DE HIDROGENO ANHIDRO (ACIDO CLORHIDRICO)	2.3	8	
+1051	CIANURO DE HIDROGENO ANHIDRO ESTABILIZADO con menos de 3% de agua (ACIDO CIANHIDRICO)	6.1	3	
+1052	FLUORURO DE HIDROGENO ANHIDRO (ACIDO FLUORHIDRICO)	8	6.1	
+1053	SULFURO DE HIDROGENO (ACIDO SULFHIDRICO)	2.3	2.1	
+1055	ISOBUTILENO	2.1		
+1056	CRIPTON COMPRIMIDO	2.2		
+1057	ENCENDEDORES o RECARGAS DE ENCENDEDORES que contienen gas inflamable	2.1		
+1058	MEZCLAS DE GASES LICUADOS no inflamables cargados con nitrógeno, dióxido de carbono o aire	2.2		
+1060	MEZCLAS DE METILACETILENO Y PROPADIENO ESTABILIZADAS	2.1		
+1061	METILAMINA ANHIDRA	2.1		
+1062	BROMURO DE METILO	2.3		
+1063	CLORURO DE METILO (GAS REFRIGERANTE R 40)	2.1		
+1064	METILMERCAPTANO (SULFURO ACIDO DE METILO)	2.3	2.1	
+1065	NEON COMPRIMIDO	2.2		
+1066	NITROGENO COMPRIMIDO	2.2		
+1067	TETROXIDO DE DINITROGENO (DIOXIDO DE NITROGENO)	2.3	5.1 8	
+1069	CLORURO DE NITROSILO	2.3	8	
+1070	OXIDO NITROSO	2.2	5.1	
+1071	GAS DE PETROLEO COMPRIMIDO	2.3	2.1	
+1072	OXIGENO COMPRIMIDO	2.2	5.1	
+1073	OXIGENO LIQUIDO REFRIGERADO	2.2	5.1	
+1075	GASES LICUADOS DEL PETROLEO	2.1		
+1076	FOSGENO (CLORURO DE CARBONILO)	2.3	8	
+1077	PROPILENO	2.1		
+1078	GAS REFRIGERANTE N.E.P.	2.2		Gases no inflamables, no tóxicos.
+1079	DIOXIDO DE AZUFRE	2.3	8	
+1080	HEXAFLORURO DE AZUFRE	2.2		
+1081	TETRAFLUOROETILENO INHIBIDO	2.1		
+1082	TRIFLUORUROCLOROETILENO INHIBIDO	2.3	2.1	
+1083	TRIMETILAMINA ANHIDRA	2.1		
+1085	BROMURO DE VINILO ESTABILIZADO	2.1		
+1086	CLORURO DE VINILO ESTABILIZADO	2.1		
+1087	VINIL METIL ETER ESTABILIZADO	2.1		
+1088	ACETAL	3		
+1089	ACETALDEHIDO	3		
+1090	ACETONA	3		
+1091	ACEITES DE ACETONA	3		
+1092	ACROLEINA ESTABILIZADA (ALDEHIDO ACRILICO)	6.1	3	
+1093	ACRILONITRILO ESTABILIZADO	3	6.1	
+1098	ALCOHOL ALÍLICO 	6.1	3	
+1099	BROMURO DE ALILO (3 BROMO PROPENO)	3	6.1	
+1100	CLORURO DE ALILO (3 CLORO PROPENO)	3	6.1	
+1104	ACETATOS DE AMILO 	3		
+1105	PENTANOLES (ALCOHOLES PENTILICOS)	3		
+1106	AMILAMINA (2 AMINO PENTANO)	3	8	
+1107	CLORURO DE AMILO 	3		
+1108	1 PENTENO (n-AMILENO)	3		
+1109	FORMIATOS DE AMILO 	3		
+1110	n-AMILMETHILCETONA (NpentilimetilCETONA)	3		
+1111	AMILMERCAPTANO	3		
+1112	NITRATO DE  AMILO	3		
+1114	BENCENO	3		
+1120	BUTANOLES  	3		
+1123	ACETATOS DE BUTILO	3		
+1125	n-BUTILAMINA	3	8	
+1126	1-BROMOBUTANO	3		
+1127	CLOROBUTANOS	3		
+1128	FORMIATO DE n-BUTILO	3		
+1129	BUTIRALDEHIDO	3		
+1130	ALCANFOR LIQUIDO	3		
+1131	DISULFURO DE CARBONO	3	6.1	
+1133	ADHESIVOS que contengan líquidos inflamables	3		
+1134	CLOROBENCENO	3		
+1135	ETILENCLORHIDRINA	6.1	3	
+1136	DESTILADOS DE ALQUITRAN DE HULLA, INFLAMABLE	3		
+1139	SOLUCIONES PARA REVESTIMIENTOS (comprende los tratamientos de superficie o los revestimientos utilizados con fines industriales o de otra índole como revestimiento de bajos de vehículos, de bidones o de toneles)	3		
+1143	CROTONALDEHIDO ESTABILIZADO	6.1	3	
+1144	CROTONILENO (DIMETILACETILENO)	3		
+1145	CICLOHEXANO	3		
+1146	CICLOPENTANO	3		
+1147	DECAHIDRONAFTALENO	3		
+1148	DIACETONA ALCOHOL (4HIDROXI2CETO-METILPENTANO)	3		
+1149	ETERES DIBUTILICOS (ETERES BUTILICOS)	3		
+1150	1,2-DICLOROETILENO	3		
+1152	DICLOROPENTANOS	3		
+1153	ETER DIETILICO DEL ETILENGLICOL	3		
+1154	DIETILAMINA	3	8	
+1155	ETER DIETILICO (ETER ETILICO)	3		
+1156	DIETILCETONA	3		
+1157	DIISOBUTILCETONA	3		
+1158	DIISOPROPILAMINA	3	8	
+1159	ETER DIISOPROPILICO	3		
+1160	DIMETILAMINA EN SOLUCION ACUOSA	3	8	
+1161	CARBONATO DE METILO	3		
+1162	DIMETILDICLOROSILANO	3	8	
+1163	DIMETILHIDRAZINA ASIMETRICA	6.1	3 8	
+1164	SULFURO DE METILO	3		
+1165	DIOXANO (ETER DE DIOXIETILENO)	3		
+1166	DIOXOLANO (ETER DIOXIETILMETILICO)	3		
+1167	ETER (DI)VINILICO ESTABILIZADO	3		
+1169	EXTRACTOS AROMATICOS LIQUIDOS	3		
+1170	ETANOL (ALCOHOL ETILICO) o ETANOL EN SOLUCION (ALCOHOL ETILICO EN SOLUCION)	3		
+1171	ETER MONOETILICO DEL ETILENGLICOL	3		
+1172	ACETATO DEL ETER MONOETILICO DEL ETILENGLICOL	3		
+1173	ACETATO DE ETILO	3		
+1175	ETILBENCENO (FENILETANO)	3		
+1176	BORATO DE ETILO	3		
+1177	ACETATO DE ETILBUTILO (ACETATO DE 2-DIETILETILO)	3		
+1178	2-ETILBUTIRALDEHIDO (DIETILACETALDEHIDO)	3		
+1179	ETIL BUTIL ETER	3		
+1180	BUTIRATO DE ETILO	3		
+1181	CLOROACETATO DE ETILO	6.1	3	
+1182	CLOROFORMIATO DE ETILO	6.1	3 8	
+1183	ETILDICLOROSILANO	4.3	3 8	
+1184	DICLORURO DE ETILENO	3	6.1	
+1185	ETILENIMINA (AZIRIDINA) ESTABILIZADA	6.1	3	
+1188	ÉTER MONOMETÍLICO DEL ETILENGLICOL	3		
+1189	ACETATO DEL ÉTER MONOMETILICO DEL ETILENGLICOL	3		
+1190	FORMIATO DE ETILO	3		
+1191	ALDEHIDOS OCTILICOS	3		
+1192	LACTATO DE ETILO	3		
+1193	ETILMETILCETONA (METILETILCETONA)	3		
+1194	NITRITO DE ETILO EN SOLUCION	3	6.1	
+1195	PROPIONATO DE ETILO	3		
+1196	ETILTRICLOROSILANO	3	8	
+1197	EXTRACTOS DE SABORIZANTES LIQUIDOS	3		
+1198	FORMALDEHIDO EN SOLUCION INFLAMABLE	3	8	
+1199	FURALDEHIDOS	6.1	3	
+1201	ACEITE DE FUSEL	3		
+1202	GASOLEO o COMBUSTIBLE PARA MOTORES DIESEL o ACEITE MINERAL PARA CALDEO, LIGERO	3		
+1203	COMBUSTIBLE PARA MOTORES o GASOLINA	3		
+1204	NITROGLICERINA EN SOLUCION ALCOHOLICA con no más de 1% de nitroglicerina	3		
+1206	HEPTANOS	3		
+1207	HEXALDEHIDO (ALDEHIDO CAPROICO)	3		
+1208	HEXANOS	3		
+1210	TINTA DE IMPRENTA, inflamable o MATERIALES RELACIONADOS CON LA TINTA DE IMPRENTA (incluido diluyente de tinta de imprenta o producto reductor), inflamable	3		
+1212	ISOBUTANOL (ALCOHOL ISOBUTILICO)	3		
+1213	ACETATO DE ISOBUTILO	3		
+1214	ISOBUTILAMINA	3	8	
+1216	ISOOCTENO	3		
+1218	ISOPRENO ESTABILIZADO	3		
+1219	ISOPROPANOL (ALCOHOL ISOPROPILICO)	3		
+1220	ACETATO DE ISOPROPILO	3		
+1221	ISOPROPILAMINA	3	8	
+1222	NITRATO DE ISOPROPILO	3		
+1223	QUEROSENO	3		
+1224	CETONAS LIQUIDAS, N.E.P.	3		Líquidos inflamables.
+1228	MERCAPTANOS LIQUIDOS INFLAMABLES, TOXICOS, N.E.P. o MEZCLA DE MERCAPTANOS LIQUIDOS INFLAMABLES, TOXICOS, N.E.P.	3	6.1	Líquidos inflamables.
+1229	OXIDO DE MESITILO	3		
+1230	METANOL	3	6.1	
+1231	ACETATO DE METILO	3		
+1233	ACETATO DE METILAMILO	3		
+1234	METILAL (DIMETOXIMETANO; FORMAL)	3		
+1235	METILAMINA EN SOLUCION ACUOSA	3	8	
+1237	BUTIRATO DE METILO	3		
+1238	CLOROFORMIATO DE METILO	6.1	3 8	
+1239	METIL CLOROMETIL ETER	6.1	3	
+1242	METILDICLOROSILANO	4.3	3 8	
+1243	FORMIATO DE METILO	3		
+1244	METILHIDRAZINA	6.1	3 8	
+1245	METILISOBUTILCETONA	3		
+1246	METILISOPROPENILCETONA ESTABILIZADA	3		
+1247	METACRILATO DE METILO MONOMERO ESTABILIZADO	3		
+1248	PROPIONATO DE METILO	3		
+1249	METILPROPILCETONA	3		
+1250	METILTRICLOROSILANO	3	8	
+1251	METILVINILCETONA, ESTABILIZADA	6.1	3 8	
+1259	NIQUEL CARBONILO	6.1	3	
+1261	NITROMETANO	3		
+1262	OCTANOS	3		
+1263	PINTURA (incluye pintura, laca, esmalte, colorante, goma laca, barniz, betún, encáustico, apresto líquido y base líquida para lacas base solvente) o PRODUCTOS PARA PINTURA (incluye compuestos disolventes o reductores de pintura)	3		
+1264	PARALDEHIDO	3		
+1265	PENTANOS líquidos	3		
+1266	PRODUCTOS DE PERFUMERIA que contengan disolventes inflamables	3		
+1267	PETROLEO BRUTO	3		
+1268	DESTILADOS DE PETROLEO, N.E.P., o PRODUCTOS DE PETROLEO, N.E.P.	3		Líquidos inflamables.
+1272	ACEITE DE PINO	3		
+1274	n-PROPANOL (ALCOHOL PROPILICO NORMAL)	3		
+1275	PROPIONALDEHIDO	3		
+1276	ACETATO DE n-PROPILO	3		
+1277	PROPILAMINA	3	8	
+1278	1-CLOROPROPANO	3		
+1279	1,2-DICLOROPROPANO	3		
+1280	OXIDO DE PROPILENO	3		
+1281	FORMIATOS DE PROPILO	3		
+1282	PIRIDINA	3		
+1286	ACEITE DE COLOFONIA	3		
+1287	DISOLUCION DE CAUCHO	3		
+1288	ACEITE DE ESQUISTO	3		
+1289	METILATO SODICO EN SOLUCION alcohólica	3	8	
+1292	SILICATO DE TETRAETILO	3		
+1293	TINTURAS MEDICINALES	3		
+1294	TOLUENO	3		
+1295	TRICLOROSILANO	4.3	3 8	
+1296	TRIETILAMINA	3	8	
+1297	TRIMETILAMINA EN SOLUCION ACUOSA, con un máximo de 50%, en masa, de trimetilamina	3	8	
+1298	TRIMETILCLOROSILANO	3	8	
+1299	TREMENTINA	3		
+1300	SUCEDANEO DE TREMENTINA	3		
+1301	ACETATO DE VINILO ESTABILIZADO	3		
+1302	VINIL ETIL ETER ESTABILIZADO	3		
+1303	CLORURO DE VINILIDENO ESTABILIZADO	3		
+1304	VINIL ISOBUTIL ETER ESTABILIZADO	3		
+1305	VINILTRICLOROSILANO	3	8	
+1306	"PRODUCTOS LÍQUIDOS PARA LA CONSERVACIÓN 
+DE LA MADERA"	3		
+1307	XILENOS	3		
+1308	CIRCONIO EN SUSPENSION EN UN LIQUIDO INFLAMABLE	3		
+1309	ALUMINIO EN POLVO, RECUBIERTO	4.1		
+1310	PICRATO AMONICO HUMEDECIDO con un mínimo de 10%, en masa, de agua	4.1		
+1312	BORNEOL	4.1		
+1313	RESINATO DE CALCIO	4.1		
+1314	RESINATO DE CALCIO FUNDIDO	4.1		
+1318	RESINATO DE COBALTO, PRECIPITADO	4.1		
+1320	DINITROFENOL HUMEDECIDO con un mínimo de 15%, en masa, de agua	4.1	6.1	
+1321	DINITROFENOLATOS HUMEDECIDOS con no menos de 15%, en masa, de agua	4.1	6.1	
+1322	DINITRORRESORCINOL (DINITRORRESORCINA) HUMEDECIDO con un mínimo de 15%, en masa, de agua	4.1		
+1323	FERROCERIO	4.1		
+1324	PELICULAS DE SOPORTE NITROCELULOSICO revestido de gelatina, con exclusión de los desechos	4.1		
+1325	SOLIDO INFLAMABLE ORGANICO, N.E.P.	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+1326	HAFNIO EN POLVO HUMEDECIDO con un mínimo de 25% de agua (debe haber un exceso visible de agua): a) producido mecánicamente, en partículas de menos de 53 micrones; b) producido químicamente, en partículas de menos de 840 micrones	4.1		
+1327	HENO, PAJA o RASTROJO húmeda, mojada o contaminados con aceite.	4.1		
+1328	HEXAMETILENOTETRAMINA	4.1		
+1330	RESINATO DE MANGANESO	4.1		
+1331	FOSFOROS DISTINTOS DE LOS DE SEGURIDAD	4.1		
+1332	METALDEHIDO	4.1		
+1333	CERIO, en placas, lingotes o barras	4.1		
+1334	NAFTALENO BRUTO o NAFTALENO REFINADO	4.1		
+1336	NITROGUANIDINA (PICRITA) HUMEDECIDA con no menos de 20%, en masa, de agua	4.1		
+1337	NITROALMIDON HUMEDECIDO con no menos de 20%, en masa, de agua	4.1		
+1338	FOSFORO AMORFO	4.1		
+1339	HEPTASULFURO DE FOSFORO, que no contenga fósforo blanco o amarillo	4.1		
+1340	PENTASULFURO DE FOSFORO, que no contenga fósforo blanco o amarillo	4.3	4.1	
+1341	SESQUISULFURO DE FOSFORO, que no contenga fósforo blanco o amarillo	4.1		
+1343	TRISULFURO DE FOSFORO, que no contenga fósforo blanco o amarillo	4.1		
+1344	TRINITROFENOL HUMEDECIDO con no menos de 30%, en masa, de agua	4.1		
+1345	DESECHOS DE CAUCHO o RECORTES DE CAUCHO, en polvo o en gránulos de 840 micrones como máximo, y que contienen más de 45% de caucho	4.1		
+1346	SILICIO EN POLVO, AMORFO	4.1		
+1347	PICRATO DE PLATA HUMEDECIDO con no menos de 30%, en masa, de agua	4.1		
+1348	DINITRO-o-CRESOLATO DE SODIO HUMEDECIDO con no menos de 15%, en masa, de agua	4.1	6.1	
+1349	PICRAMATO DE SODIO HUMEDECIDO con no menos de 20%, en masa, de agua	4.1		
+1350	AZUFRE	4.1		
+1352	TITANIO EN POLVO HUMEDECIDO con no menos de 25% de agua (debe haber un exceso visible de agua): a) producido mecánicamente, en partículas de menos de 53 micrones; b) producido químicamente, en partículas de menos de 840 micrones	4.1		
+1353	FIBRAS o TEJIDOS IMPREGNADOS DE NITROCELULOSA POCO NITRADA N.E.P.	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+1354	TRINITROBENCENO HUMEDECIDO con no menos de 30%, en masa, de agua	4.1		
+1355	ACIDO TRINITROBENZOICO HUMEDECIDO con no menos de 30%, en masa, de agua	4.1		
+1356	TRINITROTOLUENO (TNT) HUMEDECIDO con no menos de 30%, en masa, de agua	4.1		
+1357	NITRATO DE UREA HUMEDECIDO con no menos de 20%, en masa, de agua	4.1		
+1358	CIRCONIO EN POLVO, HUMEDECIDO con no menos de 25% de agua (debe haber un exceso visible de agua): a) producido mecánicamente, en partículas de menos de 53 micrones; b) producido químicamente, en partículas de menos de 840 micrones	4.1		
+1360	FOSFURO DE CALCIO	4.3	6.1	
+1361	CARBON animal o vegetal	4.2		
+1362	CARBON ACTIVADO	4.2		
+1363	COPRA	4.2		
+1364	DESECHOS DE ACEITE DE ALGODÓN	4.2		
+1365	ALGODÓN HUMEDO	4.2		
+1369	p-NITROSODIMETILANILINA	4.2		
+1372	FIBRAS DE ORIGEN ANIMAL o FIBRAS DE ORIGEN VEGETAL quemadas, húmedas o mojadas	4.2		
+1373	FIBRAS o TEJIDOS DE ORIGEN ANIMAL o VEGETAL o SINTETICOS, N.E.P., impregnados de aceite	4.2		Solidos inflamables de reacción espontanea.
+1374	HARINA DE PESCADO (DESECHOS DE PESCADO) NO ESTABILIZADA	4.2		
+1376	OXIDO DE HIERRO AGOTADO o HIERRO ESPONJOSO AGOTADO procedentes de la purificación de gas de hulla	4.2		
+1378	CATALIZADOR DE METAL HUMEDECIDO con un exceso visible de líquido	4.2		Solidos inflamables de reacción espontanea.
+1379	PAPEL TRATADO CON ACEITES NO SATURADOS, no seco (incluso el papel carbón)	4.2		
+1380	PENTABORANO	4.2	6.1	
+1381	FOSFORO BLANCO o AMARILLO, SECO o BAJO AGUA o EN SOLUCION	4.2	6.1	
+1382	SULFURO DE POTASIO ANHIDRO o SULFURO POTASICO con menos de 30% de agua de cristalización	4.2		
+1383	METAL  PIROFÓRICO,   N.E.P..,  o ALEACIÓN PIROFÓRICA, N.E.P.	4.2		Solidos inflamables de reacción espontanea.
+1384	DITIONITO DE SODIO (hidrosulfito de sodio)	4.2		
+1385	SULFURO SÓDICO ANHIDRO o SULFURO SÓDICO con menos del  30% de agua de cristalización.	4.2		
+1386	TORTA OLEAGINOSA con más de 1,5% de aceite y un máximo de 11% de humedad	4.2		
+1387	DESECHOS DE LANA, HUMEDOS	4.2		
+1389	METAL ALCALINO, AMALGAMAS DE	4.3		Substancias que en contacto con el agua desprenden gases inflamables.
+1390	AMIDAS DE METALES ALCALINOS	4.3		Substancias que en contacto con el agua desprenden gases inflamables.
+1391	METALES ALCALINOS, DISPERSIÓN DE, o METALES ALCALINOTERREOS, DISPERSIÓN DE	4.3		Substancias que en contacto con el agua desprenden gases inflamables.
+1392	METALES ALCALINOTERREOS, AMALGAMA DE	4.3		Substancias que en contacto con el agua desprenden gases inflamables.
+1393	METALES  ALCALINOTERREOS, ALEACIÓN DE, N.E.P.	4.3		Substancias que en contacto con el agua desprenden gases inflamables.
+1394	CARBURO ALUMINICO	4.3		
+1395	ALUMINIO FERROSILICIO EN POLVO	4.3	6.1	
+1396	ALUMINIO EN POLVO, NO RECUBIERTO	4.3		
+1397	FOSFURO DE ALUMINIO	4.3	6.1	
+1398	ALUMINIO SILICIO EN POLVO, NO RECUBIERTO	4.3		
+1400	BARIO	4.3		
+1401	CALCIO	4.3		
+1402	CARBURO CALCICO	4.3		
+1403	CIANAMIDA DE CALCIO con más de 0,1% de carburo de calcio	4.3		
+1404	HIDRURO DE CALCIO	4.3		
+1405	SILICATO DE CALCIO	4.3		
+1407	CESIO	4.3		
+1408	FERROSILICIO con el 30% o más pero menos de 90% de silicio	4.3	6.1	
+1409	HIDRUROS METALICOS QUE REACCIONAN CON EL AGUA, N.E.P.	4.3		Substancias que en contacto con el agua desprenden gases inflamables.
+1410	HIDRURO DE LITIO Y ALUMINIO	4.3		
+1411	HIDRURO ETEREO DE LITIO Y ALUMINIO	4.3	3	
+1413	BOROHIDRURO DE LITIO	4.3		
+1414	HIDRURO DE LITIO	4.3		
+1415	LITIO	4.3		
+1417	SILICATO DE LITIO (LIITIOSILICIO)	4.3		
+1418	MAGNESIO EN POLVO o ALEACIONES DE MAGNESIO EN POLVO	4.3	4.2	
+1419	FOSFURO DE MAGNESIO Y ALUMINIO	4.3	6.1	
+1420	POTASIO METALICO, ALEACIONES LIQUIDAS DE	4.3		
+1421	METALES ALCALINOS, ALEACION LIQUIDA DE  N.E.P.	4.3		Substancias que en contacto con el agua desprenden gases inflamables.
+1422	POTASIO Y SODIO, ALEACIONES DE	4.3		
+1423	RUBIDIO	4.3		
+1426	BOROHIDRURO DE SODIO	4.3		
+1427	HIDRURO DE SODIO	4.3		
+1428	SODIO	4.3		
+1431	METILATO DE SODIO	4.2	8	
+1432	FOSFURO DE SODIO	4.3	6.1	
+1433	FOSFUROS ESTANICOS	4.3	6.1	
+1435	ZINC, CENIZAS DE	4.3		
+1436	ZINC EN POLVO	4.3	4.2	
+1437	HIDRURO DE CIRCONIO	4.1		
+1438	NITRATO DE ALUMINIO	5.1		
+1439	DICROMATO DE AMONIO	5.1		
+1442	PERCLORATO DE AMONIO	5.1		
+1444	PERSULFATO DE AMONIO	5.1		
+1445	CLORATO DE BARIO	5.1	6.1	
+1446	NITRATO DE BARIO	5.1	6.1	
+1447	PERCLORATO DE BARIO	5.1	6.1	
+1448	PERMANGANATO DE BARIO	5.1	6.1	
+1449	PEROXIDO DE BARIO	5.1	6.1	
+1450	BROMATOS INORGANICOS, N.E.P.	5.1		Oxidantes.
+1451	NITRATO DE CESIO	5.1		
+1452	CLORATO DE CALCIO	5.1		
+1453	CLORITO DE CALCIO	5.1		
+1454	NITRATO DE CALCIO	5.1		
+1455	PERCLORATO DE CALCIO	5.1		
+1456	PERMANGANATO DE CALCIO	5.1		
+1457	PEROXIDO DE CALCIO	5.1		
+1458	CLORATO Y BORATO, MEZCLA DE	5.1		
+1459	CLORATO Y CLORURO DE MAGNESIO, MEZCLA DE	5.1		
+1461	CLORATOS INORGANICOS, N.E.P.	5.1		Oxidantes.
+1462	CLORITOS INORGANICOS, N.E.O.N.	5.1		Oxidantes.
+1463	TRIOXIDO DE CROMO ANHIDRO	5.1	8	
+1465	NITRATO DE DIDIMIO	5.1		
+1466	NITRATO FERRICO	5.1		
+1467	NITRATO DE GUANIDINA	5.1		
+1469	NITRATO DE PLOMO II	5.1	6.1	
+1470	PERCLORATO DE PLOMO	5.1	6.1	
+1471	HIPOCLORITO DE LITIO, SECO, o MEZCLA DE HIPOCLORITO DE LITIO	5.1		
+1472	PEROXIDO DE LITIO	5.1		
+1473	BROMATO DE MAGNESIO	5.1		
+1474	NITRATO DE MAGNESIO	5.1		
+1475	PERCLORATO DE MAGNESIO	5.1		
+1476	PEROXIDO DE MAGNESIO	5.1		
+1477	NITRATOS INORGANICOS, N.E.P.	5.1		Oxidantes.
+1479	SOLIDO COMBURENTE, N.E.P.	5.1		Oxidantes.
+1481	PERCLORATOS INORGANICOS, N.E.P.	5.1		Oxidantes.
+1482	PERMANGANATOS INORGANICOS, N.E.P.	5.1		Oxidantes.
+1483	PERÓXIDOS INORGÁNICOS, N.E.P.	5.1		Oxidantes.
+1484	BROMATO DE POTASIO	5.1		
+1485	CLORATO DE POTASIO	5.1		
+1486	NITRATO DE POTASIO	5.1		
+1487	MEZCLA DE NITRATO DE POTASIO Y NITRITO DE SODIO	5.1		
+1488	NITRITO DE POTASIO	5.1		
+1489	PERCLORATO DE POTASIO	5.1		
+1490	PERMANGANATO DE POTASIO	5.1		
+1491	PEROXIDO DE POTASIO	5.1		
+1492	PERSULFATO DE POTASIO	5.1		
+1493	NITRATO DE PLATA	5.1		
+1494	BROMATO DE SODIO	5.1		
+1495	CLORATO DE SODIO	5.1		
+1496	CLORITO DE SODIO	5.1		
+1498	NITRATO DE SODIO	5.1		
+1499	MEZCLA DE NITRATO DE SODIO Y NITRATO DE POTASIO	5.1		
+1500	NITRITO DE SODIO	5.1	6.1	
+1502	PERCLORATO DE SODIO	5.1		
+1503	PERMANGANATO DE SODIO	5.1		
+1504	PEROXIDO DE SODIO	5.1		
+1505	PERSULFATO DE SODIO	5.1		
+1506	CLORATO DE ESTRONCIO	5.1		
+1507	NITRATO DE ESTRONCIO	5.1		
+1508	PERCLORATO DE ESTRONCIO	5.1		
+1509	PEROXIDO DE ESTRONCIO	5.1		
+1510	TETRANITROMETANO	6.1	5.1	
+1511	UREA-AGUA OXIGENADA	5.1	8	
+1512	NITRITO DE ZINC Y AMONIO	5.1		
+1513	CLORATO DE ZINC	5.1		
+1514	NITRATO DE ZINC	5.1		
+1515	PERMANGANATO DE ZINC	5.1		
+1516	PEROXIDO DE ZINC	5.1		
+1517	PICRAMATO DE CIRCONIO HUMEDECIDO con un mínimo de 20%, en masa, de agua	4.1		
+1541	CIANHIDRINA DE ACETONA, ESTABILIZADA	6.1		
+1544	ALCALOIDES SOLIDOS, N.E.P. SALES DE ALCALOIDES SOLIDAS, N.E.P.	6.1		Tóxicos
+1545	ISOTIOCIANATO DE ALILO ESTABILIZADO INHIBIDO	6.1	3	
+1546	ARSENIATO DE AMONIO	6.1		
+1547	ANILINA	6.1		
+1548	CLORHIDRATO DE ANILINA	6.1		
+1549	ANTIMONIO, COMPUESTO INORGANICO SOLIDO DE, N.E.P.	6.1		Tóxicos
+1550	LACTATO DE ANTIMONIO	6.1		
+1551	TARTRATO DE ANTIMONIO Y POTASIO	6.1		
+1553	ACIDO ARSENOICO LIQUIDO	6.1		
+1554	ACIDO ARSENOICO SOLIDO	6.1		
+1555	BROMURO DE ARSENICO	6.1		
+1556	ARSENICO, COMPUESTO LIQUIDO DE, N.E.P., INORGANICO, en particular arseniatos, N.E.P., arsenitos, N.E.P., sulfuros de arsénico, N.E.P.	6.1		Tóxicos
+1557	ARSENICO, COMPUESTO SOLIDO DE, N.E.P., INORGANICO, en particular arseniatos N.E.P., arsenitos N.E.P., sulfuros de arsénico N.E.P.	6.1		Tóxicos
+1558	ARSENICO	6.1		
+1559	PENTOXIDO DE ARSENICO	6.1		
+1560	TRICLORURO DE ARSENICO	6.1		
+1561	TRIOXIDO DE ARSENICO	6.1		
+1562	POLVO ARSENICAL	6.1		
+1564	BARIO, COMPUESTO DE, N.E.P.	6.1		Tóxicos
+1565	CIANURO DE BARIO	6.1		
+1566	BERILIO, COMPUESTO DE, N.E.P.	6.1		Tóxicos
+1567	BERILIO EN POLVO	6.1	4.1	
+1569	BROMOACETONA	6.1	3	
+1570	BRUCINA	6.1		
+1571	AZIDA DE BARIO HUMIDIFICADA con un mínimo de 50%, en masa, de agua	4.1	6.1	
+1572	ACIDO CACODILICO	6.1		
+1573	ARSENIATO DE CALCIO	6.1		
+1574	MEZCLAS DE ARSENIATO CALCICO Y ARSENITO CALCICO, SOLIDAS	6.1		
+1575	CIANURO DE CALCIO	6.1		
+1577	CLORODINITROBENCENOS LIQUIDOS	6.1		
+1578	CLORONITROBENCENOS	6.1		
+1579	CLORHIDRATO DE 4-CLORO-o-TOLUIDINA	6.1		
+1580	CLOROPICRINA	6.1		
+1581	MEZCLA DE CLOROPICRINA Y BROMURO DE METILO	2.3		
+1582	MEZCLA DE CLOROPICRINA Y CLORURO DE METILO	2.3		
+1583	MEZCLA DE CLOROPICRINA, N.E.P.	6.1		Tóxicos
+1585	ACETOARSENITO DE COBRE	6.1		
+1586	ARSENITO DE COBRE	6.1		
+1587	CIANURO DE COBRE	6.1		
+1588	CIANUROS INORGANICOS, SOLIDOS, N.E.P.	6.1		Tóxicos
+1589	CLORURO DE CIANOGENO INHIBIDO	2.3	8	
+1590	DICLOROANILINAS LIQUIDAS	6.1		
+1591	o-DICLOROBENCENO	6.1		
+1593	DICLOROMETANO	6.1		
+1594	SULFATO DE DIETILO	6.1		
+1595	SULFATO DE DIMETILO	6.1	8	
+1596	DINITROANILINAS	6.1		
+1597	DINITROBENCENOS LIQUIDOS	6.1		
+1598	DINITRO-o-CRESOL	6.1		
+1599	DINITROFENOL EN SOLUCION	6.1		
+1600	DINITROTOLUENOS FUNDIDOS	6.1		
+1601	DESINFECTANTE SOLIDO, TOXICO, N.E.P.	6.1		Tóxicos
+1602	COLORANTE LIQUIDO, TOXICO, N.E.P., o MATERIA INTERMEDIA LIQUIDA PARA COLORANTE, LIQUIDA, TOXICA, N.E.P.	6.1		Tóxicos
+1603	BROMOACETATO DE ETILO	6.1	3	
+1604	ETILENDIAMINA	8	3	
+1605	DIBROMURO DE ETILENO	6.1		
+1606	ARSENIATO FERRICO	6.1		
+1607	ARSENITO FERRICO	6.1		
+1608	ARSENIATO FERROSO	6.1		
+1611	TETRAFOSFATO DE HEXAETILO	6.1		
+1612	MEZCLA DE TETRAFOSFATO DE HEXAETILO Y GAS COMPRIMIDO	2.3		
+1613	ACIDO CIANHIDRICO EN SOLUCION ACUOSA (CIANURO DE HIDROGENO EN SOLUCION ACUOSA) con no más de 20% ácido cianhídrico	6.1		
+1614	CIANURO DE HIDROGENO ESTABILIZADO con menos de 3% de agua y absorbido en una materia porosa inerte	6.1		
+1616	ACETATO DE PLOMO	6.1		
+1617	ARSENIATOS DE PLOMO	6.1		
+1618	ARSENITOS DE PLOMO	6.1		
+1620	CIANURO DE PLOMO	6.1		
+1621	PURPURA DE LONDRES	6.1		
+1622	ARSENIATO DE MAGNESIO	6.1		
+1623	ARSENIATO DE MERCURIO	6.1		
+1624	CLORURO DE MERCURIO MERCURICO	6.1		
+1625	NITRATO MERCURICO	6.1		
+1626	CIANURO DE MERCURIO Y POTASIO	6.1		
+1627	NITRATO MERCURIOSO	6.1		
+1629	ACETATO DE MERCURIO	6.1		
+1630	CLORURO DE MERCURIO Y AMONIO	6.1		
+1631	BENZOATO DE MERCURIO	6.1		
+1634	BROMUROS DE MERCURIO	6.1		
+1636	CIANURO DE MERCURIO	6.1		
+1637	GLUCONATO DE MERCURIO	6.1		
+1638	YODURO DE MERCURIO	6.1		
+1639	NUCLEATO DE MERCURIO	6.1		
+1640	OLEATO DE MERCURIO	6.1		
+1641	OXIDO DE MERCURIO	6.1		
+1642	OXICIANURO DE MERCURIO, DESENSIBILIZADO	6.1		
+1643	YODURO DE MERCURIO Y POTASIO	6.1		
+1644	SALICILATO DE MERCURIO	6.1		
+1645	SULFATO DE MERCURIO	6.1		
+1646	TIOCIANATO DE MERCURIO	6.1		
+1647	BROMURO DE METILO y DIBROMURO DE ETILENO, MEZCLAS DE, LIQUIDO	6.1		
+1648	ACETONITRILO	3		
+1649	MEZCLAS ANTIDETONANTES PARA COMBUSTIBLES DE MOTORES	6.1		
+1650	beta-NAFTILAMINA	6.1		
+1651	NAFTILTIOUREA	6.1		
+1652	NAFTILUREA	6.1		
+1653	CIANURO DE NIQUEL	6.1		
+1654	NICOTINA	6.1		
+1655	COMPUESTOS DE NICOTINA, SOLIDOS, N.E.P. o PREPARADOS DE NICOTINA SOLIDOS N.E.P.	6.1		Tóxicos
+1656	CLORHIDRATO DE NICOTINA líquida o CLORHIDRATO DE NICOTINA EN SOLUCION	6.1		
+1657	SALICILATO DE NICOTINA	6.1		
+1658	SULFATO DE NICOTINA EN SOLUCION	6.1		
+1659	TARTRATO DE NICOTINA	6.1		
+1660	OXIDO NITRICO COMPRIMIDO	2.3	5.1 8	
+1661	NITROANILINAS (o-, m-, p-)	6.1		
+1662	NITROBENCENO	6.1		
+1663	NITROFENOLES (o-, m-, p-)	6.1		
+1664	NITROTOLUENOS LIQUIDOS	6.1		
+1665	NITROXILENOS LIQUIDOS	6.1		
+1669	PENTACLOROETANO	6.1		
+1670	PERCLOROMETILMERCAPTANO	6.1		
+1671	FENOL SOLIDO	6.1		
+1672	CLORURO DE FENILCARBILAMINA	6.1		
+1673	FENILENDIAMINAS (o-, m-, p-)	6.1		
+1674	ACETATO FENILMERCURICO	6.1		
+1677	ARSENIATO DE POTASIO	6.1		
+1678	ARSENITO DE POTASIO	6.1		
+1679	CUPROCIANURO DE POTASIO	6.1		
+1680	CIANURO DE POTASIO	6.1		
+1683	ARSENITO DE PLATA	6.1		
+1684	CIANURO DE PLATA	6.1		
+1685	ARSENIATO DE SODIO	6.1		
+1686	ARSENITO DE SODIO EN SOLUCION ACUOSA	6.1		
+1687	AZIDA DE SODIO	6.1		
+1688	CACODILATO DE SODIO	6.1		
+1689	CIANURO DE SODIO	6.1		
+1690	FLUORURO DE SODIO	6.1		
+1691	ARSENITO DE ESTRONCIO	6.1		
+1692	ESTRICNINA o SALES DE ESTRICNINA	6.1		
+1693	GASES LACRIMÓGENOS, SUBSTANCIA LÍQUIDA PARA LA FABRICACIÓN DE, N.E.P.	6.1		Tóxicos
+1694	CIANUROS DE BROMOBENCILO LIQUIDOS	6.1		
+1695	CLOROACETONA ESTABILIZADA	6.1	3 8	
+1697	CLOROACETOFENONA SOLIDA	6.1		
+1698	DIFENILAMINOCLOROARSINA	6.1		
+1699	DIFENILCLOROARSINA LIQUIDA	6.1		
+1700	VELAS LACRIMOGENAS	6.1	4.1	
+1701	BROMURO DE XILILO	6.1		
+1702	1,1,2,2-TETRACLOROETANO	6.1		
+1704	DITIOPIROFOSFATO DE TETRAETILO	6.1		
+1707	TALIO, COMPUESTO DE, N.E.P.	6.1		Tóxicos
+1708	TOLUIDINAS LIQUIDAS	6.1		
+1709	TOLUILEN-2,4-DIAMINA SOLIDA	6.1		
+1710	TRICLOROETILENO	6.1		
+1711	XILIDINAS LIQUIDAS	6.1		
+1712	ARSENIATO DE ZINC, ARSENITO DE ZINC o MEZCLAS DE ARSENIATO Y ARSENITO DE ZINC	6.1		
+1713	CIANURO DE ZINC	6.1		
+1714	FOSFURO DE ZINC	4.3	6.1	
+1715	ANHIDRIDO ACETICO	8	3	
+1716	BROMURO DE ACETILO	8		
+1717	CLORURO DE ACETILO	3	8	
+1718	FOSFATO ACIDO DE BUTILO	|		
+1719	LIQUIDOS ALCALINO CAUSTICO N.E.P.	8		Corrosivos.
+1722	CLOROFORMIATO DE ALILO	6.1	3 8	
+1723	YODURO DE ALILO	3	8	
+1724	ALILTRICLOROSILANO ESTABILIZADO	8	3	
+1725	BROMURO DE ALUMINIO ANHIDRO	8		
+1726	CLORURO DE ALUMINIO ANHIDRO	8		
+1727	HIDROGENODIFLUORURO DE AMONIO SOLIDO	8		
+1728	AMILTRICLOROSILANO	8		
+1729	CLORURO DE ANISOILO	8		
+1730	PENTACLORURO DE ANTIMONIO LIQUIDO	8		
+1731	PENTACLORURO DE ANTIMONIO EN SOLUCION	8		
+1732	PENTAFLUORURO DE ANTIMONIO	8	6.1	
+1733	TRICLORURO DE ANTIMONIO	8		
+1736	CLORURO DE BENZOILO	8		
+1737	BROMURO DE BENCILO	6.1	8	
+1738	CLORURO DE BENCILO	6.1	8	
+1739	CLOROFORMIATO DE BENCILO	8		
+1740	HIDROGENODIFLUORUROS, N.E.P.	8		Corrosivos.
+1741	TRICLORURO DE BORO	2.3	8	
+1742	TRIFLUORURO DE BORO Y ACIDO ACETICO, COMPLEJO LIQUIDO DE	8		
+1743	TRIFLUORURO DE BORO Y ACIDO PROPIONICO, COMPLEJO DE	8		
+1744	BROMO o BROMO EN SOLUCION	8	6.1	
+1745	PENTAFLUORURO DE BROMO	5.1	6.1 8	
+1746	TRIFLUORURO DE BROMO	5.1	6.1 8	
+1747	BUTILTRICLOROSILANO	8	3	
+1748	HIPOCLORITO  DE CALCIO SECO o DE HIPOCLORITO CALCICO EN MEZCLA  SECA, con más de 39% de cloro activo (8,8% de oxígeno activo)	5.1		
+1749	TRIFLUORURO DE CLORO	2.3	5.1 8	
+1750	ACIDO CLOROACETICO EN SOLUCION	6.1	8	
+1751	ACIDO CLOROACETICO SOLIDO	6.1	8	
+1752	CLORURO DE CLOROACETILO	6.1	8	
+1753	CLOROFENILTRICLOROSILANO	8		
+1754	ACIDO CLOROSULFONICO (con o sin trióxido de azufre)	8		
+1755	ACIDO CROMICO EN SOLUCION	8		
+1756	FLUORURO CROMICO SOLIDO	8		
+1757	FLUORURO CROMICO EN SOLUCION	8		
+1758	OXICLORURO DE CROMO (CLORURO DE CROMILO)	8		
+1759	SOLIDO CORROSIVO, N.E.P.	8		Corrosivos.
+1760	LIQUIDO CORROSIVO, N.E.P.	8		Corrosivos.
+1761	CUPRIETILENDIAMINA EN SOLUCION	8	6.1	
+1762	CICLOHEXENILTRICLOROSILANO	8		
+1763	CICLOHEXILTRICLOROSILANO	8		
+1764	ACIDO DICLOROACETICO	8		
+1765	CLORURO DE DICLOROACETILO	8		
+1766	DICLOROFENILTRICLOROSILANO	8		
+1767	DIETILDICLOROSILANO	8	3	
+1768	ACIDO DIFLUOROFOSFORICO ANHIDRO	8		
+1769	DIFENILDICLOROSILANO	8		
+1770	BROMURO DE DIFENILMETILO	8		
+1771	DODECILTRICLOROSILANO	8		
+1773	CLORURO FERRICO ANHIDRO	8		
+1774	EXTINTORES DE INCENDIOS, CARGAS PARA, líquidos corrosivos	8		
+1775	ACIDO FLUOROBORICO	8		
+1776	ACIDO FLUOROFOSFORICO ANHIDRO	8		
+1777	ACIDO FLUOROSULFONICO	8		
+1778	ACIDO FLUOROSILICICO	8		
+1779	ACIDO FORMICO	8	3	
+1780	CLORURO DE FUMARILO	8		
+1781	HEXADECILTRICLOROSILANO	8		
+1782	ACIDO HEXAFLUOROFOSFORICO	8		
+1783	HEXAMETILENDIAMINA EN SOLUCION	8		
+1784	HEXILTRICLOROSILANO	8		
+1786	MEZCLA DE ACIDO FLUORHIDRICO Y ACIDO SULFURICO	8	6.1	
+1787	ACIDO YODHIDRICO	8		
+1788	ACIDO BROMHIDRICO	8		
+1789	ACIDO CLORHIDRICO	8		
+1790	ACIDO FLUORHIDRICO EN SOLUCION con más de 60% ácido fluorhídrico	8	6.1	
+1790	ACIDO FLUORHIDRICO EN SOLUCION con no más de 60% ácido fluorhídrico	8	6.1	
+1791	HIPOCLORITOS EN SOLUCION	8		
+1792	MONOCLORURO DE YODO	8		
+1793	FOSFATO ACIDO DE ISOPROPILO	8		
+1794	SULFATO DE PLOMO con más de 3% de ácido libre	8		
+1796	ACIDO NITRANTE (ACIDO MIXTO), MEZCLA DE, con más de 50% ácido nítrico	8	5.1	
+1796	ACIDO NITRANTE (ACIDO MIXTO), MEZCLA DE, con no más de 50% ácido nítrico	8		
+1798	ACIDO NITROCLORHIDRICO	8		
+1799	NONILTRICLOROSILANO	8		
+1800	OCTADECILTRICLOROSILANO	8		
+1801	OCTILTRICLOROSILANO	8		
+1802	ACIDO PERCLORICO con un máximo de 50%, en masa, de ácido	8	5.1	
+1803	ACIDO FENOLSULFONICO LIQUIDO	8		
+1804	FENILTRICLOROSILANO	8		
+1805	ÁCIDO FOSFÓRICO EN SOLUCIÓN	8		
+1806	PENTACLORURO DE FOSFORO	8		
+1807	PENTÓXIDO DE FÓSFORO (ANHIDRIDO FOSFÓRICO)	8		
+1808	TRIBROMURO DE FOSFORO	8		
+1809	TRICLORURO DE FOSFORO	6.1	8	
+1810	OXICLORURO DE FOSFORO	6.1	8	
+1811	HIDROGENODIFLUORURO DE POTASIO	8	6.1	
+1812	FLUORURO DE POTASIO SOLIDO	6.1		
+1813	HIDROXIDO DE POTASICO SOLIDO	8		
+1814	HIDROXIDO DE POTASICO EN SOLUCION	8		
+1815	CLORURO DE PROPIONILO	3	8	
+1816	PROPILTRICLOROSILANO	8	3	
+1817	CLORURO DE PIROSULFURILO	8		
+1818	TETRACLORURO DE SILICIO	8		
+1819	ALUMINATO DE SODIO EN SOLUCION	8		
+1823	HIDROXIDO DE SODIO SOLIDO	8		
+1824	HIDROXIDO DE SODIO EN SOLUCION	8		
+1825	MONOXIDO DE SODIO	8		
+1826	ACIDO NITRANTE (ACIDO MIXTO) AGOTADO, MEZCLA DE, con más de 50% ácido nítrico	8	5.1	
+1826	ACIDO NITRANTE (ACIDO MIXTO) AGOTADO, MEZCLA DE, con no más de 50% ácido nítrico	8		
+1827	CLORURO ESTANICO ANHIDRO	8		
+1828	CLORUROS DE AZUFRE	8		
+1829	TRIOXIDO DE AZUFRE ESTABILIZADO	8		
+1830	ACIDO SULFURICO con más de 51% de ácido	8		
+1831	ACIDO SULFURICO FUMANTE	8	6.1	
+1832	ACIDO SULFURICO AGOTADO	8		
+1833	ACIDO SULFUROSO	8		
+1834	CLORURO DE SULFURILO	8		
+1835	HIDROXIDO DE TETRAMETILAMONIO EN SOLUCION	8		
+1836	CLORURO DE TIONILO	8		
+1837	CLORURO DE TIOFOSFORILO	8		
+1838	TETRACLORURO DE TITANIO	6.1	8	
+1839	ACIDO TRICLOROACETICO	8		
+1840	CLORURO DE ZINC (CINC)  EN SOLUCION	8		
+1841	ALDEHIDATO AMONICO	9		
+1843	DINITRO-o-CRESOLATO AMONICO, SOLIDO	6.1		
+1845	DIOXIDO DE CARBONO SOLIDO (HIELO SECO)	9		
+1846	TETRACLORURO DE CARBONO	6.1		
+1847	SULFURO DE POTASICO HIDRATADO con un mínimo de 30% de agua de cristalización	8		
+1848	ACIDO PROPIONICO, con no menos de 10% o menor de 90% de ácido en masa	8		
+1849	SULFURO DE SODIO HIDRATADO con un mínimo de 30% de agua	8		
+1851	MEDICAMENTO LIQUIDO, TOXICO N.E.P.	6.1		Tóxicos
+1854	BARIO, ALEACIONES PIROFORICAS DE	4.2		
+1855	CALCIO PIROFORICO o CALCIO, ALEACIONES PIROFORICAS DE	4.2		
+1856	TRAPOS GRASIENTOS	4.2		
+1857	DESECHOS TEXTILES HUMEDOS	4.2		
+1858	HEXAFLUOROPROPILENO  (GAS REFRIGERANTE R 1216)	2.2		
+1859	TETRAFLUORURO DE SILICIO COMPRIMIDO	2.3	8	
+1860	FLUORURO DE VINILO ESTABILIZADO	2.1		
+1862	CROTONATO DE ETILO	3		
+1863	COMBUSTIBLE PARA MOTORES DE TURBINA DE AVIACION	3		
+1865	NITRATO DE n-PROPILO	3		
+1866	RESINA, SOLUCIONES DE, inflamables	3		
+1868	DECABORANO	4.1	6.1	
+1869	MAGNESIO o ALEACIONES DE MAGNESIO con más de 50% de magnesio en recortes, gránulos o tiras	4.1		
+1870	BOROHIDRURO DE POTASICO	4.3		
+1871	HIDRURO DE TITANIO	4.1		
+1872	DIOXIDO DE PLOMO	5.1		
+1873	ACIDO PERCLORICO con más de 50% pero no más de 72%, en masa, de ácido	5.1	8	
+1884	OXIDO BARICO	6.1		
+1885	BENCIDINA	6.1		
+1886	CLORURO DE BENCILIDENO	6.1		
+1887	BROMOCLOROMETANO	6.1		
+1888	CLOROFORMO	6.1		
+1889	BROMURO DE CIANOGENO	6.1	8	
+1891	BROMURO DE ETILO	6.1		
+1892	ETILDICLOROARSINA	6.1		
+1894	HIDROXIDO FENILMERCURICO	6.1		
+1895	NITRATO FENILMERCURICO	6.1		
+1897	TETRACLOROETILENO	6.1		
+1898	YODURO DE ACETILO	8		
+1902	FOSFATO ACIDO DE DIISOOCTILO	8		
+1905	ACIDO SELENICO	8		
+1906	LODOS ACIDOS	8		
+1907	CAL SODADA con más de 4% de hidróxido SODIO	8		
+1908	CLORITOS EN SOLUCION	8		
+1910	OXIDO DE CALCIO	8		
+1911	DIBORANO  COMPRIMIDO	2.3	2.1	
+1912	MEZCLAS DE CLORURO DE METILO Y CLORURO DE METILENO	2.1		
+1913	NEON LIQUIDO REFRIGERADO	2.2		
+1914	PROPIONATOS DE BUTILO	3		
+1915	CICLOHEXANONA	3		
+1916	ETER 2,2'-DICLORODIETILICO	6.1	3	
+1917	ACRILATO DE ETILO ESTABILIZADO	3		
+1918	ISOPROPILBENCENO	3		
+1919	ACRILATO DE METILO ESTABILIZADO	3		
+1920	NONANOS	3		
+1921	PROPILENIMINA ESTABILIZADA	3	6.1	
+1922	PIRROLIDINA	3	8	
+1923	DITIONITO CALCICO (HIDROSULFITO CALCICO)	4.2		
+1928	BROMURO DE METILMAGNESIO EN ETER ETILICO	4.3	3	
+1929	DITIONITO  POTASICO (HIDROSULFITO POTASICO)	4.2		
+1931	DITIONITO DE ZINC (CINC) (HIDROSULFITO DE CINC)	9		
+1932	CIRCONIO, DESECHOS DE	4.2		
+1935	CIANURO EN SOLUCION, N.E.P.	6.1		Tóxicos
+1938	ACIDO BROMOACETICO	8		
+1939	OXIBROMURO DE FOSFORO	8		
+1940	ACIDO TIOGLICOLICO	8		
+1941	DIBROMODIFLUOMETANO	9		
+1942	NITRATO DE AMONIO con un máximo de 0,2% del material combustible, incluyendo cualquier substancia orgánica expresada en equivalente de carbono, con exclusión de cualquier otra substancia añadida	5.1		
+1944	FÓSFOROS   DE    SEGURIDAD    (en estuches, cartones o cajas)	4.1		
+1945	FÓSFOROS DE CERA "VESTA"	4.1		
+1950	AEROSOLES	2		
+1951	ARGON LIQUIDO REFRIGERADO	2.2		
+1952	MEZCLA DE OXIDO DE ETILENO Y DIOXIDO DE CARBONO con un máximo de 9% de óxido de etileno	2.2		
+1953	GAS COMPRIMIDO TOXICO, INFLAMABLE, N.E.P.	2.3	2.1	Gases tóxicos.
+1954	GAS COMPRIMIDO INFLAMABLE, N.E.P.	2.1		Gases inflamables.
+1955	GAS COMPRIMIDO TOXICO, N.E.P.	2.3		Gases tóxicos.
+1956	GAS COMPRIMIDO, N.E.P.	2.2		Gases no inflamables, no tóxicos.
+1957	DEUTERIO COMPRIMIDO	2.1		
+1958	1,2-DICLORO-1,1,2,2-TETRAFLUORETANO (GAS REFRIGERANTE R 114)	2.2		
+1959	1,1-DIFLUORETILENO (GAS REFRIGERANTE R 1132ª)	2.1		
+1961	ETANO LIQUIDO REFRIGERADO	2.1		
+1962	ETILENO	2.1		
+1963	HELIO LIQUIDO REFRIGERADO	2.2		
+1964	MEZCLA DE HIDROCARBUROS GASEOSOS COMPRIMIDOS, N.E.P.	2.1		Gases inflamables.
+1965	MEZCLA DE HIDROCARBUROS GASEOSOS LICUADOS, N.E.P.	2.1		Gases inflamables.
+1966	HIDROGENO LIQUIDO REFRIGERADO	2.1		
+1967	INSECTICIDA GASEOSO TOXICO, N.E.P.	2.3		Gases tóxicos.
+1968	INSECTICIDA GASEOSO, N.E.P.	2.2		Gases no inflamables, no tóxicos.
+1969	ISOBUTANO	2.1		
+1970	CRIPTON LIQUIDO REFRIGERADO	2.2		
+1971	METANO COMPRIMIDO o GAS NATURAL COMPRIMIDO con alta proporción de metano	2.1		
+1972	METANO LIQUIDO REFRIGERADO o GAS NATURAL LIQUIDO REFRIGERADO con alta proporción de metano	2.1		
+1973	MEZCLAS DE CLORODIFLUOMETANO Y CLOROPENTAFLUORETANO de punto de ebullición constante, con alrededor de 49% de clorodifluometano (GAS REFRIGERANTE R 502)	2.2		
+1974	CLORODIFLUOBROMOMETANO (GAS REFRIGERANTE R 12B1)	2.2		
+1975	MEZCLA DE OXIDO NITRICO Y TETROXIDO DE DINITROGENO (MEZCLA DE OXIDO NITRICO Y DIOXIDO DE NITROGENO)	2.3	5.1 8	
+1976	OCTAFLUOCICLOBUTANO (GAS REFRIGERANTE RC 318)	2.2		
+1977	NITROGENO LIQUIDO REFRIGERADO	2.2		
+1978	PROPANO	2.1		
+1982	TETRAFLUOROMETANO COMPRIMIDO (GAS REFRIGERANTE R 14 COMPRIMIDO)	2.2		
+1983	1-CLORO-2,2,2-TRIFLUORETANO (GAS REFRIGERANTE R 133ª)	2.2		
+1984	TRIFLUOROMETANO (GAS REFRIGERANTE R 23)	2.2		
+1986	ALCOHOLES TOXICOS INFLAMABLES, N.E.P.	3	6.1	Líquidos inflamables.
+1987	ALCOHOLES, N.E.P.	3		Líquidos inflamables.
+1988	ALDEHIDOS TOXICOS INFLAMABLES, N.E.P.	3	6.1	Líquidos inflamables.
+1989	ALDEHIDOS, N.E.P.	3		Líquidos inflamables.
+1990	BENZALDEHIDO	9		
+1991	CLOROPRENO ESTABILIZADO	3	6.1	
+1992	LIQUIDO INFLAMABLE, TOXICO, N.E.P	3	6.1	Líquidos inflamables.
+1993	LIQUIDO INFLAMABLE, TOXICO, N.E.P	3		Líquidos inflamables.
+1994	HIERRO PENTACARBONILO	6.1	3	
+1999	ALQUITRANES LIQUIDOS, incluso los aglomerantes para carreteras y los asfaltos rebajados	3		
+2000	CELULOIDE en bloques, barras, rollos, hojas, tubos, etc., excepto los desechos	4.1		
+2001	NAFTENATOS DE COBALTO, EN POLVO	4.1		
+2002	CELULOIDE, DESECHOS DE	4.2		
+2004	DIAMIDA MAGNESICA	4.2		
+2006	PLASTICOS A BASE DE NITROCELULOSA QUE EXPERIMENTAN CALENTAMIENTO ESPONTANEO N.E.P.	4.2		Solidos inflamables de reacción espontanea.
+2008	CIRCONIO EN POLVO, SECO	4.2		
+2009	CIRCONIO SECO, en láminas, tiras o alambre	4.2		
+2010	HIDRURO DE MAGNESIO	4.3		
+2011	FOSFURO DE MAGNESIO	4.3	6.1	
+2012	FOSFURO DE POTASIO	4.3	6.1	
+2013	FOSFURO DE ESTRONCIO	4.3	6.1	
+2014	PEROXIDO DE HIDROGENO EN SOLUCION ACUOSA con no menos de 20% y un máximo de 60% de peróxido de hidrógeno (estabilizada según sea necesario)	5.1	8	
+2015	PEROXIDO DE HIDROGENO ESTABILIZADO, o PEROXIDO DE HIDROGENO EN SOLUCION ACUOSA ESTABILIZADA con más de 60% de peróxido de hidrógeno	5.1	8	
+2016	MUNICIONES TOXICAS NO EXPLOSIVAS, sin carga detonante ni carga expulsora, sin cebo	6.1		
+2017	MUNICIONES LACRIMOGENAS NO EXPLOSIVAS, sin carga detonante ni carga expulsora, sin cebo	6.1	8	
+2018	CLOROANILINAS SOLIDAS	6.1		
+2019	CLOROANILINAS LIQUIDAS	6.1		
+2020	CLOROFENOLES SOLIDOS	6.1		
+2021	CLOROFENOLES LIQUIDOS	6.1		
+2022	ACIDO CRESILICO	6.1	8	
+2023	EPICLORHIDRINA	6.1	3	
+2024	MERCURIO, COMPUESTO LIQUIDO N.E.P	6.1		Tóxicos
+2025	MERCURIO, COMPUESTO SOLIDO N.E.P.	6.1		Tóxicos
+2026	FENILMERCURICO, COMPUESTO, N.E.P.	6.1		Tóxicos
+2027	ARSENITO DE SODIO SOLIDO	6.1		
+2028	BOMBAS FUMÍGENAS NO EXPLOSIVAS que contienen un líquido corrosivo, sin dispositivo de cebado	8		
+2029	HIDRAZINA ANHIDRA	8	3 6.1	
+2030	HIDRAZINA EN SOLUCION ACUOSA con más de 37%, en masa, de hidracina	8	6.1	
+2031	ACIDO NITRICO, excepto el ácido nítrico fumante rojo, con más de 70% ácido nítrico	8	5.1	
+2031	ACIDO NITRICO, excepto el ácido nítrico fumante rojo, con no más de 70% ácido nítrico	8	5.1	
+2032	ACIDO NITRICO FUMANTE ROJO	8	5.1 6.1	
+2033	MONOXIDO DE POTASICO	8		
+2034	MEZCLA DE HIDROGENO Y METANO, COMPRIMIDAS	2.1		
+2035	1,1,1‑TRIFLUOROETANO (GAS REFRIGERANTE R 143 a)	2.1		
+2036	XENON	2.2		
+2037	RECIPIENTES PEQUEÑOS QUE CONTIENEN GAS, (CARTUCHOS DE GAS) sin dispositivo de descarga, irrellenables	2		
+2038	DINITROTOLUENOS LIQUIDOS	6.1		
+2044	2,2-DIMETILPROPANO diferente del pentano y del isopentano	2.1		
+2045	ISOBUTIRALDEHIDO (ALDEHIDO ISOBUTILICO)	3		
+2046	CIMENOS	3		
+2048	DICICLOPENTADIENO	3		
+2049	DIETILBENCENO	3		
+2050	DIISOBUTILENO, COMPUESTOS ISOMERICOS DEL	3		
+2051	2‑DIMETILAMINOETANOL	8	3	
+2052	DIPENTENO	3		
+2053	METILISOBUTILCARBINOL	3		
+2054	MORFOLINA	8	3	
+2055	ESTIRENO MONOMERO ESTABILIZADO	3		
+2056	TETRAHIDROFURANO	3		
+2057	TRIPROPILENO	3		
+2058	VALERILALDEHIDO	3		
+2059	NITROCELULOSA EN SOLUCION INFLAMABLE con no más de 12,6%, en masa, de nitrógeno y no más de 55% de nitrocelulosa	3		
+2067	ABONOS A BASE DE NITRATO DE AMONICO	5.1		
+2071	ABONOS A BASE DE NITRATO DE AMONICO	9		
+2073	AMONIACO EN SOLUCION acuosa de densidad relativa inferior a 0,880 a 15°C, con más de 35% pero no más de 50% de amoníaco	2.2		
+2074	ACRILAMIDA SOLIDA	6.1		
+2075	CLORAL ANHIDRO ESTABILIZADO	6.1		
+2076	CRESOLES LIQUIDOS	6.1	8	
+2077	alfa-NAFTILAMINA	6.1		
+2078	DIISOCIANATO DE TOLUENO, véase	6.1		
+2079	DIETILENTRIAMINA	8		
+2186	CLORURO DE HIDROGENO LIQUIDO REFRIGERADO	2.3	8	
+2187	DIOXIDO DE CARBONO LIQUIDO REFRIGERADO	2.2		
+2188	ARSINA	2.3	2.1	
+2189	DICLOROSILANO	2.3	2.1 8	
+2190	DIFLUORURO DE OXÍGENO, COMPRIMIDO	2.3	5.1 8	
+2191	FLUORURO DE SULFURILO	2.3		
+2192	GERMANIO	2.3	2.1	
+2193	HEXAFLUORETANO (GAS REFRIGERANTE R 116)	2.2		
+2194	HEXAFLUORURO DE SELENIO	2.3	8	
+2195	HEXAFLUORURO DE TELURIO	2.3	8	
+2196	HEXAFLUORURO DE TUNGSTENO	2.3	8	
+2197	YODURO DE HIDROGENO ANHIDRO	2.3	8	
+2198	PENTAFLUORURO DE FOSFORO	2.3	8	
+2199	FOSFAMINA (FOSFINA)	2.3	2.1	
+2200	PROPADIENO ESTABILIZADO	2.1		
+2201	OXIDO NITROSO LIQUIDO REFRIGERADO	2.2	5.1	
+2202	SELENIURO DE HIDROGENO ANHIDRO	2.3	2.1	
+2203	SILANO	2.1		
+2204	SULFURO DE CARBONILO	2.3	2.1	
+2205	ADIPONITRILO	6.1		
+2206	ISOCIANATOS TOXICOS, N.E.P. o ISOCIANATOS EN SOLUCION, TOXICOS, N.E.P.	6.1		Tóxicos
+2208	HIPOCLORITO DE CALCICO EN MEZCLA SECA con más de 10% pero no más de 39% de cloro activo	5.1		
+2209	FORMALDEHIDO EN SOLUCION con un mínimo del 25% de formaldehído	8		
+2210	MANEB o PREPARADOS DE MANEB, con un mínimo de 60% de maneb	4.2	4.3	
+2211	POLIMERO EN BOLITAS DILATABLES que desprenden vapores inflamables	9		
+2212	"ASBESTO AZUL (crocidolita) o ASBESTO MARRÓN
+ (amosita, misorita)"	9		
+2213	PARAFORMALDEHIDO	4.1		
+2214	ANHIDRIDO FTALICO con más de 0,05% de anhídrido maleico	8		
+2215	ANHIDRIDO MALEICO	8		
+2216	HARINA DE PESCADO (DESECHOS DE PESCADO) ESTABILIZADA	9		
+2217	TORTA OLEAGINOSA con el 1,5% de aceite y el 11% de humedad como máximo	4.2		
+2218	ACIDO ACRILICO ESTABILIZADO	8	3	
+2219	ETER ALILGLICIDILICO (ALIL GLICIDIL ETER)	3		
+2222	ANISOL	3		
+2224	BENZONITRILO	6.1		
+2225	CLORURO DE BENCENOSULFONILO	8		
+2226	BENZOTRICLORURO	8		
+2227	METACRILATO DE n-BUTILO ESTABILIZADO	3		
+2232	2‑CLOROETANAL	6.1		
+2233	CLOROANISIDINAS	6.1		
+2234	CLOROBENZOTRIFLUORUROS	3		
+2235	CLORUROS DE CLOROBENCILO, LIQUIDOS	6.1		
+2236	ISOCIANATO DE 3-CLORO-4-METILFENILO,LIQUIDO	6.1		
+2237	CLORONITROANILINAS	6.1		
+2238	CLOROTOLUENOS	3		
+2239	CLOROTOLUIDINAS SOLIDAS	6.1		
+2240	ACIDO CROMOSULFURICO	8		
+2241	CICLOHEPTANO	3		
+2242	CICLOHEPTENO	3		
+2243	ACETATO DE CICLOHEXILO	3		
+2244	CICLOPENTANOL	3		
+2245	CICLOPENTANONA	3		
+2246	CICLOPENTENO	3		
+2247	n-DECANO	3		
+2248	DI-n-BUTILAMINA	8	3	
+2249	ETER DICLORODIMETILICO SIMETRICO	6.1	3	
+2250	ISOCIANATOS DE DICLOROFENILO	6.1		
+2251	BICICLO [2.2.1] HEPTA‑2,5‑DIENO ESTABILIZADO (2,5-NORBORNADIENO ESTABILIZADO)	3		
+2252	1,2-DIMETOXIETANO	3		
+2253	N,N-DIMETILANILINA	6.1		
+2254	FOSFOROS RESISTENTES AL VIENTO	4.1		
+2256	CICLOHEXENO	3		
+2257	POTASIO	4.3		
+2258	1,2-PROPILENDIAMINA	8	3	
+2259	TRIETILENTETRAMINA	8		
+2260	TRIPROPILAMINA	3	8	
+2261	XILENOLES SOLIDOS	6.1		
+2262	CLORURO DE DIMETILCARBAMOILO	8		
+2263	DIMETILCICLOHEXANOS	3		
+2264	N,N DIMETIL-CICLOHEXILAMINA	8	3	
+2265	N,N-DIMETILFORMAMIDA	3		
+2266	DIMETIL-N-PROPILAMINA	3	8	
+2267	CLORURO DE DIMETILTIOFOSFORILO	6.1	8	
+2269	3,3' IMINODIPROPILAMINA	8		
+2270	ETILAMINA EN SOLUCION ACUOSA con no menos de 50% pero no más de 70% de etilamina	3	8	
+2271	ETILAMILCETONA	3		
+2272	N-ETILANILINA	6.1		
+2273	2-ETILANILINA	6.1		
+2274	N-ETIL-N-BENCILANILINA	6.1		
+2275	2-ETILBUTANOL	3		
+2276	2-ETILHEXILAMINA	3	8	
+2277	METACRILATO DE ETILO ESTABILIZADO	3		
+2278	n-HEPTENO	3		
+2279	HEXACLOROBUTADIENO	6.1		
+2280	HEXAMETILENDIAMINA SOLIDA	8		
+2281	DIISOCIANATO DE HEXAMETILENO	6.1		
+2282	HEXANOLES	3		
+2283	METACRILATO DE ISOBUTILO ESTABILIZADO	3		
+2284	ISOBUTIRONITRILO	3	6.1	
+2285	ISOCIANATOBENZOTRIFLUORUROS	6.1	3	
+2286	PENTAMETILHEPTANO	3		
+2287	ISOHEPTENOS	3		
+2288	ISOHEXENOS	3		
+2289	ISOFORONDIAMINA	8		
+2290	DIISOCIANATO DE ISOFORONA	6.1		
+2291	COMPUESTO DE PLOMO SOLUBLE, N.E.P.	6.1		Tóxicos
+2293	4-METOXI-4-METIL-2-PENTANONA	3		
+2294	N-METILANILINA	6.1		
+2295	CLOROACETATO DE METILO	6.1	3	
+2296	METILCICLOHEXANO	3		
+2297	METILCICLOHEXANONA	3		
+2298	METILCICLOPENTANO	3		
+2299	DICLOROACETATO DE METILO	6.1		
+2300	2-METIL-5-ETILPIRIDINA	6.1		
+2301	2-METILFURANO	3		
+2302	5-METIL-2-HEXANONA	3		
+2303	ISOPROPENILBENCENO	3		
+2304	NAFTALENO FUNDIDO	4.1		
+2305	ACIDO NITROBENCENOSULFONICO	8		
+2306	NITROBENZOTRIFLUORUROS LIQUIDOS	6.1		
+2307	3-NITRO-4-CLOROBENZOTRIFLUORURO	6.1		
+2308	ACIDO NITROSILSULFURICO LIQUIDO	8		
+2309	OCTADIENO	3		
+2310	PENTANO‑2,4‑DIENO	3	6.1	
+2311	FENETIDINAS	6.1		
+2312	FENOL FUNDIDO	6.1		
+2313	PICOLINAS	3		
+2315	DIFENILOS POLICLORADOS LIQUIDOS	9		
+2316	CUPROCIANURO DE SODIO SOLIDO	6.1		
+2317	CUPROCIANURO DE SODIO EN SOLUCION	6.1		
+2318	HIDROSULFURO DE SODIO (SULFHIDRATO SODIO) con menos de 25% de agua de cristalización	4.2		
+2319	HIDROCARBUROS TERPENICOS, N.E.P.	3		Líquidos inflamables.
+2320	TETRAETILENPENTAMINA	8		
+2321	TRICLOROBENCENOS LIQUIDOS	6.1		
+2322	TRICLOROBUTENO	6.1		
+2323	FOSFITO TRIETILICO	3		
+2324	TRIISOBUTILENO	3		
+2325	1,3,5-TRIMETILBENCENO	3		
+2326	TRIMETILCICLOHEXILAMINA	8		
+2327	TRIMETILHEXAMETILENDIAMINAS	8		
+2328	DIISOCIANATO TRIMETILHEXAMETILENO	6.1		
+2329	FOSFITO DE TRIMETILO	3		
+2330	UNDECANO	3		
+2331	CLORURO DE ZINC ANHIDRO	8		
+2332	ACETALDOXIMA	3		
+2333	ACETATO DE ALILO	3	6.1	
+2334	ALILAMINA	6.1	3	
+2335	ALIL ETIL ETER	3	6.1	
+2336	FORMIATO DE ALILO	3	6.1	
+2337	FENILMERCAPTANO	6.1	3	
+2338	BENZOTRIFLUORURO	3		
+2339	2-BROMOBUTANO	3		
+2340	2-BROMOETIL ETIL ETER	3		
+2341	1-BROMO-3-METILBUTANO	3		
+2342	BROMOMETILPROPANOS	3		
+2343	2-BROMOPENTANO	3		
+2344	BROMOPROPANOS	3		
+2345	3-BROMOPROPINO	3		
+2346	BUTANODIONA	3		
+2347	BUTILMERCAPTANO	3		
+2348	ACRILATOS DE BUTILO ESTABILIZADOS	3		
+2350	BUTIL METIL ETER	3		
+2351	NITRITOS DE BUTILO	3		
+2352	BUTIL VINIL ETER ESTABILIZADO	3		
+2353	CLORURO DE BUTIRILO	3	8	
+2354	CLOROMETIL ETIL ETER	3	6.1	
+2356	2-CLOROPROPANO	3		
+2357	CICLOHEXILAMINA	8	3	
+2358	CICLOOCTATETRAENO	3		
+2359	DIALILAMINA	3	6.1 8	
+2360	ETER DIALILICO	3	6.1	
+2361	DIISOBUTILAMINA	3	8	
+2362	1,1-DICLOROETANO	3		
+2363	ETILMERCAPTANO	3		
+2364	n-PROPILBENCENO	3		
+2366	CARBONATO DE DIETILO	3		
+2367	alfa-METILVALERALDEHIDO	3		
+2368	alfa-PINENO	3		
+2370	1-HEXENO	3		
+2371	ISOPENTENOS	3		
+2372	1,2-DI-(DIMETILAMINO) ETANO	3		
+2373	DIETOXIMETANO	3		
+2374	3,3-DIETOXIPROPENO	3		
+2375	SULFURO DE DIETILO	3		
+2376	2,3-DIHIDROPIRANO	3		
+2377	1,1-DIMETOXIETANO	3		
+2378	2-DIMETILAMINOACETONITRILO	3	6.1	
+2379	1,3-DIMETILBUTILAMINA	3	8	
+2380	DIMETILDIETOXISILANO	3		
+2381	DISULFURO DE DIMETILO	3		
+2382	DIMETILHIDRAZINA SIMETRICA	6.1	3	
+2383	DIPROPILAMINA	3	8	
+2384	ETER DI-n-PROPILICO	3		
+2385	ISOBUTIRATO DE ETILO	3		
+2386	1-ETILPIPERIDINA	3	8	
+2387	FLUOROBENCENO	3		
+2388	FLUOROTOLUENOS	3		
+2389	FURANO	3		
+2390	2-YODOBUTANO	3		
+2391	YODOMETILPROPANOS	3		
+2392	YODOPROPANOS	3		
+2393	FORMIATO DE ISOBUTILO	3		
+2394	PROPIONATO DE ISOBUTILO	3		
+2395	CLORURO DE ISOBUTIRILO	3	8	
+2396	METACRILALDEHIDO ESTABILIZADO	3	6.1	
+2397	3-METIL-2-BUTANONA	3		
+2398	METIL-terc-BUTILETER	3		
+2399	1-METILPIPERIDINA	3	8	
+2400	ISOVALERATO DE METILO	3		
+2401	PIPERIDINA	8	3	
+2402	PROPANOTIOLES	3		
+2403	ACETATO DE ISOPROPENILO	3		
+2404	PROPIONITRILO	3	6.1	
+2405	BUTIRATO DE ISOPROPILO	3		
+2406	ISOBUTIRATO DE ISOPROPILO	3		
+2407	CLOROFORMIATO DE ISOPROPILO	6.1	3 8	
+2409	PROPIONATO DE ISOPROPILO	3		
+2410	1,2,3,6-TETRAHIDROPIRIDINA	3		
+2411	BUTIRONITRILO	3	6.1	
+2412	TETRAHIDROTIOFENO	3		
+2413	ORTOTITANATO TETRAPROPILICO	3		
+2414	TIOFENO	3		
+2416	BORATO DE TRIMETILO	3		
+2417	FLUORURO DE CARBONILO	2.3	8	
+2418	TETRAFLUORURO DE AZUFRE	2.3	8	
+2419	BROMOTRIFLUORETILENO	2.1		
+2420	HEXAFLUOROACETONA	2.3	8	
+2421	TRIOXIDO DE NITROGENO	2.3	5.1 8	
+2422	2-OCTAFLUOBUTENO (GAS REFRIGERANTE R 1318)	2.2		
+2424	OCTAFLUOROPROPANO (GAS REFRIGERANTE R 218)	2.2		
+2426	NITRATO DE AMONIO LIQUIDO (en solución concentrada caliente)	5.1		
+2427	CLORATO DE POTASIO EN SOLUCION ACUOSA	5.1		
+2428	CLORATO DE SODIO EN SOLUCION ACUOSA	5.1		
+2429	CLORATO DE CALCIO EN SOLUCION ACUOSA	5.1		
+2430	ALQUILFENOLES SOLIDOS, N.E.P. (incluidos los homólogos C2-C12)	8		Corrosivos.
+2431	ANISIDINAS	6.1		
+2432	N,N-DIETILANILINA	6.1		
+2433	CLORONITROTOLUENOS LIQUIDOS	6.1		
+2434	DIBENCILDICLOROSILANO	8		
+2435	ETILFENILDICLOROSILANO	8		
+2436	ACIDO TIOACETICO	3		
+2437	METILFENILDICLOROSILANO	8		
+2438	CLORURO DE TRIMETILACETILO	6.1	3 8	
+2439	HIDROGENODIFLUORURO DE SODIO	8		
+2440	CLORURO ESTANICO PENTAHIDRATADO	8		
+2441	TRICLORURO DE TITANIO PIROFORICO, o TRICLORURO DE TITANIO PIROFORICO EN MEZCLA	4.2	8	
+2442	CLORURO DE TRICLOROACETILO	8		
+2443	OXITRICLORURO DE VANADIO	8		
+2444	TETRACLORURO DE VANADIO	8		
+2446	NITROCRESOLES SOLIDO	6.1		
+2447	FOSFORO BLANCO FUNDIDO	4.2	6.1	
+2448	AZUFRE FUNDIDO	4.1		
+2451	TRIFLUORURO DE NITROGENO	2.2	5.1	
+2452	ETILACETILENO ESTABILIZADO	2.1		
+2453	FLUORURO DE ETILO (GAS REFRIGERANTE R 161)	2.1		
+2454	FLUORURO DE METILO (GAS REFRIGERANTE R 41)	2.1		
+2455	NITRITO DE METILO	2.2		
+2456	2-CLOROPROPENO	3		
+2457	2,3-DIMETILBUTANO	3		
+2458	HEXADIENO	3		
+2459	2-METIL-1-BUTENO	3		
+2460	2-METIL-2-BUTENO	3		
+2461	METILPENTADIENO	3		
+2463	HIDRURO DE ALUMINICO	4.3		
+2464	NITRATO DE BERILIO	5.1	6.1	
+2465	ACIDO DICLOROISOCIANURICO SECO, o ACIDO DICLOROISOCIANURICO, SALES DEL	5.1		
+2466	SUPEROXIDO DE POTASIO	5.1		
+2468	ACIDO TRICLOROISOCIANURICO SECO	5.1		
+2469	BROMATO DE ZINC	5.1		
+2470	FENILACETONITRILO LIQUIDO	6.1		
+2471	TETROXIDO DE OSMIO	6.1		
+2473	ARSANILATO DE SODIO	6.1		
+2474	TIOFOSGENO	6.1		
+2475	TRICLORURO DE VANADIO	8		
+2477	ISOTIOCIANATO DE METILO	6.1	3	
+2478	ISOCIANATOS INFLAMABLES, TOXICOS, N.E.P., o ISOCIANATOS EN SOLUCION, INFLAMABLES, TOXICOS, N.E.P.	3	6.1	Líquidos inflamables.
+2480	ISOCIANATO DE METILO	6.1	3	
+2481	ISOCIANATO DE ETILO	6.1	3	
+2482	ISOCIANATO DE n-PROPILO	6.1	3	
+2483	ISOCIANATO DE ISOPROPILO	6.1	3	
+2484	ISOCIANATO DE terc-BUTILO	6.1	3	
+2485	ISOCIANATO DE n-BUTILO	6.1	3	
+2486	ISOCIANATO DE ISOBUTILO	6.1	3	
+2487	ISOCIANATO DE FENILO	6.1	3	
+2488	ISOCIANATO DE CICLOHEXILO	6.1	3	
+2490	ETER DICLOROISOPROPíLICO	6.1		
+2491	ETANOLAMINA o ETANOLAMINA EN SOLUCION	8		
+2493	HEXAMETILENIMINA	3	8	
+2495	PENTAFLUORURO DE YODO	5.1	6.1 8	
+2496	ANHIDRIDO PROPIONICO	8		
+2498	1,2,3,6-TETRAHIDROBENZALDEHIDO	3		
+2501	OXIDO DE TRI-(1-AZIRIDINIL) FOSFINA EN SOLUCION	6.1		
+2502	CLORURO DE VALERILO	8	3	
+2503	TETRACLORURO DE CIRCONIO	8		
+2504	TETRABROMOETANO	6.1		
+2505	FLUORURO DE AMONIO	6.1		
+2506	SULFATO ACIDO DE AMONIO	8		
+2507	ACIDO CLOROPLATINICO SOLIDO	8		
+2508	PENTACLORURO DE MOLIBDENO	8		
+2509	SULFATO ACIDO DE POTASIO	8		
+2511	ACIDO 2‑CLOROPROPIONICO	8		
+2512	AMINOFENOLES (o-, m-, p-)	6.1		
+2513	BROMURO DE BROMOACETILO	8		
+2514	BROMOBENCENO	3		
+2515	BROMOFORMO	6.1		
+2516	TETRABROMURO DE CARBONO	6.1		
+2517	1‑CLORO‑1,1‑DIFLUOROETANO (GAS REFRIGERANTE R 142 b)	2.1		
+2518	1,5,9-CICLODODECATRIENO	6.1		
+2520	CICLOOCTADIENOS	3		
+2521	DICETENO ESTABILIZADO	6.1	3	
+2522	METACRILATO DE 2-DIMETILAMINOETILICO	6.1		
+2524	ORTOFORMIATO DE ETILO	3		
+2525	OXALATO DE ETILO	6.1		
+2526	FURFURILAMINA	3	8	
+2527	ACRILATO DE ISOBUTILO ESTABILIZADO	3		
+2528	ISOBUTIRATO DE ISOBUTILO	3		
+2529	ACIDO ISOBUTIRICO	3	8	
+2531	ACIDO METACRILICO ESTABILIZADO	8		
+2533	TRICLOROACETATO DE METILO	6.1		
+2534	METILCLOROSILANO	2.3	2.1 8	
+2535	4-METILMORFOLINA (N‑METILMORFOLINA)	3	8	
+2536	METILTETRAHIDROFURANO	3		
+2538	NITRONAFTALENO	4.1		
+2541	TERPINOLENO	3		
+2542	TRIBUTILAMINA	6.1		
+2545	HAFNIO EN POLVO, SECO	4.2		
+2546	TITANIO EN POLVO SECO	4.2		
+2547	SUPEROXIDO DE  SODIO	5.1		
+2548	PENTAFLUORURO DE CLORO	2.3	5.1 8	
+2552	HIDRATO DE HEXAFLUORACETONA, LIQUIDO	6.1		
+2554	CLORURO DE METILALILO	3		
+2555	NITROCELULOSA  CON no menos de 25%, en masa, de AGUA.	4.1		
+2556	NITROCELULOSA CON no menos de 25%, en masa, de ALCOHOL y un máximo de 12,6%, en masa seca, de nitrógeno	4.1		
+2557	NITROCELULOSA, con no menos de 12,6%, en masa seca, de nitrógeno, MEZCLA CON o SIN PLASTIFICANTE, CON o SIN PIGMENTO	4.1		
+2558	EPIBROMHIDRINA	6.1	3	
+2560	2-METIL-2-PENTANOL	3		
+2561	3-METIL-1-BUTENO	3		
+2564	ACIDO TRICLOROACETICO EN SOLUCION	8		
+2565	DICICLOHEXILAMINA	8		
+2567	PENTACLOROFENATO DE SODIO	6.1		
+2570	CADMIO, COMPUESTO DE	6.1		Tóxicos
+2571	ACIDOS ALQUILSULFURICOS	8		
+2572	FENILHIDRAZINA	6.1		
+2573	CLORATO DE TALIO	5.1	6.1	
+2574	FOSFATO DE TRICRESILO con más de 3% de isómero orto	6.1		
+2576	OXIBROMURO DE FOSFORO, FUNDIDO	8		
+2577	CLORURO DE FENILACETILO	8		
+2578	TRIOXIDO DE FOSFORO	8		
+2579	PIPERAZINA	8		
+2580	BROMURO DE ALUMINIO EN SOLUCION	8		
+2581	CLORURO DE ALUMINIO EN SOLUCION	8		
+2582	CLORURO FERRICO EN SOLUCION	8		
+2583	ACIDOS ALQUILSULFONICOS SOLIDOS o ACIDOS ARILSULFONICOS SOLIDOS, con más de 5% de ácido sulfúrico libre	8		
+2584	ACIDOS ALQUILSULFONICOS LIQUIDOS o ACIDOS ARILSULFONICOS LIQUIDOS, con más de 5% de ácido sulfúrico libre	8		
+2585	ACIDOS ALQUILSULFONICOS SOLIDOS o ACIDOS ARILSULFONICOS SOLIDOS, con un máximo de 5% de ácido sulfúrico libre	8		
+2586	ACIDOS ALQUILSULFONICOS LIQUIDOS o ACIDOS ARILSULFONICOS LIQUIDOS, con un máximo de 5% de ácido sulfúrico libre	8		
+2587	BENZOQUINONA	6.1		
+2588	PLAGUICIDA  SOLIDO,TOXICO, N.E.P.	6.1		Tóxicos
+2589	CLOROACETATO DE VINILO	6.1	3	
+2590	ASBESTO BLANCO (crisotilo, actinolita, antofilita, tremolita)	9		
+2591	XENON LIQUIDO REFRIGERADO	2.2		
+2599	CLOROTRIFLUOROMETANO Y TRIFLUOROMETANO EN MEZCLA AZEOTROPICA con aproximadamente el 60% de clorotrifluorometano (GAS REFRIGERANTE R 503)	2.2		
+2601	CICLOBUTANO	2.1		
+2602	DICLORODIFLUOMETANO Y DIFLUORETANO EN MEZCLA AZEOTROPICA con aproximadamente el 74% de diclorodifluometano (GAS REFRIGERANTE R 500)	2.2		
+2603	CICLOHEPTATRIENO	3	6.1	
+2604	DIETILETERATO DE TRIFLUORURO DE BORO	8	3	
+2605	ISOCIANATO DE METOXIMETILO	6.1	3	
+2606	ORTOSILICATO DE METILO	6.1	3	
+2607	DIMERO DE LA ACROLEINA ESTABILIZADO	3		
+2608	NITROPROPANOS	3		
+2609	BORATO DE TRIALILO	6.1		
+2610	TRIALILAMINA	3	8	
+2611	CLORHIDRINA  PROPILENICA	6.1	3	
+2612	METIL PROPIL ETER	3		
+2614	ALCOHOL METALILICO	3		
+2615	ETIL PROPIL ETER	3		
+2616	BORATO DE TRIISOPROPILO	3		
+2617	METILCICLOHEXANOLES inflamables	3		
+2618	VINILTOLUENOS ESTABILIZADOS	3		
+2619	BENCILDIMETILAMINA	8	3	
+2620	BUTIRATOS DE AMILO	3		
+2621	ACETILMETILCARBINOL	3		
+2622	GLICIDALDEHIDO	3	6.1	
+2623	YESCAS SOLIDAS con un líquido inflamable	4.1		
+2624	SILICIURO DE MAGNESIO	4.3		
+2626	ACIDO CLÓRICO EN SOLUCIÓN ACUOSA con un máximo del 10% de ácido clórico	5.1		
+2627	NITRITOS INORGANICOS, N.E.P.	5.1		Oxidantes.
+2628	FLUOROACETATO DE POTASIO	6.1		
+2629	FLUOROACETATO DE SODIO	6.1		
+2630	SELENIATOS o SELENITOS	6.1		
+2642	ACIDO FLUOROACETICO	6.1		
+2643	BROMOACETATO DE METILO	6.1		
+2644	YODURO DE METILO	6.1		
+2645	BROMURO DE FENACILO	6.1		
+2646	HEXACLOROCICLOPENTADIENO	6.1		
+2647	MALONONITRILO	6.1		
+2648	1,2-DIBROMO-3-BUTANONA	6.1		
+2649	1,3-DICLOROACETONA	6.1		
+2650	1,1-DICLORO-1-NITROETANO	6.1		
+2651	4,4'-DIAMINODIFENILMETANO	6.1		
+2653	YODURO DE BENCILO	6.1		
+2655	FLUOROSILICATO DE POTASIO	6.1		
+2656	QUINOLEINA	6.1		
+2657	DISULFURO DE SELENIO	6.1		
+2659	CLOROACETATO DE SODIO	6.1		
+2660	NITROTOLUIDINAS (MONO)	6.1		
+2661	HEXACLOROACETONA	6.1		
+2664	DIBROMOMETANO	6.1		
+2667	BUTILTOLUENOS	6.1		
+2668	CLOROACETONITRILO	6.1	3	
+2669	CLOROCRESOLES EN SOLUCION	6.1		
+2670	CLORURO  CIANÚRICO	8		
+2671	AMINOPIRIDINAS (o-, m-, p-)	6.1		
+2672	AMONIACO EN SOLUCION acuosa de densidad relativa comprendida entre 0,880 y 0,957 a 15°C, con más de 10% pero no más de 35% de amoníaco	8		
+2673	2-AMINO-4-CLOROFENOL	6.1		
+2674	FLUOROSILICATO DE SODIO	6.1		
+2676	ESTIBINA	2.3	2.1	
+2677	HIDROXIDO DE RUBIDIO EN SOLUCION	8		
+2678	HIDROXIDO DE RUBIDIO	8		
+2679	HIDROXIDO DE LITIO EN SOLUCION	8		
+2680	HIDROXIDO DE LITIO	8		
+2681	HIDROXIDO DE CESIO EN SOLUCION	8		
+2682	HIDROXIDO DE CESIO	8		
+2683	SULFURO AMONICO EN SOLUCION	8	3 6.1	
+2684	3-DIETILAMINOPROPILAMINA	3	8	
+2685	N,N-DIETILETILENDIAMINA	8	3	
+2686	2-DIETILAMINOETANOL	8	3	
+2687	NITRITO DE DICICLOHEXILAMONIO	4.1		
+2688	1-BROMO-3-CLOROPROPANO	6.1		
+2689	alfa-MONOCLORHIDRINA DEL GLICEROL	6.1		
+2690	N,n-BUTIL IMIDAZOL	6.1		
+2691	PENTABROMURO DE FOSFORO	8		
+2692	TRIBROMURO DE BORO	8		
+2693	BISULFITOS EN SOLUCION ACUOSA, N.E.P.	8		Corrosivos.
+2698	ANHIDRIDOS TETRAHIDROFTALICOS con más de 0,05% de anhídrido maleico	8		
+2699	ACIDO TRIFLUOROACETICO	8		
+2705	1-PENTOL	8		
+2707	DIMETILDIOXANOS	3		
+2709	BUTILBENCENOS	3		
+2710	DIPROPILCETONA	3		
+2713	ACRIDINA	6.1		
+2714	RESINATO DE ZINC	4.1		
+2715	RESINATO DE ALUMINIO	4.1		
+2716	1,4-BUTINODIOL	6.1		
+2717	ALCANFOR sintético	4.1		
+2719	BROMATO DE BARIO	5.1	6.1	
+2720	NITRATO DE CROMO	5.1		
+2721	CLORATO DE COBRE	5.1		
+2722	NITRATO DE LITIO	5.1		
+2723	CLORATO MAGNESICO	5.1		
+2724	NITRATO DE MANGANESO	5.1		
+2725	NITRATO DE NIQUEL	5.1		
+2726	NITRITO DE NIQUEL	5.1		
+2727	NITRATO DE TALIO	6.1	5.1	
+2728	NITRATO DE CIRCONIO	5.1		
+2729	HEXACLOROBENCENO	6.1		
+2730	NITROANISOL LIQUIDO	6.1		
+2732	NITROBROMOBENCENOS LIQUIDOS	6.1		
+2733	AMINAS INFLAMABLES, CORROSIVAS, N.E.P. o POLIAMINAS INFLAMABLES, CORROSIVAS, N.E.P.	3	8	Líquidos inflamables.
+2734	AMINAS LIQUIDAS, CORROSIVAS, INFLAMABLES, N.E.P. o POLIAMINAS LIQUIDAS, CORROSIVAS, INFLAMABLES, N.E.P.	8	3	Corrosivos.
+2735	AMINAS LIQUIDAS, CORROSIVAS, N.E.P. o POLIAMINAS LIQUIDAS, CORROSIVAS, N.E.P.	8		Corrosivos.
+2738	N-BUTILANILINA	6.1		
+2739	ANHIDRIDO BUTIRICO	8		
+2740	CLOROFORMIATO DE n-PROPILO	6.1	3 8	
+2741	HIPOCLORITO DE BARIO con más de 22% de cloro activo	5.1	6.1	
+2742	CLOROFORMIATOS TOXICOS, CORROSIVOS, INFLAMABLES, N.E.P.	6.1	3 8	Tóxicos
+2743	CLOROFORMIATO DE n-BUTILO	6.1	3 8	
+2744	CLOROFORMIATO DE CICLOBUTILO	6.1	3 8	
+2745	CLOROFORMIATO DE CLOROMETILO	6.1	8	
+2746	CLOROFORMIATO DE FENILO	6.1	8	
+2747	CLOROFORMIATO DE terc-BUTILCICLOHEXILO	6.1		
+2748	CLOROFORMIATO DE 2-ETILHEXILO	6.1	8	
+2749	TETRAMETILSILANO	3		
+2750	1,3-DICLORO-2-PROPANOL	6.1		
+2751	CLORURO DE DIETILTIOFOSFORILO	8		
+2752	1,2-EPOXI-3-ETOXIPROPANO	3		
+2753	N-ETILBENCILTOLUIDINAS LIQUIDAS	6.1		
+2754	N-ETILTOLUIDINAS	6.1		
+2757	PLAGUICIDA A BASE DE CARBAMATO, SOLIDO, TOXICO	6.1		Tóxicos
+2758	PLAGUICIDA A BASE DE CARBAMATO, LIQUIDO, INFLAMABLE, TOXICO, de punto de inflamación inferior a 23°C	3	6.1	Líquidos inflamables.
+2759	PLAGUICIDA ARSENICAL SOLIDO, TOXICO	6.1		Tóxicos
+2760	PLAGUICIDA ARSENICAL LIQUIDO, INFLAMABLE, TOXICO, de punto de inflamación inferior a 23°C	3	6.1	Líquidos inflamables.
+2761	PLAGUICIDA ORGANOCLORADO, SOLIDO, TOXICO	6.1		Tóxicos
+2762	PLAGUICIDA ORGANOCLORADO, LIQUIDO, INFLAMABLE, TOXICO, de punto de inflamación inferior a 23°C	3	6.1	Líquidos inflamables.
+2763	PLAGUICIDA A BASE DE TRIAZINA, SOLIDO, TOXICO	6.1		Tóxicos
+2764	PLAGUICIDA A BASE DE TRIAZINA, LIQUIDO, INFLAMABLE, TOXICO, de punto de inflamación inferior a 23°C	3	6.1	Líquidos inflamables.
+2771	PLAGUICIDA A BASE DE TIOCARBAMATO, SOLIDO, TOXICO	6.1		Tóxicos
+2772	PLAGUICIDA A BASE DE TIOCARBAMATO, LIQUIDO, INFLAMABLE, TOXICO, de punto de inflamación inferior a 23°C	3	6.1	Líquidos inflamables.
+2775	PLAGUICIDA A BASE DE COBRE, SOLIDO, TOXICO	6.1		Tóxicos
+2776	PLAGUICIDA A BASE DE COBRE, LIQUIDO, INFLAMABLE, TOXICO, de punto de inflamación inferior a 23°C	3	6.1	Líquidos inflamables.
+2777	PLAGUICIDA A BASE DE MERCURIO, SOLIDO, TOXICO	6.1		Tóxicos
+2778	PLAGUICIDA A BASE DE MERCURIO, LIQUIDO, INFLAMABLE, TOXICO, de punto de inflamación inferior a 23°C	3	6.1	Líquidos inflamables.
+2779	PLAGUICIDA A BASE DE NITROFENOLES SUSTITUIDOS, SOLIDO, TOXICO	6.1		Tóxicos
+2780	PLAGUICIDA A BASE DE NITROFENOLES SUSTITUIDOS, LIQUIDO, INFLAMABLE, TOXICO, de punto de inflamación inferior a 23°C	3	6.1	Líquidos inflamables.
+2781	PLAGUICIDA A BASE DE DIPIRIDILO, SOLIDO, TOXICO	6.1		Tóxicos
+2782	PLAGUICIDA A BASE DE DIPIRIDILO, LIQUIDO, INFLAMABLE, TOXICO, de punto de inflamación inferior a 23°C	3	6.1	Líquidos inflamables.
+2783	PLAGUICIDA A BASE DE ORGANOFOSFORO, SOLIDO, TOXICO	6.1		Tóxicos
+2784	PLAGUICIDA A BASE DE ORGANOFOSFORO, LIQUIDO, INFLAMABLE, TOXICO, de punto de inflamación inferior a 23°C	3	6.1	Líquidos inflamables.
+2785	4-TIAPENTANAL	6.1		
+2786	PLAGUICIDA A BASE DE ORGANOESTAÑO, SOLIDO, TOXICO	6.1		Tóxicos
+2787	PLAGUICIDA A BASE DE ORGANOESTAÑO, LIQUIDO, INFLAMABLE, TOXICO, de punto de inflamación inferior a 23°C	3	6.1	Líquidos inflamables.
+2788	COMPUESTO DE ORGANOESTAÑO, LIQUIDO, N.E.P.	6.1		Tóxicos
+2789	ACIDO ACETICO GLACIAL o ACIDO ACETICO EN SOLUCION con más de 80%, en masa, de ácido	8	3	
+2790	ACIDO ACETICO EN SOLUCION con no menos de 50% y un máximo de 80%, en masa, de ácido	8		
+2790	ACIDO ACETICO EN SOLUCION con más de 10% y menos de 50%, en masa, de ácido	8		
+2793	VIRUTAS, TORNEADURAS o RASPADURAS DE METALES FERROSOS en una forma susceptible de calentamiento espontáneo	4.2		
+2794	ACUMULADORES ELECTRICOS DE ELECTROLITO LIQUIDO ACIDO	8		
+2795	ACUMULADORES ELECTRICOS DE ELECTROLITO LIQUIDO ALCALINO	8		
+2796	ACIDO SULFURICO con no más de 51% de ácido o ELECTROLITO ACIDO PARA BATERIAS	8		
+2797	ELECTROLITO ALCALINO PARA ACUMULADORES	8		
+2798	DICLOROFENILFOSFINA	8		
+2799	TIODICLOROFENILFOSFINA	8		
+2800	ACUMULADORES ELECTRICOS NO DERRAMABLES DE ELECTROLITO LIQUIDO	8		
+2801	COLORANTE LIQUIDO CORROSIVO, N.E.P., MATERIA INTERMEDIA PARA COLORANTES, LIQUIDA, CORROSIVA, N.E.P.	8		Corrosivos.
+2802	CLORURO DE COBRE	8		
+2803	GALIO	8		
+2805	HIDRURO DE LITIO, FUNDIDO, SOLIDO	4.3		
+2806	NITRURO DE LITIO	4.3		
+2807	MATERIAL MAGNETIZADO	9		
+2809	MERCURIO	8		
+2810	LIQUIDO TOXICO, ORGANICO, N.E.P.	6.1		Tóxicos
+2811	SOLIDO TOXICO, ORGANICO, N.E.P.	6.1		Tóxicos
+2812	ALUMINATO DE SODIO SOLIDO	8		
+2813	SOLIDO QUE REACCIONA CON EL AGUA, N E.P.	4.3		Substancias que en contacto con el agua desprenden gases inflamables.
+2814	SUBSTANCIA INFECCIOSA PARA EL HOMBRE	6.2		Agentes infecciosos.
+2815	N-AMINOETILPIPERAZINA	8		
+2817	DIHIDROFLORURO AMONICO EN SOLUCION	8	6.1	
+2818	POLISULFURO DE AMONIO EN SOLUCION	8	6.1	
+2819	FOSFATO ACIDO DE AMILO	8		
+2820	ACIDO BUTIRICO	8		
+2821	FENOL EN SOLUCION	6.1		
+2822	2-CLOROPIRIDINA	6.1		
+2823	ACIDO CROTONICO SOLIDO	8		
+2826	CLOROTIOFORMIATO DE ETILO	8	3	
+2829	ACIDO CAPROICO	8		
+2830	LITIOFERROSILICIO	4.3		
+2831	1,1,1-TRICLOROETANO	6.1		
+2834	ACIDO FOSFOROSO	8		
+2835	HIDRURO DE SODIO ALUMINICO	4.3		
+2837	BISULFATOS EN SOLUCION ACUOSA	8		Corrosivos.
+2838	BUTIRATO DE VINILO ESTABILIZADO	3		
+2839	ALDOL	6.1		
+2840	BUTIRALDOXIMA	3		
+2841	DI-n-AMILAMINA	3	6.1	
+2842	NITROETANO	3		
+2844	CALCIOMANGANESOSILICIO	4.3		
+2845	LIQUIDO PIROFORICO ORGANICO, N.E.P.	4.2		Solidos inflamables de reacción espontanea.
+2846	SOLIDO PIROFORICO ORGANICO N.E.P.	4.2		Solidos inflamables de reacción espontanea.
+2849	3-CLORO-1-PROPANOL	6.1		
+2850	TETRAMERO DEL PROPILENO	3		
+2851	TRIFLUORURO DE BORO DIHIDRATADO	8		
+2852	SULFURO DE DIPICRILO HUMEDECIDO con no menos de 10%, en masa, de agua	4.1		
+2853	FLUOROSILICATO  MAGNESICO	6.1		
+2854	FLUOROSILICATO AMONICO	6.1		
+2855	FLUOROSILICATO DE CINC	6.1		
+2856	FLUOROSILICATOS, N.E.P.	6.1		Tóxicos
+2857	MAQUINAS REFRIGERADORAS que contengan gases licuados no inflamables ni tóxicos, o amoníaco en solución (NU 2672)	2.2		
+2858	CIRCONIO SECO, en forma de alambre enrollado, de láminas metálicas acabadas o de tiras (de un grosor inferior a 254 micrones pero no a 18 micrones)	4.1		
+2859	METAVANADATO AMONICO	6.1		
+2861	POLIVANADATO AMONICO	6.1		
+2862	PENTOXIDO DE VANADIO no fundido	6.1		
+2863	VANADATO DE SODIO Y AMONIO	6.1		
+2864	METAVANADATO DE POTASIO	6.1		
+2865	SULFATO DE HIDROXILAMINA	8		
+2869	MEZCLAS DE TRICLORURO DE TITANIO	8		
+2870	BOROHIDRURO DE ALUMINIO	4.2	4.3	
+2870	BOROHIDRURO DE ALUMINIO, BOROHIDRURO DE ALUMINIO EN DISPOSITIVOS 	4.2	4.3	
+2872	DIBROMOCLOROPROPANOS	6.1		
+2873	DIBUTILAMINOETANOL	6.1		
+2874	ALCOHOL FURFURILICO	6.1		
+2875	HEXACLOROFENO	6.1		
+2876	RESORCINOL	6.1		
+2878	TITANIO, ESPONJA DE, EN GRANULOS o EN POLVO	4.1		
+2879	OXICLORURO DE SELENIO	8	6.1	
+2880	HIPOCLORITO DE  CALCIO HIDRATADO o HIPOCLORITO DE CALCIO HIDRATADO EN MEZCLA, con un mínimo de 5,5% y un máximo de 16% de agua	5.1		
+2881	CATALIZADOR DE METAL SECO	4.2		Solidos inflamables de reacción espontanea.
+2900	SUBSTANCIA INFECCIOSA únicamente PARA LOS ANIMALES	6.2		Agentes infecciosos.
+2901	CLORURO DE BROMO	2.3	5.1 8	
+2902	PLAGUICIDA LIQUIDO, TOXICO, N.E.P.	6.1		Tóxicos
+2903	PLAGUICIDA LIQUIDO, TOXICO, INFLAMABLE, N.E.P., de punto de inflamación no inferior a 23°C	6.1	3	Tóxicos
+2904	CLOROFENOLATOS LIQUIDOS o FENOLATOS LIQUIDOS	8		
+2905	CLOROFENOLATOS SOLIDOS o FENOLATOS SOLIDOS	8		
+2907	MEZCLAS DE DINITRATO DE ISOSORBIDA con un mínimo de 60% de lactosa, manosa, almidón o fosfato ácido de calcio	4.1		
+2908	MATERIALES RADIACTIVOS, BULTOS EXCEPTUADOS-EMBALAJES/ENVASES VACIOS	7		Radiactivos.
+2909	MATERIALES RADIACTIVOS, BULTOS EXCEPTUADOS-ARTICULOS MANUFACTURADOS DE URANIO NATURAL o URANIO EMPOBRECIDO  o TORIO NATURAL	7		Radiactivos.
+2910	MATERIALES RADIACTIVOS, BULTOS EXCEPTUADOS-CANTIDADES PEQUEÑAS DE MATERIALES	7		Radiactivos.
+2911	MATERIALES RADIACTIVOS, BULTOS EXCEPTUADOS-INSTRUMENTOS o ARTICULOS	7		Radiactivos.
+2912	MATERIALES RADIACTIVOS BAJA ACTIVIDAD ESPECIFICA (BAE-I) no fisionables o fisionables exceptuados	7		Radiactivos.
+2913	MATERIALES RADIACTIVOS, OBJETOS CONTAMINADOS EN LA SUPERFICIE (OCS-I u OCS-II), no fisionables o fisionables exceptuados	7		Radiactivos.
+ 2915	 MATERIALES RADIACTIVOS, BULTOS DE TIPO A, no en forma especial, no fisionables o fisionables exceptuados	 7		Radiactivos.
+2916	MATERIALES RADIACTIVOS, BULTOS DE TIPO B(U), no fisionables o fisionables exceptuados	7		Radiactivos.
+2917	MATERIALES RADIACTIVOS, BULTOS DE TIPO B(M), no fisionables o fisionables exceptuados	7		Radiactivos.
+2919	MATERIALES RADIACTIVOS TRANSPORTADOS CON DISPOSICIONES ESPECIALES, no fisionables o fisionables exceptuados	7		Radiactivos.
+2920	LIQUIDO CORROSIVO INFLAMABLE, N.E.P.	8	3	Corrosivos.
+2921	SOLIDO CORROSIVO INFLAMABLE N.E.P.	8	4.1	Corrosivos.
+2922	LIQUIDO CORROSIVO, TOXICO, N.E.P.	8	6.1	Corrosivos.
+2923	SOLIDO CORROSIVO, TOXICO, N.E.P.	8	6.1	Corrosivos.
+2924	LIQUIDO INFLAMABLE, CORROSIVO, N.E.P.	3	8	Líquidos inflamables.
+2925	SOLIDO INFLAMABLE, CORROSIVO, ORGANICO, N.E.P.	4.1	8	Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+2926	SOLIDO INFLAMABLE, TOXICO, ORGANICO, N.E.P.	4.1	6.1	Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+2927	LIQUIDO TOXICO, CORROSIVO, ORGANICO, N.E.P.	6.1	8	Tóxicos
+2928	SOLIDO TOXICO, CORROSIVO, ORGANICO, N.E.P.	6.1	8	Tóxicos
+2929	LIQUIDO TOXICO, INFLAMABLE, ORGANICO, N.E.P.	6.1	3	Tóxicos
+2930	SOLIDO TOXICO, INFLAMABLE, ORGANICO, N.E.P.	6.1	4.1	Tóxicos
+2931	SULFATO DE VANADILO	6.1		
+2933	2-CLOROPROPIONATO DE METILO	3		
+2934	2-CLOROPROPIONATO DE ISOPROPILO	3		
+2935	2-CLOROPROPIONATO DE ETILO	3		
+2936	ACIDO TIOLACTICO	6.1		
+2937	ALCOHOL alfa-METILBENCILICO	6.1		
+2940	9-FOSFABICICLONONANOS (FOSFINAS DE CICLOOCTADIENO)	4.2		
+2941	FLUORANILINAS	6.1		
+2942	2-TRIFLUOROMETILANILINA	6.1		
+2943	TETRAHIDROFURFURILAMINA	3		
+2945	N-METILBUTILAMINA	3	8	
+2946	2-AMINO-5-DIETILAMINOPENTANO	6.1		
+2947	CLOROACETATO DE ISOPROPILO	3		
+2948	3-TRIFLUOROMETILANILINA	6.1		
+2949	HIDROSULFURO DE SODIO (SULFHIDRATO SODICO) con un mínimo de 25% de agua de cristalización	8		
+2950	GRANULOS DE MAGNESIO RECUBIERTOS en partículas de un mínimo de 149 micrones	4.3		
+2956	5-terc-BUTIL-2,4,6-TRINITRO-m-XILENO (ALMIZCLE XILENO)	4.1		
+2965	DIMETILETEARATO DE TRIFLUORURO DE BORO	4.3	3 8	
+2966	TIOGLICOL	6.1		
+2967	ACIDO SULFAMICO	8		
+2968	MANEB ESTABILIZADO o PREPARADOS DE MANEB ESTABILIZADOS contra el calentamiento espontáneo	4.3		
+2969	SEMILLAS DE RICINO o HARINA DE RICINO o TORTA DE RICINO o RICINO EN COPOS	9		
+2977	MATERIALES  RADIACTIVOS, HEXAFLUORURO DE URANIO, FISIONABLE	7	8	
+2978	MATERIALES  RADIACTIVOS, HEXAFLUORURO DE URANIO, no fisioble o fisioble exceptuado	7	8	
+2983	OXIDO DE ETILENO Y OXIDO DE PROPILENO EN MEZCLA con un máximo de 30% de óxido de etileno	3	6.1	
+2984	PEROXIDO DE HIDROGENO EN SOLUCION ACUOSA con un mínimo de 8% pero menos de 20% de peróxido de hidrógeno (estabilizada según sea necesario)	5.1		
+2985	CLOROSILANOS, INFLAMABLES, CORROSIVOS, N.E.P.	3	8	Líquidos inflamables.
+2986	CLOROSILANOS, CORROSIVOS, INFLAMABLES, N.E.P.	8	3	Corrosivos.
+2987	CLOROSILANOS, CORROSIVOS, N.E.P.	8		Corrosivos.
+2988	CLOROSILANOS QUE REACCIONAN CON EL AGUA, INFLAMABLES, CORROSIVOS, N.E.P.	4.3	3 8	Substancias que en contacto con el agua desprenden gases inflamables.
+2989	FOSFITO DIBASICO DE PLOMO	4.1		
+2990	APARATOS DE SALVAMENTO AUTOINFLABLES	9		
+2991	PLAGUICIDA A BASE DE CARBAMATO, LIQUIDO, TOXICO, INFLAMABLE, de punto de inflamación no inferior a 23°C	6.1	3	Tóxicos
+2992	PLAGUICIDA A BASE DE CARBAMATOS, LIQUIDO, TOXICO	6.1		Tóxicos
+2993	PLAGUICIDA ARSENICAL, LIQUIDO, TOXICO, INFLAMABLE, de punto de inflamación no inferior a 23°C	6.1	3	Tóxicos
+2994	PLAGUICIDA ARSENICAL, LIQUIDO, TOXICO	6.1		Tóxicos
+2995	PLAGUICIDA ORGANOCLORADO, LIQUIDO, TOXICO, INFLAMABLE, de punto de inflamación no inferior a 23°C	6.1	3	Tóxicos
+2996	PLAGUICIDA ORGANOCLORADO, LIQUIDO, TOXICO	6.1	3	Tóxicos
+2997	PLAGUICIDA A BASE DE TRIAZINA, LIQUIDO, TOXICO, INFLAMABLE, de punto de inflamación no inferior a 23°C	6.1	3	Tóxicos
+2998	PLAGUICIDA A BASE DE TRIAZINA, LIQUIDO, TOXICO	6.1		Tóxicos
+3005	PLAGUICIDA A BASE DE TIOCARBAMATO, LIQUIDO, TOXICO, INFLAMABLE, de punto de inflamación no inferior a 23°C	6.1	3	Tóxicos
+3006	PLAGUICIDA A BASE DE TIOCARBAMATO, LIQUIDO, TOXICO	6.1		Tóxicos
+3009	PLAGUICIDA A BASE DE COBRE, LIQUIDO, TOXICO, INFLAMABLE, de punto de inflamación no inferior a 23°C	6.1	3	Tóxicos
+3010	PLAGUICIDA A BASE DE COBRE, LIQUIDO, TOXICO	6.1		Tóxicos
+3011	PLAGUICIDA A BASE DE MERCURIO, LIQUIDO, TOXICO, INFLAMABLE, de punto de inflamación no inferior a 23°C	6.1	3	Tóxicos
+3012	PLAGUICIDA A BASE DE MERCURIO, LIQUIDO, TOXICO	6.1		Tóxicos
+3013	PLAGUICIDA A BASE DE NITROFENOLES SUSTITUIDOS, LIQUIDO, TOXICO, INFLAMABLE, de punto de inflamación no inferior a 23°C	6.1	3	Tóxicos
+3014	PLAGUICIDA A BASE DE NITROFENOLES SUSTITUIDOS, LIQUIDO, TOXICO	6.1		Tóxicos
+3015	PLAGUICIDA A BASE DE DIPIRIDILO, LIQUIDO, TOXICO, INFLAMABLE, de punto de inflamación no inferior a 23°C	6.1	3	Tóxicos
+3016	PLAGUICIDA A BASE DE DIPIRIDILO, LIQUIDO, TOXICO	6.1		Tóxicos
+3017	PLAGUICIDA A BASE DE ORGANOFOSFORO, LIQUIDO, TOXICO, INFLAMABLE, de punto de inflamación no inferior a 23°C	6.1	3	Tóxicos
+3018	PLAGUICIDA A BASE DE ORGANOFOSFORO, LIQUIDO, TOXICO	6.1		Tóxicos
+3019	PLAGUICIDA A BASE DE ORGANOESTAÑO, LIQUIDO, TOXICO, INFLAMABLE, de punto de inflamación no inferior a 23°C	6.1	3	Tóxicos
+3020	PLAGUICIDA A BASE DE ORGANOESTAÑO, LIQUIDO, TOXICO	6.1		Tóxicos
+3021	PLAGUICIDA LIQUIDO, INFLAMABLE, TOXICO, N.E.P., de punto de inflamación inferior a 23°C	3	6.1	Líquidos inflamables.
+3022	OXIDO DE 1,2-BUTILENO ESTABILIZADO	3		
+3023	2-METIL-2-HEPTANOTIOL	6.1	3	
+3024	PLAGUICIDA A BASE DE DERIVADOS DE LA CUMARINA, LIQUIDO, TOXICO, INFLAMABLE, de punto de inflamación inferior a 23°C	3	6.1	Líquidos inflamables.
+3025	PLAGUICIDA A BASE DE DERIVADOS DE LA CUMARINA, LIQUIDO, TOXICO, INFLAMABLE, de punto de inflamación no inferior a 23°C	6.1	3	Tóxicos
+3026	PLAGUICIDA A BASE DE DERIVADOS DE LA CUMARINA, LIQUIDO, TOXICO	6.1		Tóxicos
+3027	PLAGUICIDA A BASE DE DERIVADOS DE LA CUMARINA, SOLIDO, TOXICO	6.1		Tóxicos
+3028	ACUMULADORES ELECTRICOS SECOS QUE CONTIENEN HIDROXIDO DE POTASIO SOLIDO	8		
+3048	PLAGUICIDA A BASE DE FOSFURO DE ALUMINIO	6.1		
+3054	CICLOHEXILMERCAPTANO	3		
+3055	2-(2-AMINOETOXI)ETANOL	8		
+3056	n-HEPTALDEHIDO	3		
+3057	CLORURO DE TRIFLUORACETILO	2.3	8	
+3064	NITROGLICERINA EN SOLUCION ALCOHOLICA con más de 1% pero no más de 5% de nitroglicerina	3		
+3065	BEBIDAS ALCOHOLICAS, con más de 70% de alcohol en volumen	3		
+3065	BEBIDAS ALCOHOLICAS, con más de 24% pero no más de 70% de alcohol en volumen	3		
+3066	PINTURA (incluye pintura, laca, esmalte, colorante, goma laca, barniz, betún, encáustico, apresto líquido y base líquida para lacas) o PRODUCTOS PARA PINTURA (incluye compuestos disolventes o reductores de pintura)	8		
+3070	MEZCLA DE OXIDO DE ETILENO Y DICLORODIFLUOMETANO, con un máximo de 12,5% de óxido de etileno	2.2		
+3071	MERCAPTANOS LIQUIDOS, TOXICOS, INFLAMABLES, N.E.P., o MEZCLA DE MERCAPTANOS LIQUIDOS, TOXICOS, INFLAMABLES, N.E.P.	6.1	3	Tóxicos
+3072	APARATOS DE SALVAMENTO NO AUTOINFLABLES que contengan mercancías peligrosas como material accesorio	9		
+3073	VINILPIRIDINAS ESTABILIZADAS	6.1	3 8	
+3077	SUBSTANCIA SOLIDA POTENCIALMENTE PELIGROSA PARA EL MEDIO AMBIENTE, N.E.P.	9		Substancias que durante el transporte presentan un riesgo distinto de los correspondientes a las clases 1 a 8.
+3078	CERIO, torneaduras o polvo granulado	4.3		
+3079	METACRILONITRILO ESTABILIZADO	6.1	3	
+3080	ISOCIANATOS TOXICOS, INFLAMABLES, N.E.P., o ISOCIANATOS EN SOLUCION, TOXICOS, INFLAMABLES, N.E.P.	6.1	3	Tóxicos
+3082	SUBSTANCIA LIQUIDA POTENCIALMENTE PELIGROSAS PARA EL MEDIO AMBIENTE, N.E.P.	9		Substancias que durante el transporte presentan un riesgo distinto de los correspondientes a las clases 1 a 8.
+3083	FLUORURO DE PERCLORILO	2.3	5.1	
+3084	SOLIDO CORROSIVO COMBURENTE, N.E.P.	8	5.1	Corrosivos.
+3085	SOLIDO COMBURENTE, CORROSIVO, N.E.P.	5.1	8	Oxidantes.
+3086	SOLIDO TOXICO, COMBURENTE, N.E.P.	6.1	5.1	Tóxicos
+3087	SOLIDO COMBURENTE, TOXICO, N.E.P.	5.1	6.1	Oxidantes.
+3088	SOLIDO ORGANICO QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO, N.E.P.	4.2		Solidos inflamables de reacción espontanea.
+3089	POLVOS METALICOS INFLAMABLES, N.E.P.	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3090	BATERIAS DE METAL LITIO (Incluidas las baterías de aleación de litio)	9		
+3091	BATERIAS DE METAL LITIO INSTALADAS EN UN EQUIPO O BATERIAS DE  METAL LITIO EMBALADAS CON UN EQUIPO (Incluidas las baterías de aleación de litio)	9		
+3092	1-METOXI-2-PROPANOL	3		
+3093	LIQUIDO CORROSIVO COMBURENTE N.E.P.	8	5.1	Corrosivos.
+3094	LIQUIDO CORROSIVO QUE REACCIONA CON EL AGUA, N.E.P.	8	4.3	Corrosivos.
+3095	SOLIDO CORROSIVO QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO, N.E.P.	8	4.2	Corrosivos.
+3096	SOLIDO CORROSIVO QUE REACCIONA CON EL AGUA N.E.P.	8	4.3	Corrosivos.
+3097	SOLIDO INFLAMABLE, COMBURENTE, N.E.P.	4.1	5.1	Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3098	LIQUIDO COMBURENTE, CORROSIVO, N.E.P.	5.1	8	Oxidantes.
+3099	LIQUIDO COMBURENTE, TOXICO, N.E.P.	5.1	6.1	Oxidantes.
+3100	SOLIDO COMBURENTE QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO, N.E.P.	5.1	4.2	Oxidantes.
+3101	PEROXIDO ORGANICO LIQUIDO TIPO B	5.2		Peróxidos orgánicos.
+3102	PEROXIDO ORGANICO SOLIDO TIPO B	5.2		Peróxidos orgánicos.
+3103	PEROXIDO ORGANICO LIQUIDO TIPO C	5.2		Peróxidos orgánicos.
+3104	PEROXIDO ORGANICO SOLIDO TIPO C	5.2		Peróxidos orgánicos.
+3105	PEROXIDO ORGANICO LIQUIDO TIPO D	5.2		Peróxidos orgánicos.
+3106	PEROXIDO ORGANICO SOLIDO TIPO D	5.2		Peróxidos orgánicos.
+3107	PEROXIDO ORGANICO LIQUIDO TIPO E	5.2		Peróxidos orgánicos.
+3108	PEROXIDO ORGANICO SOLIDO TIPO E	5.2		Peróxidos orgánicos.
+3109	PEROXIDO ORGANICO LIQUIDO TIPO F	5.2		Peróxidos orgánicos.
+3110	PEROXIDO ORGANICO SOLIDO TIPO F	5.2		Peróxidos orgánicos.
+3111	PEROXIDO ORGANICO LIQUIDO TIPO B LIQUIDO, CON TEMPERATURA REGULADA	5.2		Peróxidos orgánicos.
+3112	PEROXIDO ORGANICO LIQUIDO TIPO B SOLIDO, CON TEMPERATURA REGULADA	5.2		Peróxidos orgánicos.
+3113	PEROXIDO ORGANICO LIQUIDO TIPO C, CON TEMPERATURA REGULADA	5.2		Peróxidos orgánicos.
+3114	PEROXIDO ORGANICO SOLIDO TIPO C, CON TEMPERATURA REGULADA	5.2		Peróxidos orgánicos.
+3115	PEROXIDO ORGANICO LIQUIDO TIPO D, CON TEMPERATURA REGULADA	5.2		Peróxidos orgánicos.
+3116	PEROXIDO ORGANICO SOLIDO TIPO D, CON TEMPERATURA REGULADA	5.2		Peróxidos orgánicos.
+3117	PEROXIDO ORGANICO LIQUIDO TIPO E, CON TEMPERATURA REGULADA	5.2		Peróxidos orgánicos.
+3118	PEROXIDO ORGANICO SOLIDO TIPO E, CON TEMPERATURA REGULADA	5.2		Peróxidos orgánicos.
+3119	PEROXIDO ORGANICO LIQUIDO TIPO F, CON TEMPERATURA REGULADA	5.2		Peróxidos orgánicos.
+3120	PEROXIDO ORGANICO SOLIDO TIPO F, CON TEMPERATURA REGULADA	5.2		Peróxidos orgánicos.
+3121	SOLIDO COMBURENTE QUE REACCIONA CON EL AGUA, N.E.P.	5.1	4.3	Oxidantes.
+3122	LIQUIDO TOXICO, OXIDANTE, N.E.P.	6.1	5.1	Tóxicos
+3123	LIQUIDO TOXICO QUE REACCIONA CON EL AGUA, N.E.P.	6.1	4.3	Tóxicos
+3124	SOLIDO TOXICO QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO, N.E.P.	6.1	4.2	Tóxicos
+3125	SOLIDO TOXICO QUE REACCIONA CON EL AGUA, N.E.P	6.1	4.3	Tóxicos
+3126	SOLIDO QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO, CORROSIVO, ORGANICO, N.E.P.	4.2	8	Solidos inflamables de reacción espontanea.
+3127	SOLIDO QUE EXPERIMENTA CALENTAMIENTO, COMBURENTE, N.E.P.	4.2	5.1	Solidos inflamables de reacción espontanea.
+3128	SOLIDO QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO, TOXICO, ORGANICO, N.E.P.	4.2	6.1	Solidos inflamables de reacción espontanea.
+3129	LIQUIDO QUE REACCIONA CON EL AGUA, CORROSIVO, N.E.P.	4.3	8	Substancias que en contacto con el agua desprenden gases inflamables.
+3130	LIQUIDO QUE REACCIONA CON EL AGUA, TOXICO, N.E.P.	4.3	6.1	Substancias que en contacto con el agua desprenden gases inflamables.
+3131	SOLIDO QUE REACCIONA CON EL AGUA, CORROSIVO, N.E.P.	4.3	8	Substancias que en contacto con el agua desprenden gases inflamables.
+3132	SOLIDO QUE REACCIONA CON EL AGUA, INFLAMABLE, N.E.P.	4.3	4.1	Substancias que en contacto con el agua desprenden gases inflamables.
+3133	SOLIDO QUE REACCIONA CON EL AGUA, N.E.P.	4.3	5.1	Substancias que en contacto con el agua desprenden gases inflamables.
+3134	SOLIDO QUE REACCIONA CON EL AGUA, TOXICO, N.E.P.	4.3	6.1	Substancias que en contacto con el agua desprenden gases inflamables.
+3135	SOLIDO QUE REACCIONA CON EL AGUA Y QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO, N.E.P	4.3	4.2	Substancias que en contacto con el agua desprenden gases inflamables.
+3136	TRIFLUOROMETANO LIQUIDO REFRIGERADO	2.2		
+3137	SOLIDO COMBURENTE, INFLAMABLE, N.E.P.	5.1	4.1	Oxidantes.
+3138	MEZCLA LIQUIDA, REFRIGERADA, con no menos de 71,5% de etilen,  un máximo de 22.5% de acetileno y un máximo de 6% de propileno	2.1		
+3139	LIQUIDO OXIDANTE, N.E.P.	5.1		Oxidantes.
+3140	ALCALOIDES LIQUIDOS N.E.P. o SALES DE ALCALOIDES LIQUIDAS N.E.P.	6.1		Tóxicos
+3141	ANTIMONIO, COMPUESTO INORGANICO LIQUIDO, N.E.P.	6.1		Tóxicos
+3142	DESINFECTANTE LIQUIDO, TOXICO, N.E.P.	6.1		Tóxicos
+3143	COLORANTE SOLIDO TOXICO, N.E.P. o MATERIA INTERMEDIA PARA COLORANTES, SOLIDA, TOXICOS, N.E.P.	6.1		Tóxicos
+3144	NICOTINA, COMPUESTO LIQUIDO N.E.P., o PREPARADO LIQUIDO A BASE  DE NICOTINA, N.E.P.	6.1		Tóxicos
+3145	ALQUILFENOLES LIQUIDOS, N.E.P. (incluidos los homólogos C2 a C12)	8		Corrosivos.
+3146	COMPUESTO DE ORGANOESTAÑO SOLIDO, N.E.P.	6.1		Tóxicos
+3147	COLORANTE SOLIDO, CORROSIVO, N.E.P. o MATERIA INTERMEDIA PARA COLORANTE, SOLIDA, CORROSIVAS, N.E.P.	8		Corrosivos.
+3148	LÍQUIDO QUE REACCIONA CON EL AGUA, N.E.P.	4.3		Substancias que en contacto con el agua desprenden gases inflamables.
+3149	PEROXIDO DE HIDROGENO Y ACIDO PEROXIACETICO, EN MEZCLA, con ácido(s), agua y un máximo de 5% de ácido peroxiacético, ESTABILIZADA	5.1	8	
+3150	DISPOSITIVOS PEQUEÑOS ACCIONADOS POR HIDROCARBUROS GASEOSOS o RECARGAS DE HIDROCARBUROS GASEOSOS PARA DISPOSITIVOS PEQUEÑOS, con dispositivo de descarga	2.1		
+3151	DIFENILOS POLIHALOGENADOS LIQUIDOS o TERFENILOS POLIHALOGENADOS LIQUIDOS	9		
+3152	DIFENILOS POLIHALOGENADOS SOLIDOS o TERFENILOS POLIHALOGENADOS SOLIDOS	9		
+3153	PERFLUORO (ETER METILVINIILICO)	2.1		
+3154	PERFLUORO (ETER ETILVINILICO)	2.1		
+3155	PENTACLOROFENOL	6.1		
+3156	GAS COMPRIMIDO, COMBURENTE, N.E.P.	2.2	5.1	Gases no inflamables, no tóxicos.
+3157	GAS LICUADO, COMBURENTE, N.E.P.	2.2	5.1	Gases no inflamables, no tóxicos.
+3158	GAS LICUADO, REFRIGERADO, N.E.P.	2.2		Gases no inflamables, no tóxicos.
+3159	1,1,1,2-TETRAFLUOROETANO (GAS REFRIGERANTE R 134ª)	2.2		
+3160	GAS LICUADO TOXICO, INFLAMABLE, N.E.P.	2.3	2.1	Gases tóxicos.
+3161	GAS LICUADO INFLAMABLE, N.E.P.	2.1		Gases inflamables.
+3162	GAS LICUADO TOXICO N.E.P.	2.3		Gases tóxicos.
+3163	GAS LICUADO, N.E.P.	2.2		Gases no inflamables, no tóxicos.
+3164	OBJETOS CON PRESION INTERIOR NEUMATICOS O HIDRAULICOS (que contienen gas ininflamable)	2.2		
+3165	DEPOSITO DE COMBUSTIBLE DE GRUPO MOTOR DE CIRCUITO HIDRAULICO DE AERONAVE (que contiene una mezcla de hidracina anhidra y metilhidrazina) (combustible M86)	3	6.1 8	
+3166	MOTOR DE COMBUSTION INTERNA O VEHICULO  PROPULSADO POR GAS INFLAMABLE o VEHICULO PROPULSADO POR LIQUIDO INFLAMABLE o MOTOR CON PILA DE COMBUSTIBLE PROPULSADO POR GAS INFLAMABLE o VEHICULO CON PILA DE COMBUSTIBLE PROPULSADO POR LIQUIDO INFLAMABLE	9		
+3167	MUESTRAS DE GAS INFLAMABLE,  A PRESION NORMAL, N.E.P.,  que no sea  líquido refrigerado	2.1		Gases inflamables.
+3168	MUESTRAS DE GAS TOXICO INFLAMABLE,  A PRESION NORMAL, N.E.P.,  que no sea  líquido refrigerado	2.3	2.1	Gases tóxicos.
+3169	MUESTRAS DE GAS TOXICO, A PRESION NORMAL, N.E.P.,  que no sea  líquido refrigerado	2.3		Gases tóxicos.
+3170	SUBPRODUCTOS DE LA FUNDICION DEL  ALUMINIO O SUBPRODUCTOS DE LA REFUNDICION DEL ALUMINIO	4.3		
+3171	VEHICULO ACCIONADO POR BATERIA  O APARATO ACCIONADO POR BATERIA	9		
+3172	TOXINAS EXTRAIDAS DE UN MEDIO VIVO, LIQUIDAS, N.E.P.	6.1		Tóxicos
+3174	DISULFURO DE TITANIO	4.2		
+3175	SOLIDO QUE CONTIENE LIQUIDO INFLAMABLE, N.E.P.	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3176	SOLIDO INFLAMABLE ORGANICO FUNDIDO N.E.P.	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3178	SOLIDO INFLAMABLE INORGANICO, N.E.P.	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3179	SOLIDO INFLAMABLE, INORGANICO TOXICO, N.E.P.	4.1	6.1	Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3180	SOLIDO INFLAMABLE, INORGANICO CORROSIVO, N.E.P.	4.1	8	Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3181	SALES METALICAS DE COMPUESTOS ORGANICOS, INFLAMABLES, N.E.P.	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3182	HIDRUROS METALICOS INFLAMABLES, N.E.P.	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3183	LIQUIDO ORGANICO QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO, N.E.P.	4.2		Solidos inflamables de reacción espontanea.
+3184	LIQUIDO QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO, TOXICO, ORGANICO N.E.P	4.2	6.1	Solidos inflamables de reacción espontanea.
+3185	LIQUIDO QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO, CORROSIVO, ORGANICO N.E.P.	4.2	8	Solidos inflamables de reacción espontanea.
+3186	LIQUIDO QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO, INORGANICO, N.E.P.	4.2		Solidos inflamables de reacción espontanea.
+3187	LIQUIDO QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO, TOXICO, INORGANICO N.E.P.	4.2	6.1	Solidos inflamables de reacción espontanea.
+3188	LIQUIDO QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO, CORROSIVO, INORGANICO N.E.P.	4.2	8	Solidos inflamables de reacción espontanea.
+3189	POLVO METALICO QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO, N.E.P.	4.2		Solidos inflamables de reacción espontanea.
+3190	SOLIDO QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO, INORGANICO, N.E.P.	4.2		Solidos inflamables de reacción espontanea.
+3191	SOLIDO QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO, TOXICO, INORGANICO, N.E.P.	4.2	6.1	Solidos inflamables de reacción espontanea.
+3192	SOLIDO QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO, CORROSIVO, INORGANICO, N.E.P.	4.2	8	Solidos inflamables de reacción espontanea.
+3194	LIQUIDO PIROFORICO INORGANICO N.E.P.	4.2		Solidos inflamables de reacción espontanea.
+3200	SOLIDO PIROFORICO INORGANICO N.E.P.	4.2		Solidos inflamables de reacción espontanea.
+3205	ALCOHOLATOS DE METALES ALCALINOTERREOS, N.E.P.	4.2		Solidos inflamables de reacción espontanea.
+3206	ALCOHOLATOS DE METALES ALCALINOS QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO, CORROSIVOS, N.E.P.	4.2	8	Solidos inflamables de reacción espontanea.
+3208	SUBSTANCIA METALICA QUE REACCIONA CON EL AGUA, N.E.P.	4.3		Substancias que en contacto con el agua desprenden gases inflamables.
+3209	SUBSTANCIA METALICA QUE REACCIONA CON EL AGUA Y QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO, N.E.P.	4.3	4.2	Substancias que en contacto con el agua desprenden gases inflamables.
+3210	CLORATOS INORGANICOS EN SOLUCION ACUOSA, N.E.P.	5.1		Oxidantes.
+3211	PERCLORATOS INORGANICOS EN SOLUCION ACUOSA, N.E.P.	5.1		Oxidantes.
+3212	HIPOCLORITOS INORGANICOS, N.E.P.	5.1		Oxidantes.
+3213	BROMATOS INORGANICOS EN SOLUCION ACUOSA, N.E.P.	5.1		Oxidantes.
+3214	PERMANGANATOS INORGANICOS EN SOLUCION ACUOSA, N.E.P.	5.1		Oxidantes.
+3215	PERSULFATOS INORGANICOS, N.E.P.	5.1		Oxidantes.
+3216	PERSULFATOS INORGANICOS EN SOLUCION ACUOSA, N.E.P.	5.1		Oxidantes.
+3218	NITRATOS INORGANICOS EN SOLUCION ACUOSA, N.E.P.	5.1		Oxidantes.
+3219	NITRITOS INORGANICOS EN SOLUCION ACUOSA, N.E.P.	5.1		Oxidantes.
+3220	PENTAFLUOROETANO (GAS REFRIGERANTE R125)	2.2		
+3221	LIQUIDO DE REACCION ESPONTANEA TIPO B	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3222	SOLIDO DE REACCION ESPONTANEA TIPO B	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3223	LIQUIDO DE REACCION ESPONTANEA TIPO C	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3224	SOLIDO DE REACCION ESPONTANEA TIPO C	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3225	LIQUIDO DE REACCION ESPONTANEA TIPO D	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3226	SOLIDO DE REACCION ESPONTANEA TIPO D	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3227	LIQUIDO DE REACCION ESPONTANEA TIPO E	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3228	SOLIDO DE REACCION ESPONTANEA TIPO E	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3229	LIQUIDO DE REACCION ESPONTANEA TIPO F	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3230	SOLIDO DE REACCION ESPONTANEA TIPO F	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3231	LIQUIDO DE REACCION ESPONTANEA TIPO B, CON TEMPERATURA REGULADA	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3232	SOLIDO DE REACCION ESPONTANEA TIPO B, CON TEMPERATURA REGULADA	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3233	LIQUIDO DE REACCION ESPONTANEA TIPO C, CON TEMPERATURA REGULADA	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3234	SOLIDO DE REACCION ESPONTANEA TIPO C, CON TEMPERATURA REGULADA	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3235	LIQUIDO DE REACCION ESPONTANEA TIPO D, CON TEMPERATURA REGULADA	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3236	SOLIDO DE REACCION ESPONTANEA TIPO D, CON TEMPERATURA REGULADA	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3237	LIQUIDO DE REACCION ESPONTANEA TIPO E, CON TEMPERATURA REGULADA	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3238	SOLIDO DE REACCION ESPONTANEA TIPO E, CON TEMPERATURA REGULADA	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3239	LIQUIDO DE REACCION ESPONTANEA TIPO F, CON TEMPERATURA REGULADA	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3240	SOLIDO DE REACCION ESPONTANEA TIPO F, CON TEMPERATURA REGULADA	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3241	2-BROMO-2-NITROPROPANO-1,3-DIOL	4.1		
+3242	AZODICARBONAMIDA	4.1		
+3243	SOLIDOS QUE CONTIENEN LIQUIDO TOXICO, N.E.P.	6.1		Tóxicos
+3244	SOLIDOS QUE CONTIENEN LIQUIDO CORROSIVO, N.E.P.	8		Corrosivos.
+3245	MICROORGANISMOS MODIFICADOS GENETICAMENTE u ORGANISMOS MODIFICADOS GENETICAMENTE	9		Substancias que durante el transporte presentan un riesgo distinto de los correspondientes a las clases 1 a 8.
+3246	CLORURO DE METANOSULFONILO	6.1	8	
+3247	PEROXOBORATO DE SODIO ANHIDRO	5.1		
+3248	MEDICAMENTO LIQUIDO, INFLAMABLE, TOXICO, N.E.P.	3	6.1	Líquidos inflamables.
+3249	MEDICAMENTO SOLIDO, TOXICO, N.E.P.	6.1		Tóxicos
+3250	ACIDO CLOROACETICO FUNDIDO	6.1	8	
+3251	MONONITRATO-5-DE ISOSORBIDA	4.1		
+3252	DIFLUOROMETANO (GAS REFRIGERANTE R32)	2.1		
+3253	TRIOXOSILICATO DE DISODIO	8		
+3254	TRIBUTILFOSFANO	4.2		
+3255	HIPOCLORITO DE terc-BUTIL	4.2	8	
+3256	LIQUIDO A TEMPERTURA ELEVADA, INFLAMABLE, N.E.P., de punto de inflamación superior a 60°C a una temperatura igual o superior al punto de inflamación	3		Líquidos inflamables.
+3257	LIQUIDO A TEMPERATURA ELEVADA, N.E.P., a una temperatura igual o superior a 100°C e inferior a su punto de inflamación (incluidos los metales fundidos, las sales fundidas, etc.)	9		Substancias que durante el transporte presentan un riesgo distinto de los correspondientes a las clases 1 a 8.
+3258	SOLIDO A TEMPERATURA ELEVADA, N.E.P., a una temperatura igual o superior a 240°C	9		Substancias que durante el transporte presentan un riesgo distinto de los correspondientes a las clases 1 a 8.
+3259	AMINAS SOLIDAS, CORROSIVAS, N.E.P., o POLIAMINAS SOLIDAS, CORROSIVAS, N.E.P.	8		Corrosivos.
+3260	SOLIDO CORROSIVO, ACIDO, INORGANICO, N.E.P.	8		Corrosivos.
+3261	SOLIDO CORROSIVO, ACIDO, ORGANICO, N.E.P.	8		Corrosivos.
+3262	SOLIDO CORROSIVO, BASICO, INORGANICO, N.E.P.	8		Corrosivos.
+3263	SOLIDO CORROSIVO, BASICO, ORGANICO, N.E.P.	8		Corrosivos.
+3264	LIQUIDO CORROSIVO, ACIDO, INORGANICO, N.E.P.	8		Corrosivos.
+3265	LIQUIDO CORROSIVO, ACIDO, ORGANICO, N.E.P.	8		Corrosivos.
+3266	LIQUIDO CORROSIVO, BASICO, INORGANICO, N.E.P.	8		Corrosivos.
+3267	LIQUIDO CORROSIVO, BASICO, ORGANICO, N.E.P.	8		Corrosivos.
+3268	INFLADORES DE BOLSAS NEUMÁTICAS O MÓDULOS DE BOLSAS NEUMÁTICAS O PRETENSORES DE CINTURONES DE SEGURIDAD	9		
+3269	BOLSA  PARA RESINA POLIESTERICA	3		
+3270	FILTROS DE MEMBRANAS NITROCELULOSICAS, con un máximo de 12.6% de nitrógeno, por masa seca	4.1		
+3271	ETERES, N.E.P.	3		Líquidos inflamables.
+3273	NITRILOS INFLAMABLES, TOXICOS, N.E.P.	3	6.1	Líquidos inflamables.
+3274	ALCOHOLATOS EN SOLUCION, N.E.P. en alcohol	3	8	Líquidos inflamables.
+3275	NITRILOS TOXICOS, INFLAMABLES, N.E.P.	6.1	3	Tóxicos
+3276	NITRILOS TOXICOS, N.E.P.	6.1		Tóxicos
+3277	CLOROFORMIATOS TOXICOS, CORROSIVOS, N.E.P.	6.1	8	Tóxicos
+3278	COMPUESTO ORGANOFOSFORADO TÓXICO, LÍQUIDO N.E.P.	6.1		Tóxicos
+3279	COMPUESTOS ORGANOFOSFORADOS TOXICOS, INFLAMABLES, N.E.P.	6.1	3	Tóxicos
+3280	COMPUESTO ORGANOARSENICAL LIQUIDO N.E.P.,	6.1		Tóxicos
+3281	CARBONILOS METALICOS, LIQUIDO N.E.P.	6.1		Tóxicos
+3282	COMPUESTOS ORGANOMETALICOS TOXICOS,  LIQUIDO N.E.P.	6.1		Tóxicos
+3283	COMPUESTO DE SELENIO, SOLIDO N.E.P.	6.1		Tóxicos
+3284	COMPUESTO DE TELURIO, N.E.P.	6.1		Tóxicos
+3285	COMPUESTO DE VANADIO N.E.P.	6.1		Tóxicos
+3286	LIQUIDO INFLAMABLE, TOXICO, CORROSIVO, N.E.P.	3	6.1 8	Líquidos inflamables.
+3287	LIQUIDO TOXICO, INORGANICO, N.E.P.	6.1		Tóxicos
+3288	SOLIDO TOXICO, INORGANICO, N.E.P.	6.1		Tóxicos
+3289	LIQUIDO TOXICO, CORROSIVO, INORGANICO, N.E.P.	6.1	8	Tóxicos
+3290	SOLIDO TOXICO, CORROSIVO, INORGANICO, N.E.P.	6.1	8	Tóxicos
+3291	DESECHOS CLIINICOS, N.E.P., o DESECHOS (BIO)MEDICOS, N.E.P., o DESECHOS MEDICOS REGULADOS, N.E.P.	6.2		Agentes infecciosos.
+3292	BATERIAS QUE CONTIENEN SODIO o ELEMENTOS DE BATERIA QUE CONTIENEN SODIO	4.3		
+3293	HIDRAZINA EN SOLUCION ACUOSA con un máximo de 37%, en masa, de hidracina	6.1		
+3294	CIANURO DE HIDROGENO EN SOLUCION ALCOHOLICA, con no más de 45% de cianuro de hidrógeno	6.1	3	
+3295	HIDROCARBUROS LIQUIDOS, N.E.P.	3		Líquidos inflamables.
+3296	HEPTAFLUOROPROPANO (GAS REFRIGERANTE R 227)	2.2		
+3297	MEZCLAS DE OXIDO DE ETILENO Y CLOROTETRAFLUOROETANO con no más de 8,8% de óxido de etileno	2.2		
+3298	MEZCLAS DE OXIDO DE ETILENO Y PENTAFLUOROETANO con no más de 7,9% de óxido de etileno	2.2		
+3299	MEZCLAS DE OXIDO DE ETILENO Y TETRAFLUOROETANO con no más de 5,6% de óxido de etileno	2.2		
+3300	MEZCLAS DE OXIDO DE ETILENO Y DIOXIDO DE CARBONO, con no más de 87% de óxido de etileno	2.3	2.1	
+3301	LIQUIDO CORROSIVO QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO, N.E.P.	8	4.2	Corrosivos.
+3302	ACRILATO 2-DIMETILAMINOETILICO	6.1		
+3303	GAS COMPRIMIDO, TOXICO, OXIDANTE, N.E.P.	2.3	5.1	Gases tóxicos.
+3304	GAS COMPRIMIDO, TOXICO, CORROSIVO, N.E.P.	2.3	8	Gases tóxicos.
+3305	GAS COMPRIMIDO, TOXICO, INFLAMABLE, CORROSIVO, N.E.P.	2.3	2.1 8	Gases tóxicos.
+3306	GAS COMPRIMIDO, TOXICO, OXIDANTE, CORROSIVO, N.E.P.	2.3	5.1 8	Gases tóxicos.
+3307	GAS LICUADO, TOXICO, OXIDANTE, N.E.P.	2.3	5.1	Gases tóxicos.
+3308	GAS LICUADO, TOXICO, CORROSIVO, N.E.P.	2.3	8	Gases tóxicos.
+3309	GAS LICUADO, TOXICO, INFLAMABLE, CORROSIVO, N.E.P.	2.3	2.1 8	Gases tóxicos.
+3310	GAS LICUADO, TOXICO, OXIDANTE, CORROSIVO, N.E.P.	2.3	5.1 8	Gases tóxicos.
+3311	GAS, LIQUIDO REFRIGERADO, OXIDANTE, N.E.P.	2.2	5.1	Gases no inflamables, no tóxicos.
+3312	GAS, LIQUIDO REFRIGERADO, INFLAMABLE, N.E.P.	2.1		Gases inflamables.
+3313	PIGMENTOS ORGANICOS QUE EXPERIMENTAN UN CALENTAMIENTO ESPONTANEO	4.2		Solidos inflamables de reacción espontanea.
+3314	COMPUESTO PARA EL MOLDEADO DE PLASTICOS en forma de pasta, hoja o cuerda estirada que desprende vapores inflamables	9		
+3315	MUESTRA QUIMICA TOXICA, líquida o sólida	6.1		Tóxicos
+3316	EQUIPO QUÍMICO o BOTIQUÍN DE URGENCIA	9		
+3317	2-AMINO-4,6-DINITROFENOL, HUMIDIFICADO con una proporción de agua, en masa, no inferior al 20%	4.1		
+3318	SOLUCION ACUOSA DE AMONIACO, con una densidad relativa menor de 0,880 a 15°C, con más de 50% de amoniaco	2.3	8	
+3319	MEZCLA DE NITROGLICERINA, DESENSIBILIZADA, SOLIDA, N.E.P. con más de 2% pero no más de 10%, en masa, de nitroglicerina	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3320	BOROHIDRURO SODIO Y SOLUCION DE HIDROXIDO SODIO con no más de 12% de borohidruro SODIO y no más de 40%, en masa, de hidróxido SODIO	8		
+3321	MATERIALES RADIACTIVOS, BAJA ACTIVIDAD ESPECIFICA (BAE-II), no fisionables o fisionables exceptuados	7		Radiactivos.
+ 3322	 MATERIALES RADIACTIVOS, BAJA ACTIVIDAD ESPECIFICA (BAE-III), no fisionables o fisionables exceptuados	 7		Radiactivos.
+ 3323	 MATERIALES RADIACTIVOS, BULTOS DE TIPO C, no fisionables o fisionables exceptuados	 7		Radiactivos.
+ 3324	 MATERIALES RADIACTIVOS, BAJA ACTIVIDAD ESPECIFICA (BAE-II), FISIONABLES	 7		Radiactivos.
+3325	MATERIALES RADIACTIVOS, BAJA ACTIVIDAD ESPECIFICA (BAE-III), FISIONABLES	7		Radiactivos.
+3326	MATERIALES RADIACTIVOS, OBJETOS CONTAMINADOS EN LA SUPERFICIE (OCS-I u OCS-II), FISIONABLES	7		Radiactivos.
+3327	MATERIALES RADIACTIVOS, BULTOS DE TIPO A, FISIONABLES, no en forma especial	7		Radiactivos.
+3328	MATERIALES RADIACTIVOS, BULTOS DE TIPO B(U), FISIONABLES	7		Radiactivos.
+3329	MATERIALES RADIACTIVOS, BULTOS DE TIPO B(M), FISIONABLES	7		Radiactivos.
+3330	MATERIALES RADIACTIVOS, BULTOS DE TIPO C, FISIONABLES	7		Radiactivos.
+3331	MATERIALES RADIACTIVOS TRANSPORTADOS EN VIRTUD DE ARREGLOS ESPECIALES, FISIONABLES	7		Radiactivos.
+3332	MATERIALES RADIACTIVOS, BULTO DE TIPO A, FORMA ESPECIAL, no fisionables o fisionables exceptuados	7		Radiactivos.
+3333	MATERIALES RADIACTIVOS, BULTO DE TIPO A, FORMA ESPECIAL, FISIONABLES	7		Radiactivos.
+3334	LIQUIDO REGULADO PARA AVIACIÓN, N.E.P.	9		Substancias que durante el transporte presentan un riesgo distinto de los correspondientes a las clases 1 a 8.
+3335	SOLIDO REGULADO PARA AVIACIÓN, N.E.P.	9		Substancias que durante el transporte presentan un riesgo distinto de los correspondientes a las clases 1 a 8.
+3336	MERCAPTANOS, LIQUIDOS, INFLAMABLES, N.E.P., o MEZCLA DE MERCAPTANOS, LIQUIDOS, INFLAMABLES, N.E.P.	3		Líquidos inflamables.
+3337	GAS REFRIGERANTE R 404ª	2.2		
+3338	GAS REFRIGERANTE R 407ª MEZCLA AZEOTROPICA	2.2		
+3339	GAS REFRIGERANTE R 407B MEZCLA AZEOTROPICA	2.2		
+3340	GAS REFRIGERANTE R 407C	2.2		
+3341	DIOXIDO DE TIOUREA	4.2		
+3342	XANTATOS	4.2		Solidos inflamables de reacción espontanea.
+3343	MEZCLA DE NITROGLICERINA, DESENSIBILIZADA, LIQUIDA, INFLAMABLE, N.E.P., con no más de 30% de nitroglicerina, en masa	3		Líquidos inflamables.
+3344	TETRANITRATO DE PENTAERITRITA, (TETRANITRATO DE PENTAERITRITROL; TNPE) EN MEZCLA DE DESENSIBILIZADO, SOLIDO, N.E.P., con más de 10% pero no más de 20% en masa, de TNPE	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3345	PLAGUICIDA DERIVADO DEL ACIDO FENOXIACETICO, SOLIDO, TOXICO	6.1		Tóxicos
+3346	PLAGUICIDA DERIVADO DEL ACIDO FENOXIACETICO, LIQUIDO, INFLAMABLE, TOXICO de punto de inflamación inferior a 23°C	3	6.1	Líquidos inflamables.
+3347	PLAGUICIDA DERIVADO DEL ACIDO FENOXIACETICO, LIQUIDO, TOXICO, INFLAMABLE, de punto de inflamación igual o superior a 23°C	6.1	3	Tóxicos
+3348	PLAGUICIDA DERIVADO DEL ACIDO FENOXIACETICO, LIQUIDO, TOXICO	6.1		Tóxicos
+3349	PLAGUICIDA PIRETROIDEO, SOLIDO, TOXICO	6.1		Tóxicos
+3350	PLAGUICIDA PIRETROIDEO, LIQUIDO, INFLAMABLE, TOXICO, de punto de inflamación inferior a 23°C	3	6.1	Líquidos inflamables.
+3351	PLAGUICIDA PIRETROIDEO, LIQUIDO, TOXICO, INFLAMABLE, de punto de inflamación no inferior a 23°C	6.1	3	Tóxicos
+3352	PLAGUICIDA PIRETROIDEO, LIQUIDO, TOXICO	6.1		Tóxicos
+3354	GAS INSECTICIDA, INFLAMABLE, N.E.P.	2.1		Gases inflamables.
+3355	GAS INSECTICIDA, TOXICO, INFLAMABLE, N.E.P.	2.3	2.1	Gases tóxicos.
+3356	GENERADOR QUIMICO DE OXIGENO	5.1		
+3357	MEZCLA DE NITROGLICERINA, DESENSIBILIZADA, LIQUIDA, N.E.P. con un máximo de 30% de nitroglicerina, por masa	3		Líquidos inflamables.
+3358	MAQUINAS REFRIGERADORAS que contengan gas líquido inflamable, no tóxico	2.1		
+3359	UNIDAD DE TRANSPORTE DE MATERIALES SOMETIDA A FUMIGACION	9		
+3360	FIBRAS DE ORIGEN VEGETAL, SECAS	4.1		
+3361	CLOROSILANOS TOXICOS CORROSIVOS, N.E.P.	6.1	8	Tóxicos
+3362	CLOROSILANOS TOXICOS CORROSIVOS INFLAMABLES, N.E.P.	6.1	3 8	Tóxicos
+3363	MERCANCIAS PELIGROSAS EN MAQUINARIA o MERCANCIAS PELIGROSAS EN APARATOS	9		
+3364	TRINITROFENOL (ACIDO PICRICO) HUMIDIFICADO con un mínimo de 10%, en masa, de agua	4.1		
+3365	TRINITROCLOROBENCENO (CLORURO DE PICRILO) HUMIDIFICADO con un mínimo de 10%, en masa, de agua	4.1		
+3366	TRINITROTOLUENO (TNT) HUMIDIFICADO con un mínimo de 10%, en masa, de agua	4.1		
+3367	TRINITROBENCENO HUMIDIFICADO con un mínimo de 10%, en masa, de agua	4.1		
+3368	ACIDO TRINITROBENZOICO HUIMIDIFICADO con un mínimo de 10%, en masa, de agua	4.1		
+3369	DINITRO-o-CRESOLATO SODIO HUMIDIFICADO con un mínimo de 10%, en masa, de agua	4.1		
+3370	NITRATO DE UREA HUMIDIFICADO con un mínimo de 10%, en masa, del agua	4.1		
+3371	2-METILBUTANAL	3		
+3373	SUBSTANCIA BIOLOGICA CATEGORIA B	6.2		Agentes infecciosos.
+3374	ACETILENO EXENTO DE SOLVENTE	2.1		
+3375	EMULSIÓN DE NITRATO DE AMONIO o SUSPENSIÓN o GEL, explosivos intermediarios para voladuras	5.1		
+3376	4-NITROFENILHIDRAZINA con un máximo de 30%, en masa, de agua	4.1		
+3377	PERBORATO DE SODIO MONOHIDRATADO	5.1		
+3378	CARBONATO DE SODIO PEROXIHIDRATADO	5.1		
+3379	EXPLOSIVO DESENSIBILIZADO, LIQUIDO, N.E.P.	3		Líquidos inflamables.
+3380	EXPLOSIVO DESENSIBILIZADO, SOLIDO, N.E.P	4.1		Solidos que se inflaman con facilidad o pueden provocar o activar incendios por fricción.
+3381	LÍQUIDO TÓXICO POR INHALACIÓN,N.E.P.,con toxicidad por  inhalación inferior o igual a 200 ml/m3 y con concentración saturada de vapor superior o igual a 500 CL50 	6.1		Tóxicos
+3382	LÍQUIDO  TÓXICO POR INHALACIÓN, N.E.P., con toxicidad por inhalación inferior o igual a 1000 ml/m3 y con concentración saturada de vapor superior o igual a 10 CL50	6.1		Tóxicos
+3383	LÍQUIDO TÓXICO POR INHALACION, INFLAMABLE,      N.E.P.,    CON TOXICIDAD POR INHALACION INFERIOR O IGUAL A 200 ml/m3 y con concentración     saturada     de     vapor superior o igual a 500 CL50	6.1	3	Tóxicos
+3384	LÍQUIDO TÓXICO POR INHALACIÓN, INFLAMABLE, N.E.P., con toxicidad por inhalación Inferior o igual a 1000 ml/m3 y concentración saturada de vapor Superior o igual a 10 CL50	6.1	3	Tóxicos
+3385	LÍQUIDO TÓXICO POR INHALACIÓN, HIDRORREACTIVO, N.E.P., con toxicidad por inhalación Inferior o igual a 200 ml/m3 y con Concentración saturada de vapor superior o igual a 500 CL50	6.1	4.5	Tóxicos
+3386	LÍQUIDO TÓXICO POR INHALACIÓN, HIDRORREACTIVO, N.E.P., con toxicidad por inhalación Inferior o igual a 1000 ml/m3 y con concentración saturada de vapor Superior o igual a 10 CL50	6.1	4.3	Tóxicos
+3387	LÍQUIDO TÓXICO POR INHALACIÓN, COMBURENTE, N.E.P., con toxicidad por inhalación inferior o igual a 200 ml/m3 y con Concentración saturada de vapor superior o igual a 500 CL50	6.1	5.1	Tóxicos
+3388	LÍQUIDO TÓXICO POR INHALACIÓN, COMBURENTE, N.E.P., con toxicidad por inhalación Inferior o igual a 1000 ml/m3 y con concentración saturada de vapor superior o igual a 10 CL50	6.1	5.1	Tóxicos
+3389	LÍQUIDO TÓXICO POR INHALACIÓN, CORROSIVO,N.E.P., Con toxicidad por inhalación inferior o igual a 200 ml/m3 y con concentración Saturada de vapor superior o igual a 500 CL50	6.1	8	Tóxicos
+3390	LÍQUIDO  TÓXICO  POR INHALACIÓN, CORROSIVO, N.E.P., Con toxicidad por inhalación inferior o igual a 1000 ml/m3 y con concentración saturada de vapor superior o igual a  10 CL50	6.1	8	Tóxicos
+3391	SUBSTANCIA  ORGANOMETALICA, SOLIDA, PIROFORICA	4.2		Solidos inflamables de reacción espontanea.
+3392	SUBSTANCIA ORGANOMETALICA, LIQUIDA,PIROFORICA	4.2		Solidos inflamables de reacción espontanea.
+3393	SUBSTANCIA ORGANOMETÁLICA, SÓLIDA, PIROFÓRICA HIDRORREACTIVA	4.2	4.3	Solidos inflamables de reacción espontanea.
+3394	SUBSTANCIA ORGANOMETALICA, LIQUIDA, PIROFORICA, HIDRORREACTIVA	4.2	4.3	Solidos inflamables de reacción espontanea.
+3395	SUBSTANCIA ORGANOMETALICA, SOLIDA, HIDRORREACTIVA	4.3		Substancias que en contacto con el agua desprenden gases inflamables.
+3396	SUBSTANCIA ORGANOMETALICA, SOLIDA, HIDRORREACTIVA, INFLAMABLE	4.3	4.1	Substancias que en contacto con el agua desprenden gases inflamables.
+3397	SUBSTANCIA ORGANOMETALICA SOLIDA, HIDRORREACTIVA, QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO	4.3	4.2	Substancias que en contacto con el agua desprenden gases inflamables.
+3398	SUBSTANCIA ORGANOMETALICA, LIQUIDA, HIDRORREACTIVA	4.3		Substancias que en contacto con el agua desprenden gases inflamables.
+3399	SUBSTANCIA ORGANOMETALICA, LIQUIDA, HIDRORREACTIVA, INFLAMABLE	4.3	3	Substancias que en contacto con el agua desprenden gases inflamables.
+3400	SUBSTANCIA ORGANOMETALICA, SOLIDA, QUE EXPERIMENTA CALENTAMIENTO ESPONTANEO	4.2		Solidos inflamables de reacción espontanea.
+3401	METALES ALCALINOS, AMALGAMA SOLIDA DE	4.3		Substancias que en contacto con el agua desprenden gases inflamables.
+3402	METALES ALCALINOTERREOS AMALGAMA SOLIDA DE	4.3		Substancias que en contacto con el agua desprenden gases inflamables.
+3403	POTASIO METALICO, ALEACIONES SOLIDAS DE	4.3		
+3404	POTASIO Y SODIO, ALEACIONES SOLIDAS DE	4.3		
+3405	CLORATO DE BARIO EN SOLUCION	5.1	6.1	
+3406	PERCLORATO DE BARIO EN SOLUCION	5.1	6.1	
+3407	CLORATO Y CLORURO DE MAGNESIO EN SOLUCION, MEZCLA DE	5.1		
+3408	PERCLORATO DE PLOMO EN SOLUCION	5.1	6.1	
+3409	CLORONITROBENCENOS LIQUIDOS	6.1		
+3410	CLORHIDRATO DE 4-CLORO-0-TOLUIDINA EN SOLUCION	6.1		
+3411	beta-NAFTILAMINA EN SOLUCION	6.1		
+3412	ACIDO FORMICO con mínimo de 10% y un máximo de 85%, en masa de ácido	8		
+3412	ACIDO FORMICO con un mínimo de 5% y un máximo de 10%, en masa de  ácido	8		
+3413	CIANURO POTASICO EN SOLUCION	6.1		
+3414	CIANURO DE SODIO EN SOLUCION	6.1		
+3415	FLORURO DE SODIO EN SOLUCION	6.1		
+3416	CLOROACETOFENONA LIQUIDA	6.1		
+3417	BROMURO DE XILILO, SOLIDO	6.1		
+3418	TOLUILEN-2,4-DIAMINA EN SOLUCION	6.1		
+3419	TRIFLUORURO DE BORO Y ACIDO ACETICO, COMPLEJO SOLIDO DE	8		
+3420	TRIFLUORURO DE BORO Y ÁCIDO PROPIÓNICO, COMPLEJO SÓLIDO DE	8		
+3421	HIDROGENODIFLURURO DE POTASIO EN SOLUCION	8	6.1	
+3422	FLUORURO POTASICO EN SOLUCION	6.1		
+3423	HIDROXIDO DE TETRAMETILAMONIO SOLIDO	8		
+3424	DINITRO-0-CRESOLATO AMONICO EN SOLUCION	6.1		
+3425	ACIDO BROMOACETICO SOLIDO	8		
+3426	ACRILAMIDA EN SOLUCION	6.1		
+3427	CLORUROS DE CLOROBENCILO, SOLIDOS	6.1		
+3428	ISOCIANATO DE 3-CLORO-4- METILFENILO, SOLIDO	6.1		
+3429	CLOROTOLUIDINAS LIQUIDAS	6.1		
+3430	XILENOLES LIQUIDOS	6.1		
+3431	NITROBENZOTRIFLUORUROS SOLIDOS	6.1		
+3432	DIFELINOS POLICLORADOS SOLIDOS	9		
+3434	NITROCRESOLES LIQUIDOS	6.1		
+3436	HIDRATO DE HEXAFLUORACETONA, SOLIDO	6.1		
+3437	CLOROCRESOLES SOLIDOS	6.1		
+3438	ALCOHOL alfa-METILBENCILICO SOLIDO	6.1		
+3439	NITRILOS TOXICOS SOLIDOS, N.E.P.	6.1		Tóxicos
+3440	COMPUESTO DE SELENIO LIQUIDO, N,E.P.	6.1		Tóxicos
+3441	CLORODINITROBECENOS SOLIDOS	6.1		
+3442	DICLOROANILINAS SOLIDAS	6.1		
+3443	DINITROBECENOS SOLIDOS	6.1		
+3444	CLORHIDRATO DE NICOTINA SOLIDO	6.1		
+3445	SULFATO DE NICOTINA SOLIDO	6.1		
+3446	NITROTOLUENOS SOLIDOS	6.1		
+3447	NITROXILEENOS SOLIDOS	6.1		
+3448	GASES LACRIMÓGENOS, SUBSTANCIA SÓLIDA PARA LA FABRICACIÓN, N.E.P.	6.1		Tóxicos
+3449	CIANUROS DE BROMOBENCILO SOLIDOS	61		
+3450	DIFENICLOROARSINA SOLIDA	6.1		
+3451	TOLUIDINAS SOLIDAS	6.1		
+3452	XILIDINAS SOLIDAS	6.1		
+3453	ÁCIDO FOSFÓRICO SÓLIDO	8		
+3454	DINITROTOLUENOS SOLIDOS	6.1		
+3455	CRESOLES SOLIDOS	6.1	8	
+3456	ACIDO NITROSILSULFURICO SOLIDO	8		
+3457	CLORONITROTOLUENOS SOLIDOS	6.1		
+3458	NITROANISOL SOLIDO	6.1		
+3459	NITROBROMOBENCENOS SOLIDOS	6.1		
+3460	N-ETILBENCILTOLUIDINAS SOLIDAS	6.1		
+3462	TOXINAS EXTRAIDAS DE UN MEDIO VIVO, SOLIDAS,N.E.P.	6.1		Tóxicos
+3463	ACIDO PEOPIONICO con mínimo de 90%, en masa, de ácido	8	3	
+3464	COMPUESTO ORGANOFOSFORADO TOXICO, SOLIDO, N.E.P.	6.1		Tóxicos
+3465	COMPUESTO ORGANOARSENICAL, SOLIDO, N.E.P.	6.1		Tóxicos
+3466	CARBONILOS METALICOS, SOLIDOS, N.E.P.	6.1		Tóxicos
+3467	COMPUESTO ORGANOMETALICO TOXICO, SOLIDO, N.E.P.	6.1		Tóxicos
+3468	HIDROGENO EN DISPOSITIVO DE ALMACENAMIENTO CON HIDRURO METALICO O HIDROGENO CON UN DISPOSITIVO DE ALMACENAMIENTO CON HIDRURO METALICO INSTALADO EN UN EQUIPO o HIGROGENO EN UN DISPOSITIVO DE ALMACENAMIENTO CON HIDRURO METALICO EMBALADO CON EQUIPO	2.1		
+3469	PINTURAS INFLAMABLES, CORROSIVAS (incluidos pinturas, lacas, esmaltes, colores, goma laca, barnices, bruñidores, encáusticos, bases líquidas para lacas) o MATERIAL INFLAMABLE, CORROSIVO RELACIONADO CON PINTURAS (incluidos disolventes y diluyentes para pinturas)	3	8	
+3470	PINTURAS CORROSIVAS INFLAMABLES (incluidos pinturas, lacas, esmaltes, colores, goma laca barnices, bruñidores, encáusticos, bases liquidas para lacas) o MATERIAL CORROSIVO, INFLAMABLE RELACIONADO CON PINTURAS (incluidos disolventes y diluyentes para pinturas)	8	3	
+3471	HIDROGENODIFLUORUROS EN SOLUCION, N.E.P.	8	6.1	Corrosivos.
+3472	ACIDO CROTONICO LIQUIDO	8		
+3473	CARTUCHOS PARA PILAS DE COMBUSTIBLE  o CARTUCHOS PARA PILAS DE COMBUSTIBLE INSTALADOS EN UN EQUIPO o CARTUCHOS PARA PILAS DE COMBUSTIBLE EMBALADOS CON UN EQUIPO,  que contienen líquidos inflamables)	3		
+3474	1HIDROXIBENZOTRIAZOL, MONOHIDRATADO	4.1		
+3475	MEZCLA DE ETANOL Y GASOLINA 0 MEZLA DE ETANOL Y COMBUSTIBLE PARA MOTORES Con más del 10% de etanol	3		
+3476	CARTUCHOS PARA PILAS DE COMBUSTIBLE 0 CARTUCHOS PARA PILAS DE COMBUSTIBLE INSTALADOS EN UN EQUIPO o CARTUCHOS PARA PILAS DE COMBUSTIBLE CONTENIDOS EN UN EQUIPO, que contienen substancias que reaccionan con el agua	4.3		
+3477	CARTUCHOS PARA PILAS DE  COMBUSTIBLE o CARTUCHOS PARA PILAS DE COMBUSTIBLE INSTALADOS EN UN EQUIPO o CARTUCHOS PARA PILAS DE COMBUSTIBLE EMBALADOS CON UN EQUIPO, que contienen SUBSTANCIAS corrosivas	8		
+3478	CARTUCHOS PARA PILAS DE COMBUSTIBLE o CARTUCHOS PARA PILAS DE COMBUSTIBLE INSTALADOS EN UN EQUIPO o CARTUCHOS PARA PILAS D COMBUSTIBLES EMBALADOS CON UN EQUIPO, que contienen gas licuado inflamable	2.1		
+3479	CARTUCHOS PARA PILAS DE COMBUSTIBLE o CARTUCHOS PARA PILAS DE COMBUSTIBLE INSTALADOS EN UN EQUIPO o CARTUCHOS PARA PILAS DE COMBUSTIBLE CONTENIDOS EN UN EQUIPO, que contienen hidrógeno en un hidruro metálico	2.1		
+3480	BATERIAS DE ION LITIO (incluidas Las baterías polimétricas de ión litio)	9		
+3481	BATERIAS DE ION LITIO INSTALADAS EN UN EQUIPO o BATERIAS DE ION LITIO EMBALADAS CON EQUIPO (incluidas las baterías poliméricas de ión litio)	9		
+3482	DISPERSION DE METALES ALCALINOS, INFLAMABLE o DISPERSION DE METALES ALCALINOTERREOS, INFLAMABLE	4.3	3	
+3483	MEZCLA ANTIDETONANTE PARA COMBUSTIBLES DE MOTORES, INFLAMABLE	6.1	3	
+3484	HIDRAZINA EN SOLUCION ACUOSA, INFLAMABLE, con más del 37%, en masa, de hidrazina	8	3 6.1	
+3485	HIPOCLORITO DE CALCIO SECO, CORROSIVO o HIPOCLORITO DE CALCICO EN MEZCLA SECA, CORROSIVO con más del 39% de cloro activo (8,8% de oxígeno activo)	5.1	8	
+3486	HIPOCLORITO DE CALCICO EN MEZCLA SECA, CORROSIVO con más del 10% pero no más del 39% de cloro activo	5.1	8	
+3487	HIPOCLORITO DE CALCICO HIDRATADO, CORROSIVO o HIPOCLORITO DE CALCIO HIDRATADO EN MEZCLA, CORROSIVO, con no menos del 5,5% pero no más del 16% de agua	5.1	8	
+3488	LIQUIDO TOXICO POR INHALACION, INFLAMABLE, CORROSIVO, N.E.P., con toxicidad por inhalación inferior o igual a 200 ml/m3 y con concentración saturada de vapor superior o igual a 500 CL50	6.1	3 8	
+3489	LIQUIDO TOXICO POR INHALACION, INFLAMABLE, CORROSIVO, N.E.P., con toxicidad por inhalación inferior o igual a 1.000 ml/m3 y con concentración saturada de vapor superior o igual a 10 CL50	6.1	3 8	
+3490	LIQUIDO TOXICO POR INHALACION, HIDRORREACTIVO, INFLAMABLE, N.E.P., con toxicidad por inhalación inferior o igual a 200 ml/m3 y con concentración saturada de vapor superior o igual a 500 CL50	6.1	4.3 3	
+3491	LIQUIDO TOXICO POR INHALACION, HIDRORREACTIVO, INFLAMABLE, N.E.P., con toxicidad por inhalación inferior o igual a 1.000 ml/m3 y con concentración saturada de vapor superior o igual a 10 CL50	6.1	4.3 3	
+3492	LIQUIDO TOXICO POR INHALACION, CORROSIVO, N.E.P., con toxicidad por inhalación inferior o igual a 200 ml/m3 y con concentración saturada de vapor superior o igual a 500 CL50	6.1	8 3	
+3493	LIQUIDO TOXICO POR INHALACION, CORROSIVO, INFLAMABLE, N.E.P., con toxicidad por inhalación inferior o igual a 1.000 ml/m3 y con concentración saturada de vapor superior o igual a 10 CL50	6.1	8 3	
+3494	PETROLEO CRUDO ACIDO, INFLAMABLE, TOXICO	3	6.1	
+3495	YODO	8	6.1	

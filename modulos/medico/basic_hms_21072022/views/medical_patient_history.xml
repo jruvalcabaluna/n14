@@ -1,0 +1,556 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="medical_patients_history_form_view" model="ir.ui.view">
+            <field name="name">medical.patients.history.form.view</field>
+            <field name="model">medical.patient.history</field>
+            <field name="arch" type="xml">
+                <form string="Historia Clinica Inicial">
+                    <header>
+                        <button name="finish_registry" type="object" string="Terminar registro" style="background: #2ECC71; color: white; font-weight: bold" attrs="{'invisible': [('is_patient','=',False)]}"/>
+                    </header>
+                    <sheet>
+                        <field name="registro" invisible="1"/>
+                        <h3 attrs="{'invisible': [('registro','=',False)]}" style="color:green">Registro completo</h3>
+                        <label for="hcip_ref" string="N°"/>
+                        <field name="hcip_ref" string="N°" readonly="1"/>
+                        <notebook>
+                            <page string="1.- Patólogicos">
+                                <group>
+                                    <field name="patient_id" groups="base.group_system" string="Paciente"/>
+                                    <field name="social_asistance" groups="base.group_system"/>
+                                    <field name="sex" groups="base.group_system"/>
+                                    <field name="is_doctor" groups="base.group_system"/>
+                                    <field name="is_patient" groups="base.group_system"/>
+                                </group>
+                                <notebook>
+                                    <page string="Histórico">
+                                        <field name="medical_patient_id" invisible="1"/>
+                                        <field name="medical_history_ids" string="Historico"
+                                                            nolabel="1"  widget="section_and_note_one2many" mode="tree,kanban"  context="{'default_patient_id': medical_patient_id, 'default_patient_history_id': active_id}"
+                                                             attrs="{'readonly': [('is_patient','=',False)]}">
+                                            <tree editable="bottom">
+                                                <field name="patient_id" invisible="1"/>
+                                                <field name="patient_history_id" invisible="1"/>
+                                                <field name="type"/>
+                                                <field name="other_type" string="Especificar tipo(si aplica)"/>
+                                                <field name="infeccious"/>
+                                                <field name="state_active"/>
+                                                <field name="is_permanent"/>
+                                                <field name="name" invisible="1"/>
+                                                <field name="pathology_id" invisible="1"/>
+                                                <field name="status"/>
+                                                <field name="severity" invisible="1"/>
+                                                <field name="end_date" string="Fecha de término" placeholder="MM/AAAA" attrs="{'readonly': [('state_active','=','si')]}"/>
+                                                <!--<field name="message_ids" groups="basic_hms.bi_group_doctor">
+                                                    <tree editable="bottom">
+                                                        <field name="date" invisible="1"/>
+                                                        <field name="subject" invisible="1"/>
+                                                        <field name="author_id" invisible="1"/>
+                                                        <field name="model" invisible="1"/>
+                                                        <field name="res_id" invisible="1"/>
+                                                        <field name="body"/>
+                                                    </tree>
+                                                </field>-->
+                                            </tree>
+                                        </field>
+                                        <field name="addendum_note_ids" groups="basic_hms.bi_group_doctor" domain="[('patient_history_id','=',active_id)]" context="{'default_patient_history_id':active_id,'default_model':'medical.disease.history',}">
+                                            <tree editable="bottom" delete="0">
+                                                <field name="name" invisible="1"/>
+                                                <field name="date"/>
+                                                <field name="description"/>
+                                                <field name="patient_history_id" invisible="1"/>
+                                                <field name="model" invisible="1"/>
+                                                <field name="file"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                    <page string="Alergias">
+                                        <field name="medical_allergy_ids" string="Alergias" nolabel="1" widget="one2many_list" domain="[('patient_history_id','=', active_id)]" context="{'default_patient_id': medical_patient_id, 'default_patient_history_id': active_id, 'default_is_allergyc': True}"
+                                        attrs="{'readonly': [('is_patient','=',False)]}">
+                                            <tree editable="bottom">
+                                                <field name="patient_id" invisible="1"/>
+                                                <field name="patient_history_id" invisible="1"/>
+                                                <field name="code" invisible="1"/>
+                                                <field name="name"/>
+                                                <field name="allergy_type" string="Tipo"/>
+                                                <field name="grade"/>
+                                                <field name="syntoms"/>
+                                            </tree>
+                                        </field>
+                                        <field name="allergy_addendum_ids" groups="basic_hms.bi_group_doctor" domain="[('patient_history_id','=',active_id)]" context="{'default_patient_history_id':active_id,'default_model':'medical.patient.allergy',}">
+                                            <tree editable="bottom" delete="0">
+                                                <field name="name" invisible="1"/>
+                                                <field name="date"/>
+                                                <field name="description"/>
+                                                <field name="patient_history_id" invisible="1"/>
+                                                <field name="model" invisible="1"/>
+                                                <field name="file"/>
+                                            </tree>
+                                        </field>
+
+                                    </page>
+                                    <page string="Antecedentes quirúrgicos">
+                                        <field name="medical_surgical_ids" string="Procedimientos"
+                                                            nolabel="1" widget="one2many_list" context="{'default_patient_id': medical_patient_id, 'default_patient_history_id': active_id}"
+                                                            attrs="{'readonly': [('is_patient','=',False)]}">
+                                            <tree editable="bottom">
+                                                <field name="patient_id" invisible="1"/>
+                                                <field name="patient_history_id" invisible="1"/>
+                                                <field name="name"/>
+                                                <field name="tecnique"/>
+                                                <field name="estimated_date" string="Fecha aproximada" placeholder="MM/AAAA"/>
+                                            </tree>
+                                        </field>
+                                        <field name="surgical_addendum_ids" groups="basic_hms.bi_group_doctor" domain="[('patient_history_id','=',active_id)]" context="{'default_patient_history_id':active_id,'default_model':'medical.patient.surgical',}">
+                                            <tree editable="bottom" delete="0">
+                                                <field name="name" invisible="1"/>
+                                                <field name="date"/>
+                                                <field name="description"/>
+                                                <field name="patient_history_id" invisible="1"/>
+                                                <field name="model" invisible="1"/>
+                                                <field name="file"/>
+                                            </tree>
+                                        </field>
+
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page string="2.- No patólogicos">
+                                <notebook>
+                                    <page string="Adicciones">
+                                        <group>
+                                            <group>
+                                                <field name="smoking" string="Fumador" attrs="{'readonly': [('is_patient','=',False)],'invisible':[('ex_smoker','=','si')]}" widget="radio"/>
+                                                <field name="ex_smoker" string="Ex-fumador" attrs="{'readonly': [('is_patient','=',False)],'invisible':[('smoking','=','si')]}" widget="radio"/>
+                                                <field name="age_start_smoking" string="Edad que inició a fumar" attrs="{'readonly': [('is_patient','=',False)], 'invisible':[('smoking','=','no'),('ex_smoker','=','no')]}"/>
+                                            </group>
+                                            <group>
+                                                <field name="smoking_number" string="Cigarros al día" attrs="{'readonly': [('is_patient','=',False)], 'invisible':[('smoking','=','no'),('ex_smoker','=','no')]}"/>
+                                                <field name="second_hand_smoker" string="Fumador pasivo" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="age_quit_smoking" string="Edad que dejó de fumar" attrs="{'readonly': [('is_patient','=',False)], 'invisible':[('ex_smoker','=','no')]}"/>
+                                                
+                                            </group>
+                                        </group>
+                                        <group>
+                                            <group>
+                                                <field name="alcohol" string="Alcohólico" attrs="{'readonly': [('is_patient','=',False)],'invisible':[('ex_alcoholic','=','si')]}" widget="radio"/>
+                                                <field name="alcohol_wine_number" string="N° copas de vino" attrs="{'readonly': [('is_patient','=',False)], 'invisible':['|',('alcohol','!=','si'),('ex_alcoholic','!=','si')]}"/>
+                                                <field name="ex_alcoholic" string="Ex-alcohólico" attrs="{'readonly': [('is_patient','=',False)],'invisible':[('alcohol','=','si')]}" widget="radio"/>
+                                                <field name="age_start_drinking" string="Edad de inicio del alcoholismo" attrs="{'readonly': [('is_patient','=',False)], 'invisible':[('alcohol','=','no'),('ex_alcoholic','=','no')]}"/>
+                                            </group>
+                                            <group>
+                                                <field name="alcohol_beer_number" string="N° cervezas" attrs="{'readonly': [('is_patient','=',False)], 'invisible':[('alcohol','=','no'),('ex_alcoholic','=','no')]}"/>
+                                                <field name="alcohol_liquor_number" string="N° vasos de licor" attrs="{'readonly': [('is_patient','=',False)], 'invisible':[('alcohol','=','no'),('ex_alcoholic','=','no')]}"/>
+                                                <field name="age_quit_drinking" string="Edad que dejó el alcoholismo" attrs="{'readonly': [('is_patient','=',False)], 'invisible':[('ex_alcoholic','=','no')]}"/>
+                                            </group>
+                                        </group>
+                                        <group>
+                                            <group>
+                                                <field name="drug_usage" string="Uso de drogas" attrs="{'readonly': [('is_patient','=',False)],'invisible':[('ex_drug_addict','=','si')]}" widget="radio"/>
+                                                <field name="drug_iv" string="Usa droga IV" invisible="1" widget="radio"/>
+                                                <field name="age_start_drugs" string="Edad de inicio de drogadicción" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="inmune" invisible="1" widget="radio"/>
+                                                <field name="other" attrs="{'readonly': [('is_patient','=',False)]}"/>
+
+                                            </group>
+                                            <group>
+                                                <field name="drug" attrs="{'invisible':[('drug_usage','!=','si')], 'required':[('drug_usage','=',True)],'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="ex_drug_addict" string="Ex-Drogadicto" attrs="{'readonly': [('is_patient','=',False)],'invisible':[('drug_usage','=','si')]}" widget="radio"/>
+                                                <field name="age_quit_drugs" string="Edad que dejó la drogadicción" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="skin_mark" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                
+                                            </group>
+                                        </group>
+                                        <field name="adiction_addendum_ids" groups="basic_hms.bi_group_doctor" domain="[('patient_history_id','=',active_id)]" context="{'default_patient_history_id':active_id,'default_model':'adiction',}">
+                                            <tree editable="bottom" delete="0">
+                                                <field name="name" invisible="1"/>
+                                                <field name="date"/>
+                                                <field name="description"/>
+                                                <field name="patient_history_id" invisible="1"/>
+                                                <field name="model" invisible="1"/>
+                                                <field name="file"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                    <page string="Ginecología / Obs"
+                                        attrs="{'invisible':[('sex','!=','f')]}"><!-- groups="basic_hms.group_medical_group">-->
+                                        <group string="Ginecología">
+                                            <group string="General">
+                                                <field name="fertile" string="Fertilidad" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="currently_pregnant" string="Embarazada" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="menarche" string="Menarquia" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="menarche_age" string="Edad" attrs="{'invisible': [('menarche','!=','si')],'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="ritmo" attrs="{'invisible': [('menarche','!=','si')],'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="anticonceptive_use" widget="radio" attrs="{'invisible': [('menarche','!=','si')],'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="anticonceptive_espec" attrs="{'invisible': ['|',('menarche','!=','si'),('anticonceptive_use','=','no')],'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="menopausal" string="menopáusica" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="menopause" string="Menopausia(edad)" attrs="{'invisible': [('menopausal','!=','si')], 'readonly': [('is_patient','=',False)]}"/>
+                                            </group>
+                                            <group string="Prevención">
+                                                <field name="breast_self_examination" string="Autoexaminación mamaria" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <newline />
+                                                <field name="mammography" string="Mamografía" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="mammography_last" string="Ultima Mamografia" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="fum" attrs="{'invisible': [('menarche','!=','si')],'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="sexual_init" attrs="{'invisible': [('menarche','!=','si')],'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="pap_test" string="Papanicolao" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="pap_test_last" string="Último Papanicolao" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="colposcopy" string="Coloscopia" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="colposcopy_last" string="Ultima Coloscopia" attrs="{'readonly': [('is_patient','=',False)]}"/>
+
+                                            </group>
+                                        </group>
+                                        <group string="Obstetricia">
+                                            <group>
+                                                <group>
+                                                    <field name="gpa" string="Partos" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                    <field name="full_term" string="Término completo" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                    <field name="deaths_1st_week" string="Defunción 1a Semana" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                    <field name="deaths_2nd_week" string="Defunción 2a Semana" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                </group>
+                                                <group>
+                                                    <field name="gravida" string="Embarazos" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                    <field name="born_alive" string="Nacido Vivo" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                    <field name="premature" string="Prematuro" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                    <field name="abortions" string="Abortos" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                </group>
+                                            </group>
+                                            <!--<newline />
+                                            <group string="Perinatal">
+                                                <field name="perinatal_ids"
+                                                    nolabel="1" widget="one2many_list" />
+                                            </group>-->
+                                        </group>
+                                        <field name="ginecology_addendum_ids" groups="basic_hms.bi_group_doctor" domain="[('patient_history_id','=',active_id)]" context="{'default_patient_history_id':active_id,'default_model':'ginecology',}">
+                                            <tree editable="bottom" delete="0">
+                                                <field name="name" invisible="1"/>
+                                                <field name="date"/>
+                                                <field name="description"/>
+                                                <field name="patient_history_id" invisible="1"/>
+                                                <field name="model" invisible="1"/>
+                                                <field name="file"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page string="3.- Familiares">
+                                <group>
+                                    <group><field name="adopted" widget="radio" attrs="{'readonly': [('is_patient','=',False)]}"/></group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="father_alive" widget="radio" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="father_ill" string="¿Padece o padeció alguna enfermedad relevante?" widget="radio" attrs="{'invisible':[('father_alive','=','no')],'readonly': [('is_patient','=',False)]}"/>
+                                        <field name="father_disease" attrs="{'invisible':[('father_ill','!=','si')],'readonly': [('is_patient','=',False)]}"/><!--widget="many2many_tags" -->
+                                    </group>
+                                    <group>
+                                        <field name="mother_alive" widget="radio" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="mother_ill" string="¿Padece o padeció alguna enfermedad relevante?" widget="radio" attrs="{'invisible':[('mother_alive','=','no')],'readonly': [('is_patient','=',False)]}"/>
+                                        <field name="mother_disease" attrs="{'invisible':[('mother_ill','!=','si')],'readonly': [('is_patient','=',False)]}"/><!--widget="many2many_tags" -->
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="relatives" widget="radio" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="relatives_qty" attrs="{'invisible':[('relatives','=','no')],'readonly': [('is_patient','=',False)]}"/>
+                                        <field name="relatives_ill" widget="radio" attrs="{'invisible':[('relatives','!=','si')],'readonly': [('is_patient','=',False)]}"/>
+                                        <field name="relatives_disease" attrs="{'invisible':[('relatives_ill','=','no')],'readonly': [('is_patient','=',False)]}"/><!--widget="many2many_tags" -->
+                                    </group>
+                                </group>
+                                <field name="family_addendum_ids" groups="basic_hms.bi_group_doctor" domain="[('patient_history_id','=',active_id)]" context="{'default_patient_history_id':active_id,'default_model':'family',}">
+                                    <tree editable="bottom" delete="0">
+                                        <field name="name" invisible="1"/>
+                                        <field name="date"/>
+                                        <field name="description"/>
+                                        <field name="patient_history_id" invisible="1"/>
+                                        <field name="model" invisible="1"/>
+                                        <field name="file"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="4.- Estilo de vida">
+                                <notebook>
+                                    <page string="Dieta y Ejercicio">
+                                        <group>
+                                            <group string="Ejercicio Fisico" attrs="{'readonly': [('is_patient','=',False)]}">
+                                                <field name="excercise" string="Ejercicio físico" widget="radio" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="excercise_minutes_day" string="Minutos al día" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                            </group>
+                                            <group string="Sueño">
+                                                <field name="sleep_hours" string="Descanso ¿Cuantás horas duerme?" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="sleep_during_daytime" string="¿Duerme durante el día?" widget="radio" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                            </group>
+                                        </group>
+                                        <group string="Dieta">
+                                            <group>
+                                                <field name="number_of_meals" string="N° Comidas" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="eats_alone" string="¿Come solo?" widget="radio" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="coffee" string="Café" widget="radio" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="coffee_cups" string="Tazas de café" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                            </group>
+                                            <group>
+                                                <field name="soft_drinks" string="Bebidas suaves" widget="radio" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="salt" string="Sal" widget="radio" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="diet" string="Dieta" widget="radio" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="diet_info" string="Info. dieta" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                            </group>
+                                        </group>
+                                        <group string="Info. Extra.">
+                                            <field name="lifestyle_info" nolabel="1"  attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                        </group>
+                                        <field name="diet_addendum_ids" groups="basic_hms.bi_group_doctor" domain="[('patient_history_id','=',active_id)]" context="{'default_patient_history_id':active_id,'default_model':'diet',}">
+                                            <tree editable="bottom" delete="0">
+                                                <field name="name" invisible="1"/>
+                                                <field name="date"/>
+                                                <field name="description"/>
+                                                <field name="patient_history_id" invisible="1"/>
+                                                <field name="model" invisible="1"/>
+                                                <field name="file"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                    <page string="Sexualidad">
+                                        <group>
+                                            <group>
+                                                <field name="sexual_preferences" string="Orientación sexual" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="sexual_partners_number" string="N° de pareja(s) sexuales" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="sexual_practices" string="Prácticas sexuales" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                            </group>
+                                            <group>
+                                                <field name="sexual_partners" string="Parejas sexuales" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="first_sexual_encounter" string="Primer encuentro sexual" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                            </group>
+                                        </group>
+                                        <group>
+                                            <field name="anticonceptive_ids" string="Anticonceptivos" widget="many2many_tags" context="{'default_patient_history_id': active_id}" attrs="{'readonly': [('is_patient','=',False)]}">
+                                                <tree editable="bottom">
+                                                    <field name="name"/>
+                                                    <field name="code"/>
+                                                </tree>
+                                            </field>
+                                        </group>
+                                        <group>
+                                            <group string="Otras practicas sexuales">
+                                                <field name="sex_oral" string="Sexo oral" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="sex_anal" string="Sexo anal" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                            </group>
+                                            <group string="Prostitución">
+                                                <field name="prostitute" string="Prostituto(a)" widget="radio" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="sex_with_prostitutes" string="Sexo con prostitutos(as)" widget="radio" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                            </group>
+                                        </group>
+                                        <group string="Info extra acerca de la sexualidad del paciente">
+                                            <field nolabel="1" name="sexuality_info" string="Info. Sexual" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                        </group>
+                                        <field name="sexuality_addendum_ids" groups="basic_hms.bi_group_doctor" domain="[('patient_history_id','=',active_id)]" context="{'default_patient_history_id':active_id,'default_model':'sexuality',}">
+                                            <tree editable="bottom" delete="0">
+                                                <field name="name" invisible="1"/>
+                                                <field name="date"/>
+                                                <field name="description"/>
+                                                <field name="patient_history_id" invisible="1"/>
+                                                <field name="model" invisible="1"/>
+                                                <field name="file"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                    <page string="Seguridad">
+                                        <group string="Seguridad en casa y conducción">
+                                            <group>
+                                                <field name="motorcycle_rider" widget="radio" string="¿Maneja motocicleta?" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="family_vehicle" widget="radio" string="¿Maneja vehiculo familiar?" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="another_ride" widget="radio" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="other_vehicle" attrs="{'invisible': [('another_ride','!=','si')],'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="driving_hours" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                            </group>
+                                            <group>
+                                                <field name="helmet" string="Casco" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="traffic_laws" string="Reglas de tránsito" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="car_revision" string="Revisión del vehículo" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="car_seat_belt" string="Cinturón de seguridad" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="car_child_safety" string="Seguridad infantil del automovil" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="home_safety" string="Seguridad en el hogar" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                            </group>
+                                        </group>
+                                        <field name="security_addendum_ids" groups="basic_hms.bi_group_doctor" domain="[('patient_history_id','=',active_id)]" context="{'default_patient_history_id':active_id,'default_model':'security',}">
+                                            <tree editable="bottom" delete="0">
+                                                <field name="name" invisible="1"/>
+                                                <field name="date"/>
+                                                <field name="description"/>
+                                                <field name="patient_history_id" invisible="1"/>
+                                                <field name="model" invisible="1"/>
+                                                <field name="file"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page string="5.- Laboral" attrs="{'invisible':[('social_asistance','!=','si')]}">
+                                <field name="patient_job_ids" string="Lista de Trabajos"
+                                    nolabel="1" widget="one2many_list" context="{'default_patient_id': active_id}" attrs="{'readonly': [('is_patient','=',False)]}">
+                                    <tree editable="bottom">
+                                        <field name="patient_id" invisible="1"/>
+                                        <field name="ocupations" string="Ocupacion"/>
+                                        <field name="activities" string="Actividades realizadas"/>
+                                        <field name="accidents" string="Accidentes de trabajo"/>
+                                        <field name="risks" string="Riesgo ocupacional"/>
+                                    </tree>
+                                </field>
+                                <field name="job_addendum_ids" groups="basic_hms.bi_group_doctor" domain="[('patient_history_id','=',active_id)]" context="{'default_patient_history_id':active_id,'default_model':'medical.patient.job.line',}">
+                                    <tree editable="bottom" delete="0">
+                                        <field name="name" invisible="1"/>
+                                        <field name="date"/>
+                                        <field name="description"/>
+                                        <field name="patient_history_id" invisible="1"/>
+                                        <field name="model" invisible="1"/>
+                                        <field name="file"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+<!--                                        Socio Economicos                    -->
+                            <page string="6.- Socioeconómico" attrs="{'invisible':[('social_asistance','!=','si')]}">
+                                <notebook>
+                                    <page string="Principal">
+                                        <group string="General">
+                                            <group>
+                                                <field name="ses" string="Socioeconómico" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="housing" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="housing_type" widget="radio" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="housing_owner" widget="radio" attrs="{'readonly': [('is_patient','=',False)]}"/>
+        <!--                                                 <field name="occupation_id" /> -->
+                                            </group>
+                                            <group>
+                                                <field name="education" string="Educación" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="works_at_home" string="¿Trabaja en casa?" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="hours_outside" string="Horas fuera de casa" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="hostile_area" string="Area hostil" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                            </group>
+                                        </group>
+                                        <group string="Infraestructura">
+                                            <group>
+                                                <field name="sewers" string="Alcantarillado sanitario" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="water" string="Agua corriente" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="trash" string="Recolección de basura" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="electricity" string="Suministro eléctrico" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                            </group>
+                                            <group>
+                                                <field name="gas" string="Suministro de gas" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="telephone" string="Teléfono" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="television" string="Televisión" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="internet" string="Internet" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                            </group>
+                                        </group>
+                                        <group string="Info. Extra">
+                                            <field name="ses_notes" string="Notas"
+                                                nolabel="1"  attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                        </group>
+                                        
+                                        <field name="socioeconomic_addendum_ids" groups="basic_hms.bi_group_doctor" domain="[('patient_history_id','=',active_id)]" context="{'default_patient_history_id':active_id,'default_model':'socioeconomic',}">
+                                            <tree editable="bottom" delete="0">
+                                                <field name="name" invisible="1"/>
+                                                <field name="date"/>
+                                                <field name="description"/>
+                                                <field name="patient_history_id" invisible="1"/>
+                                                <field name="model" invisible="1"/>
+                                                <field name="file"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                    <page string="Familia">
+                                        <group string="APGAR Familiar">
+                                            <group>
+                                                <field name="fam_apgar_help" string="Ayuda familiar" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="fam_apgar_discussion" string="Problemas discutidos" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="fam_apgar_decisions" string="Decisiones tomadas" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                            </group>
+                                            <group>
+                                                <field name="fam_apgar_timesharing" string="Tiempo compartido" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                                <field name="fam_apgar_affection" string="Afecto familiar" attrs="{'readonly': [('is_patient','=',False)]}"/>
+                                            </group>
+                                        </group>
+                                        <group string="Otros Problemas Familiares">
+                                            <group>
+                                                <field name="single_parent" string="Padre/Madre soltero[a)" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="domestic_violence" string="Violencia doméstica" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="working_children" string="Trabajo infantil" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="teenage_pregnancy" string="Embarazo adolescente" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="sexual_abuse" string="Abuso sexual" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                            </group>
+                                            <group>
+                                                <field name="drug_addiction" string="¿Familiar con adicción a las drogas o alcohólico?" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="school_withdrawal" string="Escolaridad trunca" invisible="1" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="prison_past" string="Antecedentes penales" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="prison_current" string="Actualmente en prisión" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                                <field name="relative_in_prison" string="Pariente en prisión" attrs="{'readonly': [('is_patient','=',False)]}" widget="radio"/>
+                                            </group>
+                                        </group>
+                                        
+                                        <field name="familyeconomic_addendum_ids" groups="basic_hms.bi_group_doctor" domain="[('patient_history_id','=',active_id)]" context="{'default_patient_history_id':active_id,'default_model':'familyeconomic',}">
+                                            <tree editable="bottom" delete="0">
+                                                <field name="name" invisible="1"/>
+                                                <field name="date"/>
+                                                <field name="description"/>
+                                                <field name="patient_history_id" invisible="1"/>
+                                                <field name="model" invisible="1"/>
+                                                <field name="file"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                </notebook>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                    <div class="o_attachment_preview"/>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/><!-- 
+                        <field name="activity_ids" widget="mail_activity"/> -->
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="medical_patients_history_tree_view" model="ir.ui.view">
+            <field name="name">medical.patients.history.tree.view</field>
+            <field name="model">medical.patient.history</field>
+            <field name="arch" type="xml">
+                <tree string="Informacion del Paciente" create="0">
+                    <field name="patient_id" string="Paciente"/>
+                    <field name="name" string="N°"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_medical_patient_history" model="ir.actions.act_window">
+            <field name="name">Historia clinica - Da clic en el registro para llenar o editar la información</field>
+            <field name="res_model">medical.patient.history</field>
+            <!--<field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>-->
+            <field name="domain">[('user_id','=',uid)]</field>
+        </record>
+
+        <menuitem id="menu_history" action="action_medical_patient_history"
+            name="Historia clinica inicial" web_icon="basic_hms,static/description/historia.png" sequence="1" />
+
+        <record id="action_medical_patient_historical" model="ir.actions.act_window">
+            <field name="name">Historial clinica inicial</field>
+            <field name="res_model">medical.patient.history</field>
+            <!--<field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>-->
+        </record>
+
+        <menuitem id="menu_historyical" action="action_medical_patient_historical"
+            name="Historial clinico inicial" web_icon="basic_hms,static/description/historia.png" sequence="1" />
+
+    </data>
+</odoo>

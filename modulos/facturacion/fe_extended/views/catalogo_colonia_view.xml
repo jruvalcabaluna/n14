@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+
+        <!--<record model="ir.ui.view" id="partner_fe_extended_form_view">
+            <field name="name">partner.fe.extended.form.view</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <field name="street2" position="replace">
+                    <field name="street2" domain="[('cp','=',zip)]" string="Colonia" class="o_address_street" attrs="{'readonly': [('type', '=', 'contact'),('parent_id', '!=', False)]}" widget="selection"/>
+                </field>
+            </field>
+        </record>-->
+
+        <record model="ir.ui.view" id="catalogo_colonia_form_view">
+            <field name="name">catalogo.colonia.form.view</field>
+            <field name="model">catalogo.colonia</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="code"/> 
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="catalogo_colonia_tree_view">
+            <field name="name">catalogo.colonia.tree.view</field>
+            <field name="model">catalogo.colonia</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="code"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_catalogo_colonia" model="ir.actions.act_window">
+            <field name="name">Colonias</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">catalogo.colonia</field>
+            <field name="view_mode">tree,form,graph,pivot,kanban,activity</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Colonias
+              </p>
+            </field>
+        </record>
+
+        <record id="action_catalogo_colonia_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="catalogo_colonia_tree_view"/>
+            <field name="act_window_id" ref="action_catalogo_colonia"/>
+        </record>
+
+        <record id="action_catalogo_colonia_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="catalogo_colonia_form_view"/>
+            <field name="act_window_id" ref="action_catalogo_colonia"/>
+        </record>
+
+        <menuitem id="menu_action_catalogo_colonia" action="action_catalogo_colonia" sequence="5" parent="contacts.menu_localisation"/>
+
+    </data>
+</odoo>

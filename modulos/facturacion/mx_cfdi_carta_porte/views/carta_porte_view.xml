@@ -1,0 +1,133 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        
+
+        <record model="ir.ui.view" id="mercancia_line_form_view">
+            <field name="name">mercancia.line.form.view</field>
+            <field name="model">mercancia.line</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="mercancia_line_tree_view">
+            <field name="name">mercancia.line.tree.view</field>
+            <field name="model">mercancia.line</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_mercancia_line" model="ir.actions.act_window">
+            <field name="name">Mercancias</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">mercancia.line</field>
+            <field name="view_mode">tree,form,graph,pivot,kanban,activity</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Mercancias
+              </p>
+            </field>
+        </record>
+
+        <record id="action_mercancia_line_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="mercancia_line_tree_view"/>
+            <field name="act_window_id" ref="action_mercancia_line"/>
+        </record>
+
+        <record id="action_mercancia_line_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="mercancia_line_form_view"/>
+            <field name="act_window_id" ref="action_mercancia_line"/>
+        </record>
+
+        <record model="ir.ui.view" id="catalogo_cp_form_view">
+            <field name="name">catalogo.cp.form.view</field>
+            <field name="model">catalogo.cp</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="similar_desc"/>
+                        </group>
+                        <group>
+                            <field name="code"/>
+                            <field name="mp"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="catalogo_cp_tree_view">
+            <field name="name">catalogo.cp.tree.view</field>
+            <field name="model">catalogo.cp</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="similar_desc"/>
+                    <field name="mp"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_catalogo_cp" model="ir.actions.act_window">
+            <field name="name">Codigos Carta Porte</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">catalogo.cp</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Codigos Carta Porte
+              </p>
+            </field>
+        </record>
+
+        <record id="action_catalogo_cp_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="catalogo_cp_tree_view"/>
+            <field name="act_window_id" ref="action_catalogo_cp"/>
+        </record>
+
+        <record id="action_catalogo_cp_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="catalogo_cp_form_view"/>
+            <field name="act_window_id" ref="action_catalogo_cp"/>
+        </record>
+
+        <menuitem id="menu_action_catalogo_cp" action="action_catalogo_cp" sequence="10" parent="menu_carta_porte_catalogos"/>
+
+        <record model="ir.ui.view" id="product_cp_form_view">
+            <field name="name">product.cp.form.view</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product_unspsc.product_template_unspsc"/>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <field name="unspsc_code_id" position="after">
+                    <field name="cp_sat_code_id" invisible="0"/>
+                </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

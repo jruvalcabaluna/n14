@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mx_cfdi_employee" model="ir.ui.view">
+        <field name="name">mx_cfdi_employee</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name='arch' type='xml'>
+            <!--<field name="country_id" position="after">
+            </field>
+            <field name="address_home_id" position="before">
+            </field>
+            <field name="country_id" position="after">
+            </field>
+            <field name="department_id" position="before">
+                <newline/>
+            </field>-->
+            <xpath expr="//page[@name='hr_settings']" position="after">
+                <page string="Nómina MX">
+                    <group>
+                        <group string="Generales">
+                            <field name="work_number"/>
+                            <field name="vat" />
+                            <field name="curp"/>
+                            <field name="address_fiscal_id" />
+                        </group>
+                        <group string="Seguro social e Infonavit">
+                            <field name="ssnid" string="NSS"/>
+                            <field name="infonavit_loan_type"/>
+                            <field name="infonavit_loan_qty" attrs="{'invisible': [('infonavit_loan_type', '=', 'none')]}" />
+                            <field name="syndicated"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

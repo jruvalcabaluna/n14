@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+	
+	<record id="mx_cfdi_4_partner_form_inherit" model="ir.ui.view">
+            <field name="name">mx.cfdi.4.partner.form.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form" />
+            <field name="arch" type="xml">
+            	<field name="ref" position="replace">
+            		<field name="ref" string="Adquiriente" placeholder="Se debe registrar el número de operación proporcionado por el SAT cuando se trate de un comprobante a través del adquirente de los productos o servicios siempre que la respuesta del servicio sea en sentido positivo, conforme a la Resolución Miscelánea Fiscal vigente." invisible="1"/>
+            	</field>
+                <field name="vat" position="before">
+                    <field name="property_account_position_id" options="{'no_create': True, 'no_open': True}" required="1" string="Regimen fiscal"/>
+                </field>
+                <field name="vat" position="after">
+                    <field name="ref" string="Adquiriente" placeholder="Se debe registrar el número de operación proporcionado por el SAT cuando se trate de un comprobante a través del adquirente de los productos o servicios siempre que la respuesta del servicio sea en sentido positivo, conforme a la Resolución Miscelánea Fiscal vigente."/>
+                </field>
+                <xpath expr="//group[@name='misc']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+            </field>
+        </record>
+
+    <record id="mx_cfdi_4_partner_property_form_inherit" model="ir.ui.view">
+            <field name="name">mx.cfdi.4.partner.property.form.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="account.view_partner_property_form" />
+            <field name="arch" type="xml">
+                <field name="property_account_position_id" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </field>
+                <xpath expr="//group[@name='fiscal_information']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

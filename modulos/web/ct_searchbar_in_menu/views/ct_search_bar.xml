@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+    <template id="ct_search_bar_in_menu" inherit_id="website.placeholder_header_brand" name="Show Search Bar in menu" active="True" priority="99"><!--layout_logo_show-->
+      <xpath expr="//*[@id='o_fake_navbar_brand']" position="after"><!--//a[@class='navbar-brand logo #{_link_class}']-->
+        <t t-if="website.ct_searchbar_in_menu">
+          <t t-call="website_sale.website_sale_products_search_box">
+            <t t-if="attrib_values">
+              <t t-foreach="attrib_values" t-as="a">
+                <input type="hidden" name="attrib" t-att-value="'%s-%s' % (a[0], a[1])"/>
+              </t>
+            </t>
+          </t>
+        </t>
+      </xpath>
+    </template>
+  </data>
+</odoo>

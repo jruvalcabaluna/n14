@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--  Otros pagos -->
+    <record id="ISRSUB_EMP" model="hr.salary.rule">
+        <field name="name">Subsidio al empleo</field>
+        <field name="sequence" eval="150"/>
+        <field name="code">ISRSUB</field>
+        <field name="code_sat"></field>
+        <field name="salary_payment_type_id" ref="mx_cfdi_hr_payroll.salary_type_01"/>
+        <field name="category_id" ref="mx_cfdi_hr_payroll.category_otros"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">
+subsidio_obj = payslip.env['isr.subcidio.table']
+# Update base amount substracting non tax subjected inputs
+base = categories.PERGRA
+
+values = subsidio_obj.search(
+    [('type_id', '=', contract.isr_table.id), ('limite_min', '&lt;=', base)],
+    limit=1, order='limite_min desc',
+)
+result = values.subcidio
+        </field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+subsidio_obj = payslip.env['isr.subcidio.table']
+# Update base amount substracting non tax subjected inputs
+base = 0
+for line in result_dict.values():
+base += line['taxable_amount']
+
+values = subsidio_obj.search(
+    [('type_id', '=', contract.isr_table.id), ('limite_min', '&lt;=', base)],
+    limit=1, order='limite_min desc',
+)
+result = values.subcidio
+        </field>
+    </record>
+
+</odoo>

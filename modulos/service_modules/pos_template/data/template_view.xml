@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+-<templates xml:space="preserve" id="template">
+
+
+-<t owl="1" t-name="OrderReceipt">
+
+
+-<div class="pos-receipt">
+
+<!--<center><span style="color:#ff2e4f; font-size: 130%">TICKET DEMO</span></center>-->
+
+
+
+-<center>
+
+<span t-esc="receipt.company.name" style="font-size: 15px; font-weight: bold;"/>
+
+</center>
+
+
+-<center>
+
+
+-<t t-if="receipt.company.vat">
+
+<span t-esc="receipt.company.vat" style="font-size: 13px; font-weight: bold;"/>
+
+</t>
+
+</center>
+
+
+-<t t-if="receipt.cashier">
+
+
+-<center>
+
+<span style="font-size: 13px; font-weight: bold;">Cajero:</span>
+
+<span t-esc="receipt.cashier" style="font-size: 13px; font-weight: bold;"/>
+
+</center>
+
+</t>
+
+<br/>
+
+
+-<table style="font-size: 12px; width: 100%;" border="0">
+
+
+-<tr>
+
+<th>PRODUCTO</th>
+
+<th>CANTIDAD</th>
+
+<th align="right">PRECIO</th>
+
+<th align="right">IMPORTE</th>
+
+</tr>
+
+</table>
+
+<!-- Líneas del ticket -->
+
+
+
+-<table class="orderlines" style="font-size: 11px; width: 100%; font-weight: bold;" border="0">
+
+
+-<tr t-key="line.id" t-as="line" t-foreach="receipt.orderlines">
+
+
+-<tr width="270">
+
+
+-<td width="270" colspan="3">
+
+<t t-esc="line.product_name"/>
+
+</td>
+
+</tr>
+
+
+-<tr>
+
+
+-<td>
+
+<t t-esc="line.quantity"/>
+
+</td>
+
+
+-<td>
+
+<t t-esc="line.unit_name"/>
+
+</td>
+
+
+-<td>
+
+<t t-esc="line.price"/>
+
+</td>
+
+
+-<td>
+
+
+-<span class="price_display pos-receipt-right-align">
+
+<t t-esc="env.pos.format_currency_no_symbol(line.price_display)"/>
+
+</span>
+
+</td>
+
+</tr>
+
+</tr>
+
+<div class="pos-receipt-right-align">----------</div>
+
+</table>
+
+
+-<div style="font-size: 11px; font-weight: bold;">
+SUBTOTAL
+<span class="pos-receipt-right-align" t-esc="env.pos.format_currency(receipt.subtotal)" style="font-size: 11px; font-weight: bold;"/>
+
+</div>
+
+
+-<t t-key="tax.name" t-as="tax" t-foreach="receipt.tax_details">
+
+
+-<div>
+
+<span t-esc="tax.name" style="font-size: 11px; font-weight: bold;"/>
+
+<span class="pos-receipt-right-align" t-esc="env.pos.format_currency(tax.amount)" style="font-size: 11px; font-weight: bold;"/>
+
+</div>
+
+</t>
+
+<div class="pos-receipt-right-align">--------</div>
+
+<br/>
+
+
+-<div class="pos-receipt-amount" style="font-size: 13px; font-weight: bold;">
+TOTAL 
+<span class="pos-receipt-right-align" t-esc="env.pos.format_currency(receipt.total_with_tax)" style="font-size: 13px; font-weight: bold;"/>
+
+</div>
+
+<br/>
+
+
+-<div class="pos-receipt-order-data">
+
+
+-<div style="font-size: 13px; font-weight: bold;">
+
+<t t-esc="receipt.name"/>
+-
+<t t-esc="receipt.date.localestring"/>
+
+</div>
+
+</div>
+
+</div>
+
+</t>
+
+</templates>

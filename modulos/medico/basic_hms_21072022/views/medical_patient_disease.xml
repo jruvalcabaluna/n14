@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="medical_patient_predisease_form_view" model="ir.ui.view">
+            <field name="name">medical.patient.predisease.form.view</field>
+            <field name="model">medical.patient.disease</field>
+            <field name="arch" type="xml">
+                <form string="Enfermedades">
+                    <group string="Prediagnostico">
+                        <field name="prediagnosis_id" string="Prediagnosticado"/>
+                        <field name="syntoms"/>
+                        <field name="prediagnosis_date"/>
+                        <field name="prediagnosis_comment"/>
+                    </group>
+                    <group string="Info. Extra">
+                        <field name="extra_info" nolabel="1" />
+                    </group>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="medical_patient_disease_form_view" model="ir.ui.view">
+            <field name="name">medical.patient.disease.form.view</field>
+            <field name="model">medical.patient.disease</field>
+            <field name="arch" type="xml">
+                <form string="Enfermedades">
+                    <header><n1>Valoración</n1></header>
+                    <group string="Prediagnóstico">
+                        <group>
+                            <field name="patient_id" invisible="1"/>
+                            <field name="prediagnosis_id" string="Sospecha patología"/>
+                            <field name="syntoms" string="Śíntomas identificados por el médico"/>
+                            <field name="pain_zone"/>
+                            <field name="pain_intensity"/>
+                            <field name="pain_cause"/>
+                            <field name="syntoms"/>
+                            <field name="sex" invisible="1"/>
+                            <field name="age" string="Edad" invisible="1"/>
+                            <field name="doctor_id" string="Medico" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="prediagnosis_date"/>
+                            <field name="prediagnosis_comment"/>
+                            <field name="disease_severity" string="Severidad"/>
+                            <field name="status" string="Estado"/>
+                            <field name="is_infectious" string="Es Infecciosa"/>
+                            <field name="odd"/>
+                            <field name="active_treatment" invisible="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="short_comment" string="Comentario"/>
+                    </group>
+                    <group string="Diagnóstico" groups="basic_hms.bi_group_doctor">
+                        <group>
+                            <field name="pathology_id" string="Patología / Diagnóstico"/>
+                            <field name="diagnosis_date" string="Fecha de diagnóstico"/>
+                            <field name="healed_date" string="Fecha de alta"/>
+                        </group>
+                        <group>
+                            <field name="is_permanent"/>
+                            <field name="is_active" string="Activo"/>
+                        </group>
+                        <label for="evolution"/>
+                        <field name="evolution"/>
+                    </group>
+                    <!--<group colspan="4" col="4" string="Alergias">
+                        <field name="is_allergic" string="Es Alergico"/>
+                        <field name="allergy_type" string="Tipo de Alergia"/>
+                    </group>-->
+                    <group colspan="4" col="4" string="Embarazo" attrs="{'invisible':[('sex','!=','f')]}">
+                        <field name="pregnancy_warning" string="Advertencias de Embarazo"/>
+                        <field name="week_of_pregnancy" string="Semanas"/>
+                    </group>
+                    <group invisible="1"><!--string="Terapia" -->
+                        <field name="is_on_treatment" string="En tratamiento"/>
+                        <field name="treatment_ids" context="{'default_diagnosis_id': active_id, 'default_active_treatment': 'si'}" attrs="{'invisible': [('is_on_treatment','=',False )]}">
+                            <tree editable="bottom">
+                                <field name="treatment_description" string="Descripcion"/>
+                                <field name="date_start_treatment" string="Inicio"/>
+                                <field name="active_treatment" invisible="1"/>
+                                <field name="medicament_id" string="Medicamento"/>
+                                <field name="route" string="Administración"/>
+                                <field name="dose"/>
+                                <field name="dose_unit_id"/>
+                                <field name="frequency"/>
+                                <field name="frequency_unit"/>
+                                <field name="duration"/>
+                                <field name="duration_period"/>
+    <!--                         <field name="medical_procedure_id" /> -->
+                            </tree>
+                            <form>
+                                <group>
+                                    <group>
+                                        <field name="diagnosis_id" invisible="1"/>
+                                        <field name="treatment_description" string="Descripcion"/>
+                                        <field name="date_start_treatment"/>
+                                    </group>
+                                    <group>
+                                        <field name="date_stop_treatment"/>
+                                        <field name="active_treatment"/>
+                                        <field name="medicament_ids" widget="many2many_tags"/>
+                                    </group>
+                                </group>
+                            </form>
+                        </field>
+                    </group>
+                    <group string="Acciones">
+                        <field name="extra_info" nolabel="1" />
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="medical_patient_disease_tree_view" model="ir.ui.view">
+            <field name="name">medical.patient.disease.tree.view</field>
+            <field name="model">medical.patient.disease</field>
+            <field name="arch" type="xml">
+                <tree string="Enfermedades">
+                    <field name="patient_id" string="Paciente"/>
+                    <field name="pathology_id" string="Patologia"/>
+                    <field name="status" string="Estado"/>
+                    <field name="is_active" string="Activo"/>
+                    <field name="is_infectious" string="Infecciosa"/>
+                    <field name="disease_severity" string="Severidad"/>
+                    <field name="pregnancy_warning" string="Alertas"/>
+                    <field name="diagnosis_date" string="Fecha de Diagnostico"/>
+                    <field name="date_stop_treatment" string="Fecha de Termino del Tratamiento"/>
+                    <field name="short_comment" string="Comentario"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_medical_patient_disease" model="ir.actions.act_window">
+            <field name="name">Enfermedades</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">medical.patient.disease</field>
+            <!--<field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>-->
+        </record>
+
+        <record id="action_medical_patient_disease_tree" model="ir.actions.act_window">
+            <field name="name">Enfermedades</field>
+            <field name="res_model">medical.patient.disease</field>
+            <field name="type">ir.actions.act_window</field>
+            <!--<field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>-->
+            <field name="view_id" ref="medical_patient_disease_tree_view"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+
+
+        <menuitem id="medical_patient_disease_menu" action="action_medical_patient_disease"
+            name="Tratamientos" web_icon="basic_hms,static/description/treatment.png" sequence="6" />
+
+        <record id="medical_patient_allergy_form_view" model="ir.ui.view">
+            <field name="name">medical.patient.allergy.form.view</field>
+            <field name="model">medical.patient.allergy</field>
+            <field name="arch" type="xml">
+                <form string="Alergias">
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="allergy_type"/>
+                            <field name="grade"/>
+                        </group>
+                        <group>
+                            <field name="description"/>
+                            <field name="syntoms"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="medication_ids" widget="One2many_list"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

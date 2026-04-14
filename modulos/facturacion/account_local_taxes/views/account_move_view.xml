@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="account_move_local_form" model="ir.ui.view">
+            <field name="name">account.move.local.form</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form" />
+            <field name="arch" type="xml">
+                <field name="invoice_line_ids" position="after">
+                    <group>
+                        <group>
+                            <button name="action_compute_local_tax" type="object" string="Actualizar impuestos"/>
+                        </group>
+                        <group>
+                            <field name="local_taxes" string="Agregar impuesto local"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="local_tax_id" attrs="{'invisible':[('local_taxes','=',False)], 'required':[('local_taxes','=',True)]}" domain="[('local','=',True)]" context="{'default_local':True}"/>
+                        </group>
+                        <group>
+                            <field name="local_amount" attrs="{'invisible':[('local_tax_id','=',False)], 'required': [('local_tax_id','!=',False)]}"/>
+                        </group>
+                    </group>
+                </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="partner_qr_form_view">
+            <field name="name">partner.qr.form.view</field>
+            <field name="model">res.partner</field>
+            <field name="priority" eval="20"/>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+
+                <field name="comment" position="after">
+					
+                    <field name="qr_constancia" widget="image" class="oe_avatar" options="{&quot;preview_image&quot;: &quot;image_128&quot;}"/>
+                    
+                </field>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

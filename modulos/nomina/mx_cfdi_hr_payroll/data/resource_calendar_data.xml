@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Calendario de trabajo base -->
+        <record id="resource_calendar_default" model="resource.calendar">
+            <field name="name">Jornada normal</field>
+            <field name="hours_day">8</field>
+            <field name="calendar_type_id" ref="mx_cfdi_hr_payroll.calendar_type_01"/>
+        </record>
+        <record id="resource_calendar_attendance_0" model="resource.calendar.attendance">
+            <field name="dayofweek">0</field>
+            <field name="name">Lunes</field>
+            <field name="calendar_id" ref="mx_cfdi_hr_payroll.resource_calendar_default"/>
+            <field name="hour_from">6</field>
+            <field name="hour_to">14</field>
+        </record>
+        <record id="resource_calendar_attendance_1" model="resource.calendar.attendance">
+            <field name="dayofweek">1</field>
+            <field name="name">Martes</field>
+            <field name="calendar_id" ref="mx_cfdi_hr_payroll.resource_calendar_default"/>
+            <field name="hour_from">6</field>
+            <field name="hour_to">14</field>
+        </record>
+        <record id="resource_calendar_attendance_2" model="resource.calendar.attendance">
+            <field name="dayofweek">2</field>
+            <field name="name">Miercoles</field>
+            <field name="calendar_id" ref="mx_cfdi_hr_payroll.resource_calendar_default"/>
+            <field name="hour_from">6</field>
+            <field name="hour_to">14</field>
+        </record>
+        <record id="resource_calendar_attendance_3" model="resource.calendar.attendance">
+            <field name="dayofweek">3</field>
+            <field name="name">Jueves</field>
+            <field name="calendar_id" ref="mx_cfdi_hr_payroll.resource_calendar_default"/>
+            <field name="hour_from">6</field>
+            <field name="hour_to">14</field>
+        </record>
+        <record id="resource_calendar_attendance_4" model="resource.calendar.attendance">
+            <field name="dayofweek">4</field>
+            <field name="name">Viernes</field>
+            <field name="calendar_id" ref="mx_cfdi_hr_payroll.resource_calendar_default"/>
+            <field name="hour_from">6</field>
+            <field name="hour_to">14</field>
+        </record>
+        <record id="resource_calendar_attendance_5" model="resource.calendar.attendance">
+            <field name="dayofweek">5</field>
+            <field name="name">Sabado</field>
+            <field name="calendar_id" ref="mx_cfdi_hr_payroll.resource_calendar_default"/>
+            <field name="hour_from">6</field>
+            <field name="hour_to">14</field>
+        </record>
+        <record id="resource_calendar_attendance_6" model="resource.calendar.attendance">
+            <field name="dayofweek">6</field>
+            <field name="name">Domingo</field>
+            <field name="calendar_id" ref="mx_cfdi_hr_payroll.resource_calendar_default"/>
+            <field name="hour_from">6</field>
+            <field name="hour_to">14</field>
+        </record>
+    </data>
+</odoo>

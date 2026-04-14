@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        
+        <record id="mail_message_upgrade_partner_form_view" model="ir.ui.view">
+            <field name="name">mail.message.upgrade.partner.form.view</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[1]" position="after">
+                      <page string="Actividades">
+                          <field name="mail_message_ids" domain="[('partner_id','=',active_id)]">
+                            <tree>
+                              <field name="date"/>
+                              <field name="record_name"/>
+                              <field name="subtype_id"/>
+                              <field name="subject"/>
+                              <field name="author_id"/>
+                            </tree>
+                          </field>
+                      </page>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="mail_message_upgrade_user_form_view" model="ir.ui.view">
+            <field name="name">mail.message.upgrade.user.form.view</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form"/>
+            <field name="arch" type="xml">  
+                <field name="name" position="after">
+                  <field name="id" invisible="1"/>
+                </field>
+                <xpath expr="//page[1]" position="after">
+                    <page string="Actividades">
+                        <field name="mail_message_ids" domain="[('create_uid','=',id)]">
+                            <tree>
+                                <field name="date"/>
+                                <field name="record_name"/>
+                                <field name="subtype_id"/>
+                                <field name="subject"/>
+                                <field name="author_id"/>
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+                <!--xpath expr="//page[1]" position="after">
+                      <page string="Actividades">
+                          <field name="mail_message_ids" domain="[('author_id','=',partner_id)]">
+                            <tree>
+                              <field name="date"/>
+                              <field name="record_name"/>
+                              <field name="subtype_id"/>
+                              <field name="subject"/>
+                              <field name="author_id"/>
+                            </tree>
+                          </field>
+                      </page>
+                </xpath>-->
+            </field>
+        </record>
+
+</odoo>

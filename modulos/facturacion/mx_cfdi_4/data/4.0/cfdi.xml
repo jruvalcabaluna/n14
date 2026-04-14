@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="cfdiv4">
+            <cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:cartaporte20="http://www.sat.gob.mx/CartaPorte20" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd http://www.sat.gob.mx/CartaPorte20 http://www.sat.gob.mx/sitio_internet/cfd/CartaPorte/CartaPorte20.xsd" Version="4.0" t-att-Exportacion="record.exportacion" t-att-Fecha="cfdi_date" t-att-Folio="format_string(folio_number, 40)" t-att-Serie="format_string(serie_number, 25)" Sello="" t-att-FormaPago="payment_method_code" t-att-NoCertificado="certificate_number" t-att-Certificado="certificate_key" t-att-CondicionesDePago="format_string(record.invoice_payment_term_id.name, 1000)" t-att-SubTotal="format_float(total_amount_untaxed_wo_discount, currency_precision)" t-att-Descuento="format_float(total_amount_untaxed_discount, currency_precision) if total_amount_untaxed_discount else None" t-att-Moneda="currency_name" t-att-TipoCambio="format_float(currency_conversion_rate, 6)" t-att-Total="format_float(record.amount_total, currency_precision)" t-att-TipoDeComprobante="document_type" t-att-MetodoPago="payment_policy" t-att-LugarExpedicion="issued_address.zip or supplier.zip" t-att-Confirmacion="record.confirmacion_pac if record.confirmacion_pac else None">
+                <t t-if="record.factura_global">
+                    <cfdi:InformacionGlobal t-att-Periodicidad="record.periodo_global" t-att-Meses="record.mes_global" t-att-Año="record.anio_global"/>
+                </t>
+                <t t-if="origin_uuids">
+                    <cfdi:CfdiRelacionados t-att-TipoRelacion="origin_type">
+                        <t t-foreach="origin_uuids" t-as="uuid">
+                            <cfdi:CfdiRelacionado t-att-UUID="uuid"/>
+                        </t>
+                    </cfdi:CfdiRelacionados>
+                </t>
+                <cfdi:Emisor t-att-Rfc="supplier.vat" t-att-Nombre="format_string(supplier.name, 254)" t-att-RegimenFiscal="record.company_id.mx_cfdi_fiscal_regime" t-att-FacAtrAdquirente="supplier.ref if supplier.ref else None"/>
+                <cfdi:Receptor t-att-Rfc="customer_rfc" t-att-DomicilioFiscalReceptor="customer.commercial_partner_id.zip" t-att-RegimenFiscalReceptor="customer.commercial_partner_id.property_account_position_id.code" t-att-Nombre="format_string(customer.commercial_partner_id.name, 254)" t-att-ResidenciaFiscal="customer_fiscal_residence" t-att-UsoCFDI="record.mx_cfdi_usage"/>
+                <cfdi:Conceptos>
+                    <t t-foreach="invoice_line_values" t-as="line_values">
+                        <t t-set="line" t-value="line_values['line']"/>
+                        <cfdi:Concepto t-att-ClaveProdServ="line.product_id.unspsc_code_id.code" t-att-ObjetoImp="line.product_id.objeto_impuesto" t-att-NoIdentificacion="format_string(line.product_id.default_code)" t-att-Cantidad="format_float(line.quantity, 6)" t-att-ClaveUnidad="line.product_uom_id.unspsc_code_id.code" t-att-Unidad="format_string(line.product_uom_id.name, 20)" t-att-Descripcion="format_string(line.name, 1000)" t-att-ValorUnitario="format_float(line_values['price_subtotal_unit'], currency_precision)" t-att-Importe="format_float(line_values['total_wo_discount'], currency_precision)" t-att-Descuento="format_float(line_values['discount_amount'], currency_precision) if line_values['discount_amount'] else None">
+                            <t t-if="line_values['tax_details']">
+                                <cfdi:Impuestos>
+                                    <t t-if="line_values['tax_details_transferred']">
+                                        <cfdi:Traslados>
+                                            <t t-foreach="line_values['tax_details_transferred']" t-as="tax_res">
+                                                <cfdi:Traslado t-att-Base="format_float(tax_res['base'], currency_precision)" t-att-Impuesto="tax_res['tax_name']" t-att-TipoFactor="tax_res['tax_type']" t-att-TasaOCuota="format_float(tax_res['tax_amount'], 6)" t-att-Importe="format_float(tax_res['total'], 2)"/>
+                                            </t>
+                                        </cfdi:Traslados>
+                                    </t>
+                                    <t t-if="line_values['tax_details_withholding']">
+                                        <cfdi:Retenciones>
+                                            <t t-foreach="line_values['tax_details_withholding']" t-as="tax_res">
+                                                <cfdi:Retencion t-att-Base="format_float(tax_res['base'], currency_precision)" t-att-Impuesto="tax_res['tax_name']" t-att-TipoFactor="tax_res['tax_type']" t-att-TasaOCuota="format_float(-tax_res['tax_amount'], 6)" t-att-Importe="format_float(-tax_res['total'], 2)"/>
+                                            </t>
+                                        </cfdi:Retenciones>
+                                    </t>
+                                </cfdi:Impuestos>
+                            </t>
+                        </cfdi:Concepto>
+                    </t>
+                </cfdi:Conceptos>
+                <t t-if="tax_details_transferred or tax_details_withholding">
+                    <cfdi:Impuestos t-att-TotalImpuestosTrasladados="format_float(total_tax_details_transferred, currency_precision) if tax_details_transferred else None" t-att-TotalImpuestosRetenidos="format_float(-total_tax_details_withholding, currency_precision) if tax_details_withholding else None">
+                        <t t-if="tax_details_withholding">
+                            <cfdi:Retenciones>
+                                <t t-foreach="tax_details_withholding" t-as="tax_res">
+                                    <cfdi:Retencion t-att-Importe="format_float(-tax_res['total'], currency_precision)" t-att-Impuesto="tax_res['tax_name']"/>
+                                </t>
+                            </cfdi:Retenciones>
+                        </t>
+                        <t t-if="tax_details_transferred">
+                            <cfdi:Traslados>
+                                <t t-foreach="tax_details_transferred" t-as="tax_res">
+                                    <cfdi:Traslado t-att-Base="record.amount_untaxed" t-att-Importe="format_float(tax_res['total'], currency_precision)" t-att-Impuesto="tax_res['tax_name']" t-att-TipoFactor="tax_res['tax_type']" t-att-TasaOCuota="format_float(tax_res['tax_amount'], 6)"/>
+                                </t>
+                            </cfdi:Traslados>
+                        </t>
+                    </cfdi:Impuestos>
+                </t>
+            </cfdi:Comprobante>
+        </template>
+
+    <template id="payment20">
+        <cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pago20="http://www.sat.gob.mx/Pagos20" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd http://www.sat.gob.mx/Pagos20 http://www.sat.gob.mx/sitio_internet/cfd/Pagos/Pagos20.xsd" Version="4.0" t-att-Exportacion="record.exportacion" t-att-Fecha="cfdi_date" t-att-Folio="format_string(folio_number, 40)" t-att-Serie="format_string(serie_number, 25)" Sello="" t-att-NoCertificado="certificate_number" t-att-Certificado="certificate_key" SubTotal="0" Moneda="XXX" Total="0" TipoDeComprobante="P" t-att-LugarExpedicion="issued_address.zip or supplier.zip" t-att-Confirmacion="record.confirmacion_pac if record.confirmacion_pac else None">
+            <t t-if="origin_uuids">
+                <cfdi:CfdiRelacionados t-att-TipoRelacion="origin_type">
+                    <t t-foreach="origin_uuids" t-as="uuid">
+                        <cfdi:CfdiRelacionado t-att-UUID="uuid"/>
+                    </t>
+                </cfdi:CfdiRelacionados>
+            </t>
+            <cfdi:Emisor t-att-Rfc="supplier.vat" t-att-Nombre="format_string(supplier.name, 254)" t-att-RegimenFiscal="record.company_id.mx_cfdi_fiscal_regime"/>
+            <cfdi:Receptor t-att-Rfc="customer_rfc" t-att-DomicilioFiscalReceptor="customer.commercial_partner_id.zip" t-att-RegimenFiscalReceptor="customer.commercial_partner_id.property_account_position_id.code" t-att-Nombre="format_string(customer.commercial_partner_id.name, 254)" t-att-ResidenciaFiscal="customer_fiscal_residence" UsoCFDI="CP01"/>
+            <cfdi:Conceptos>
+                <cfdi:Concepto ClaveProdServ="84111506" Cantidad="1" ClaveUnidad="ACT" Descripcion="Pago" ValorUnitario="0" Importe="0" ObjetoImp="01"/>
+            </cfdi:Conceptos>
+            <cfdi:Complemento>
+                <pago20:Pagos Version="2.0">
+                    <pago20:Totales t-att-MontoTotalPagos="format_float(record.amount_total_signed, record.company_id.currency_id.decimal_places) if rate_payment_curr_mxn else format_float(record.amount_total, record.company_id.currency_id.decimal_places)"></pago20:Totales>
+                    <pago20:Pago t-att-FechaPago="cfdi_payment_date" t-att-FormaDePagoP="record.mx_cfdi_payment_method_id.code" t-att-MonedaP="currency.name" t-att-TipoCambioP="format_float(rate_payment_curr_mxn, 6) if rate_payment_curr_mxn else 1" t-att-Monto="format_float(amount, record.currency_id.decimal_places)" t-att-NumOperacion="format_string(record.ref, 100)" t-att-RfcEmisorCtaOrd="emitter_vat_ord" t-att-NomBancoOrdExt="bank_vat_ord" t-att-CtaOrdenante="payment_account_ord" t-att-RfcEmisorCtaBen="receiver_vat_ord" t-att-CtaBeneficiario="payment_account_receiver">
+                        <t t-foreach="invoice_vals_list" t-as="invoice_vals">
+                            <t t-set="invoice" t-value="invoice_vals['invoice']"/>
+                            <pago20:DoctoRelacionado t-att-IdDocumento="invoice.mx_cfdi_cfdi_uuid" t-att-Folio="format_string(invoice_vals['folio_number'], 40)" ObjetoImpDR="01" t-att-Serie="format_string(invoice_vals['serie_number'], 25)" t-att-MonedaDR="invoice.currency_id.name" t-att-EquivalenciaDR="invoice_vals['exchange_rate'] if invoice.currency_id != record.currency_id else 1" t-att-TipoCambioDR="invoice_vals['exchange_rate'] if invoice.currency_id != record.currency_id else False" t-att-NumParcialidad="invoice_vals['number_of_payments']" t-att-ImpSaldoAnt="format_float(invoice.amount_residual + invoice_vals['amount_paid'], record.currency_id.decimal_places)" t-att-ImpPagado="format_float(invoice_vals['amount_paid'] if invoice.currency_id == record.currency_id else 0.0, record.currency_id.decimal_places)" t-att-ImpSaldoInsoluto="format_float(invoice.amount_residual if invoice.currency_id == record.currency_id else 0.0, record.currency_id.decimal_places)"/><!-- t-att-MetodoDePagoDR="invoice_vals['payment_policy']"  -->
+                        </t>
+                    </pago20:Pago>
+                </pago20:Pagos>
+            </cfdi:Complemento>
+        </cfdi:Comprobante>
+    </template>
+
+    <template id="detallista">
+        <detallista:detallista xmlns:detallista="http://www.sat.gob.mx/detallista" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" contentVersion="1.3.1" documentStatus="ORIGINAL" documentStructureVersion="AMC8.1" xsi:schemaLocation="http://www.sat.gob.mx/detallista http://www.sat.gob.mx/sitio_internet/cfd/detallista/detallista.xsd">
+            <detallista:orderIdentification>
+                <detallista:referenceIdentification type="shipment" t-esc="record.ref"/>
+            </detallista:orderIdentification>
+        </detallista:detallista>
+    </template>
+
+    </data>
+</odoo>

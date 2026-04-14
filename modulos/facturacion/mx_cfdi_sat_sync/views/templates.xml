@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="l10n_mx_import_invoice_assests" name="Website Auto Facturacion" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/l10n_mx_sat_sync_itadmin/static/src/js/list_view.js"></script>
+        </xpath>
+    </template>	
+</odoo>

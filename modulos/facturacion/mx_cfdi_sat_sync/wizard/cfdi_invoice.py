@@ -1,0 +1,1194 @@
+# -*- coding: utf-8 -*-
+
+from odoo import models, fields, api, _
+import os
+import base64
+import json, xmltodict
+from odoo.tools.safe_eval import safe_eval
+from ..models.special_dict import CaselessDictionary
+
+from dateutil.parser import parse
+from odoo.tools.misc import DEFAULT_SERVER_DATE_FORMAT, DEFAULT_SERVER_DATETIME_FORMAT
+
+from odoo.exceptions import UserError, ValidationError
+
+SAT_CLAVE_MAP = {
+                'H87': 'Pieza',
+                'HUR': 'Hora',
+                'KGM': 'Kilogramo',
+                'GRM': 'Gramo',
+                'LTR': 'Litro',
+                'A76': 'Galon',
+                'TNE': 'Tonelada',
+                'XBX': 'Caja',
+                'MTR': 'Metro',
+                'LM': 'Metro lineal',
+                'MTK': 'M2',
+                'MTQ': 'M3',
+                'FOT': 'Pie',
+                'E48': 'Unidad de servicio',
+                'A9': 'Tarifa',
+                'DAY': 'Dia',
+                'XLT': 'Lote',    
+                'SET': 'Conjunto',
+                'ACT': 'Actividad',
+                'Q3': 'Comida',
+                'ROM': 'Habitacion',
+                'XPK': 'Paquete',
+                'XPX': 'Pallet',    
+                'ZZ': 'Mutuamente definido',
+                'RK': 'Medida metrica de rollo',
+                'C62': 'Uno',    
+                'XVN': 'Vehiculo',
+                'PR': 'Par',
+                'KT': 'Kit',
+                'BFT': 'Tableros de pie',
+                'No disponible': 'XNA',
+                }
+
+def convert_to_special_dict(d):
+    for k, v in d.items():
+        if isinstance(v, dict):
+            d.__setitem__(k, convert_to_special_dict(CaselessDictionary(v)))
+        else:
+            d.__setitem__(k, v)
+    return d
+
+class CfdiInvoiceAttachment(models.TransientModel):
+    _name = 'cfdi.invoice.attachment'
+    _description = 'Adjuntar XML Automaticamente'
+    
+    @api.model
+    def _default_journal(self):
+        if self._context.get('default_journal_id', False):
+            return self.env['account.journal'].browse(self._context.get('default_journal_id'))
+        company_id = self._context.get('company_id', self.env.user.company_id.id)
+        domain = [
+            ('type', 'in', ['sale']),
+            ('company_id', '=', company_id),
+        ]
+        return self.env['account.journal'].search(domain, limit=1)
+    
+    @api.model
+    def _default_supplier_journal(self):
+        if self._context.get('default_journal_id', False):
+            return self.env['account.journal'].browse(self._context.get('default_journal_id'))
+        company_id = self._context.get('company_id', self.env.user.company_id.id)
+        domain = [
+            ('type', 'in', ['purchase']),
+            ('company_id', '=', company_id),
+        ]
+        return self.env['account.journal'].search(domain, limit=1)
+    
+    journal_id = fields.Many2one('account.journal', string='Customer Invoice Journal',
+        required=False,
+        default=_default_journal,
+        domain="[('type', 'in', ['sale'])]")
+    
+    supplier_journal_id = fields.Many2one('account.journal', string='Supplier Invoice Journal',
+        required=False,
+        default=_default_supplier_journal,
+        domain="[('type', 'in', ['purchase'])]")
+    
+    credit_journal_id = fields.Many2one('account.journal', string='Customer Credit Journal',
+        required=False,
+        default=_default_journal,
+        domain="[('type', 'in', ['sale'])]")
+    
+    credit_supplier_journal_id = fields.Many2one('account.journal', string='Supplier Credit Journal',
+        required=False,
+        default=_default_supplier_journal,
+        domain="[('type', 'in', ['purchase'])]")
+    
+    company_id = fields.Many2one('res.company', string='Company', 
+        required=True, readonly=True, 
+        default=lambda self: self.env.user.company_id)
+    
+
+    def import_xml_file(self):
+        ctx = self._context.copy()
+        active_ids = ctx.get('active_ids')
+        model = ctx.get('active_model','')
+        if model=='ir.attachment' and active_ids:
+            attachments = self.env[model].browse(active_ids)
+            invoice_obj = self.env['account.move']
+            for attachment in attachments:
+                if attachment.creado_en_odoo:
+                    print("Este registro ya fue creado")
+
+                else:
+                    attachment.action_post_movement()
+        return True
+
+    def import_xml_file__(self):
+        ctx = self._context.copy()
+        active_ids = ctx.get('active_ids')
+        model = ctx.get('active_model','')
+        raise UserError(_(active_ids))
+        if model=='ir.attachment' and active_ids:
+            attachments = self.env[model].browse(active_ids)
+            not_imported_attachment = {}
+            imported_attachment = []
+            existed_attachment = []
+            create_invoice_ids = []
+            
+            invoice_obj = self.env['account.move']
+            cfdi_uuids = attachments.mapped("cfdi_uuid")
+            #exist_invoices = invoice_obj.search([('mx_cfdi_cfdi_uuid','in',cfdi_uuids)])
+            exist_invoices = invoice_obj.search([('cfdi_folio_fiscal','in',cfdi_uuids)])
+            #exist_invoice_uuids = exist_invoices.mapped('mx_cfdi_cfdi_uuid')
+            exist_invoice_uuids = exist_invoices.mapped('cfdi_folio_fiscal')
+            
+            create_so_po = ctx.get('create_so_po',False)
+            
+            for attachment in attachments:
+                cfdi_uuid = attachment.cfdi_uuid
+                if not cfdi_uuid:
+                    not_imported_attachment.update({attachment.name:'Not valid Attachment'})
+                    continue
+                if cfdi_uuid in exist_invoice_uuids:
+                    existed_attachment.append(attachment.name)
+                    continue
+                p, ext = os.path.splitext(attachment.name)#datas_fname)
+                if ext[1:].lower() !='xml':
+                    not_imported_attachment.update({attachment.name:_("Formato no soportado \"{}\", importa solo archivos XML").format(attachment.name)})#.datas_fname)})
+                    continue
+                    
+                #file_content = base64.b64decode(attachment.datas)
+                try:
+                    if create_so_po:
+                        if attachment.cfdi_type=='I':
+                            res = self.import_sale_order(attachment.datas)
+                        elif attachment.cfdi_type=='SI':
+                            res = self.import_purchase_order(attachment.datas)
+                        else:
+                            continue
+                    else:                        
+                        if attachment.cfdi_type=='I':
+                            res = self.import_customer_invoice(attachment.datas,self.journal_id)
+                        elif attachment.cfdi_type=='SI':
+                            res = self.import_supplier_invoice(attachment.datas,self.supplier_journal_id)
+                        elif attachment.cfdi_type=='E':
+                            res = self.import_credit_note(attachment.datas,self.credit_journal_id)
+                        elif attachment.cfdi_type=='SE':
+                            res = self.import_supplier_credit_note(attachment.datas,self.credit_supplier_journal_id)
+                    
+                    if res and type(res)==dict:
+                        attachment.write({'creado_en_odoo':True})
+                        create_invoice_ids.append(res.get('res_id'))
+                        
+                except Exception as e:
+                    if hasattr(e,'name'):
+                        not_imported_attachment.update({attachment:e.name})
+                    elif hasattr(e,'message'):
+                        not_imported_attachment.update({attachment:e.message})
+                    else:
+                        not_imported_attachment.update({attachment:str(e)})
+                    self.env.cr.rollback()
+                    continue
+                imported_attachment.append(attachment.name)
+            
+            ctx = {'create_invoice_ids':create_invoice_ids}
+            if existed_attachment:
+                ctx.update({'existed_attachment': '<p>'+'<p></p>'.join(existed_attachment)+'</p>'})
+            if not_imported_attachment:
+                content = ''
+                for attachment, error in not_imported_attachment.items():
+                    content +='<p>'+ attachment.name + ':</p> <p><strong style="color:red;">&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;bull; Error : </strong> %s </p>'%(error)
+                     
+                ctx.update({'not_imported_attachment': content}) #'<p>'+'<p></p>'.join(not_imported_attachment)+'</p>'
+                
+            if imported_attachment:
+                ctx.update({'imported_attachment': '<p>'+'<p></p>'.join(imported_attachment)+'</p>' })
+            return {
+                'name': "Message",
+                'view_type': 'form',
+                'view_mode': 'form',
+                'res_model': 'import.invoice.process.message',
+                'type': 'ir.actions.act_window',
+                'target': 'new',
+                'context': ctx,
+            }
+            
+        return
+    
+    @api.model
+    def create_update_partner(self,partner_data, is_customer=True,is_supplier=False):
+        domain = []
+        vendor_name = partner_data.get('@Nombre')
+        rfc = 'MX' + str(partner_data.get('@Rfc'))
+        partner_obj = self.env['res.partner']
+        vals = {}
+        if vendor_name:
+            domain.append(('name','=',vendor_name))
+        if rfc and hasattr(partner_obj, 'vat'):
+            domain.append(('vat','=',rfc))
+            vals.update({'vat':rfc})
+        odoo_vendor = partner_obj.search(domain,limit=1)
+        if not odoo_vendor:
+            if not is_supplier:
+                vals.update({'name':vendor_name,'customer':True})
+            else:
+                vals.update({'name':vendor_name,'customer':False,'supplier':True})
+
+            odoo_vendor = partner_obj.create(vals)
+            
+        return odoo_vendor
+    
+    def import_customer_invoice(self, file_content, journal=False):
+        file_coontent = base64.b64decode(file_content)
+        file_coontent = file_coontent.replace(b'cfdi:',b'')
+        file_coontent = file_coontent.replace(b'tfd:',b'')
+        try:
+            data = json.dumps(xmltodict.parse(file_coontent)) #,force_list=('Concepto','Traslado',)
+            data = json.loads(data)
+        except Exception as e:
+            data = {}
+            raise Warning(str(e))
+        
+        data = CaselessDictionary(data)
+        data = convert_to_special_dict(data)
+        
+        invoice_obj = self.env['account.move']
+        invoice_line_obj = self.env['account.move.line']
+        product_obj = self.env['product.product']
+        
+        tax_obj = self.env['account.tax']
+        partner_data = data.get('Comprobante',{}).get('Receptor',{})
+        invoice_line_data = data.get('Comprobante',{}).get('Conceptos',{}).get('Concepto',[])
+        if type(invoice_line_data)!=list:
+            invoice_line_data = [invoice_line_data]
+            
+        date_invoice = data.get('Comprobante',{}).get('@Fecha')
+        customer_reference = data.get('Comprobante',{}).get('@Serie','') + data.get('Comprobante',{}).get('@Folio','')
+        receptor_data = data.get('Comprobante',{}).get('Receptor',{})
+        timbrado_data = data.get('Comprobante',{}).get('Complemento',{}).get('TimbreFiscalDigital',{})
+
+        if customer_reference != '':
+            invoice_exist = invoice_obj.search([('reference','=',customer_reference), ('move_type','=', 'out_invoice')],limit=1)
+            if invoice_exist:
+                raise Warning("Factura ya existende con la referencia del vendedor %s"%(customer_reference))
+
+        ctx = self._context.copy()
+        ctx.update({'default_type': 'out_invoice', 'move_type': 'out_invoice', 'journal_type': 'sale'})
+        
+        partner = self.create_update_partner(partner_data)
+        if not journal:
+            journal = invoice_obj.with_context(ctx)._default_journal()
+        #journal = invoice_obj.with_context(ctx)._default_journal()
+        #### Datos Fiscales de la factura ####
+        forma_p = self.env['pay.method'].search([('code','=',data.get('Comprobante',{}).get('@FormaPago',{}))])
+        metodo_p = self.env['catalogo.metodo'].search([('metodopago','=',data.get('Comprobante',{}).get('@MetodoPago',{}))])
+        tipo_c = self.env['catalogo.comprobante'].search([('tipodecomprobante','=',data.get('Comprobante',{}).get('@TipoDeComprobante'))])
+        uso_c = self.env['catalogo.usocfdi'].search([('usocfdi','=',receptor_data.get('@UsoCFDI'))])
+        
+        invoice_vals = {
+            'move_type':'out_invoice',
+            'journal_type':'sale',
+            'partner_id':partner.id,
+            'reference':customer_reference,
+            'cfdi_folio_fiscal':timbrado_data.get('@UUID'),
+            'pay_method_ids': [forma_p.id],#'forma_pago':data.get('Comprobante',{}).get('@FormaPago',{}), 
+            'metodopago': metodo_p.id,#'methodo_pago':data.get('Comprobante',{}).get('@MetodoPago',{}),
+            'usocfdi': uso_c.id,#'uso_cfdi':receptor_data.get('@UsoCFDI'),
+
+            'tipodecomprobante': tipo_c.id,#'tipo_comprobante': data.get('Comprobante',{}).get('@TipoDeComprobante'),
+            'estado_factura': 'factura_correcta', 
+            'tipocambio': data.get('Comprobante',{}).get('@TipoCambio'),
+            #'currency_id.name': data.get('Comprobante',{}).get('@Moneda'),    
+            
+            'numero_cetificado': timbrado_data.get('@NoCertificadoSAT'),
+            'fecha_certificacion': data.get('Comprobante',{}).get('@FechaTimbrado'),
+            'selo_digital_cdfi': timbrado_data.get('@SelloCFD'),
+            'selo_sat': timbrado_data.get('@SelloSAT'),
+            'currency_id' : journal.currency_id.id or journal.company_id.currency_id.id or self.env.user.company_id.currency_id.id,
+            'company_id' : self.env.user.company_id.id,
+            'journal_id' : journal.id,
+            }
+        
+        currency_code = data.get('Comprobante',{}).get('@Moneda','MXN')
+        currency = self.env['res.currency'].search([('name','=',currency_code)], limit=1)
+        if not currency:
+            currency = self.env['res.currency'].with_context(active_test=False).search([('name','=',currency_code)], limit=1)
+            if currency:
+                currency.write({'active':True})
+        if currency:
+            invoice_vals.update({'currency_id':currency.id})
+        
+        customer_invoice = invoice_obj.with_context(ctx).new(invoice_vals)
+        customer_invoice._onchange_partner_id()
+        invoice_vals = customer_invoice._convert_to_write({name: customer_invoice[name] for name in customer_invoice._cache})
+        invoice_vals.update({'invoice_date':parse(date_invoice).strftime(DEFAULT_SERVER_DATE_FORMAT),'journal_id' : journal.id,})
+        invoice_exist = invoice_obj.with_context(ctx).create(invoice_vals)
+        fields = invoice_line_obj._fields.keys()
+        ctx.update({'journal':invoice_exist.journal_id.id})
+        
+        search_code = 'Propio' #self.search_code or 
+        p_supplierinfo = self.env['product.supplierinfo']
+        
+        for line in invoice_line_data:
+            product_name = line.get('@Descripcion')
+            discount_amount = safe_eval(line.get('@Descuento','0.0'))
+            unit_price = safe_eval(line.get('@ValorUnitario','0.0'))
+            default_code = line.get('@NoIdentificacion')
+            qty = safe_eval(line.get('@Cantidad','1.0'))
+            clave_unidad = line.get('@ClaveUnidad')
+            clave_producto = safe_eval(line.get('@ClaveProdServ'))
+            clave_ser = self.env['catalogo.claveprodserv'].search([('claveprodserv','=',clave_producto)], limit=1).id
+            taxes = line.get('Impuestos',{}).get('Traslados',{}).get('Traslado')
+            if taxes:
+                if type(taxes)!=list:
+                    taxes = [taxes]
+                tax_ids = []
+                if taxes:
+                    for tax in taxes:
+                        group = False
+                        try:
+                            if tax.get('@Impuesto') == '002':
+                                group = self.env['account.tax.group'].search([('name','=','IVA')]).id
+                            elif tax.get('@Impuesto') == '001':
+                                group = self.env['account.tax.group'].search([('name','=','ISR')]).id
+                            elif tax.get('@Impuesto') == '003':
+                                group = self.env['account.tax.group'].search([('name','=','IEPS')]).id
+                        except:
+                            pass
+                        #tax_exist = tax_obj.search([('impuesto','=',tax.get('@Impuesto')),('type_tax_use','=','sale')],limit=1)
+                        tax_exist = tax_obj.search([('tax_group_id','=',group),('type_tax_use','=','sale'),('amount','=',(float(tax.get('@TasaOCuota')) * 100))],limit=1)
+                        if not tax_exist:
+                            raise Warning("La factura contiene impuestos que no han sido configurados. Por favor configure los impuestos primero")
+                        tax_ids.append(tax_exist.id)
+                       
+            product_exist = False
+            if default_code:
+                if search_code=='Propio':
+                    product_exist = product_obj.search([('default_code','=',default_code)],limit=1)
+                else:
+                    supplierinfo_exist = p_supplierinfo.search([('product_code','=',default_code)],limit=1)
+                    if supplierinfo_exist.product_tmpl_id:
+                        product_exist = supplierinfo_exist.product_tmpl_id.product_variant_id
+            if not product_exist:
+                product_exist = product_obj.search([('name','=',product_name)],limit=1)
+                
+            if not product_exist:
+                um_descripcion = SAT_CLAVE_MAP[clave_unidad]
+                product_exist = product_obj.create({'default_code':default_code, 'name':product_name, 'standard_price' : unit_price, 'type' : 'product', 'unidad_medida' : um_descripcion, 'claveprodserv': clave_ser,})#'clave_producto' : clave_producto,})
+            
+            if discount_amount:
+                discount_percent = discount_amount*100.0/(unit_price*qty)
+            else:
+                discount_percent=0.0
+            
+            line_data = invoice_line_obj.default_get(fields)    
+            line_data.update({
+                            'move_id': invoice_exist.id,
+                            'product_id':product_exist.id,
+                            'name': product_name,
+                            'uom_id': product_exist.uom_po_id.id,
+                            'price_unit': unit_price,
+                            'discount':discount_percent,
+                        })
+            
+            invoice_line = invoice_line_obj.with_context(ctx).new(line_data)
+            invoice_line.with_context(ctx)._onchange_product_id()
+            line_data = invoice_line._convert_to_write({name: invoice_line[name] for name in invoice_line._cache})
+            if taxes:
+                line_data.update({
+                  'invoice_line_tax_ids':[(6,0,tax_ids)],
+                  'quantity': qty or 1,
+                  'price_unit': unit_price,
+                  })
+            else:
+                line_data.update({
+                  'invoice_line_tax_ids':[],
+                  'quantity': qty or 1,
+                  'price_unit': unit_price,
+                  })
+            invoice_line_obj.create(line_data)
+        invoice_exist.compute_taxes()
+        action = self.env.ref('account.action_move_out_invoice_type')
+        result = action.read()[0]
+        res = self.env.ref('account.view_move_form', False)
+        result['views'] = [(res and res.id or False, 'form')]
+        result['res_id'] = invoice_exist.id
+        return result
+    
+    def import_supplier_invoice(self, file_content, journal=False):
+        file_content = base64.b64decode(file_content)
+        file_content = file_content.replace('cfdi:','')
+        file_content = file_content.replace('tfd:','')
+        try:
+            data = json.dumps(xmltodict.parse(file_content)) #,force_list=('Concepto','Traslado',)
+            data = json.loads(data)
+        except Exception as e:
+            data = {}
+            raise Warning(str(e))
+
+        data = CaselessDictionary(data)
+        data = convert_to_special_dict(data)
+                
+        invoice_obj = self.env['account.move']
+        invoice_line_obj = self.env['account.move.line']
+        product_obj = self.env['product.product']
+        
+        tax_obj = self.env['account.tax']
+        vendor_data = data.get('Comprobante',{}).get('Emisor',{})
+        invoice_line_data = data.get('Comprobante',{}).get('Conceptos',{}).get('Concepto',[])
+        if type(invoice_line_data)!=list:
+            invoice_line_data = [invoice_line_data]
+            
+        date_invoice = data.get('Comprobante',{}).get('@Fecha')
+        vendor_reference = data.get('Comprobante',{}).get('@Serie','') + data.get('Comprobante',{}).get('@Folio','')
+        receptor_data = data.get('Comprobante',{}).get('Receptor',{})
+        timbrado_data = data.get('Comprobante',{}).get('Complemento',{}).get('TimbreFiscalDigital',{})
+
+        if vendor_reference != '':
+            invoice_exist = invoice_obj.search([('reference','=',vendor_reference), ('move_type','=', 'in_invoice')],limit=1)
+            if invoice_exist:
+                raise Warning("Factura ya existende con la referencia del vendedor %s"%(vendor_reference))
+        
+        vendor = self.create_update_partner(vendor_data, is_supplier=True)
+        
+        ctx = self._context.copy()
+        ctx.update({'default_type': 'in_invoice', 'move_type': 'in_invoice', 'journal_type': 'purchase'})
+        if not journal:
+            journal = invoice_obj.with_context(ctx)._default_journal()
+            
+        invoice_vals = {
+            'move_type':'in_invoice',
+            'journal_type':'purchase',
+            'partner_id':vendor.id,
+            'reference':vendor_reference,
+            'forma_pago':data.get('Comprobante',{}).get('@FormaPago',{}), 
+            'methodo_pago':data.get('Comprobante',{}).get('@MetodoPago',{}),
+            'uso_cfdi':receptor_data.get('@UsoCFDI'),
+            'cfdi_folio_fiscal': timbrado_data.get('@UUID'),
+
+            'tipo_comprobante': data.get('Comprobante',{}).get('@TipoDeComprobante'),
+            'estado_factura': 'factura_correcta', 
+            'tipocambio': data.get('Comprobante',{}).get('@TipoCambio'),
+            #'currency_id.name': data.get('Comprobante',{}).get('@Moneda'),    
+            
+            'numero_cetificado': timbrado_data.get('@NoCertificadoSAT'),
+            'fecha_certificacion': data.get('Comprobante',{}).get('@FechaTimbrado'),
+            'selo_digital_cdfi': timbrado_data.get('@SelloCFD'),
+            'selo_sat': timbrado_data.get('@SelloSAT'),
+            'currency_id' : journal.currency_id.id or journal.company_id.currency_id.id or self.env.user.company_id.currency_id.id,
+            'company_id' : self.env.user.company_id.id,
+            'journal_id' : journal.id,
+            }
+        
+        currency_code = data.get('Comprobante',{}).get('@Moneda','MXN')
+        currency = self.env['res.currency'].search([('name','=',currency_code)], limit=1)
+        if not currency:
+            currency = self.env['res.currency'].with_context(active_test=False).search([('name','=',currency_code)], limit=1)
+            if currency:
+                currency.write({'active':True})
+        if currency:
+            invoice_vals.update({'currency_id':currency.id})
+            
+        vendor_invoice = invoice_obj.with_context(ctx).new(invoice_vals)
+        vendor_invoice._onchange_partner_id()
+        invoice_vals = vendor_invoice._convert_to_write({name: vendor_invoice[name] for name in vendor_invoice._cache})
+        invoice_vals.update({'invoice_date':parse(date_invoice).strftime(DEFAULT_SERVER_DATE_FORMAT),'journal_id' : journal.id,})
+        invoice_exist = invoice_obj.with_context(ctx).create(invoice_vals)
+        fields = invoice_line_obj._fields.keys()
+        ctx.update({'journal':invoice_exist.journal_id.id})
+        
+        #search_code = self.search_code or 'Propio'
+        search_code = 'Propio' #self.search_code or 
+        p_supplierinfo = self.env['product.supplierinfo']
+        
+        for line in invoice_line_data:
+            product_name = line.get('@Descripcion')
+            discount_amount = safe_eval(line.get('@Descuento','0.0'))
+            unit_price = safe_eval(line.get('@ValorUnitario','0.0'))
+            default_code = line.get('@NoIdentificacion')
+            qty = safe_eval(line.get('@Cantidad','1.0'))
+            clave_unidad = line.get('@ClaveUnidad')
+            clave_producto = safe_eval(line.get('@ClaveProdServ'))
+            clave_ser = self.env['catalogo.claveprodserv'].search([('claveprodserv','=',clave_producto)], limit=1).id
+            taxes = line.get('Impuestos',{}).get('Traslados',{}).get('Traslado')
+            if taxes:
+                if type(taxes)!=list:
+                    taxes = [taxes]
+                tax_ids = []
+                if taxes:
+                    for tax in taxes:
+                        group = False
+                        try:
+                            if tax.get('@Impuesto') == '002':
+                                group = self.env['account.tax.group'].search([('name','=','IVA')]).id
+                            elif tax.get('@Impuesto') == '001':
+                                group = self.env['account.tax.group'].search([('name','=','ISR')]).id
+                            elif tax.get('@Impuesto') == '003':
+                                group = self.env['account.tax.group'].search([('name','=','IEPS')]).id
+                        except:
+                            pass
+                        #tax_exist = tax_obj.search([('impuesto','=',tax.get('@Impuesto')),('type_tax_use','=','purchase')],limit=1)
+                        tax_exist = tax_obj.search([('tax_group_id','=',group),('type_tax_use','=','purchase'),('amount','=',(float(tax.get('@TasaOCuota')) * 100))],limit=1)
+                        if not tax_exist:
+                            raise Warning("La factura contiene impuestos que no han sido configurados. Por favor configure los impuestos primero")
+                        tax_ids.append(tax_exist.id)
+            
+            product_exist = False
+            if default_code:
+                if search_code=='Propio':
+                    product_exist = product_obj.search([('default_code','=',default_code)],limit=1)
+                else:
+                    supplierinfo_exist = p_supplierinfo.search([('product_code','=',default_code)],limit=1)
+                    if supplierinfo_exist.product_tmpl_id:
+                        product_exist = supplierinfo_exist.product_tmpl_id.product_variant_id
+            if not product_exist:
+                product_exist = product_obj.search([('name','=',product_name)],limit=1)
+                
+            if not product_exist:
+                um_descripcion = SAT_CLAVE_MAP[clave_unidad]
+                product_exist = product_obj.create({'default_code':default_code, 'name':product_name, 'standard_price' : unit_price, 'type' : 'product', 'unidad_medida' : um_descripcion, 'claveprodserv': clave_ser})#'clave_producto' : clave_producto,})
+            
+            if discount_amount:
+                discount_percent = discount_amount*100.0/(unit_price*qty)
+            else:
+                discount_percent=0.0
+            
+            line_data = invoice_line_obj.default_get(fields)    
+            line_data.update({
+                            'move_id': invoice_exist.id,
+                            'product_id':product_exist.id,
+                            'name': product_name,
+                            'uom_id': product_exist.uom_po_id.id,
+                            'price_unit': unit_price,
+                            'discount':discount_percent,
+                        })
+            
+            invoice_line = invoice_line_obj.with_context(ctx).new(line_data)
+            invoice_line.with_context(ctx)._onchange_product_id()
+            line_data = invoice_line._convert_to_write({name: invoice_line[name] for name in invoice_line._cache})
+            if taxes:
+                line_data.update({
+                  'invoice_line_tax_ids':[(6,0,tax_ids)],
+                  'quantity': qty or 1,
+                  'price_unit': unit_price,
+                  })
+            else:
+                line_data.update({
+                  'invoice_line_tax_ids':[],
+                  'quantity': qty or 1,
+                  'price_unit': unit_price,
+                  })
+            invoice_line_obj.create(line_data)
+        invoice_exist.compute_taxes()
+        action = self.env.ref('account.action_move_in_invoice_type')
+        result = action.read()[0]
+        res = self.env.ref('account.view_move_form', False)
+        result['views'] = [(res and res.id or False, 'form')]
+        result['res_id'] = invoice_exist.id
+        return result
+    
+    @api.model
+    def import_credit_note(self, file_content, journal=False):
+        file_content = base64.b64decode(file_content)
+        file_content = file_content.replace(b'cfdi:',b'')
+        file_content = file_content.replace(b'tfd:',b'')
+        try:
+            data = json.dumps(xmltodict.parse(file_content)) #,force_list=('Concepto','Traslado',)
+            data = json.loads(data)
+        except Exception as e:
+            data = {}
+            raise Warning(str(e))
+        
+        data = CaselessDictionary(data)
+        data = convert_to_special_dict(data)
+        
+        invoice_obj = self.env['account.move']
+        invoice_line_obj = self.env['account.move.line']
+        product_obj = self.env['product.product']
+        
+        tax_obj = self.env['account.tax']
+        partner_data = data.get('Comprobante',{}).get('Emisor',{})
+        invoice_line_data = data.get('Comprobante',{}).get('Conceptos',{}).get('Concepto',[])
+        if type(invoice_line_data)!=list:
+            invoice_line_data = [invoice_line_data]
+            
+        date_invoice = data.get('Comprobante',{}).get('@Fecha')
+        customer_reference = data.get('Comprobante',{}).get('@Serie','') + data.get('Comprobante',{}).get('@Folio','')
+        receptor_data = data.get('Comprobante',{}).get('Receptor',{})
+        timbrado_data = data.get('Comprobante',{}).get('Complemento',{}).get('TimbreFiscalDigital',{})
+
+        if customer_reference != '':
+            invoice_exist = invoice_obj.search([('reference','=',customer_reference), ('move_type','=', 'out_refund')],limit=1)
+            if invoice_exist:
+                raise Warning("Factura ya existende con la referencia del vendedor %s"%(customer_reference))
+
+        ctx = self._context.copy()
+        ctx.update({'default_type': 'out_refund', 'move_type': 'out_refund', 'journal_type': 'sale'})
+
+        partner = self.create_update_partner(partner_data)
+        if not journal:
+            journal = invoice_obj.with_context(ctx)._default_journal()
+        #journal = invoice_obj.with_context(ctx)._default_journal()
+
+        invoice_vals = {
+            'move_type':'out_refund',
+            'journal_type':'sale',
+            'partner_id':partner.id,
+            'reference':customer_reference,
+            'cfdi_folio_fiscal':timbrado_data.get('@UUID'),
+            'forma_pago':data.get('Comprobante',{}).get('@FormaPago',{}), 
+            'methodo_pago':data.get('Comprobante',{}).get('@MetodoPago',{}),
+            'uso_cfdi':receptor_data.get('@UsoCFDI'),
+
+            'tipo_comprobante': data.get('Comprobante',{}).get('@TipoDeComprobante'),
+            'estado_factura': 'factura_correcta', 
+            'tipocambio': data.get('Comprobante',{}).get('@TipoCambio'),
+            
+            'numero_cetificado': timbrado_data.get('@NoCertificadoSAT'),
+            'fecha_certificacion': data.get('Comprobante',{}).get('@FechaTimbrado'),
+            'selo_digital_cdfi': timbrado_data.get('@SelloCFD'),
+            'selo_sat': timbrado_data.get('@SelloSAT'),
+            'currency_id' : journal.currency_id.id or journal.company_id.currency_id.id or self.env.user.company_id.currency_id.id,
+            'company_id' : self.env.user.company_id.id,
+            'journal_id' : journal.id,
+            }
+        
+        currency_code = data.get('Comprobante',{}).get('@Moneda','MXN')
+        currency = self.env['res.currency'].search([('name','=',currency_code)], limit=1)
+        if not currency:
+            currency = self.env['res.currency'].with_context(active_test=False).search([('name','=',currency_code)], limit=1)
+            if currency:
+                currency.write({'active':True})
+        if currency:
+            invoice_vals.update({'currency_id':currency.id})
+                    
+        
+        customer_invoice = invoice_obj.with_context(ctx).new(invoice_vals)
+        customer_invoice._onchange_partner_id()
+        invoice_vals = customer_invoice._convert_to_write({name: customer_invoice[name] for name in customer_invoice._cache})
+        invoice_vals.update({'invoice_date':parse(date_invoice).strftime(DEFAULT_SERVER_DATE_FORMAT),'journal_id' : journal.id,})
+        invoice_exist = invoice_obj.with_context(ctx).create(invoice_vals)
+        fields = invoice_line_obj._fields.keys()
+        ctx.update({'journal':invoice_exist.journal_id.id})
+        
+        search_code = self.search_code or 'Propio'
+        p_supplierinfo = self.env['product.supplierinfo']
+        
+        for line in invoice_line_data:
+            product_name = line.get('@Descripcion')
+            discount_amount = safe_eval(line.get('@Descuento','0.0'))
+            unit_price = safe_eval(line.get('@ValorUnitario','0.0'))
+            default_code = line.get('@NoIdentificacion')
+            qty = safe_eval(line.get('@Cantidad','1.0'))
+            clave_unidad = line.get('@ClaveUnidad')
+            clave_producto = safe_eval(line.get('@ClaveProdServ'))
+            clave_ser = self.env['catalogo.claveprodserv'].search([('claveprodserv','=',clave_producto)], limit=1).id
+            taxes = line.get('Impuestos',{}).get('Traslados',{}).get('Traslado')
+            if taxes:
+                if type(taxes)!=list:
+                    taxes = [taxes]
+                tax_ids = []
+                if taxes:
+                    for tax in taxes:
+                        group = False
+                        try:
+                            if tax.get('@Impuesto') == '002':
+                                group = self.env['account.tax.group'].search([('name','=','IVA')]).id
+                            elif tax.get('@Impuesto') == '001':
+                                group = self.env['account.tax.group'].search([('name','=','ISR')]).id
+                            elif tax.get('@Impuesto') == '003':
+                                group = self.env['account.tax.group'].search([('name','=','IEPS')]).id
+                        except:
+                            pass
+                        #tax_exist = tax_obj.search([('impuesto','=',tax.get('@Impuesto')),('type_tax_use','=','sale')],limit=1)
+                        tax_exist = tax_obj.search([('tax_group_id','=',group),('type_tax_use','=','sale'),('amount','=',(float(tax.get('@TasaOCuota')) * 100))],limit=1)
+                        if not tax_exist:
+                            raise Warning("La factura contiene impuestos que no han sido configurados. Por favor configure los impuestos primero")
+                        tax_ids.append(tax_exist.id)
+                       
+            product_exist = False
+            if default_code:
+                if search_code=='Propio':
+                    product_exist = product_obj.search([('default_code','=',default_code)],limit=1)
+                else:
+                    supplierinfo_exist = p_supplierinfo.search([('product_code','=',default_code)],limit=1)
+                    if supplierinfo_exist.product_tmpl_id:
+                        product_exist = supplierinfo_exist.product_tmpl_id.product_variant_id
+            if not product_exist:
+                product_exist = product_obj.search([('name','=',product_name)],limit=1)
+                
+            if not product_exist:
+                um_descripcion = SAT_CLAVE_MAP[clave_unidad]
+                product_exist = product_obj.create({'default_code':default_code, 'name':product_name, 'standard_price' : unit_price, 'type' : 'product', 'unidad_medida' : um_descripcion, 'claveprodserv': clave_ser,})#'clave_producto' : clave_producto,})
+            
+            if discount_amount:
+                discount_percent = discount_amount*100.0/(unit_price*qty)
+            else:
+                discount_percent=0.0
+            
+            line_data = invoice_line_obj.default_get(fields)    
+            line_data.update({
+                            'move_id': invoice_exist.id,
+                            'product_id':product_exist.id,
+                            'name': product_name,
+                            'uom_id': product_exist.uom_po_id.id,
+                            'price_unit': unit_price,
+                            'discount':discount_percent,
+                        })
+            
+            invoice_line = invoice_line_obj.with_context(ctx).new(line_data)
+            invoice_line.with_context(ctx)._onchange_product_id()
+            line_data = invoice_line._convert_to_write({name: invoice_line[name] for name in invoice_line._cache})
+            if taxes:
+                line_data.update({
+                  'invoice_line_tax_ids':[(6,0,tax_ids)],
+                  'quantity': qty or 1,
+                  'price_unit': unit_price,
+                  })
+            else:
+                line_data.update({
+                  'invoice_line_tax_ids':[],
+                  'quantity': qty or 1,
+                  'price_unit': unit_price,
+                  })
+            invoice_line_obj.create(line_data)
+        invoice_exist.compute_taxes()
+        action = self.env.ref('account.action_move_out_invoice_type')
+        result = action.read()[0]
+        res = self.env.ref('account.view_move_form', False)
+        result['views'] = [(res and res.id or False, 'form')]
+        result['res_id'] = invoice_exist.id
+        return result
+    
+    @api.model
+    def import_supplier_credit_note(self, file_content, journal=False):
+        file_content = base64.b64decode(file_content)
+        file_content = file_content.replace(b'cfdi:',b'')
+        file_content = file_content.replace(b'tfd:',b'')
+        try:
+            data = json.dumps(xmltodict.parse(file_content))
+            data = json.loads(data)
+        except Exception as e:
+            data = {}
+            raise Warning(str(e))
+        
+        data = CaselessDictionary(data)
+        data = convert_to_special_dict(data)
+        
+        invoice_obj = self.env['account.move']
+        invoice_line_obj = self.env['account.move.line']
+        product_obj = self.env['product.product']
+        tax_obj = self.env['account.tax']
+        
+        vendor_data = data.get('Comprobante',{}).get('Emisor',{})
+        invoice_line_data = data.get('Comprobante',{}).get('Conceptos',{}).get('Concepto',[])
+        if type(invoice_line_data)!=list:
+            invoice_line_data = [invoice_line_data]
+            
+        date_invoice = data.get('Comprobante',{}).get('@Fecha')
+        vendor_reference = data.get('Comprobante',{}).get('@Serie','') + data.get('Comprobante',{}).get('@Folio','')
+        receptor_data = data.get('Comprobante',{}).get('Receptor',{})
+        timbrado_data = data.get('Comprobante',{}).get('Complemento',{}).get('TimbreFiscalDigital',{})
+
+        if vendor_reference != '':
+            invoice_exist = invoice_obj.search([('reference','=',vendor_reference), ('move_type','=', 'in_refund')],limit=1)
+            if invoice_exist:
+                raise Warning("Factura ya existende con la referencia del vendedor %s"%(vendor_reference))
+        
+        #vendor = self.env['import.purchase.order.from.xml'].create_update_vendor(vendor_data)
+        vendor = self.create_update_partner(vendor_data, is_supplier=True)
+        
+        ctx = self._context.copy()
+        ctx.update({'default_type': 'in_refund', 'move_type': 'in_refund', 'journal_type': 'purchase'})
+        
+        invoice_fields = invoice_obj._fields.keys()
+        invoice_vals = invoice_obj.default_get(invoice_fields)
+        if not journal:
+            journal = invoice_obj.with_context(ctx)._default_journal()
+        #journal = invoice_obj.with_context(ctx)._default_journal()
+        
+        invoice_vals.update({
+            'move_type':'in_refund',
+            'journal_type':'purchase',
+            'partner_id':vendor.id,
+            'reference':vendor_reference,
+            'cfdi_folio_fiscal':timbrado_data.get('@UUID'),
+            'forma_pago':data.get('Comprobante',{}).get('@FormaPago',{}), 
+            'methodo_pago':data.get('Comprobante',{}).get('@MetodoPago',{}),
+            'uso_cfdi':receptor_data.get('@UsoCFDI'),
+
+            'tipo_comprobante': data.get('Comprobante',{}).get('@TipoDeComprobante'),
+            'estado_factura': 'factura_correcta', 
+            'tipocambio': data.get('Comprobante',{}).get('@TipoCambio'),
+            #'currency_id.name': data.get('Comprobante',{}).get('@Moneda'),    
+            
+            'numero_cetificado': timbrado_data.get('@NoCertificadoSAT'),
+            'fecha_certificacion': data.get('Comprobante',{}).get('@FechaTimbrado'),
+            'selo_digital_cdfi': timbrado_data.get('@SelloCFD'),
+            'selo_sat': timbrado_data.get('@SelloSAT'),
+            'currency_id' : journal.currency_id.id or journal.company_id.currency_id.id or self.env.user.company_id.currency_id.id,
+            'company_id' : self.env.user.company_id.id,
+            'journal_id' : journal.id,
+            })
+        
+        currency_code = data.get('Comprobante',{}).get('@Moneda','MXN')
+        currency = self.env['res.currency'].search([('name','=',currency_code)], limit=1)
+        if not currency:
+            currency = self.env['res.currency'].with_context(active_test=False).search([('name','=',currency_code)], limit=1)
+            if currency:
+                currency.write({'active':True})
+        if currency:
+            invoice_vals.update({'currency_id':currency.id})
+            
+        vendor_invoice = invoice_obj.with_context(ctx).new(invoice_vals)
+        vendor_invoice._onchange_partner_id()
+        invoice_vals = vendor_invoice._convert_to_write({name: vendor_invoice[name] for name in vendor_invoice._cache})
+        invoice_vals.update({'invoice_date':parse(date_invoice).strftime(DEFAULT_SERVER_DATE_FORMAT),'journal_id' : journal.id,})
+        invoice_exist = invoice_obj.with_context(ctx).create(invoice_vals)
+        fields = invoice_line_obj._fields.keys()
+        ctx.update({'journal':invoice_exist.journal_id.id})
+        for line in invoice_line_data:
+            product_name = line.get('@Descripcion')
+            discount_amount = safe_eval(line.get('@Descuento','0.0'))
+            unit_price = safe_eval(line.get('@ValorUnitario','0.0'))
+            default_code = line.get('@NoIdentificacion')
+            qty = safe_eval(line.get('@Cantidad','1.0'))
+            clave_unidad = line.get('@ClaveUnidad')
+            clave_producto = safe_eval(line.get('@ClaveProdServ'))
+            clave_ser = self.env['catalogo.claveprodserv'].search([('claveprodserv','=',clave_producto)], limit=1).id
+            taxes = line.get('Impuestos',{}).get('Traslados',{}).get('Traslado')
+            if type(taxes)!=list:
+                taxes = [taxes]
+            tax_ids = []
+            if taxes:
+                for tax in taxes:
+                    group = False
+                    try:
+                        if tax.get('@Impuesto') == '002':
+                            group = self.env['account.tax.group'].search([('name','=','IVA')]).id
+                        elif tax.get('@Impuesto') == '001':
+                            group = self.env['account.tax.group'].search([('name','=','ISR')]).id
+                        elif tax.get('@Impuesto') == '003':
+                            group = self.env['account.tax.group'].search([('name','=','IEPS')]).id
+                    except:
+                        pass
+                    #tax_exist = tax_obj.search([('impuesto','=',tax.get('@Impuesto')),('type_tax_use','=','purchase')],limit=1)
+                    tax_exist = tax_obj.search([('tax_group_id','=',group),('type_tax_use','=','purchase'),('amount','=',(float(tax.get('@TasaOCuota')) * 100))],limit=1)
+                    if not tax_exist:
+                        raise Warning("La factura contiene impuestos que no han sido configurados. Por favor configure los impuestos primero")
+                    tax_ids.append(tax_exist.id)
+            if default_code:
+                product_exist = product_obj.search([('default_code','=',default_code)],limit=1)
+            else:
+                product_exist = product_obj.search([('name','=',product_name)],limit=1)
+            if not product_exist:
+                product_exist = product_obj.create({'default_code':default_code, 'name':product_name, 'lst_price' : unit_price, 'type' : 'product', 'clave_unidad' : clave_unidad, 'claveprodserv': clave_ser,})#'clave_producto' : clave_producto,})
+            if discount_amount:
+                discount_percent = discount_amount*100.0/(unit_price*qty)
+            else:
+                discount_percent=0.0
+            
+            line_data = invoice_line_obj.default_get(fields)    
+            line_data.update({
+                            'move_id': invoice_exist.id,
+                            'product_id':product_exist.id,
+                            'name': product_name,
+                            'uom_id': product_exist.uom_po_id.id,
+                            'price_unit': unit_price,
+                            'discount':discount_percent,
+                        })
+            
+            invoice_line = invoice_line_obj.with_context(ctx).new(line_data)
+            invoice_line.with_context(ctx)._onchange_product_id()
+            line_data = invoice_line._convert_to_write({name: invoice_line[name] for name in invoice_line._cache})
+            line_data.update({
+                'invoice_line_tax_ids':[(6,0,tax_ids)],
+                'quantity': qty or 1,
+                'price_unit': unit_price,
+                })
+            invoice_line_obj.create(line_data)
+        invoice_exist.compute_taxes()
+        action = self.env.ref('account.action_move_in_invoice_type')
+        result = action.read()[0]
+        res = self.env.ref('account.view_move_form', False)
+        result['views'] = [(res and res.id or False, 'form')]
+        result['res_id'] = invoice_exist.id
+        return result
+    
+    @api.model
+    def get_or_create_product(self, default_code, product_name, clave_unidad, unit_price, clave_producto):
+        product_exist = False
+        product_obj = self.env['product.product']
+        clave_ser = self.env['catalogo.claveprodserv'].search([('claveprodserv','=',clave_producto)], limit=1).id
+        if default_code:
+#             if search_code=='Propio':
+            product_exist = product_obj.search([('default_code','=',default_code)],limit=1)
+#             else:
+#                 supplierinfo_exist = p_supplierinfo.search([('product_code','=',default_code)],limit=1)
+#                 if supplierinfo_exist.product_tmpl_id:
+#                     product_exist = supplierinfo_exist.product_tmpl_id.product_variant_id
+        if not product_exist:
+            product_exist = product_obj.search([('name','=',product_name)],limit=1)
+            
+        if not product_exist:
+            um_descripcion = SAT_CLAVE_MAP[clave_unidad]
+            product_exist = product_obj.create({'default_code':default_code, 'name':product_name, 'standard_price' : unit_price, 'type' : 'product', 'unidad_medida' : um_descripcion, 'claveprodserv': clave_ser,})#'clave_producto' : clave_producto,})
+        return product_exist
+    
+    def import_sale_order(self, file_content):
+        file_content = base64.b64decode(file_content)
+        file_content = file_content.replace(b'cfdi:',b'')
+        file_content = file_content.replace(b'tfd:',b'')
+        try:
+            data = json.dumps(xmltodict.parse(file_content))
+            data = json.loads(data)
+        except Exception as e:
+            data = {}
+            raise Warning(str(e))
+        
+        data = CaselessDictionary(data)
+        data = convert_to_special_dict(data)
+        
+        sale_obj = self.env['sale.order']
+        sale_line_obj = self.env['sale.order.line']
+        #product_obj = self.env['product.product']
+        
+        tax_obj = self.env['account.tax']
+        #vendor_data = data.get('Comprobante',{}).get('Emisor',{})
+        partner_data = data.get('Comprobante',{}).get('Receptor',{})
+        order_line_data = data.get('Comprobante',{}).get('Conceptos',{}).get('Concepto',[])
+        if type(order_line_data)!=list:
+            order_line_data = [order_line_data]
+        date_order = data.get('Comprobante',{}).get('@Fecha')
+        receptor_data = data.get('Comprobante',{}).get('Receptor',{})
+
+
+        partner = self.create_update_partner(partner_data)
+        order_vals = {
+            'partner_id':partner.id,
+            'forma_pago':data.get('Comprobante',{}).get('@FormaPago',{}), 
+            'methodo_pago':data.get('Comprobante',{}).get('@MetodoPago',{}),
+            'uso_cfdi':receptor_data.get('@UsoCFDI'),
+            'company_id' : self.env.user.company_id.id,
+            }
+        sale_order = sale_obj.new(order_vals)
+        sale_order.onchange_partner_id()
+        order_vals = sale_order._convert_to_write({name: sale_order[name] for name in sale_order._cache})
+        order_vals.update({'date_order':parse(date_order).strftime(DEFAULT_SERVER_DATETIME_FORMAT),})
+        
+        currency_code = data.get('Comprobante',{}).get('@Moneda','MXN')
+        currency = self.env['res.currency'].search([('name','=',currency_code)], limit=1)
+        if not currency:
+            currency = self.env['res.currency'].with_context(active_test=False).search([('name','=',currency_code)], limit=1)
+            if currency:
+                currency.write({'active':True})
+        if currency:
+            pricelist = self.env['product.pricelist'].search([('currency_id','=',currency.id)],limit=1)
+            if not pricelist:
+                pricelist = self.env['product.pricelist'].create({'name':'Public Pricelist : '+currency.name,'currency_id':currency.id})
+            order_vals.update({'pricelist_id':pricelist.id})
+            
+        sale_order_exist = sale_obj.create(order_vals)
+        #search_code = 'Propio'
+        #p_supplierinfo = self.env['product.supplierinfo']
+        for line in order_line_data:
+            product_name = line.get('@Descripcion')
+            discount_amount = safe_eval(line.get('@Descuento','0.0'))
+            unit_price = safe_eval(line.get('@ValorUnitario','0.0'))
+            default_code = line.get('@NoIdentificacion')
+            qty = safe_eval(line.get('@Cantidad','1.0'))
+            clave_unidad = line.get('@ClaveUnidad')
+            clave_producto = safe_eval(line.get('@ClaveProdServ'))
+            taxes = line.get('Impuestos',{}).get('Traslados',{}).get('Traslado')
+            if taxes:
+                if type(taxes)!=list:
+                    taxes = [taxes]
+                tax_ids = []
+                if taxes:
+                    for tax in taxes:
+                        group = False
+                        try:
+                            if tax.get('@Impuesto') == '002':
+                                group = self.env['account.tax.group'].search([('name','=','IVA')]).id
+                            elif tax.get('@Impuesto') == '001':
+                                group = self.env['account.tax.group'].search([('name','=','ISR')]).id
+                            elif tax.get('@Impuesto') == '003':
+                                group = self.env['account.tax.group'].search([('name','=','IEPS')]).id
+                        except:
+                            pass
+                        #tax_exist = tax_obj.search([('impuesto','=',tax.get('@Impuesto')),('type_tax_use','=','sale')],limit=1)
+                        tax_exist = tax_obj.search([('tax_group_id','=',group),('type_tax_use','=','sale'),('amount','=',(float(tax.get('@TasaOCuota')) * 100))],limit=1)
+                        if not tax_exist:
+                            raise Warning("La factura contiene impuestos que no han sido configurados. Por favor configure los impuestos primero")
+                        tax_ids.append(tax_exist.id)
+            
+            product_exist = self.get_or_create_product(default_code, product_name, clave_unidad, unit_price, clave_producto)
+            if discount_amount:
+                discount_percent = discount_amount*100.0/(unit_price*qty)
+            else:
+                discount_percent=0.0
+                
+            line_data = {
+                        'order_id': sale_order_exist.id,
+                        'product_id':product_exist.id,
+                        'name': product_name,
+                        'product_uom': product_exist.uom_id.id,
+                        'price_unit': unit_price,
+                        'discount':discount_percent,
+                    }
+            sale_line = sale_line_obj.new(line_data)
+            sale_line.product_id_change()
+            line_data = sale_line._convert_to_write({name: sale_line[name] for name in sale_line._cache})
+            if taxes:
+                line_data.update({
+                   'taxes_id':[(6,0,tax_ids)],
+                   'product_uom_qty': qty or 1,
+                   'price_unit': unit_price,
+                   })
+            else:
+                line_data.update({
+                   'taxes_id':[],
+                   'product_uom_qty': qty or 1,
+                   'price_unit': unit_price,
+                   })
+            sale_line_obj.create(line_data)
+            
+        if sale_order_exist.state=='draft':
+            action = self.env.ref('sale.action_quotations')
+        else:
+            action = self.env.ref('sale.action_orders')
+        result = action.read()[0]
+        
+        res = self.env.ref('sale.view_order_form', False)
+        result['views'] = [(res and res.id or False, 'form')]
+        result['res_id'] = sale_order_exist.id
+        return result
+    
+    def import_purchase_order(self, file_content):
+        file_content = base64.b64decode(file_content)
+        file_content = file_content.replace(b'cfdi:',b'')
+        file_content = file_content.replace(b'tfd:',b'')
+        try:
+            data = json.dumps(xmltodict.parse(file_content))
+            data = json.loads(data)
+        except Exception as e:
+            data = {}
+            raise Warning(str(e))
+        
+        data = CaselessDictionary(data)
+        data = convert_to_special_dict(data)
+        
+        purchase_obj = self.env['purchase.order']
+        purchase_line_obj = self.env['purchase.order.line']
+        
+        tax_obj = self.env['account.tax']
+        vendor_data = data.get('Comprobante',{}).get('Emisor',{})
+        order_line_data = data.get('Comprobante',{}).get('Conceptos',{}).get('Concepto',[])
+        if type(order_line_data)!=list:
+            order_line_data = [order_line_data]
+        date_order = data.get('Comprobante',{}).get('@Fecha')
+        vendor_reference = data.get('Comprobante',{}).get('@Serie','') + data.get('Comprobante',{}).get('@Folio','')
+        receptor_data = data.get('Comprobante',{}).get('Receptor',{})
+        timbrado_data = data.get('Comprobante',{}).get('Complemento',{}).get('TimbreFiscalDigital',{})
+
+        if vendor_reference != '':
+            purchase_order_exist = purchase_obj.search([('partner_ref','=',vendor_reference)],limit=1)
+            if purchase_order_exist:
+                raise Warning("Orden de compra ya existende con la referencia del vendedor %s"%(vendor_reference))
+
+        #vendor = self.env['import.purchase.order.from.xml'].create_update_vendor(vendor_data)
+        vendor = self.create_update_partner(vendor_data, is_supplier=True)
+        
+        order_vals = {
+            'partner_id':vendor.id,
+            'partner_ref':vendor_reference,
+            'cfdi_folio_fiscal':timbrado_data.get('@UUID'),
+            'forma_pago':data.get('Comprobante',{}).get('@FormaPago',{}), 
+            'methodo_pago':data.get('Comprobante',{}).get('@MetodoPago',{}),
+            'uso_cfdi':receptor_data.get('@UsoCFDI'),
+            'tipo_comprobante': data.get('Comprobante',{}).get('@TipoDeComprobante'),
+            'estado_factura': 'factura_correcta', 
+            'tipocambio': data.get('Comprobante',{}).get('@TipoCambio'),
+            'currency_id.name': data.get('Comprobante',{}).get('@Moneda'),    
+            'numero_cetificado': timbrado_data.get('@NoCertificadoSAT'),
+            'fecha_certificacion': data.get('Comprobante',{}).get('@FechaTimbrado'),
+            'selo_digital_cdfi': timbrado_data.get('@SelloCFD'),
+            'selo_sat': timbrado_data.get('@SelloSAT'),
+            'company_id' : self.env.user.company_id.id,
+            }
+        purchase_order = purchase_obj.new(order_vals)
+        purchase_order.onchange_partner_id()
+        order_vals = purchase_order._convert_to_write({name: purchase_order[name] for name in purchase_order._cache})
+        order_vals.update({'date_order':parse(date_order).strftime(DEFAULT_SERVER_DATETIME_FORMAT),})
+        purchase_order_exist = purchase_obj.create(order_vals)
+        
+        for line in order_line_data:
+            product_name = line.get('@Descripcion')
+            discount_amount = safe_eval(line.get('@Descuento','0.0'))
+            unit_price = safe_eval(line.get('@ValorUnitario','0.0'))
+            default_code = line.get('@NoIdentificacion')
+            qty = safe_eval(line.get('@Cantidad','1.0'))
+            clave_unidad = line.get('@ClaveUnidad')
+            clave_producto = safe_eval(line.get('@ClaveProdServ'))
+            taxes = line.get('Impuestos',{}).get('Traslados',{}).get('Traslado')
+            if taxes:
+                if type(taxes)!=list:
+                    taxes = [taxes]
+                tax_ids = []
+                if taxes:
+                    for tax in taxes:
+                        group = False
+                        try:
+                            if tax.get('@Impuesto') == '002':
+                                group = self.env['account.tax.group'].search([('name','=','IVA')]).id
+                            elif tax.get('@Impuesto') == '001':
+                                group = self.env['account.tax.group'].search([('name','=','ISR')]).id
+                            elif tax.get('@Impuesto') == '003':
+                                group = self.env['account.tax.group'].search([('name','=','IEPS')]).id
+                        except:
+                            pass
+                        #tax_exist = tax_obj.search([('impuesto','=',tax.get('@Impuesto')),('type_tax_use','=','purchase')],limit=1)
+                        tax_exist = tax_obj.search([('tax_group_id','=',group),('type_tax_use','=','purchase'),('amount','=',(float(tax.get('@TasaOCuota')) * 100))],limit=1)
+                        if not tax_exist:
+                            raise Warning("La factura contiene impuestos que no han sido configurados. Por favor configure los impuestos primero")
+                        tax_ids.append(tax_exist.id)
+            
+            product_exist = self.get_or_create_product(default_code, product_name, clave_unidad, unit_price, clave_producto)
+            
+            if discount_amount:
+                discount_percent = discount_amount*100.0/(unit_price*qty)
+            else:
+                discount_percent=0.0
+                
+            line_data = {
+                        'order_id': purchase_order_exist.id,
+                        'product_id':product_exist.id,
+                        'name': product_name,
+                        'product_uom': product_exist.uom_po_id.id,
+                        'price_unit': unit_price,
+                        'discount':discount_percent,
+                    }
+            purchase_line = purchase_line_obj.new(line_data)
+            purchase_line.onchange_product_id()
+            line_data = purchase_line._convert_to_write({name: purchase_line[name] for name in purchase_line._cache})
+            if taxes:
+                line_data.update({
+                   'taxes_id':[(6,0,tax_ids)],
+                   'product_qty': qty or 1,
+                   'price_unit': unit_price,
+                   })
+            else:
+                line_data.update({
+                   'taxes_id':[],
+                   'product_qty': qty or 1,
+                   'price_unit': unit_price,
+                   })
+            purchase_line_obj.create(line_data)
+            
+        if purchase_order_exist.state=='draft':
+            action = self.env.ref('purchase.purchase_rfq')
+        else:
+            action = self.env.ref('purchase.purchase_form_action')
+        result = action.read()[0]
+        
+        res = self.env.ref('purchase.purchase_order_form', False)
+        result['views'] = [(res and res.id or False, 'form')]
+        result['res_id'] = purchase_order_exist.id
+        return result

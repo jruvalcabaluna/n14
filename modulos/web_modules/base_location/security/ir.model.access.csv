@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+ir_model_access_cityzip,res_city_zip group_user,model_res_city_zip,base.group_user,1,1,1,1
+ir_model_access_colonyzip,res_colony_zip group_user,model_res_colony_zip,base.group_user,1,1,1,1
+ir_model_access_localityzip,res_locality_zip group_user,model_res_locality_zip,base.group_user,1,1,1,1

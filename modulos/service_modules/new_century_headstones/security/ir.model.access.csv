@@ -1,0 +1,7 @@
+id,name,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_stone_attributes,access_stone_attributes,access_stone_attributes,model_stone_attributes,base.group_user,1,0,0,0
+access_stone_design,access_stone_design,access_stone_design,model_stone_design,base.group_user,1,0,0,0
+access_stone_design_wizard,access_stone_design_wizard,access_stone_design_wizard,model_stone_design_wizard,base.group_user,1,0,0,0
+access_stone_attributes_system,access_stone_attributes_system,access_stone_attributes_system,model_stone_attributes,base.group_user,1,1,1,1
+access_stone_design_system,access_stone_design_system,access_stone_design_system,model_stone_design,base.group_user,1,1,1,1
+access_stone_design_wizard_system_system,access_stone_design_wizard_system,access_stone_design_wizard_system,model_stone_design_wizard,base.group_user,1,1,1,1

@@ -1,0 +1,399 @@
+
+from odoo import api, fields, models, _
+from odoo.exceptions import UserError
+
+class MrpProduction(models.Model):
+    _inherit = 'mrp.production'
+
+    partner_id = fields.Many2one('res.partner', 'Customer name')
+    funeral_home = fields.Char('Funeral home or Individual saller')
+    cementery_name = fields.Char('Cementery name')
+    decease_person_name1 = fields.Char("Deasece person's name #1")
+    decease_person_name2 = fields.Char("Deasece person's name #2")
+    headstone_design_id = fields.Many2one('stone.design','Design') 
+    have_design = fields.Boolean('Diseño')
+    product_id2 = fields.Many2one(
+        'product.product', 'Product',
+        domain="""[
+            ('type', 'in', ['product', 'consu']),
+            '|',
+                ('company_id', '=', False),
+                ('company_id', '=', company_id)
+        ]
+        """,
+        required=False, check_company=True,
+        states={'draft': [('readonly', False)]})
+
+    def _plan_workorders(self, replan=False):
+        """ Plan all the production's workorders depending on the workcenters
+        work schedule.
+
+        :param replan: If it is a replan, only ready and pending workorder will be take in account
+        :type replan: bool.
+        """
+        self.ensure_one()
+        print(self.workorder_ids)
+        if not self.workorder_ids:
+            if self.bom_id:
+                self.workorder_ids = self.bom_id.operation_ids
+            else:
+                return
+        # Schedule all work orders (new ones and those already created)
+        qty_to_produce = max(self.product_qty - self.qty_produced, 0)
+        qty_to_produce = self.product_uom_id._compute_quantity(qty_to_produce, self.product_id.uom_id)
+        start_date = max(self.date_planned_start, datetime.datetime.now())
+        if replan:
+            workorder_ids = self.workorder_ids.filtered(lambda wo: wo.state in ['ready', 'pending'])
+            # We plan the manufacturing order according to its `date_planned_start`, but if
+            # `date_planned_start` is in the past, we plan it as soon as possible.
+            workorder_ids.leave_id.unlink()
+        else:
+            workorder_ids = self.workorder_ids.filtered(lambda wo: not wo.date_planned_start)
+        for workorder in workorder_ids:
+            workcenters = workorder.workcenter_id | workorder.workcenter_id.alternative_workcenter_ids
+
+            best_finished_date = datetime.datetime.max
+            vals = {}
+            for workcenter in workcenters:
+                # compute theoretical duration
+                if workorder.workcenter_id == workcenter:
+                    duration_expected = workorder.duration_expected
+                else:
+                    duration_expected = workorder._get_duration_expected(alternative_workcenter=workcenter)
+
+                from_date, to_date = workcenter._get_first_available_slot(start_date, duration_expected)
+                # If the workcenter is unavailable, try planning on the next one
+                if not from_date:
+                    continue
+                # Check if this workcenter is better than the previous ones
+                if to_date and to_date < best_finished_date:
+                    best_start_date = from_date
+                    best_finished_date = to_date
+                    best_workcenter = workcenter
+                    vals = {
+                        'workcenter_id': workcenter.id,
+                        'duration_expected': duration_expected,
+                    }
+
+            # If none of the workcenter are available, raise
+            if best_finished_date == datetime.datetime.max:
+                raise UserError(_('Impossible to plan the workorder. Please check the workcenter availabilities.'))
+
+            # Instantiate start_date for the next workorder planning
+            if workorder.next_work_order_id:
+                start_date = best_finished_date
+
+            # Create leave on chosen workcenter calendar
+            leave = self.env['resource.calendar.leaves'].create({
+                'name': workorder.display_name,
+                'calendar_id': best_workcenter.resource_calendar_id.id,
+                'date_from': best_start_date,
+                'date_to': best_finished_date,
+                'resource_id': best_workcenter.resource_id.id,
+                'time_type': 'other'
+            })
+            vals['leave_id'] = leave.id
+            workorder.write(vals)
+        self.with_context(force_date=True).write({
+            'date_planned_start': self.workorder_ids[0].date_planned_start,
+            'date_planned_finished': self.workorder_ids[-1].date_planned_finished
+        })
+
+    def add_design(self):
+        
+        self.ensure_one()
+        wiz = self.env['stone.design.wizard'].create({'production_id': self.id})
+        view = self.env.ref('new_century_headstones.stone_design_form_view_wizard')
+        print(wiz)
+        print(view.name)
+
+        return {
+            'name': _('Headstone design'),
+            'type': 'ir.actions.act_window',
+            'view_type': 'form',
+            'view_mode': 'form',
+            'res_model': 'stone.design.wizard',
+            'views': [(view.id, 'form')],
+            'view_id': view.id,
+            'target': 'new',
+            'res_id': wiz.id,
+            'context': self.env.context,
+        }
+
+    def action_confirm(self):
+        self._check_company()
+        if True:
+            #self.write({'state':'confirmed'})
+            workorder_ids = []
+            if self.bom_id:
+                for workorder in self.bom_id.operation_ids:
+                    workorder_ids.append(workorder.id)
+                self.workorder_ids
+            orders_to_plan = self.filtered(lambda order: not order.is_planned)
+            print(orders_to_plan)
+            #orders_to_confirm = orders_to_plan.filtered(lambda mo: mo.state == 'draft')
+            #orders_to_confirm.action_confirm()
+            for order in orders_to_plan:
+                order._plan_workorders()
+                print(order)
+            self.write({'state': 'progress'})
+            raise UserError(_('aqui'))
+            return True
+        for production in self:
+            if production.bom_id:
+                production.consumption = production.bom_id.consumption
+            if not production.move_raw_ids:
+                raise UserError(_("Add some materials to consume before marking this MO as to do."))
+            # In case of Serial number tracking, force the UoM to the UoM of product
+            if production.product_tracking == 'serial' and production.product_uom_id != production.product_id.uom_id:
+                production.write({
+                    'product_qty': production.product_uom_id._compute_quantity(production.product_qty, production.product_id.uom_id),
+                    'product_uom_id': production.product_id.uom_id
+                })
+                for move_finish in production.move_finished_ids.filtered(lambda m: m.product_id == production.product_id):
+                    move_finish.write({
+                        'product_uom_qty': move_finish.product_uom._compute_quantity(move_finish.product_uom_qty, move_finish.product_id.uom_id),
+                        'product_uom': move_finish.product_id.uom_id
+                    })
+            production.move_raw_ids._adjust_procure_method()
+            (production.move_raw_ids | production.move_finished_ids)._action_confirm()
+            production.workorder_ids._action_confirm()
+            # run scheduler for moves forecasted to not have enough in stock
+            production.move_raw_ids._trigger_scheduler()
+        return True
+
+    @api.onchange('product_id2')
+    def onchange_product_id2(self):
+        product_id = self.env['product.product'].search([('type','=','product'),('name','=','Process')], order="id", limit=1)
+        #uom_id = self.env['uom.uom'].search([('id','=',1)])
+        #workorder_ids = [] 
+        if product_id:
+            self.product_id = product_id.id
+
+            self.onchange_product_id()
+            bom_id = self.env['mrp.bom'].search([('product_id','=',product_id.id),('name','=','Process')], order="id", limit=1)#('name','=','Process'),
+            if bom_id:
+                self.bom_id = bom_id.id
+                self._onchange_bom_id()
+            #for workorder in bom_id.operation_ids:
+            #    workorder_ids.append(workorder.id)
+            #self.workorder_ids = workorder_ids
+        #if uom_id:
+        #    self.product_uom_id = uom_id.id
+
+
+    @api.onchange('bom_id')
+    def _onchange_bom_id(self):
+        print('onchange_bom_id')
+        if not self.product_id and self.bom_id:
+            self.product_id = self.bom_id.product_id or self.bom_id.product_tmpl_id.product_variant_ids[0]
+        if not self.product_id:
+            self.product_id = self.env['product.product'].search([('name','=','Process'),('type','=','product')], order="id", limit=1)
+        if not self.bom_id:
+            product_id = self.env['product.template'].search([('name','=','Process'),('type','=','product')], order="id", limit=1)
+            bom_id = self.env['mrp.bom'].search([('product_tmpl_id','=',product_id.id),('name','=','Process')], order="id", limit=1)#('name','=','Process'),
+            print(product_id)
+            print(bom_id)
+            if bom_id:
+                self.bom_id = bom_id.id
+                print(bom_id.name)
+                print(bom_id.product_id.type)
+                print(self.product_id.id)
+        print('*******product_id')
+        print(self.product_id)
+        print('*******bom_id')
+        print(self.bom_id)
+        self.product_qty = self.bom_id.product_qty or 1.0
+        print('*******product_qty')
+        print(self.product_qty)
+        self.product_uom_id = self.bom_id and self.bom_id.product_uom_id.id or self.product_id.uom_id.id
+        print('*******product_uom_id')
+        print(self.product_uom_id)
+        self.move_raw_ids = [(2, move.id) for move in self.move_raw_ids.filtered(lambda m: m.bom_line_id)]
+        print('*******move_raw_ids')
+        print(self.move_raw_ids)
+        self.move_finished_ids = [(2, move.id) for move in self.move_finished_ids]
+        print('*******move_finished_ids')
+        print(self.move_finished_ids)
+        self.picking_type_id = self.bom_id.picking_type_id or self.picking_type_id
+        print('*******picking_type_id')
+        print(self.picking_type_id)
+
+    @api.onchange('product_id', 'picking_type_id', 'company_id')
+    def onchange_product_id(self):
+        """ Finds UoM of changed product. """
+        print("onchange_product_id")
+        if not self.product_id:
+            self.bom_id = False
+        elif not self.bom_id or self.bom_id.product_tmpl_id != self.product_tmpl_id or (self.bom_id.product_id and self.bom_id.product_id != self.product_id):
+            bom = self.env['mrp.bom']._bom_find(product=self.product_id, picking_type=self.picking_type_id, company_id=self.company_id.id, bom_type='normal')
+            if bom:
+                self.bom_id = bom.id
+                self.product_qty = self.bom_id.product_qty
+                self.product_uom_id = self.bom_id.product_uom_id.id
+            else:
+                #self.bom_id = False
+                self.product_uom_id = self.product_id.uom_id.id
+
+
+class StoneDesign(models.Model):
+    _name = 'stone.design'
+    _description = 'Diseño de la lapida'
+
+    #production_id = fields.Many2one('sale.order.line','Linea de pedido')
+    stock_move_id = fields.Many2one('stock.move','Linea de movimiento de stock')
+    production_id = fields.Many2one('mrp.production','Production')
+    code = fields.Char('Code')
+    name = fields.Char('Name')
+    funeral_home = fields.Char('Funeral home or Individual saller')
+    cementery_name = fields.Char('Cementery name')
+    decease_person_name1 = fields.Char("Deasece person's name #1")
+    decease_person_name2 = fields.Char("Deasece person's name #2")
+    stone_size = fields.Many2one('stone.attributes', domain=[('type','=','size')])
+    size_type = fields.Char(related="stone_size.name")
+    other_size = fields.Char('Other size')
+    stone_color = fields.Many2one('stone.attributes', domain=[('type','=','color')])
+    color_type = fields.Char(related="stone_color.name")
+    other_color = fields.Char('Other color')
+    stone_cut = fields.Many2one('stone.attributes', domain=[('type','=','cut')])
+    cut_type = fields.Char(related="stone_cut.name")
+    other_cut = fields.Char('Other cut')
+    photo_type1 = fields.Many2one('stone.attributes', domain=[('type','=','photo')])
+    photo_type2 = fields.Many2one('stone.attributes', domain=[('type','=','photo')])   
+    wide = fields.Float('Wide')
+    lon = fields.Float('Long')
+    thick = fields.Float('Thick')
+    profile = fields.Char('Profile')
+
+class StoneDesignWizard(models.TransientModel):
+    _name = 'stone.design.wizard'
+    _description = 'Diseño de la lapida'
+
+    #production_id = fields.Many2one('sale.order.line','Linea de pedido')
+    stock_move_id = fields.Many2one('stock.move','Linea de movimiento de stock')
+    production_id = fields.Many2one('mrp.production','Production')
+    code = fields.Char('Code')
+    name = fields.Char('Name')
+    funeral_home = fields.Char('Funeral home or Individual saller')
+    cementery_name = fields.Char('Cementery name')
+    decease_person_name1 = fields.Char("Deasece person's name #1")
+    decease_person_name2 = fields.Char("Deasece person's name #2")
+    stone_size = fields.Many2one('stone.attributes', domain=[('type','=','size')])
+    size_type = fields.Char(related="stone_size.name")
+    other_size = fields.Char('Other size')
+    stone_color = fields.Many2one('stone.attributes', domain=[('type','=','color')])
+    color_type = fields.Char(related="stone_color.name")
+    other_color = fields.Char('Other color')
+    stone_cut = fields.Many2one('stone.attributes', domain=[('type','=','cut')])
+    cut_type = fields.Char(related="stone_cut.name")
+    other_cut = fields.Char('Other cut')
+    photo_type1 = fields.Many2one('stone.attributes', domain=[('type','=','photo')])
+    photo_type2 = fields.Many2one('stone.attributes', domain=[('type','=','photo')])   
+    wide = fields.Float('Wide')
+    lon = fields.Float('Long')
+    thick = fields.Float('Thick')
+    profile = fields.Char('Profile')
+
+    def confirm(self):
+        print(self.production_id.id)
+        print(self.funeral_home)
+        print(self.cementery_name)
+        print(self.decease_person_name1)
+        print(self.decease_person_name2)
+        print(self.stone_size)
+        print(self.stone_color)
+        print(self.stone_cut)
+        print(self.photo_type1)
+        print(self.photo_type2)
+        haedstone_id = self.env['stone.design'].create({
+            'production_id': self.production_id.id,
+            'funeral_home': self.funeral_home,
+            'cementery_name': self.cementery_name,
+            'decease_person_name1': self.decease_person_name1,
+            'decease_person_name2': self.decease_person_name2,
+            'stone_size': self.stone_size.id,
+            'stone_color': self.stone_color.id,
+            'stone_cut': self.stone_cut.id,
+            'photo_type1': self.photo_type1.id,
+            'photo_type2': self.photo_type2.id,
+            })
+        print(haedstone_id)
+        haedstone_id.write({
+            'name': 'Design ' + str(haedstone_id.id) + ' ' + str(self.production_id.name)})
+        production_id = self.production_id.write({'headstone_design_id': haedstone_id.id, 'have_design': True, 'decease_person_name1': self.decease_person_name1, 'decease_person_name2': self.decease_person_name2})
+        #order_id = self.production_id.order_id.write({'have_design': True})
+        #print(line_id)
+        return True
+
+class StoneAttributes(models.Model):
+    _name = 'stone.attributes'
+    _description = 'Atributos de la lapida'
+
+    name = fields.Char('Name')
+    attrib = fields.Char('Attribute')
+    type = fields.Selection(
+        [('size','Size'),
+        ('color','Color'),
+        ('cut','Cut'),
+        ('photo','Photo'),])
+    up = fields.Float('Up')
+    right = fields.Float('Right')
+    finish = fields.Float('Finish')
+
+    # def _get_name(self):
+    #     """ Utility method to allow name_get to be overrided without re-browse the partner """
+    #     att = self
+    #     name = str(att.attrib) or ''
+    #     if bool(att.up):
+    #         name += ' ' + str(att.up)
+    #     if bool(att.right):
+    #         name += ' ' + str(att.right)
+    #     if bool(att.up):
+    #         name += ' ' + str(att.up)
+
+    #     return name
+
+    # def name_get(self):
+    #     res = []
+    #     for att in self:
+    #         name = att._get_name()
+    #         res.append((att.id, name))
+    #     return res
+
+    @api.onchange('attrib')
+    def onchange_attrib(self):
+        self.name = str(self.attrib)
+
+    @api.onchange('up')
+    def onchange_up(self):
+        if bool(self.attrib):
+            self.name += ' ' + str(self.up) + ' "'
+        else:
+            self.name = str(self.up) + ' "'
+
+    @api.onchange('right')
+    def onchange_right(self):
+        self.name += ' ' + str(self.right) + ' "'
+
+    @api.onchange('finish')
+    def onchange_finish(self):
+        self.name += ' ' + str(self.finish) + ' "'
+
+class MrpRoutingWorkcenter(models.Model):
+    _inherit = 'mrp.routing.workcenter'
+
+    @api.onchange('workcenter_id')
+    def onchange_workcenter(self):
+        self.ensure_one()
+        self.name = self.workcenter_id.name
+
+class MrBom(models.Model):
+    _inherit = 'mrp.bom'
+
+
+    product_tmpl_id = fields.Many2one(
+        'product.template', 'Product',
+        check_company=True, index=True,
+        domain="[('type', 'in', ['product', 'consu']), '|', ('company_id', '=', False), ('company_id', '=', company_id)]", required=False)
+    name = fields.Char('Name')
+

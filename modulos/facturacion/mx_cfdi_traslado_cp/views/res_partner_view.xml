@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="res_partner_traslado_form_view">
+            <field name="name">res.partner.traslado.form.view</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+            	<xpath expr="//form/sheet/notebook/page[2]" position="inside">
+            		<field name="operador"/>
+                    <field name="tipofigura" attrs="{'invisible':[('operador','=',False)]}"/>
+                    <field name="parte" attrs="{'invisible':[('operador','=',False)]}"/>
+                    <field name="numlic" attrs="{'invisible':[('operador','=',False)]}"/>
+            	</xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

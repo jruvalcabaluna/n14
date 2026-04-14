@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="account_fiscal_category_form">
+            <field name="name">account.fiscal.category.form</field>
+            <field name="model">account.fiscal.category</field>
+            <field name="arch" type="xml">
+                <form string="Rubros Fiscales">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="code"/>
+                                <field name="value"/>
+                            </group>
+                            <group>
+                                <field name="exclude_deduction" attrs="{'invisible':[('exclude_cum_income','=',True)]}"/>
+                                <field name="exclude_cum_income" attrs="{'invisible':[('exclude_deduction','=',True)]}"/>
+                                <field name="active"/>
+                            </group>
+                        </group>
+                        <div>
+                            <label for="account_ids"/>
+                            <field name="account_ids" nolabel="1"/>
+                        </div>
+                        <field name="description"/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="account_fiscal_category_tree">
+            <field name="name">account.fiscal.category.tree</field>
+            <field name="model">account.fiscal.category</field>
+            <field name="arch" type="xml">
+                <tree string="Rubros Fiscales">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="description"/>
+                    <field name="exclude_deduction" attrs="{'invisible':[('exclude_cum_income','=',True)]}"/>
+                    <field name="exclude_cum_income" attrs="{'invisible':[('exclude_deduction','=',True)]}"/>
+                </tree>
+            </field>
+        </record>
+        
+        <record id="action_account_fiscal_category_form" model="ir.actions.act_window">
+            <field name="name">Rubros Fiscales</field>
+            <field name="res_model">account.fiscal.category</field>
+            <field name="type">ir.actions.act_window</field>
+            <!--<field name="view_type">form</field>-->
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="account_fiscal_category_tree"/>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Añade una Categoria Nueva
+              </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="act_account_fiscal_category_tree">
+            <field name="sequence" eval="0"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="account_fiscal_category_tree"/>
+            <field name="act_window_id" ref="action_account_fiscal_category_form"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="act_account_fiscal_category_form">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="account_fiscal_category_form"/>
+            <field name="act_window_id" ref="action_account_fiscal_category_form"/>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,1959 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="res_partner_inherit_form_health_center_view" model="ir.ui.view">
+            <field name="name">res.partner.inherit.form.health.center.view</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form" />
+            <field name="arch" type="xml">
+                <!--<field name="function" position="after">
+                    <field name="relationship" string="Parentesco"/>
+                    <field name="relative_partner_id" string="Familiar"/>
+                </field>-->
+                <field name="category_id" position="after">
+                  <field name="system_user_id" groups="base.group_system"/>
+                </field>
+                <!--<xpath expr="/form/sheet/group[1]" position="before">
+                  <group colspan="6" col="6">
+                            <field name="is_patient" invisible="1" string="Paciente" attrs="{'invisible': [('is_doctor', '=', True)]}"/>
+                            <field name="is_doctor" invisible="1" string="Medico" attrs="{'invisible': [('is_patient', '=', True)]}"/>
+                            <field name="is_institution" invisible="1" string="Institucion" attrs="{'invisible': ['|',('is_patient', '=', True),('is_doctor', '=', True)]}"/>
+                            <field name="is_person" invisible="1"/>
+                            <field name="is_insurance_company" invisible="1" string="Compañia de Seguros" attrs="{'invisible': ['|',('is_patient', '=', True),('is_doctor', '=', True)]}"/>
+                            <field name="is_pharmacy" invisible="1" string="Farmacia" attrs="{'invisible': ['|',('is_patient', '=', True),('is_doctor', '=', True)]}"/>
+                  </group>
+                </xpath>-->
+                <!--<field name="vat" position="after">
+                    <group>
+                        <field name="date_of_birth" attrs="{'invisible': [('is_institution', '=', True)], 'required': [('is_patient', '=', True)]}"/>
+                        <field name="age" string="Edad" attrs="{'invisible': [('is_institution', '=', True)]}"/>
+                        <field name="under_age" invisible="1"/>
+                        <field name="marital_status" attrs="{'required': [('is_patient', '=', True)], 'invisible': [('is_institution', '=', True)]}"/>
+                        <field name="sex" attrs="{'required': [('is_patient', '=', True)], 'invisible': [('is_institution', '=', True)]}"/>
+                        <field name="blood_type"/>
+                        <field name="rh"/>
+                    </group>
+                </field>-->
+                <!--<xpath expr="/form/sheet/group[1]" position="after">
+                    <group>
+                        <group string="Datos Generales">
+                            <field name="vat" placeholder="e.g. BE0477472701" attrs="{'readonly': [('parent_id','!=',False)]}"/>
+                        </group>
+                        <group string="Datos Fiscales">
+                            <field name="zip2" placeholder="ZIP" class="o_address_zip" attrs="{'readonly': [('type', '=', 'contact'),('parent_id', '!=', False)]}"/>
+                            <field name="type" attrs="{'invisible': [('parent_id','=', False)]}" groups="base.group_no_one"/>
+                            <label for="street" string="Address"/>
+                            <div class="o_address_format">
+                                <div attrs="{'invisible': ['|', ('parent_id', '=', False), ('type', '!=', 'contact')]}" class="oe_edit_only"><b>Company Address:</b></div>
+                                <field name="street" placeholder="Street..." class="o_address_street" attrs="{'readonly': [('type', '=', 'contact'),('parent_id', '!=', False)]}"/>
+                                <field name="street2" placeholder="Street 2..." class="o_address_street" attrs="{'readonly': [('type', '=', 'contact'),('parent_id', '!=', False)]}"/>
+                                <field name="city" invisible="1" placeholder="City" class="o_address_city" attrs="{'readonly': [('type', '=', 'contact'),('parent_id', '!=', False)]}"/>
+                                <field name="state_id" class="o_address_state" placeholder="State" options="{&quot;no_open&quot;: True}" attrs="{'readonly': [('type', '=', 'contact'),('parent_id', '!=', False)]}" context="{'country_id': country_id, 'zip': zip2}"/>
+                                <field name="country_id" placeholder="Country" class="o_address_country" options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}" attrs="{'readonly': [('type', '=', 'contact'),('parent_id', '!=', False)]}"/>
+                            </div>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Datos de Contacto" style="font-size: 12px;">
+                            <field name="function" placeholder="e.g. Sales Director" attrs="{'invisible': [('is_company','=', True)]}"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="mobile" widget="phone"/>
+                            <field name="user_ids" invisible="1"/>
+                            <field name="email" widget="email" context="{'gravatar_image': True}" attrs="{'required': [('user_ids','!=', [])]}"/>
+                            <field name="website" widget="url" placeholder="e.g. www.odoo.com" invisible="1"/>
+                            <field name="title" options="{&quot;no_open&quot;: True}" attrs="{'invisible': [('is_company', '=', True)]}" invisible="1"/>
+                            <field name="lang" invisible="1"/>
+                            <field name="category_id" widget="many2many_tags" options="{'color_field': 'color', 'no_create_edit': True}" placeholder="Tags..."/>
+                        </group>
+
+                        <group string="Datos Laborales" attrs="{'invisible': [('is_doctor', '=', False)]}">
+                            <field name="cedula" attrs="{'invisible': [('is_doctor', '=', False)]}"/>
+                            <field name="medical_praxis" attrs="{'invisible': [('is_doctor', '=', False)]}"/>
+                            <field name="speciality" widget="many2many_tags" context="{'default_partner_id': active_id}" attrs="{'invisible': [('is_doctor', '=', False)]}"/>
+                            <field name="subspeciality" widget="many2many_tags" context="{'default_partner_id': active_id,'default_sub':True}" attrs="{'invisible': [('is_doctor', '=', False)]}"/>
+                            <field name="social_asistance" attrs="{'invisible': [('is_doctor', '=', False)]}"/>
+                        </group>
+                    </group>
+                </xpath>
+                <xpath expr="/form/sheet/group[3]" position="after">
+                    <group attrs="{'invisible': [('is_patient', '=', False)]}">
+                    <group string="Datos Etnicos" attrs="{'invisible': [('is_patient', '=', False)]}">
+                    <field name="etnic_group" attrs="{'invisible': [('is_patient', '=', False)]}"/>
+                    <field name="religious_group" attrs="{'invisible': [('is_patient', '=', False)]}"/>
+                    <field name="antivaccine_group" attrs="{'invisible': [('is_patient', '=', False)]}"/>
+                    </group>
+                    <group string="Tiene algun motivo Etnico, Religioso o Personal por el cual no pueda recibir atencion medica?" attrs="{'invisible': [('is_patient', '=', False)]}">
+                    <field name="medical_atention" attrs="{'invisible': [('is_patient', '=', False)]}"/>
+                    <field name="medical_motive" attrs="{'invisible': [('medical_atention','=','no')]}"/>
+                    </group>
+                    </group>
+                </xpath>-->
+                <xpath expr="/form/sheet/notebook/page[1]" position="before">
+                    <page string="Info. Medica" autofocus="autofocus">
+                        <group colspan="6" col="6">
+                            <field name="is_patient" string="Paciente" groups="base.group_system"/>
+                            <field name="is_doctor" string="Médico" groups="base.group_system"/>
+                            <field name="is_academy" string="I. Educativa" groups="base.group_system"/>
+                            <field name="is_institution" string="Clinica" groups="base.group_system"/>
+                            <field name="is_hospital" string="Hospital" groups="base.group_system"/>
+                            <field name="is_relative" string="Pariente" groups="base.group_system"/>
+                            <!--<field name="is_person" string="Persona" groups="base.group_system"/>-->
+                            <field name="is_insurance_company" string="Compañia de Seguros" groups="base.group_system"/>
+                            <field name="is_pharmacy" string="Farmacia" groups="base.group_system"/>
+                            <field name="is_asistant" string="Asistente" groups="base.group_system"/>
+                            <field name="is_expense_asistant" string="Asistente de gastos" groups="base.group_system"/>
+                            <field name="is_substitute" string="Suplente" groups="base.group_system"/>
+                            <field name="is_address" string="Dirección fiscal" groups="base.group_system"/>
+                        </group>
+                        <!--<separator string="Info. Personal" attrs="{'invisible': [('is_patient', '=', False)]}"/>
+                        <group attrs="{'invisible': [('is_patient', '=', False)]}">
+                            <field name="relationship" string="Parentesco" attrs="{'required': [('is_patient', '=', True),('under_age', '=', True)], 'invisible': [('under_age','=',False)]}"/>
+                            <field name="relative_partner_id" string="Nombre" attrs="{'required': [('is_patient', '=', True),('under_age', '=', True)], 'invisible': [('under_age','=',False)]}"/>
+                            <field name="economy_status" attrs="{'invisible': [('under_age', '=', True)]}"/>
+                            <field name="economy_status_other"  attrs="{'invisible': ['|',('under_age', '=', True),('economy_status','!=','O')]}"/>
+                            <field name="have_doctor"/>
+                            <field name="doctor_id" attrs="{'required':[('have_doctor','=',True)],'invisible': [('have_doctor', '=', False)]}"/>
+                            <field name="have_insurance"/>
+                        </group>-->
+                        <!--<separator string="Compañias de Seguros"/>
+                        <field name="company_insurance_ids" colspan="4"
+                            widget="one2many_list" />-->
+                        <!--<separator string="Polizas de Seguro" attrs="{'invisible': ['|',('is_patient', '=', False),('have_insurance','=',False)]}"/>
+                        <field name="patient_insurance_ids" colspan="4" widget="one2many_list" context="{'default_medical_insurance_partner_id': active_id}"  attrs="{'invisible': ['|',('is_patient', '=', False),('have_insurance','=',False)]}">
+                            <tree>
+                                <field name="insurance_company_id"/>
+                                <field name="number"/>
+                                <field name="agreement_type" string="Tipo de Seguro"/>
+                                <field name="member_exp"/>-->
+                                <!--<field name="phone"/>
+                                <field name="email"/>-->
+                            <!--</tree>
+                        </field>
+                        <group attrs="{'invisible': [('is_patient', '=', False)]}">
+                            <field name="refered_by"/>
+                            <field name="refered_name" attrs="{'invisible': [('refered_by', '=', 'O')]}"/>
+                            <field name="refered_other" attrs="{'invisible': [('refered_by', '!=', 'O')]}"/>
+                            <field name="medical_patient_id" context="{'default_patient_id': active_id}" domain="[('patient_id','=',active_id)]"/>
+                            <field name="note_of_privacy"/>
+                        </group>-->
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="res_partner_academy_form_view" model="ir.ui.view">
+            <field name="name">res.partner.academy.form.view</field>
+            <field name="model">res.partner</field>
+            <field eval="18" name="priority"/>
+            <field name="arch" type="xml">
+                <form string="Institución educativa">
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="act_res_partner">
+            <field name="name">Insurances Company</field>
+            <!--<field name="type">ir.actions.act_window</field>-->
+            <field name="res_model">res.partner</field>
+            <!--<field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>-->
+            <field name="domain">[('is_insurance_company','=',1)]</field>
+            <field name="context">{'default_is_insurance_company': 1,'search_default_is_insurance_company': 1}
+            </field>
+        </record>
+
+        <menuitem id="menu_health_centers1" name="Centros de Salud"
+            parent="basic_hms.main_menu_configartion" />
+
+        <menuitem id="menu_insurance" name="Seguros"
+            parent="basic_hms.main_menu_configartion" sequence='9' >
+            <menuitem id="menu_insurance_company" action="act_res_partner"
+                sequence="0"/>
+
+        </menuitem>
+
+        <record id="res_company_form_health_center_view" model="ir.ui.view">
+            <field name="name">res.company.form.health.center.view</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <field name="partner_id" position="after">
+                    <field name="company_type"/>
+                    <field name="doctor_id"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="medical_association_form" model="ir.ui.view">
+            <field name="name">medical.association.form</field>
+            <field name="model">medical.association</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name" string="Asociación"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="medical_publication_form" model="ir.ui.view">
+            <field name="name">medical.publication.perfil.form</field>
+            <field name="model">medical.publication</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name" string="Publicación"/>
+                            <field name="date"/>
+                        </group>
+                        <group>
+                            <field name="publish_in"/>
+                            <field name="attach_id"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="publication_attachment_form" model="ir.ui.view">
+            <field name="name">publication.attachment.form</field>
+            <field name="model">ir.attachment</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="datas"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="medical_activity_form" model="ir.ui.view">
+            <field name="name">medical.activity.form</field>
+            <field name="model">medical.activity</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name" string="Actividad"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="res_partner_insurance_form" model="ir.ui.view">
+            <field name="name">res.partner.insurance.form</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <form string="Aseguradora">
+                    <sheet>
+                        <notebook>
+                            <group string="Compañia aseguradora">
+                                <group colspan="4">
+                                    <field name="name" required="1" string="Nombre"/>
+                                </group>
+                            </group>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+           </field>
+        </record>
+
+        <record id="res_partner_insurance_tree" model="ir.ui.view">
+            <field name="name">res.partner.insurance.tree</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <tree string="Aseguradora" editable="bottom">
+                    <field name="name" string="Compañia de seguros"/>
+                </tree>
+           </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="act_res_partner_insurance">
+            <field name="name">Compañia aseguradora</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_id" ref="res_partner_insurance_tree" />
+            <field name="domain">[('is_insurance_company','=',True)]</field>
+        </record>
+
+        <record id="res_partner_insurance_window_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="res_partner_insurance_tree"/>
+            <field name="act_window_id" ref="act_res_partner_insurance"/>
+        </record>
+
+        <record id="res_partner_insurance_window_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="res_partner_insurance_form"/>
+            <field name="act_window_id" ref="act_res_partner_insurance"/>
+        </record>
+
+         <menuitem id="menu_partner_insurance" action="act_res_partner_insurance" sequence="4" parent="basic_hms.menu_catalogo_medico"/> 
+
+        <record id="res_partner_medic_perfil_form" model="ir.ui.view">
+            <field name="name">res.partner.medic.perfil.form</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <form string="Mi Perfil" delete="0" create="0">
+                    <header>
+                        <button name="finish_registry" type="object" string="Terminar registro" style="background: #2ECC71; color: white; font-weight: bold"/>
+                    </header>
+                    <sheet>
+                        <field name="image_1920" widget="image" class="oe_avatar" options='{"preview_image": "image_128"}'/>
+                        <label for="is_patient" string="Paciente" groups="base.group_system" invisible="1"/>
+                        <field name="is_patient" string="Paciente" groups="base.group_system" invisible="1"/>
+                        <label for="is_doctor" groups="base.group_system" invisible="1"/>
+                        <field name="is_doctor" string="Médico" groups="base.group_system" invisible="1"/>
+                        <field name="profile_acomplish" invisible="1"/>
+                        <notebook>
+                            <page string="1.- Información general">
+                              <group string="Generales">
+                                <group colspan="4">
+                                    <field name="name" required="1" string="Nombre" attrs="{'readonly': [('registro','=',True)]}"/>
+                                </group>
+                                <group>
+                                    <field name="last_name1" required="1" attrs="{'readonly': [('registro','=',True)]}"/>
+                                </group>
+                                <group>
+                                    <field name="last_name2" required="1" attrs="{'readonly': [('registro','=',True)]}"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group>
+                                  <field name="vat" string="RFC" required="1" attrs="{'readonly': [('registro','=',True)]}"/>
+                                  <field name="date_of_birth" required="1" attrs="{'readonly': [('registro','=',True)]}" placeholder="DDMMAAAA"/>
+                                  <field name="sex" string="Sexo" required="1"/>
+                                  <field name="age" string="Edad"/>
+                                </group>
+                                <group>
+                                  <field name="mx_cfdi_curp" required="1" attrs="{'readonly': [('registro','=',True)]}"/>
+                                  <field name="birth_state_id" options="{'no_open': True, 'no_create': True}" domain="[('country_id','=',156)]" />
+                                  <field name="marital_status"/>
+                                </group>
+                            </group>
+                            <group string="Información profesional">
+                                <group>
+                                    <field name="cedula" required="1" attrs="{'readonly': [('registro','=',True)]}"/>
+                                </group>
+                                <group>
+                                    <field name="medical_praxis" required="1"/>
+                                </group>
+
+                            </group>
+                            <group string="Formación médica">
+                                <field name="medical_academy_ids" nolabel="1">
+                                    <tree editable="bottom">
+                                        <field name="medical_academy_id" domain="[('is_academy','=',True)]" context="{'form_view_ref': 'basic_hms.res_partner_academy_form_view', 'default_is_academy':True}"/>
+                                        <field name="academy_speciality" invisible="1"/>
+                                        <field name="speciality" /><!--options="{'no_open': True, 'no_create': True}"/>-->
+                                        <field name="grade"/>
+                                        <field name="grade_other" attrs="{'invisible': [('grade','!=','o')]}"/>
+                                        <field name="cedula"/>
+                                    </tree>
+                                        <form>
+                                            <group>
+                                                <group>
+                                                    <field name="medical_academy_id"/>
+                                                    <field name="academy_speciality" invisible="1" options="{'no_open': True, 'no_create': True}" />
+                                                    <field name="speciality" options="{'no_open': True, 'no_create': True}" widget="selection"/>
+                                                </group>
+                                                <group>
+                                                    <field name="grade"/>
+                                                    <field name="grade_other" attrs="{'invisible': [('grade','!=','o')]}"/>
+                                                </group>
+                                                <group>
+                                                    <field name="academy_comment"/>
+                                                </group>
+                                            </group>
+                                        </form>
+                                    </field>
+                                </group>
+                                <group string="Formación complementaria">
+                                    <field name="medical_formation_ids" nolabel="1">
+                                        <tree editable="bottom">
+                                            <field name="medical_formation_id" domain="[('is_academy','=',True)]" context="{'form_view_ref': 'basic_hms.res_partner_academy_form_view', 'default_is_academy':True}"/>
+                                            <field name="formation_study"/>
+                                            <field name="grade_f"/>
+                                            <field name="grade_f_other" attrs="{'invisible': [('grade_f','!=','o')]}"/>
+                                        </tree>
+                                        <form>
+                                            <group>
+                                                <group>
+                                                    <field name="medical_formation_id"/>
+                                                    <field name="formation_study"/>
+                                                </group>
+                                                <group>
+                                                    <field name="grade_f"/>
+                                                    <field name="grade_f_other" attrs="{'invisible': [('grade_f','!=','o')]}"/>
+                                                </group>
+                                                <group>
+                                                    <field name="formation_comment"/>
+                                                </group>
+                                            </group>
+                                        </form>
+                                    </field>
+                                </group>
+                                <group>
+                                    <field name="cofepris" widget="radio"/>
+                                </group>
+                                <group colspan="2" string="Si desea puede registrarse en COFEPRIS en el siguiente link" attrs="{'invisible': [('cofepris','!=','no')]}">
+                                    <field name="register_url" widget="url"/>
+                                </group>
+
+                                <group string="Publicaciones realizadas">
+                                        <field name="publication_ids" context="{'default_partner_id': active_id}" nolabel="1">
+                                            <tree editable="bottom">
+                                                <field name="name" string="Publicación"/>
+                                                <field name="date"/>
+                                                <field name="publish_in"/>
+                                                <field name="attach_id" context="{'form_view_ref': 'publication_attachment_form'}"/>
+                                            </tree>
+                                            <form>
+                                                <field name="name" string="Publicación"/>
+                                                <field name="date"/>
+                                                <field name="publish_in"/>
+                                                <field name="attach_id"/>
+                                            </form>
+                                        </field>
+                                </group>
+                                <group>
+                                    <group >
+                                        <field name="association_ids" context="{'default_partner_id': active_id}" widget="many2many_tags" string="Asociaciones en las que participa"/>
+                                    </group>
+                                    <group >
+                                        <field name="medical_activity_ids" context="{'default_partner_id': active_id}" widget="many2many_tags" string="Actividades complementarias"/>
+                                    </group>
+                                </group>
+                                <group string="Redes sociales">
+                                    <group>
+                                        <field name="facebook"/>
+                                        <field name="other_social_network"/>
+                                    </group>
+                                    <group>
+                                        <field name="linkedin"/>
+                                    </group>
+                                </group>
+                                <group col="3" string="Contacto y domicilio particular">
+                                    <group><field name="phone"/></group>
+                                    <group><field name="mobile"/></group>
+                                    <group><field name="radio_phone" string="Móvil 2"/></group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="zip2" string="CP"/>
+                                        <field name="city" string="Municipio" invisible="1"/>
+                                        <field name="municipality" string="Municipio"/>
+                                        <field name="state_id" string="Estado" options="{'no_open': True, 'no_create': True}" domain="[('country_id','=',156)]"/>
+                                    </group>
+                                    <group>
+                                        <field name="city_id" string="Ciudad" options="{'no_open': True, 'no_create': True}"/>
+                                        <field name="colony_id" string="Localidad / Colonia" domain="[('zip','=',zip2)]" options="{'no_open': True, 'no_create': True}"/>
+                                        <field name="country_id" string="País"/>
+                                    </group>
+                                </group>
+                              <group>
+                                <group colspan="4">
+                                    <field name="street_name" string="Calle"/>
+                                </group>
+                                <group>
+                                  <field name="street_number" string="N° ext"/>
+                                </group>
+                                <group>
+                                  <field name="street_number2" string="N° int"/>
+                                </group>
+                              </group>
+                            </page>
+                            <page string="2.- Gestión de la práctica médica">
+                                <group string="Consultorios">
+                                    <field name="clinic_ids" context="{'active':True, 'parent_id': active_id,  'default_type': 'contact', 'default_is_institution': True}" domain="[('parent_id','=',active_id),('is_institution','=',True)]" nolabel="1">
+                                        <tree editable="bottom">
+                                            <field name="name" string="Nombre"/>
+                                            <field name="is_institution" invisible="1"/>
+                                            <field name="clinical_type" string="Consultorio"/>
+                                            <field name="clinical_number" string="N° consultorio"/>
+                                            <field name="clinical_state" string="Estatus"/>
+                                            <field name="secondary_street" string="Calle"/>
+                                            <field name="secondary_ext" string="N° ext"/>
+                                            <field name="secondary_int" string="N° int"/>
+                                            <field name="zip2"/>
+                                            <field name="colony_id"/>
+                                            <field name="city" invisible="1"/>
+                                            <field name="municipality" string="Municipio"/>
+                                            <field name="city_id" string="Ciudad"/>
+                                        </tree>
+                                        <form string="Clinica">
+                                            <sheet>
+                                                <field name="type" required="1" widget="radio" options="{'horizontal': true}" invisible="1"/>
+                                                <field name="active" invisible="1"/>
+                                                <group>
+                                                    <group>
+                                                        <field name="name" string="Hospital, sanatorio o clínica" attrs="{'required' : [('type', '=', 'contact')]}"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="clinical_number" string="N° consultorio"/> 
+                                                    </group>
+                                                </group>
+                                                <group>
+                                                    <group>
+                                                        <field name="clinical_type"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="clinical_state" string="Estado del consultorio"/>
+                                                    </group>
+                                                </group>
+                                                <group>
+                                                    <label for="street_name" string="Calle"/>
+                                                    <field name="street_name" placeholder="Calle..." class="o_address_street"/>
+                                                    <group>
+                                                        <field name="street_number" placeholder="N° Ext" string="N° Ext" class="o_address_street"/>
+                                                        <field name="zip2" placeholder="ZIP" class="o_address_zip"/>
+                                                        <field name="state_id" class="o_address_state" placeholder="Estado" options="{&quot;no_open&quot;: True}" context="{'country_id': country_id, 'zip': zip2}" domain="[('country_id','=',156)]"/>
+                                                        <field name="phone" widget="phone"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="street_number2" placeholder="N° Int" string="N° Int" class="o_address_street"/>
+                                                        <field name="city_id" placeholder="Ciudad" string="Ciudad" class="o_address_city"/>
+                                                        <field name="country_id" placeholder="Country" class="o_address_country" options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}" invisible="1"/>
+                                                        <field name="mobile" widget="phone" string="Celular"/>
+                                                    </group>
+                                                    <label for="comment" string="Notas"/>
+                                                    <field name="comment" placeholder="Notas..."/>
+                                                </group>
+                                            </sheet>
+                                        </form>
+                                    </field>
+                                </group>
+                                <group string="Hospitales donde opera" attrs="{'invisible': [('medical_praxis','!=','cq')]}">
+                                    <field name="hospital_ids" context="{'active':True, 'parent_id': active_id, 'default_street_name': street_name, 'default_city_id': city_id, 'default_state_id': state_id, 'default_zip': zip2, 'default_country_id': country_id, 'default_type': 'contact', 'default_is_hospital': True}" domain="[('parent_id','=',active_id),('is_hospital','=',True)]">
+                                        <tree editable="bottom">
+                                            <field name="name" string="Nombre"/>
+                                            <field name="is_hospital" invisible="1"/>
+                                            <field name="zip2"/>
+                                        </tree>
+                                        <form string="Hospital">
+                                            <sheet>
+                                                <field name="type" required="1" widget="radio" options="{'horizontal': true}" invisible="1"/>
+                                                <field name="active" invisible="1"/>
+                                                <group>
+                                                    <group>
+                                                        <field name="name" string="Hospital, sanatorio o clínica" attrs="{'required' : [('type', '=', 'contact')]}"/>
+                                                    </group>
+                                                </group>
+                                                <group>
+                                                    <label for="street_name" string="Calle"/>
+                                                    <field name="street_name" placeholder="Calle..." class="o_address_street"/>
+                                                    <group>
+                                                        <field name="street_number" placeholder="N° Ext" string="N° Ext" class="o_address_street"/>
+                                                        <field name="zip2" placeholder="ZIP" class="o_address_zip"/>
+                                                        <field name="state_id" class="o_address_state" placeholder="Estado" options="{&quot;no_open&quot;: True}" context="{'country_id': country_id, 'zip': zip2}" domain="[('country_id','=',156)]"/>
+                                                        <field name="phone" widget="phone"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="street_number2" placeholder="N° Int" string="N° Int" class="o_address_street"/>
+                                                        <field name="city_id" placeholder="Ciudad" string="Ciudad" class="o_address_city"/>
+                                                        <field name="country_id" placeholder="Country" class="o_address_country" options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}" invisible="1"/>
+                                                        <field name="mobile" widget="phone" string="Celular"/>
+                                                    </group>
+                                                    <label for="comment" string="Notas"/>
+                                                    <field name="comment" placeholder="Notas..."/>
+                                                </group>
+                                            </sheet>
+                                        </form>
+                                    </field>
+                                </group>
+                                <group string="Usuarios" invisible="1">
+                                    <group colspan="2">
+                                        <field name="muser_ids" string="Perfil médico" domain="[('is_doctor','=',True)]">
+                                            <tree create="0" edit="0" delete="0">
+                                                <field name="name" string="Nombre"/>
+                                                <field name="active" string="Activo"/>
+                                                <field name="create_date" string="Vigente desde"/>
+                                                <field name="comment" string="Observaciones"/>
+                                            </tree>
+                                            <form>
+                                                <group>
+                                                    <group>
+                                                        <field name="name"/>
+                                                        <field name="mobile"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="email"/>
+                                                    </group>
+                                                </group>
+                                            </form>
+                                        </field> 
+                                    </group>
+                                    <group colspan="2">
+                                        <field name="auser_ids" string="Perfil asistente" domain="['|',('is_asistant','=',True),('is_expense_asistant','=',True)]">
+                                            <tree  editable="bottom" create="0" delete="0" edit="0">
+                                                <field name="name" string="Nombre"/>
+                                                <field name="active" string="Activo"/>
+                                                <field name="create_date" string="Vigente desde"/>
+                                                <field name="principal_asistant"/>
+                                                <button name="action_principal_asistant" string="Convertir en asist. principal" type="object" style="background: #FFF0C0;"/>
+                                                <field name="comment" string="Observaciones"/>
+                                            </tree>
+                                            <form>
+                                                <group>
+                                                    <group>
+                                                        <field name="name"/>
+                                                        <field name="mobile"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="email"/>
+                                                    </group>
+                                                </group>
+                                            </form>
+                                        </field>  
+                                    </group>
+                                    <group colspan="2">
+                                        <field name="suser_ids" string="Perfil temporal" domain="[('is_substitute','=',True)]">
+                                            <tree editable="top" create="0" delete="0" edit="0">
+                                                <field name="name" string="Nombre"/>
+                                                <field name="active" string="Activo"/>
+                                                <field name="create_date" string="Vigente desde"/>
+                                                <field name="comment" string="Observaciones"/>
+                                            </tree>
+                                            <form>
+                                                <group>
+                                                    <group>
+                                                        <field name="name"/>
+                                                        <field name="mobile"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="email"/>
+                                                    </group>
+                                                </group>
+                                            </form>
+                                        </field>  
+                                    </group>
+                                </group>
+                                <field name="registro" invisible="1"/>
+                                <group string="Suplencias" attrs="{'invisible': [('registro','=',False)]}">
+                                    <field name="physician_substitute_ids" widget="one2many_list" context="{'default_partner_id': active_id, 'is_asistant': False, 'default_is_doctor': True}" string="Lista de médicos suplentes autorizados" domain="[('is_doctor','=',True)]">
+                                        <tree editable="bottom">
+                                            <field name="is_asistant" invisible="1"/>
+                                            <field name="is_doctor" invisible="1"/>
+                                            <field name="partner_id" invisible="1"/>
+                                            <field name="name" invisible="1"/>
+                                            <field name="physician_id" required="True" string="Médico" context="{'is_doctor': True, 'is_substitute': True, 'form_view_ref': 'res_partner_substitute_form'}" domain="[('is_doctor','=',True),('is_substitute','=',True)]"/>
+                                            <field name="substitute_state"/>
+                                            <field name="email"/>
+                                            <field name="phone"/>
+                                            <field name="cedula"/>
+                                        </tree>
+                                        <form string="Clinica">
+                                            <sheet>
+                                                <group>
+                                                    <group>
+                                                        <field name="physician_id" string="Médico suplente" widget="selection"/>
+                                                        <field name="asistant_id"/>
+                                                        <field name="phone"/>
+                                                        <field name="cedula"/>
+                                                    </group>
+                                                    <group> 
+                                                        <field name="partner_id" invisible="1"/>
+                                                        <field name="email"/>
+                                                        <field name="substitute_state"/>
+                                                        <field name="name" invisible="1"/>
+                                                    </group>
+                                                </group>
+                                            </sheet>
+                                        </form>
+                                    </field>
+                                    <field name="physician_alternate_ids" widget="one2many_list" context="{'default_partner_id': active_id, 'default_is_doctor': True}" string="Suplencias médicos">
+                                        <tree editable="bottom">
+                                            <field name="is_asistant" invisible="1"/>
+                                            <field name="is_doctor" invisible="1"/>
+                                            <field name="partner_id" invisible="1"/>
+                                            <field name="physician_substitute_id" widget="selection" required="True" string="Médico sustituto"/>
+                                            <field name="clinic_id"/>
+                                            <field name="date_start"/>
+                                            <field name="date_end"/>
+                                            <field name="substitute_state" invisible="1"/>
+                                        </tree>
+                                        <form>
+                                            <group>
+                                                <group>
+                                                    <field name="partner_id" invisible="1"/>
+                                                    <field name="is_asistant"/>
+                                                    <field name="physician_substitute_id" widget="selection" attrs="{'invisible': [('is_asistant','=',True)]}"/>
+                                                    <field name="date_start"/>
+                                                </group>
+                                                <group>
+                                                    <field name="clinic_id"/>
+                                                    <field name="substitute_state"/>
+                                                    <field name="date_end"/>
+                                                </group>
+                                            </group>
+                                        </form>
+                                    </field>
+                                    <field name="asistant_substitute_ids" widget="one2many_list" context="{'default_partner_id': active_id, 'default_is_asistant': True}" string="Lista de asistentes suplentes autorizadas" domain="[('is_asistant','=',True)]">
+                                        <tree editable="bottom">
+                                            <field name="is_asistant" invisible="1"/>
+                                            <field name="partner_id" invisible="1"/>
+                                            <field name="name" invisible="1"/>
+                                            <field name="asistant_id" required="True"/>
+                                            <field name="substitute_state"/>
+                                            <field name="email"/>
+                                            <field name="phone"/>
+                                        </tree>
+                                        <form string="Clinica">
+                                            <sheet>
+                                                <group>
+                                                    <group>
+                                                        <field name="physician_id" string="Médico suplente" widget="selection"/>
+                                                        <field name="asistant_id"/>
+                                                        <field name="phone"/>
+                                                        <field name="cedula"/>
+                                                    </group>
+                                                    <group> 
+                                                        <field name="partner_id" invisible="1"/>
+                                                        <field name="email"/>
+                                                        <field name="substitute_state"/>
+                                                        <field name="name" invisible="1"/>
+                                                    </group>
+                                                </group>
+                                            </sheet>
+                                        </form>
+                                    </field>
+                                    <field name="asistant_alternate_ids" widget="one2many_list" context="{'default_partner_id': active_id, 'default_is_asistant': True}" string="Suplencias asistentes">
+                                        <tree editable="bottom">
+                                            <field name="is_asistant" invisible="1"/>
+                                            <field name="partner_id" invisible="1"/>
+                                            <field name="asistant_substitute_id" widget="selection" required="True"/>
+                                            <field name="clinic_id"/>
+                                            <field name="date_start"/>
+                                            <field name="date_end"/>
+                                            <field name="substitute_state" invisible="1"/>
+                                        </tree>
+                                        <form>
+                                            <group>
+                                                <group>
+                                                    <field name="partner_id" invisible="1"/>
+                                                    <field name="is_asistant"/>
+                                                    <field name="physician_substitute_id" widget="selection" attrs="{'invisible': [('is_asistant','=',True)]}"/>
+                                                    <field name="asistant_substitute_id" widget="selection" attrs="{'invisible': [('is_asistant','!=',True)]}"/>
+                                                    <field name="date_start"/>
+                                                </group>
+                                                <group>
+                                                    <field name="clinic_id"/>
+                                                    <field name="substitute_state"/>
+                                                    <field name="date_end"/>
+                                                </group>
+                                            </group>
+                                        </form>
+                                    </field>
+                                </group>    
+                                <group string="Alta de aseguradoras">
+                                    <field name="patient_insurance_ids" string="Aseguradoras" widget="one2many_list" context="{'default_active':True, 'default_medical_insurance_partner_id': active_id, 'default_is_doctor': is_doctor, 'default_is_patient': is_patient}">
+                                        <tree editable="bottom">
+                                            <field name="medical_insurance_partner_id" invisible="1"/>
+                                            <field name="insurance_company_id" string="Compañía aseguradora" widget="selection" required="True" context="{'form_view_ref': 'res_partner_insurance_form', 'default_is_insurance_company': True}"/>
+                                            <field name="number" string="Número"/>
+                                            <field name="agreement_type" string="Tipo de convenio"/>
+                                            <field name="other_agreement" attrs="{'invisible': [('agreement_type','!=','3')]}"/>
+                                            <field name="contact_ids" string="Contacto" context="{'default_insurance_id': active_id}" domain="[('insurance_id','=',active_id),('parent_id','=',medical_insurance_partner_id)]" widget="many2many_tags"/>
+                                            <field name="email" string="Correo electrónico"/>
+                                            <field name="phone" string="Teléfono"/>
+                                            <field name="member_exp"/>
+                                        </tree>
+                                    </field>
+                                </group>
+                            </page>
+                            <page string="3.- Información fiscal">
+                                <group>
+                                    <group>
+                                        <field name="public_practice" required="1" widget="radio"/>
+                                        <field name="public_income" required="1" string="¿Recibe ingreso de la misma?" attrs="{'invisible': [('public_practice','=','no')]}"/>
+                                        <field name="public_income_other" attrs="{'invisible': [('public_income','!=','o')], 'required': [('public_income','=','o')]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="private_practice" required="1" widget="radio"/>
+                                        <field name="private_income" required="1" string="¿Recibe ingreso de la misma?" attrs="{'invisible': [('private_practice','=','no')]}"/>
+                                        <field name="private_income_other" attrs="{'invisible': [('private_income','!=','o')], 'required': [('private_income','=','o')]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="social_asistance" required="1" widget="radio"/>
+                                    </group>
+                                </group>
+                                <group string="Direccion Fiscal" invisible="1">
+                                    <field name="address_ids" nolabel="1" context="{'default_type': 'invoice','default_parent_id': active_id, 'default_supplier': False, 'default_customer': False, 'default_is_address': True}">
+                                        <tree editable="bottom">
+                                            <field name="country_id" string="Pais" invisible="1"/>
+                                            <field name="is_address" invisible="1"/>
+                                            <field name="name"/>
+                                            <field name="rfc"/>
+                                            <field name="zip2"/>
+                                            <field name="street_name" string="Calle"/>
+                                            <field name="street_number" string="N° ext"/>
+                                            <field name="street_number2" string="N° int"/>
+                                            <field name="colony_id" string="Colonia"/>
+                                            <field name="city" string="Municipio o Alcaldia" invisible="1"/>
+                                            <field name="municipality" string="Municipio o Alcaldia"/>
+                                            <field name="city_id" string="Ciudad" invisible="1"/>
+                                            <field name="state_id" string="Estado" domain="[('country_id','=',156)]"/>
+                                            <field name="email" string="Correo"/>
+                                            <field name="phone" widget="phone"/>
+                                        </tree>
+                                        <form string="Direccion fiscal">
+                                            <sheet>
+                                                <field name="type" required="1" widget="radio" options="{'horizontal': true}" invisible="1"/>
+                                                <field name="parent_id" invisible="1"/>
+                                                <group>
+                                                    <group>
+                                                        <field name="email"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="phone" widget="phone"/>
+                                                    </group>
+                                                </group>
+                                                <group>
+                                                    <label for="zip2"/>
+                                                    <field name="zip2" placeholder="CP" class="o_address_zip"/>
+                                                    <group>
+                                                        <field name="country_id" invisible="1"/>
+                                                        <field name="state_id" string="Estado" options="{'no_open': True, 'no_create': True}" domain="[('country_id','=',156)]"/>
+                                                        <field name="city" string="Municipio" invisible="1"/>
+                                                        <field name="municipality" string="Municipio"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="city_id" string="Ciudad" options="{'no_open': True, 'no_create': True}"/>
+                                                        <field name="colony_id" string="Localidad / Colonia" domain="[('zip','=',zip2)]" options="{'no_open': True, 'no_create': True}"/>
+                                                    </group>
+                                                    <label for="street_name" string="Calle"/>
+                                                    <field name="street_name"/>
+                                                    <group>
+                                                        <field name="street_number" string="N° Ext"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="street_number2" string="N° Int"/>
+                                                    </group>
+                                                </group>
+                                                <!--<field name="supplier" invisible="True"/>
+                                                <field name="customer" invisible="True"/>-->
+                                                <field name="lang" invisible="True"/>
+                                                <field name="image_1920" invisible="True"/>
+                                                <field name="user_id" invisible="True"/>
+                                            </sheet>
+                                        </form>
+                                    </field>
+                                </group>
+                                <group string="Cuentas bancarias asociadas a actividad privada" name="private_banks" invisible="1">
+                                    <field name="private_bank_ids" nolabel="1">
+                                        <tree editable="bottom">
+                                            <field name="sequence" widget="handle"/>
+                                            <field name="bank_id" string="Banco"/>
+                                            <field name="acc_number" string="N° cuenta"/>
+                                            <field name="clabe"/>
+                                            <field name="tdd"/>
+                                            <field name="ai_bank"/>
+                                            <field name="acc_holder_name" invisible="1"/>
+                                        </tree>
+                                    </field>
+                                    <button type="action" class="btn-link" name="59" string="Ver detalle" context="{'search_default_partner_id': active_id, 'default_partner_id': active_id, 'form_view_ref': 'account.view_company_partner_bank_form'}" colspan="2"/>
+                                </group>
+                                <group string="Cuentas bancarias asociadas a actividad medica" name="banks">
+                                    <field name="bank_ids" nolabel="1">
+                                        <tree editable="bottom">
+                                            <field name="sequence" widget="handle"/>
+                                            <field name="bank_id" string="Banco"/>
+                                            <field name="acc_number" string="N° cuenta"/>
+                                            <field name="clabe"/>
+                                            <field name="tdd"/>
+                                            <field name="ai_bank"/>
+                                            <field name="acc_holder_name" invisible="1"/>
+                                        </tree>
+                                    </field>
+                                    <button type="action" class="btn-link" name="59" string="Ver detalle" context="{'search_default_partner_id': active_id, 'default_partner_id': active_id, 'form_view_ref': 'account.view_company_partner_bank_form'}" colspan="2"/>
+                                </group>
+                                <group string="CIEC">
+                                    <field name="ciec" nolabel="1" password="1" required="1" placeholder="Captura tu clave CIEC"/>
+                                </group>
+                                <group string="FIEL">
+                                    <field name="l10n_mx_esignature_ids" string="ingresa tus archivos y contraseña">
+                                        <tree>
+                                            <field name="serial_number" string="Número de serie"/>
+                                            <field name="date_start" string="Fecha disponible"/>
+                                            <field name="date_end" string="Fecha de caducidad"/>
+                                        </tree>
+                                        <form string="esignature Form">
+                                            <sheet>
+                                                <group>
+                                                    <field name="content" string="Archivo *.cer"/>
+                                                    <field name="key" string="Archivo *.key"/>
+                                                    <field name="password" password="True" string="Contraseña" placeholder="Contraseña sello digital"/>
+                                                    <label for="date_start" string="Fecha disponible"/>
+                                                    <div>
+                                                        <field name="date_start"/> -
+                                                        <field name="date_end"/>
+                                                    </div>
+                                                    <field name="serial_number" string="Número de serie"/>
+                                                </group>
+                                            </sheet>
+                                        </form>
+                                    </field>    
+                                </group>
+                                <group string="SELLO DIGITAL">
+                                    <field name="mx_cfdi_certificate_ids" string="ingresa tus archivos y contraseña"/>
+                                </group>
+                            </page>
+
+                            <page string="puntoSIP" groups="base.group_system">
+                                <group>
+                                    <group string="Al aceptar, solo su Información pública, será publicada en la red de puntoSIP.">
+                                        <field name="puntosip" widget="radio"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="talent_required"/>
+                                    </group>
+                                    <field name="talent_required_ids" attrs="{'invisible': [('talent_required','=',False)]}" context="{'default_partner_id':active_id}" domain="[('partner_id','=',active_id)]">
+                                        <tree editable="bottom">
+                                            <field name="talent_kind"/>
+                                            <field name="kind_position"/>
+                                            <field name="positions_number"/>
+                                            <field name="contract_priority"/>
+                                        </tree>
+                                        <form>
+                                            <sheet>
+                                                <notebook>
+                                                    <group>
+                                                        <group>
+                                                            <field name="talent_kind"/>
+                                                            <field name="kind_position"/>
+                                                        </group>
+                                                        <group>
+                                                            <field name="positions_number"/>
+                                                            <field name="contract_priority"/>
+                                                        </group>
+                                                    </group>
+                                                </notebook>
+                                            </sheet>
+                                        </form>
+                                    </field>
+                                </group>
+                            </page>
+                            <page string="Servicios" groups="base.group_system">
+                                <group>
+                                    <group>
+                                        <field name="account_service"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Horarios" groups="base.group_system">
+                                <field name="resource_ids"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+           </field>
+        </record>
+
+        <record id="res_partner_medic_perfil_tree" model="ir.ui.view">
+            <field name="name">res.partner.medic.perfil.tree</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <tree create="0" delete="9">
+                    <field name="name"/>
+                    <field name="last_name1"/>
+                    <field name="last_name2"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="act_res_partner_perfil">
+            <field name="name">Mi Perfil</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_id" ref="res_partner_medic_perfil_form" />
+            <field name="domain">[('system_user_id','=',uid)]</field>
+        </record>
+
+        <!--<record id="res_partner_medic_window_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="res_partner_medic_perfil_tree"/>
+            <field name="act_window_id" ref="act_res_partner_perfil"/>
+        </record>-->
+
+        <record id="res_partner_medic_window_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="res_partner_medic_perfil_form"/>
+            <field name="act_window_id" ref="act_res_partner_perfil"/>
+        </record>
+
+         <menuitem id="menu_doctor_perfil" action="act_res_partner_perfil"
+            web_icon="basic_hms,static/description/physician.png" sequence="0"/>        
+
+        <record id="res_partner_paciente_perfil_form" model="ir.ui.view">
+            <field name="name">res.partner.paciente.perfil.form</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <form sgring="Mi Perfil" delete="0" create="0">
+                    <header>
+                        <button name="finish_registry" type="object" string="Terminar registro" class="oe_highlight" attrs="{'invisible': ['|',('conectado','=',False),('registro','=',True)]}"/>
+                        <button name="hcip" type="object" string="Historia clinica inicial" class="oe_highlight" attrs="{'invisible': [('registro','=',False)]}"/>
+                    </header>
+                    <sheet>
+                        <h3 attrs="{'invisible': [('registro','=',False)]}" style="color:green">Registro completo</h3>
+                        <field name="image_1920" widget="image" class="oe_avatar" options='{"preview_image": "image_128"}'/>
+                        <field name="is_patient" invisible="1" string="Paciente" groups="base.group_system"/>
+                        <field name="is_doctor" invisible="1" string="Doctor" groups="base.group_system"/>
+                        <field name="registro" groups="base.group_system"/>
+                        <field name="conectado" groups="base.group_system"/>
+                        <field name="pgeneral" groups="base.group_system"/>
+                        <field name="pcontacto" groups="base.group_system"/>
+                        <field name="paseguradora" groups="base.group_system"/>
+                        <field name="pfiscal" groups="base.group_system"/>
+
+                        <p attrs="{'invisible': [('conectado','=',False)]}">Hay que llenar la información de cada pestaña y una vez llenos darle terminar registro</p>
+                        <notebook>
+                            <page string="1.- Información general" attrs="{'invisible': [('conectado','=',False)]}">
+                                <group groups="basic_hms.bi_group_doctor, group.asistente">
+                                    <group>
+                                        <field name="patient_type" required="1"/>
+                                    </group>
+                                    <group>
+                                        <field name="pathology_in_force" attrs="{'invisible': [('patient_type','!=','m')],'required': [('patient_type','=','m')]}" groups="basic_hms.bi_group_doctor, group.asistente"/>
+                                    </group>
+                                </group>
+                                <group attrs="{'invisible': [('patient_type','!=','n')]}" groups="basic_hms.bi_group_doctor, group.asistente">
+                                    <group>
+                                        <field name="refered_by"/>
+                                    </group>
+                                    <group>
+                                        <field name="refered_other" string="Especificar" attrs="{'invisible': [('refered_by','=',False)]}" groups="basic_hms.bi_group_doctor, group.asistente"/>
+                                    </group>
+                                </group>
+                                <group groups="basic_hms.bi_group_doctor, group.asistente">
+                                    <group>
+                                        <field name="institution_partner_id" required="True" context="{'default_is_institution': True}"/>
+                                    </group>
+                                    <group>
+                                        <field name="base_company_id" invisible="1"/>
+                                        <field name="company_as" invisible="1"/>
+                                        <field name="social_asistance" string="Paciente con asistencia social" widget="radio" groups="basic_hms.bi_group_doctor, group.asistente" attrs="{'invisible': [('company_as','=','no')]}"/>
+                                    </group>
+                                </group>
+                                <group col="3">
+                                    <group>
+                                        <field name="name" required="1" attrs="{'readonly': [('registro','=',True)]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="last_name1" required="1" attrs="{'readonly': [('registro','=',True)]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="last_name2" required="1" attrs="{'readonly': [('registro','=',True)]}"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                      <field name="email" required="1"/>
+                                      <field name="date_of_birth" placeholder="DDMMAAAA" required="True" attrs="{'readonly': [('registro','=',True)]}"/>
+                                      <field name="age_int" invisible="1"/>
+                                    </group>
+                                    <group>
+                                      <field name="password" readonly="1" password="1"/>
+                                      <field name="age" string="Edad"/>
+                                      <field name="under_age" invisible="1" string="Menor de edad"/>
+                                    </group>
+                                </group>
+                            <group>
+                                <group>
+                                  <field name="vat" string="RFC" attrs="{'readonly': [('registro','=',True)]}"/>
+                                  <field name="sex" string="Sexo" attrs="{'readonly': [('registro','=',True)]}"/>
+                                  <field name="blood_type" string="Tipo de sangre" attrs="{'readonly': [('registro','=',True)]}"/>
+                                  <!--<field name="doctor_id"/>-->
+                                  <field name="pile_doctor" string="Médico de cabecera"/>
+                                </group>
+                                <group>
+                                  <field name="mx_cfdi_curp" attrs="{'readonly': [('registro','=',True)],'required': [('age_int','>',0),('conectado','=',True)]}"/>
+                                  <field name="birth_state_id" options="{'no_open': True, 'no_create': True}" domain="[('country_id','=',156)]"/>
+                                  <field name="rh" attrs="{'readonly': [('registro','=',True)]}"/>
+                                  <field name="marital_status"/>
+                                </group>
+                                <group colspan="2">
+                                    <!--<field name="relationship" attrs="{'invisible': [('age_int','>',17)]}"/>-->
+                                    <field name="relative_ids" attrs="{'invisible': [('under_age','=',False)]}" context="{'default_is_relative': True, 'default_parent_id': active_id}">
+                                        <tree editable="bottom">
+                                            <field name="relationship"/>
+                                            <field name="name"/>
+                                            <field name="last_name1"/>
+                                            <field name="last_name2"/>
+                                            <field name="mobile"/>
+                                            <field name="is_relative" invisible="1"/>
+                                            <field name="parent_id" invisible="1"/>
+                                        </tree>
+                                    </field>
+                                </group>
+                              </group>
+                              <group>
+                                <group>
+                                    <field name="etnic_group"/>
+                                    <field name="religious_group"/>
+                                </group>
+                                <group>
+                                    <field name="antivaccine_group" widget="radio"/>
+                                </group>
+                                <group>
+                                    <field name="decline_atention" string="¿Tiene algún motivo de rechazo a atención médica?" widget="radio"/>
+                                </group>
+                                <group>
+                                    <field name="decline_motive" attrs="{'invisible': [('decline_atention','=','no')]}"/>
+                                </group>
+                              </group>
+                              <!--<group string="Redes sociales">
+                                  <group>
+                                      <field name="facebook"/>
+                                      <field name="website" string="Sitio web"/>
+                                  </group>
+                                  <group>
+                                      <field name="linkedin"/>
+                                      <field name="other_social_network"/>
+                                  </group>
+                              </group>-->
+                            </page>
+                            <page string="2.- Contacto y domicilio" attrs="{'invisible': [('conectado','=',False)]}">
+                                <group col="3">
+                                    <group><field name="phone"/></group>
+                                    <group><field name="mobile"/></group>
+                                    <group><field name="radio_phone" string="Movil 2"/></group>
+                                </group>
+                                <group>
+                                    <label for="zip2"/>
+                                    <field name="zip2"/>
+                                    <group>
+                                        <field name="country_id" invisible="1"/>
+                                        <field name="state_id" string="Estado" options="{'no_open': True, 'no_create': True}" domain="[('country_id','=',156)]"/>
+                                        <field name="city" string="Municipio" invisible="1"/>
+                                        <field name="municipality" string="Municipio"/>
+                                    </group>
+                                    <group>
+                                        <field name="city_id" string="Ciudad" options="{'no_open': True, 'no_create': True}"/>
+                                        <field name="colony_id" string="Localidad / Colonia" domain="[('zip','=',zip2)]" options="{'no_open': True, 'no_create': True}"/>
+                                    </group>
+                                </group>
+                              <group>
+                                <label for="street_name" string="Calle" />
+                                <field name="street_name"/>
+                                <group>
+                                  <field name="street_number" string="N° Ext"/>
+                                </group>
+                                <group>
+                                  <field name="street_number2" string="N° Int"/>
+                                </group>
+                              </group>
+                            </page>
+                            <page string="3.- Alta de aseguradoras" attrs="{'invisible': [('conectado','=',False)]}">
+                                <field name="patient_insurance_ids" colspan="4" widget="one2many_list" context="{'default_active':True, 'default_medical_insurance_partner_id': active_id, 'default_is_doctor': is_doctor, 'default_is_patient': is_patient}">
+                                    <tree editable="bottom">
+                                        <field name="medical_insurance_partner_id" invisible="1"/>
+                                        <field name="insurance_company_id" string="Compañía aseguradora" widget="selection" context="{'form_view_ref': 'res_partner_insurance_form', 'default_is_insurance_company': True}"/>
+                                        <field name="number"/>
+                                        <field name="agreement_type" string="Tipo de seguro"/>
+                                        <field name="other_agreement" attrs="{'invisible': [('agreement_type','!=','3')]}"/>
+                                        <field name="member_exp"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="4.- Información fiscal" attrs="{'invisible': [('conectado','=',False)]}">
+                                <group>
+                                    <group>
+                                        <field name="make_invoice"/>
+                                    </group>
+                                </group>
+                                <group attrs="{'invisible': [('make_invoice','=',False)]}">
+                                    <field name="fiscal_address_ids" context="{'default_under_age': False, 'default_type': 'invoice','default_parent_id': active_id, 'default_supplier': False, 'default_customer': False, 'default_is_third_address': True, 'default_type':'invoice'}" string="Direccion Fiscal" domain="['|',('parent_id','=',active_id),('is_third_address','=',True)]" attrs="{'required': [('make_invoice','=',True)]}">
+                                        <tree editable="bottom">
+                                            <field name="parent_id" invisible="1"/>
+                                            <field name="type" invisible="1"/>
+                                            <field name="name"/>
+                                            <field name="rfc" string="RFC"/>
+                                            <field name="email"/>
+                                            <field name="under_age" invisible="1" string="Menor de edad"/>
+                                            <field name="is_third_address" invisible="1" string="Tercero"/>
+                                        </tree>
+                                        <form string="Direccion Fiscal">
+                                            <sheet>
+                                                <field name="type" required="1" widget="radio" options="{'horizontal': true}" invisible="1"/>
+                                                <field name="parent_id" invisible="1"/>
+                                                <group>
+
+                                                    <group>
+                                                        <field name="name" string="Nombre o razon social"/>
+                                                        <field name="rfc"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="email"/>
+                                                        <field name="phone" widget="phone"/>
+                                                    </group>
+                                                </group>
+                                                <field name="lang" invisible="True"/>
+                                                <field name="image_1920" invisible="True"/>
+                                                <field name="user_id" invisible="True"/>
+                                            </sheet>
+                                        </form>
+                                    </field>
+                                </group>
+                            </page>
+                            <page string="Bienvenido" attrs="{'invisible': [('conectado','=',True)]}">
+                                <group><!--'|',('registro','=',True),-->
+                                    <p>Bienvenido a nuestra plataforma, favor de cambiar su contraseña
+                                        y aceptar nuestra politica de privacidad, si gusta puede servirse
+                                        en leerla en el link proporcionado, al cambiar la contraseña hay que volver a ingresar con la nueva contraseña </p>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="password" password="1"/>
+                                        <field name="password2" password="1"/>
+                                        <field name="pricacy_politics" widget="url" readonly="1"/>
+                                        <field name="privacidad" attrs="{'readonly': [('registro','=',True)]}"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <button name="confirm_politics" type="object" class="oe_highlight" string="Confirmar y continuar"/>
+                                        <!--<field name="terms_conditions" widget="url"/>-->
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+           </field>
+        </record>
+        <record id="res_partner_paciente_perfil_check_form" model="ir.ui.view">
+            <field name="name">res.partner.paciente.perfil.check.form</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <form sgring="Mi Perfil" delete="0" create="0">
+                    <header>
+                        <button name="finish_registry" type="object" string="Terminar registro" class="oe_highlight" attrs="{'invisible': ['|',('conectado','=',False),('registro','=',True)]}"/>
+                        <button name="hcip" type="object" string="Historia clinica inicial" class="oe_highlight" attrs="{'invisible': [('registro','=',False)]}"/>
+                    </header>
+                    <sheet>
+                        <h3 attrs="{'invisible': [('registro','=',False)]}" style="color:green">Registro completo</h3>
+                        <field name="image_1920" widget="image" class="oe_avatar" options='{"preview_image": "image_128"}'/>
+                        <field name="is_patient" invisible="1" string="Paciente" groups="base.group_system"/>
+                        <field name="is_doctor" invisible="1" string="Doctor" groups="base.group_system"/>
+                        <field name="registro" groups="base.group_system"/>
+                        <field name="conectado" groups="base.group_system"/>
+                        <field name="pgeneral" groups="base.group_system"/>
+                        <field name="pcontacto" groups="base.group_system"/>
+                        <field name="paseguradora" groups="base.group_system"/>
+                        <field name="pfiscal" groups="base.group_system"/>
+                        <notebook>
+                            <page string="1.- Información general">
+                                <group groups="basic_hms.bi_group_doctor, group.asistente">
+                                    <group>
+                                        <field name="patient_type" required="1"/>
+                                    </group>
+                                    <group>
+                                        <field name="pathology_in_force" attrs="{'invisible': [('patient_type','!=','m')],'required': [('patient_type','=','m')]}" groups="basic_hms.bi_group_doctor, group.asistente"/>
+                                    </group>
+                                </group>
+                                <group attrs="{'invisible': [('patient_type','!=','n')]}" groups="basic_hms.bi_group_doctor, group.asistente">
+                                    <group>
+                                        <field name="refered_by"/>
+                                    </group>
+                                    <group>
+                                        <field name="refered_other" string="Especificar" attrs="{'invisible': [('refered_by','=',False)]}" groups="basic_hms.bi_group_doctor, group.asistente"/>
+                                    </group>
+                                </group>
+                                <group groups="basic_hms.bi_group_doctor, group.asistente">
+                                    <group>
+                                        <field name="institution_partner_id" required="True" context="{'default_is_institution': True}"/>
+                                    </group>
+                                    <group>
+                                        <field name="base_company_id" invisible="1"/>
+                                        <field name="company_as" invisible="1"/>
+                                        <field name="social_asistance" string="Paciente con asistencia social" widget="radio" groups="basic_hms.bi_group_doctor, group.asistente" attrs="{'invisible': [('company_as','=','no')]}"/>
+                                    </group>
+                                </group>
+                                <group col="3">
+                                    <group>
+                                        <field name="name" required="1" attrs="{'readonly': [('registro','=',True)]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="last_name1" required="1" attrs="{'readonly': [('registro','=',True)]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="last_name2" required="1" attrs="{'readonly': [('registro','=',True)]}"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="email" required="1"/>
+                                        <field name="date_of_birth" placeholder="DDMMAAAA" required="True" attrs="{'readonly': [('registro','=',True)]}"/>
+                                        <field name="age_int" invisible="1"/>
+                                        <field name="mx_cfdi_curp" attrs="{'invisible': [('registro','=',True)]}" required="1"/>
+                                    </group>
+                                    <group>
+                                        <field name="password" readonly="1" password="1"/>
+                                        <field name="age" string="Edad"/>
+                                        <field name="under_age" invisible="1" string="Menor de edad"/>
+                                  <field name="vat" string="RFC" attrs="{'invisible': [('registro','=',True)]}"/>
+                                    </group>
+                                </group>
+                            <group attrs="{'invisible': [('registro','=',False)]}">
+                                <group>
+                                  <field name="vat" string="RFC" attrs="{'readonly': [('registro','=',True)]}"/>
+                                  <field name="sex" string="Sexo" attrs="{'readonly': [('registro','=',True)]}"/>
+                                  <field name="blood_type" string="Tipo de sangre" attrs="{'readonly': [('registro','=',True)]}"/>
+                                  <field name="pile_doctor" string="Médico de cabecera"/>
+                                </group>
+                                <group>
+                                  <field name="mx_cfdi_curp" attrs="{'readonly': [('registro','=',True)]}" required="1"/>
+                                  <field name="birth_state_id" options="{'no_open': True, 'no_create': True}" domain="[('country_id','=',156)]"/>
+                                  <field name="rh" attrs="{'readonly': [('registro','=',True)]}"/>
+                                  <field name="marital_status"/>
+                                </group>
+                                <field name="relative_ids" attrs="{'invisible': [('under_age','=',False)]}" context="{'default_is_relative': True, 'default_parent_id': active_id}">
+                                        <tree editable="bottom">
+                                            <field name="relationship"/>
+                                            <field name="name"/>
+                                            <field name="last_name1"/>
+                                            <field name="last_name2"/>
+                                            <field name="mobile"/>
+                                            <field name="is_relative" invisible="1"/>
+                                            <field name="parent_id" invisible="1"/>
+                                        </tree>
+                                    </field>
+                              </group>
+                              <group attrs="{'invisible': [('registro','=',False)]}">
+                                <group>
+                                    <field name="etnic_group"/>
+                                    <field name="religious_group"/>
+                                </group>
+                                <group>
+                                    <field name="antivaccine_group" widget="radio"/>
+                                </group>
+                                <group>
+                                    <field name="decline_atention" string="¿Tiene algún motivo de rechazo a atención médica?" widget="radio"/>
+                                </group>
+                                <group>
+                                    <field name="decline_motive" attrs="{'invisible': [('decline_atention','=','no')]}"/>
+                                </group>
+                              </group>
+                              <!--<group string="Redes sociales">
+                                  <group>
+                                      <field name="facebook"/>
+                                      <field name="website" string="Sitio web"/>
+                                  </group>
+                                  <group>
+                                      <field name="linkedin"/>
+                                      <field name="other_social_network"/>
+                                  </group>
+                              </group>-->
+                            </page>
+                            <page string="2.- Contacto y domicilio">
+                                <group col="3">
+                                    <group><field name="phone"/></group>
+                                    <group><field name="mobile"/></group>
+                                    <group><field name="radio_phone" string="Movil 2"/></group>
+                                </group>
+                                <group>
+                                    <label for="zip2"/>
+                                    <field name="zip2"/>
+                                    <group>
+                                        <field name="country_id" invisible="1"/>
+                                        <field name="state_id" string="Estado" options="{'no_open': True, 'no_create': True}" domain="[('country_id','=',156)]"/>
+                                        <field name="city" string="Municipio" invisible="1"/>
+                                        <field name="municipality" string="Municipio"/>
+                                    </group>
+                                    <group>
+                                        <field name="city_id" string="Ciudad" options="{'no_open': True, 'no_create': True}"/>
+                                        <field name="colony_id" string="Localidad / Colonia" domain="[('zip','=',zip2)]" options="{'no_open': True, 'no_create': True}"/>
+                                    </group>
+                                </group>
+                              <group>
+                                <label for="street_name" string="Calle" />
+                                <field name="street_name"/>
+                                <group>
+                                  <field name="street_number" string="N° Ext"/>
+                                </group>
+                                <group>
+                                  <field name="street_number2" string="N° Int"/>
+                                </group>
+                              </group>
+                            </page>
+                            <page string="3.- Alta de aseguradoras">
+                                <field name="patient_insurance_ids" colspan="4" widget="one2many_list" context="{'default_active':True, 'default_medical_insurance_partner_id': active_id, 'default_is_doctor': is_doctor, 'default_is_patient': is_patient}">
+                                    <tree editable="bottom">
+                                        <field name="medical_insurance_partner_id" invisible="1"/>
+                                        <field name="insurance_company_id" string="Compañía aseguradora" widget="selection" context="{'form_view_ref': 'res_partner_insurance_form', 'default_is_insurance_company': True}"/>
+                                        <field name="number"/>
+                                        <field name="agreement_type" string="Tipo de seguro"/>
+                                        <field name="other_agreement" attrs="{'invisible': [('agreement_type','!=','3')]}"/>
+                                        <field name="member_exp"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="4.- Información fiscal">
+                                <group>
+                                    <group>
+                                        <field name="make_invoice"/>
+                                    </group>
+                                </group>
+                                <group attrs="{'invisible': [('make_invoice','=',False)]}">
+                                    <field name="fiscal_address_ids" context="{'default_under_age': False, 'default_type': 'invoice','default_parent_id': active_id, 'default_supplier': False, 'default_customer': False, 'default_is_third_address': True, 'default_type':'invoice'}" string="Direccion Fiscal" domain="['|',('parent_id','=',active_id),('is_third_address','=',True)]" attrs="{'required': [('make_invoice','=',True)]}">
+                                        <tree editable="bottom">
+                                            <field name="parent_id" invisible="1"/>
+                                            <field name="type" invisible="1"/>
+                                            <field name="name"/>
+                                            <field name="rfc" string="RFC"/>
+                                            <field name="email"/>
+                                            <field name="under_age" invisible="1" string="Menor de edad"/>
+                                            <field name="is_third_address" invisible="1" string="Tercero"/>
+                                        </tree>
+                                        <form string="Direccion Fiscal">
+                                            <sheet>
+                                                <field name="type" required="1" widget="radio" options="{'horizontal': true}" invisible="1"/>
+                                                <field name="parent_id" invisible="1"/>
+                                                <group>
+
+                                                    <group>
+                                                        <field name="name" string="Nombre o razon social"/>
+                                                        <field name="rfc"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="email"/>
+                                                        <field name="phone" widget="phone"/>
+                                                    </group>
+                                                </group>
+                                                <field name="lang" invisible="True"/>
+                                                <field name="image_1920" invisible="True"/>
+                                                <field name="user_id" invisible="True"/>
+                                            </sheet>
+                                        </form>
+                                    </field>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+           </field>
+        </record>
+
+        <record id="res_partner_paciente_perfil_tree" model="ir.ui.view">
+            <field name="name">res.partner.paciente.perfil.tree</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <tree create="0" delete="9">
+                    <field name="name"/>
+                    <field name="last_name1"/>
+                    <field name="last_name2"/>
+                    <field name="ref"/>
+                    <field name="vat" string="RFC"/>
+                    <field name="email" string="Correo"/>
+                    <field name="phone" string="Teléfono"/>
+                    <field name="social_asistance" string="P. asistencia social" invisible="1"/>
+                    <field name="active"/>
+                    <field name="institution_partner_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="act_res_partner_paciente_perfil">
+            <field name="name">Mi Perfil</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_id" ref="res_partner_paciente_perfil_form"/>
+            <field name="domain">[('system_user_id','=',uid)]</field>
+        </record>
+
+        <record id="res_partner_paciente_window_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="res_partner_paciente_perfil_tree"/>
+            <field name="act_window_id" ref="act_res_partner_paciente_perfil"/>
+        </record>
+
+        <record id="res_partner_paciente_window_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="res_partner_paciente_perfil_form"/>
+            <field name="act_window_id" ref="act_res_partner_paciente_perfil"/>
+        </record>
+
+         <menuitem id="menu_paciente_perfil" action="act_res_partner_paciente_perfil"
+            web_icon="basic_hms,static/description/profile.png" sequence="0"/>
+
+        <record id="res_partner_substitute_form" model="ir.ui.view">
+            <field name="name">res.partner.substitute.form</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <form string="Mi Perfil" delete="0" create="0">
+                    <sheet>
+                        <field name="image_1920" widget="image" class="oe_avatar" options='{"preview_image": "image_128"}'/>
+                        <label for="is_patient" string="Paciente" groups="base.group_system" invisible="1"/>
+                        <field name="is_patient" string="Paciente" groups="base.group_system" invisible="1"/>
+                        <label for="is_doctor" groups="base.group_system" invisible="1"/>
+                        <field name="is_doctor" string="Médico" groups="base.group_system" invisible="1"/>
+                        <field name="profile_acomplish" invisible="1"/>
+                        <notebook>
+                            <page string="1.- Información medico suplente">
+                              <group string="Generales">
+                                <group colspan="4">
+                                    <field name="name" required="1" string="Nombre"/>
+                                </group>
+                                <group>
+                                    <field name="last_name1" required="1"/>
+                                </group>
+                                <group>
+                                    <field name="last_name2" required="1"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group>
+                                  <field name="vat" string="RFC" required="1" attrs="{'readonly': [('profile_acomplish','=','si')]}"/>
+                                </group>
+                                <group>
+                                  <field name="mx_cfdi_curp" required="1" attrs="{'readonly': [('profile_acomplish','=','si')]}"/>
+                                </group>
+                            </group>
+                            <group string="Información profesional">
+                                <group>
+                                    <field name="cedula" required="1"/>
+                                </group>
+                                <group>
+                                    <field name="medical_praxis" required="1"/>
+                                </group>
+
+                            </group>
+                                <group col="3" string="Contacto y domicilio particular">
+                                    <group><field name="phone"/></group>
+                                    <group><field name="mobile"/></group>
+                                    <group><field name="radio_phone" string="Móvil 2"/></group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="zip2" string="CP"/>
+                                        <field name="city" string="Municipio" invisible="1"/>
+                                        <field name="municipality" string="Municipio"/>
+                                        <field name="state_id" string="Estado" options="{'no_open': True, 'no_create': True}" domain="[('country_id','=',156)]"/>
+                                    </group>
+                                    <group>
+                                        <field name="city_id" string="Ciudad" options="{'no_open': True, 'no_create': True}"/>
+                                        <field name="colony_id" string="Localidad / Colonia" domain="[('zip','=',zip2)]" options="{'no_open': True, 'no_create': True}"/>
+                                        <field name="country_id" string="País"/>
+                                    </group>
+                                </group>
+                              <group>
+                                <group colspan="4">
+                                    <field name="street_name" string="Calle"/>
+                                </group>
+                                <group>
+                                  <field name="street_number" string="N° ext"/>
+                                </group>
+                                <group>
+                                  <field name="street_number2" string="N° int"/>
+                                </group>
+                              </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+           </field>
+        </record>
+
+        <record id="res_partner_consultorio_tree" model="ir.ui.view">
+            <field name="name">res.partner.consultorio.tree</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <tree create="0" delete="9">
+                    <field name="name"/>
+                    <field name="last_name1"/>
+                    <field name="last_name2"/>
+                    <field name="clinical_type"/>
+                    <field name="clinical_number" string="N° consultorio"/>
+                    <field name="clinical_state" string="Estado del consultorio"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="res_partner_consultorio_form" model="ir.ui.view">
+            <field name="name">res.partner.consultorio.form</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <form string="Clinica">
+                    <sheet>
+                        <field name="type" required="1" widget="radio" options="{'horizontal': true}" invisible="1"/>
+                        <field name="active" invisible="1"/>
+                        <group>
+                            <group>
+                                <field name="name" string="Hospital, sanatorio o clínica" attrs="{'required' : [('type', '=', 'contact')]}"/>
+                            </group>
+                            <group>
+                                <field name="clinical_number" string="N° consultorio"/> 
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="clinical_type"/>
+                            </group>
+                            <group>
+                                <field name="clinical_state" string="Estado del consultorio"/>
+                            </group>
+                        </group>
+                        <group>
+                            <label for="street_name" string="Calle"/>
+                            <field name="street_name" placeholder="Calle..." class="o_address_street"/>
+                            <group>
+                                <field name="street_number" placeholder="N° Ext" string="N° Ext" class="o_address_street"/>
+                                <field name="zip2" placeholder="ZIP" class="o_address_zip"/>
+                                <field name="state_id" class="o_address_state" placeholder="Estado" options="{&quot;no_open&quot;: True}" context="{'country_id': country_id, 'zip': zip2}" domain="[('country_id','=',156)]"/>
+                                <field name="phone" widget="phone"/>
+                            </group>
+                            <group>
+                                <field name="street_number2" placeholder="N° Int" string="N° Int" class="o_address_street"/>
+                                <field name="city_id" placeholder="Ciudad" string="Ciudad" class="o_address_city"/>
+                                <field name="country_id" placeholder="Country" class="o_address_country" options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}" invisible="1"/>
+                                <field name="mobile" widget="phone" string="Celular"/>
+                            </group>
+                            <label for="comment" string="Notas"/>
+                            <field name="comment" placeholder="Notas..."/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="act_res_partner_consultorios">
+            <field name="name">Consultorio</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_id" ref="res_partner_consultorio_form" />
+            <field name="domain">[('is_institution','=',True)]</field>
+            <field name="context">{'default_is_institution':True}</field>
+        </record>
+
+        <record id="res_partner_consultorio_window_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="res_partner_consultorio_tree"/>
+            <field name="act_window_id" ref="act_res_partner_consultorios"/>
+        </record>
+
+        <record id="res_partner_consultorio_window_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="res_partner_consultorio_form"/>
+            <field name="act_window_id" ref="act_res_partner_consultorios"/>
+        </record>
+
+         <menuitem id="menu_consultorios" action="act_res_partner_consultorios"
+            web_icon="basic_hms,static/description/clinic.webp" sequence="7"/>
+
+        <record model="ir.actions.act_window" id="act_res_partner_pacientes">
+            <field name="name">Pacientes</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_id" ref="res_partner_consultorio_form"/>
+            <field name="domain">[('is_patient','=',True)]</field>
+            <field name="context">{'default_is_patient':True}</field>
+        </record>
+
+        <record id="res_partner_pacientes_window_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="res_partner_paciente_perfil_tree"/>
+            <field name="act_window_id" ref="act_res_partner_pacientes"/>
+        </record>
+
+        <record id="res_partner_pacientes_window_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="res_partner_paciente_perfil_check_form"/>
+            <field name="act_window_id" ref="act_res_partner_pacientes"/>
+        </record>
+
+        <menuitem id="menu_pacientes" name="Pacientes"
+            web_icon="basic_hms,static/description/patient.png" sequence="8">
+
+            <menuitem id="menu_pacientes_expediente" action="action_medical_patient"
+            name="Expediente electrónico" sequence="2"/>
+
+            <menuitem id="menu_pacientes_paciente" action="act_res_partner_pacientes"
+            name="Pacientes (Agenda)" sequence="1"/>
+
+            <menuitem id="menu_pacientes_receta" action="action_medical_prescription_order"
+            name="Recetas" sequence="3" />
+
+            <menuitem id="menu_pacientes_estudio" action="action_medical_lab_form"
+            name="Estudios (L,G,O)" sequence="4" />
+        </menuitem>
+
+        <!-- Menu Fiscal -->
+
+        <menuitem id="menu_fiscal" name="Fiscal"
+            web_icon="basic_hms,static/description/financial.png" sequence="10">
+
+            <menuitem id="account.menu_board_journal_1" name="Tablero"
+               sequence="10"/>
+
+            <menuitem id="account.menu_finance_receivables" name="Clientes"
+                sequence="20"/>
+
+            <menuitem id="account.menu_finance_payables" name="Proveedores"
+                sequence="30"/>
+
+            <menuitem id="mx_cfdi_sat_sync.menu_action_attachment_cfdi_supplier_invoices" name="Documentos digitales"
+                sequence="40"/>
+
+            <menuitem id="menu_fiscal_gasto" name="Gastos"
+                sequence="50">
+                
+                <menuitem id="hr_expense.menu_hr_expense_my_expenses_to_submit" name="Gastos"
+                    sequence="10"/> 
+
+                <menuitem id="hr_expense.menu_hr_expense_my_expenses" name="Gastos"
+                    sequence="20"/> 
+
+                <menuitem id="hr_expense.menu_hr_expense_sheet_my_reports" name="Informe de gastos"
+                    sequence="30"/>
+                
+                <menuitem id="hr_expense.menu_hr_expense_report" name="Gastos para aprobar"
+                    sequence="40"/>
+
+            </menuitem>
+
+            <menuitem id="account.menu_finance_entries" name="Contabilidad"
+                sequence="60"/>
+
+            <menuitem id="menu_fiscal_reporte" name="Reportes"
+                sequence="70">
+
+                <menuitem id="account.menu_finance_reports" name="Reportes contables"
+                    sequence="10"/>
+
+                <menuitem id="hr_expense.menu_hr_expense_reports" name="Reportes gastos"
+                    sequence="20"/>
+            </menuitem>
+
+            <menuitem id="menu_fiscal_config" name="Configuración"
+                sequence="80">
+
+                <menuitem id="account.menu_finance_configuration" name="Conf. contable"
+                    sequence="10"/>
+
+                <menuitem id="hr_expense.menu_hr_expense_configuration" name="Conf. gasto"
+                    sequence="20"/>
+            </menuitem>
+
+        </menuitem>
+
+        <record id="action_archivos_digitales_sip" model="ir.actions.act_window">
+            <field name="name">Archivos digitales</field>
+            <field name="res_model">ir.attachment</field>
+            <field name="view_id" eval="False"/>
+            <field name="search_view_id" ref="base.view_attachment_search"/>
+            <field name="domain">[('df_type','=','s')]</field>
+            <field name="context">{'default_df_type': 's'}</field>
+            <!--<field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Agrega documentos digitales
+                </p>
+            </field>-->
+        </record>
+
+        <record id="action_archivos_digitales_fiscal" model="ir.actions.act_window">
+            <field name="name">Archivos digitales</field>
+            <field name="res_model">ir.attachment</field>
+            <field name="view_id" eval="False"/>
+            <field name="search_view_id" ref="base.view_attachment_search"/>
+            <field name="domain">[('df_type','=','f')]</field>
+            <field name="context">{'default_df_type': 'f'}</field>
+            <!--<field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Agrega documentos digitales
+                </p>
+            </field>-->
+        </record>
+
+        <record id="action_archivos_digitales_estudios" model="ir.actions.act_window">
+            <field name="name">Archivos digitales</field>
+            <field name="res_model">ir.attachment</field>
+            <field name="view_id" eval="False"/>
+            <field name="search_view_id" ref="base.view_attachment_search"/>
+            <field name="domain">[('df_type','=','e')]</field>
+            <field name="context">{'default_df_type': 'e'}</field>
+            <!--<field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Agrega documentos digitales
+                </p>
+            </field>-->
+        </record>
+
+        <record id="action_archivos_digitales" model="ir.actions.act_window">
+            <field name="name">Archivos digitales</field>
+            <field name="res_model">ir.attachment</field>
+            <field name="view_id" eval="False"/>
+            <field name="search_view_id" ref="base.view_attachment_search"/>
+            <field name="domain">[('df_type','=','p')]</field>
+            <field name="context">{'default_df_type': 'p'}</field>
+            <!--<field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Agrega documentos digitales
+                </p>
+            </field>-->
+        </record>
+
+        <menuitem id="menu_archivos" name="Archivos digitales"
+            web_icon="basic_hms,static/description/cloud.webp" sequence="50">
+
+            <menuitem id="menu_archivos_digital_sip" name="Archivos sip"
+                action="action_archivos_digitales_sip" sequence="1"/>
+
+            <menuitem id="menu_archivos_digital_fiscal" name="Archivos fiscales"
+                action="action_archivos_digitales_fiscal" sequence="2"/>
+
+            <menuitem id="menu_archivos_digital_estudios" name="Estudios digitales"
+                action="action_archivos_digitales_estudios" sequence="3"/>
+
+            <menuitem id="menu_archivos_digital" name="Mis archivos"
+                action="action_archivos_digitales" sequence="4"/>
+        </menuitem>
+
+
+        <record id="res_partner_puntosip_form" model="ir.ui.view">
+            <field name="name">res.partner.puntosip.form</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <form sgring="puntoSIP">
+                    <sheet>
+                        <notebook>
+                            <page string="puntoSIP">
+                                <group>
+                                    <group string="Al aceptar, solo su Información pública, será publicada en la red de puntoSIP.">
+                                        <field name="puntosip" widget="radio"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+           </field>
+        </record>
+
+        <record id="res_partner_puntosip_tree" model="ir.ui.view">
+            <field name="name">res.partner.puntosip.tree</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <tree create="0" delete="0">
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="act_res_partner_puntosip">
+            <field name="name">Datos puntosip</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_id" ref="res_partner_puntosip_form"/>
+            <field name="domain">[('system_user_id','=',uid)]</field>
+        </record>
+
+        <record id="res_partner_medic_window_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="res_partner_puntosip_tree"/>
+            <field name="act_window_id" ref="act_res_partner_puntosip"/>
+        </record>
+
+        <record id="res_partner_puntosip_window_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="res_partner_puntosip_form"/>
+            <field name="act_window_id" ref="act_res_partner_puntosip"/>
+        </record>
+
+        <menuitem id="menu_puntosip" name="puntoSIP" action="act_res_partner_puntosip"
+            web_icon="basic_hms,static/description/ps.png" sequence="60"/>
+
+
+        <record id="view_users_form_password" model="ir.ui.view">
+            <field name="name">res.users.form.password</field>
+            <field name="model">res.users</field>
+            <field eval="18" name="priority"/>
+            <field name="arch" type="xml">
+                <form string="Users">
+                    <button name="preference_change_password" type="object" string="Cambiar contraseña" class="oe_link" context="{'default_id': uid}"/>
+                </form>
+            </field>
+        </record>
+        <record id="action_res_users_password" model="ir.actions.act_window">
+            <field name="name">Restablecer contraseña</field>
+            <field name="res_model">res.users</field>
+            <field name="target">new</field>
+            <field name="view_mode">form</field>
+            <field name="context">{'default_id': uid}</field>
+        </record>
+        <record id="action_res_users_my_view2" model="ir.actions.act_window.view">
+            <field eval="10" name="sequence"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_users_form_password"/>
+            <field name="act_window_id" ref="action_res_users_password"/>
+        </record>
+
+        <menuitem id="menu_password" name="Seguridad" action="hr.res_users_action_my"
+            web_icon="basic_hms,static/description/security.webp" sequence="70"/><!--action_res_users_password-->
+
+
+        <!--<menuitem id="menu_monitor" name="Monitor"
+            web_icon="basic_hms,static/description/monitor.png" sequence="80">
+
+            <menuitem id="menu_monitor_appointment_draft" name="Citas por confirmar" action="action_monitor_appointment_draft" sequence="10">
+            <menuitem id="menu_monitor_appointment_draft" name="Citas por confirmar" action="action_monitor_appointment_draft" sequence="20">
+            <menuitem id="menu_monitor_new_patient" name="Pacientes con cita sin ingresar a PTM 1ra vez" action="action_monitor_appointment_draft" sequence="30">
+            <menuitem id="menu_monitor_new_patient" name="Citas por confirmar" action="action_monitor_new_patient" sequence="40">
+            <menuitem id="menu_monitor_appointment_draft" name="Citas por confirmar" action="action_monitor_appointment_draft" sequence="50">
+            <menuitem id="menu_monitor_appointment_draft" name="Citas por confirmar" action="action_monitor_appointment_draft" sequence="60">
+            <menuitem id="menu_monitor_appointment_draft" name="Citas por confirmar" action="action_monitor_appointment_draft" sequence="70">
+            <menuitem id="menu_monitor_appointment_draft" name="Citas por confirmar" action="action_monitor_appointment_draft" sequence="80">
+
+        </menuitem>-->
+
+    </data>
+</odoo>
+

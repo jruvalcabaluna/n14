@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <menuitem id="menu_physician" name='medicos'
+            parent="main_menu_configartion" sequence="7" />
+
+        <record id="medical_physician_form_view" model="ir.ui.view">
+            <field name="name">medical.physician.form.view</field>
+            <field name="model">medical.physician</field>
+            <field name="arch" type="xml">
+                <form string="Medico">
+                    <notebook>
+                        <page string="Main Info">
+                            <group colspan="4" col="4">
+                                <field name="partner_id" required="1"  context="{'form_view_ref': 'basic_hms.res_partner_medic_perfil_form', 'default_is_doctor': True, 'search_default_is_doctor': 1}" domain="[('is_doctor','=',True)]" string="Medico"/>
+                                <field name="institution_partner_ids"
+                                    context="{'default_is_institution': True, 'search_default_is_institution': 1}"  domain="[('is_institution','=',True)]" widget="many2many_tags" string="Institucion"/>
+<!--                                 <field name="speciality_id" /> -->
+                                <field name="code" string="Codigo"/>
+                            </group>
+                        </page>
+                        <page string="Info. Extra">
+                            <field name="info" />
+                        </page>
+                        <page string="Suplencias">
+                            <field name="physician_alternate_ids" widget="one2many_list" context="{'default_physician_id': active_id}">
+                                <tree>
+                                    <field name="physician_substitute_id" widget="selection"/>
+                                    <field name="date_start"/>
+                                    <field name="date_end"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+
+        <record id="medical_physician_search_view" model="ir.ui.view">
+            <field name="name">medical.physician.search.view</field>
+            <field name="model">medical.physician</field>
+            <field name="arch" type="xml">
+                <search string="Search Physician">
+                    <separator orientation="vertical" />
+                    <field name="partner_id" select="1" string="Medico"/>
+                    <field name="code" select="1" string="Codigo"/>
+                    <field name="institution_partner_ids" select="1" string="Institucion"/>
+                    <newline />                    
+                    <group expand="1" string="Group By">
+                        <filter string="Medico" name='by_user' context="{'group_by':'partner_id'}"/>
+                        <filter string="Institucion" name='by_institution' context="{'group_by':'institution_partner_ids'}"/>
+                    </group> 
+                </search>
+            </field>
+        </record>
+
+        <record id="medical_physician_tree_view" model="ir.ui.view">
+            <field name="name">medical.physician.tree.view</field>
+            <field name="model">medical.physician</field>
+            <field name="arch" type="xml">
+                <tree string="Informacion Medicos">
+                    <field name="partner_id" string="Medico"/>
+                    <field name="code" string="Codigo"/>
+                    <field name="institution_partner_ids" string="Institucion"/>
+<!--                     <field name="speciality_id" /> -->
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_medical_physician" model="ir.actions.act_window">
+            <field name="name">Physicians</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">medical.physician</field>
+            <!--<field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>-->
+        </record>
+
+        <menuitem id="menu_medical_physician" parent="menu_physician"
+            action="action_medical_physician" sequence="6" name="Doctores"/>
+
+        <record id="medical_physician_speciality_form_view" model="ir.ui.view">
+            <field name="name">medical.physician.speciality.form.view</field>
+            <field name="model">medical.physician.speciality</field>
+            <field name="arch" type="xml">
+                <form string="Especialidad">
+                    <group>
+                        <group>
+                            <field name="partner_id" invisible="1"/>
+                            <field name="name"/>
+                            <field name="parent_id"/>
+                        </group>
+                        <group>
+                            <field name="code"/>
+                            <field name="sub"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="medical_physician_speciality_tree_view" model="ir.ui.view">
+            <field name="name">medical.physician.speciality.tree.view</field>
+            <field name="model">medical.physician.speciality</field>
+            <field name="arch" type="xml">
+                <tree string="Especialidades">
+                    <field name="name" string="Institucion"/>
+                    <field name="code" string="Codigo"/>
+                    <field name="partner_id" string="Medico"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_medical_physician_speciality" model="ir.actions.act_window">
+            <field name="name">Especialidades</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">medical.physician.speciality</field>
+            <field name="view_id" ref="medical_physician_speciality_form_view" />
+        </record>
+
+        <menuitem id="menu_physician_speciality" name='Especialidades'
+            parent="main_menu_configartion" sequence="8" action="action_medical_physician_speciality"/>
+
+        <record id="partner_academy_formation_form_view" model="ir.ui.view">
+            <field name="name">partner.academy.formation.form.view</field>
+            <field name="model">partner.academy.formation</field>
+            <field name="arch" type="xml">
+                <form string="Educación medica">
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="partner_academy_formation_tree_view" model="ir.ui.view">
+            <field name="name">partner.academy.formation.tree.view</field>
+            <field name="model">partner.academy.formation</field>
+            <field name="arch" type="xml">
+                <tree string="Educación medica">
+                    <field name="name" string="Educación"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_partner_academy_formation" model="ir.actions.act_window">
+            <field name="name">Formación educativa</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">partner.academy.formation</field>
+            <field name="view_id" ref="medical_physician_speciality_form_view" />
+        </record>
+
+        <menuitem id="menu_ppartner_academy_formation" name='Formacion'
+            parent="main_menu_configartion" sequence="8" action="action_partner_academy_formation"/>
+
+        <record id="medical_physician_alternate_form_view" model="ir.ui.view">
+            <field name="name">medical.physician.alternate.form.view</field>
+            <field name="model">medical.physician.alternate</field>
+            <field name="arch" type="xml">
+                <form string="Suplencia">
+                    <group>
+                        <group>
+                            <field name="physician_id" invisible="1"/>
+                            <field name="physician_substitute_id" widget="selection"/>
+                            <field name="substitute_state"/>
+                        </group>
+                        <group>
+                            <field name="clinic_id" widget="selection" domain="[('is_institution','=',True)]"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

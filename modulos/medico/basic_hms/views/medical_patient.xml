@@ -1,0 +1,674 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="medical_patients_form_view" model="ir.ui.view">
+            <field name="name">medical.patients.form.view</field>
+            <field name="model">medical.patient</field>
+            <field name="arch" type="xml">
+                <form string="Expediente Electronico">
+                    <header>
+                        <button name="print_report" type="object"
+                            string="Imprimir Info. Paciente" class="oe_highlight" />
+                        <button name="get_con" string="Context" type="object" groups="base.group_system"/>
+                        <field name="history_state" invisible="1"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_patient_medication" type="object" class="oe_stat_button" icon="fa-archive" context="{'default_medical_patient_medication_id': active_id}">
+                                <field string="Medicamentos" name="medication_ids" widget="statinfo"/>
+                            </button>
+                            <button invisible="1" name="action_view_patient_evaluation" type="object" class="oe_stat_button" icon="fa-archive" context="{'default_medical_patient_id': active_id}">
+                                <field string="Evaluaciones Físicas" name="evaluation_ids" widget="statinfo"/>
+                            </button>
+                            <button name="action_view_patient_vacinnation" type="object" class="oe_stat_button" icon="fa-archive" context="{'default_medical_patient_vaccines_id': id}">
+                                <field string="Vacunas" name="medical_vaccination_ids" widget="statinfo" context="{'default_medical_patient_vaccines_id': id}"/>
+                            </button>
+                        </div>
+                        <field name="photo" nolabel="1"
+                            class="oe_left oe_avatar" img_width="120"
+                            img_height="120" width="120" height="120"
+                            widget="image" />
+                        
+                        <group>
+                            <group>
+                            	<field name="current_clinic_id" groups="base.group_system"/>
+                                <field string="Paciente" name="patient_id" widget="res_partner_many2one" default_focus="1" placeholder="Nombre" context="{'form_view_ref': 'basic_hms.res_partner_paciente_perfil_form','default_is_patient': 1,'default_is_person': 1, 'show_address': 1, 'show_vat': 1}" options="{&quot;always_reload&quot;: True}"/>
+                                <field name="email" string="Usuario de sistema" groups="base.group_system"/>
+                                <field name="id" string="ID" groups="base.group_system"/>
+                            </group>
+                            <group>
+                                <field name="name" string="N°" invisible="1"/>
+                                <field name="patient_ref" string="N°"/>
+                                <field name="user_id" groups="base.group_system"/>
+                             	<field name="user_partner_id" groups="base.group_system"/>
+                                <field name="user_partner_ss" groups="base.group_system"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="date_of_birth" string="Fecha nac." invisible="1"/>
+                                <field name="age" string="Edad"/>
+                                <field name="marital_status" string="Estado civil" invisible="1"/>
+                                <field name="status"/>
+                                <field name="primary_care_physician" string="Médico de cabecera"/>
+                                <field name="primary_care_physician_id" string="Médico de cabecera" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="appointment_type"/>
+                                <field name="appointment_date" readonly="1"/>
+                                <field name="sex" string="Genero" invisible="1"/>
+                                <field name="age_years" groups="base.group_system"/>
+                                <field name="social_asistance" widget="radio" attrs="{'invisible': [('user_partner_ss','=','no')]}"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="decline_atention" string="¿Tiene algún motivo de rechazo a atención médica?" widget="radio"/>
+                            </group>
+                            <group>
+                                <field name="decline_motive" attrs="{'invisible': [('decline_atention','=','no')]}"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="medical_allergy_ids" widget="many2many_tags" string="Alérgico(a) a" domain="[('patient_id','=', active_id)]" context="{'default_patient_id': active_id, 'default_is_allergyc': True}"/>
+                                <field name="disease_ids" widget="many2many_tags" string="Enfermedad permanente" domain="[('patient_id','=', active_id)]" context="{'default_patient_id': active_id}"/>
+                                <field name="medical_patient_history_id" context="{'default_patient_id': patient_id, 'default_sex': sex}" domain="[('patient_id','=', patient_id)]" string="Historia clínica inicial" attrs="{'readonly': [('history_state','=','CH')]}" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="blood_type" string="Tipo de sangre"/>
+                                <field name="rh"/>
+		                        <field name="this_day" invisible="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                        	<page string="Consulta en curso" groups="basic_hms.group_medical_group">
+                                <notebook>
+                                    <page string="Consulta en curso">
+                                        <field name="medical_appointment_ids" nolabel="1" widget="one2many_list" context="{'default_doctor_id': primary_care_physician_id, 'default_patient_id': active_id, 'form_view_ref': 'medical_consultation_form_view'}">
+                                            <tree>
+                                                <field name="name"/>
+                                                <field name="appointment_date"/>
+                                                <field name="type" string="Tipo de consulta"/>
+                                                <field name="test_requirement" string="Estudios"/>
+                                                <field name="doctor_id"/>
+                                                <field name="motive"/>   
+                                                <field name="message_ids" string="Comentarios" invisible="1"/>
+                                                <button name="post" string="Cerrar consulta" type="object" class="oe_highlight"/>        
+                                                <button name="add_comment" string="Agregar comentario" type="object" class="oe_highlight"/>        
+                                            </tree>
+                                        </field>
+		                            </page> 
+                                    <page string="Exploración fisica">
+
+		                                <field name="medical_physical_check_ids" string="Exploración Fisica"
+		                                              nolabel="1" widget="one2many_list" context="{'default_appointment_id': active_id, 'default_patient_id': patient_id}" domain="[('state','=','process'),('patient_id','=',active_id)]">
+		                                    <tree create="0" delete="0">
+		                                        <field name="appointment_id" invisible="1"/>
+		                                        <field name="patient_id" groups="base.group_system"/>
+		                                        <field name="date"/>
+		                                        <field name="syntoms"/>
+		                                        <field name="tabd"/>
+		                                        <field name="tabi"/>
+		                                        <field name="temperature"/>
+		                                        <field name="weight"/>
+		                                        <field name="size"/>
+		                                        <field name="glucose"/>
+		                                        <field name="waist"/>
+		                                        <field name="heart_frecuency"/>
+		                                        <field name="breath_frecuency"/>
+		                                        <field name="state" groups="base.group_system"/>
+		                                    </tree>
+		                                </field>
+		                            </page> 
+                                    <page string="Valoración">
+                                    	<!--<button name="add_valoration" string="Agregar valoración" type="object" class="oe_highlight"/>-->
+		                                <field name="patient_disease_ids" context="{'default_doctor_id': primary_care_physician_id, 'default_patient_id': active_id, 'default_active_treatment':'si', 'default_is_on_treatment': 1}" domain="[('active_treatment','=','si')]" ><!--,('active_treatment','=','si'),('diagnosis_date','=',this_day)-->
+		                                    <tree>
+		                                    	<field name="patient_id" invisible="1"/>
+                            					<field name="doctor_id" string="Medico" invisible="1"/>
+		                                        <field name="is_on_treatment" invisible="1"/>
+		                                        <field name="active_treatment" invisible="1"/>
+		                                        <field name="diagnosis_date" string="Fecha"/>
+                            					<field name="prediagnosis_id" string="Sospecha patología"/>
+		                                        <field name="pathology_id" string="Patología"/>
+		                                        <field name="date_start_treatment" invisible="1" string="Fecha inicio"/>
+		                                        <field name="date_stop_treatment" invisible="1" string="Fecha alta"/>
+		                                        <field name="medicament_ids" invisible="1" widget="many2many_tags"/>
+		                                    </tree>
+		                                </field>
+		                                <!--<field name="patient_diagnosis_ids" domain="[('patient_id','=',active_id),('active_treatment','=','si'),('diagnosis_date','=',this_day)]" context="{'default_doctor_id': primary_care_physician_id, 'default_patient_id': active_id, 'default_active_treatment':'si'}">
+		                                    <tree>
+		                                        <field name="is_on_treatment" invisible="1"/>
+		                                        <field name="active_treatment" invisible="1"/>
+		                                        <field name="diagnosis_date" string="Fecha" invisible="1"/>
+		                                        <field name="date_start_treatment" string="Fecha inicio"/>
+		                                        <field name="date_stop_treatment" string="Fecha alta"/>
+		                                        <field name="medicament_ids" widget="many2many_tags"/>
+		                                    </tree>
+		                                </field>-->
+		                            </page> 
+                                    <page string="Recetas">
+
+		                                <field name="patient_prescription_ids" context="{'default_doctor_id': primary_care_physician_id, 'default_patient_id':id, 'default_clinic_id':current_clinic_id}" domain="[('patient_id','=',id),('prescription_date','=',this_day)]">
+		                                    <tree>
+		                                    	<field name="clinic_id" invisible="1"/>
+		                                        <field name="name" string="Nombre"/>
+		                                        <field name="patient_id" string="Paciente"/>
+		                                        <field name="user_id" string="Usuario"/>
+		                                        <field name="prescription_date" string="Fecha"/>
+		                                        <field name="doctor_id" string="Medico"/>
+		                                    </tree>
+		                                </field>
+		                            </page> 
+                                    <page string="Estudios de laboratorio" invisible="1">
+
+		                                <field name="lab_test_ids" context="{'default_patient_id': patient_id}" domain="[('patient_id','=',active_id),('date','=',this_day)]">
+		                                    <tree string="Lab Tests">
+		                                        <field name="medical_test_type_id" required="1" />
+		                                        <field name="doctor_id" />
+		                                        <field name="date" />
+		                                        <field name="state" />
+		                                    </tree>
+		                                    <form string="Lab Tests">
+		                                        <group>
+		                                            <field name="medical_test_type_id" required="1" />
+		                                            <field name="doctor_id" />
+		                                            <field name="date" />
+		                                            <field name="state" />
+		                                        </group>
+		                                    </form>
+		                                </field>
+		                            </page> 
+                                    <page string="Estudios de laboratorio">
+
+		                                <field name="lab_ids" context="{'default_patient_id': patient_id}" domain="[('patient_id','=',active_id),('date_analysis','=',this_day)]">
+		                                    <tree string="Estudios" editable="bottom">
+		                                    	<field name="id" invisible="1"/>
+		                                        <field name="test_type" required="1"/>
+		                                        <field name="test_id" required="1" domain="[('test_type','=',test_type)]" options="{'no_quick_create': True, 'no_easy_create': True, 'no_create': True}"/>
+		                                        <field name="requestor_physician_id" invisible="1"/>
+		                                        <field name="date_analysis" string="Fecha"/>
+                                                <button name="test_report" string="Imprimir estudio" type="object" class="oe_highlight" context="{'default_active_id':id}"/>  
+		                                    </tree>
+		                                    <form string="Estudio">
+		                                        <group>
+		                                            <field name="test_type" required="1"/>
+		                                            <field name="test_id" required="1" domain="[('test_type','=',test_type)]" widget="selection"/>
+		                                        	<field name="requestor_physician_id" invisible="1"/>
+		                                        	<field name="date_analysis" string="Fecha"/>
+		                                        </group>
+		                                    </form>
+		                                </field>
+		                            </page> 
+                                    <page string="Documentos digitales">
+		                                <field name="attachment_ids" string="Lista de Documentos" nolabel="1" context="{'default_patient_id': active_id}">
+		                                    <tree editable="bottom">
+		                                      <field name="name"/>
+		                                      <field name="datas"/> 
+		                                      <field name="patient_id" invisible="1"/>
+		                                      <field name="lab_test_id"/>
+		                                      <field name="appointment_date" string="F. consulta"/>
+		                                      <field name="received_date" string="F. recepción"/>
+		                                      <field name="received_type" string="Formato"/>
+		                                      <field name="exp_date" string="F. ECE"/>
+		                                      <field name="description" string="Observaciones"/>
+		                                    </tree>
+		                                </field>
+                                    </page>
+                                </notebook>
+                            </page>
+
+                            <page string="Historial Consultas" groups="basic_hms.group_medical_group">
+                                <!--<notebook>-->
+                                    
+                                    <!--<page string="Consultas">-->
+                                        <field name="medical_appointments_ids" string="Consultas" nolabel="1" widget="one2many_list" context="{'default_doctor_id': primary_care_physician_id, 'default_patient_id': active_id}">
+                                                    <tree editable="bottom">
+                                                    	<field name="id" invisible="1"/>
+                                                        <field name="name"/>
+                                                        <field name="appointment_date"/>
+                                                        <field name="type" string="Tipo de consulta"/>
+                                                        <field name="test_requirement" string="Estudios"/>
+                                                        <field name="doctor_id"/>
+                                                        <field name="motive"/> 
+                                                        <field name="appoint_addendum_ids" widget="many2many_tags" options="{'no_quick_create': True, 'no_easy_create': True}" context="{'default_appointment_id': id}">
+                                                        	<tree>
+                                                        		<field name="appointment_id"/>
+                                                        		<field name="name"/>
+                                                        		<field name="date"/>
+                                                        		<field name="note"/>
+                                                        	</tree>
+                                                        	<form>
+                                                        		<group>
+	                                                        		<field name="appointment_id" invisible="1"/>
+	                                                        		<field name="name" invisible="1"/>
+	                                                        		<field name="date" invisible="1"/>
+	                                                        		<field name="note"/>
+                                                        		</group>
+                                                        	</form>
+                                                        </field>           
+                                                    </tree>
+                                        </field>
+                                    <!--</page>
+                                    <page string="Atención de Terceros" invisible="1">
+                                        <field name="medical_third_appointments_ids" string="Consultas de Terceros" nolabel="1" widget="one2many_list" context="{'default_patient_id': active_id}">
+                                            <tree>
+                                                <field name="name"/>
+                                                <field name="appointment_date"/>
+                                                <field name="doctor_id"/>
+                                                <field name="motive"/>            
+                                            </tree>
+                                        </field>
+                                    </page>
+                                </notebook>-->
+                            </page>
+                            
+                            
+
+                            <!--<page string="Exploraciones Fisicas">
+                                <field name="medical_physical_check_ids" string="Exploración Fisica"
+                                              nolabel="1" widget="one2many_list" context="{'default_appointment_id': active_id, 'default_patient_id': patient_id}">
+                                    <tree>
+                                        <field name="appointment_id" invisible="1"/>
+                                        <field name="patient_id" invisible="1"/>
+                                        <field name="date"/>
+                                        <field name="syntoms"/>
+                                        <field name="tabd"/>
+                                        <field name="tabi"/>
+                                        <field name="temperature"/>
+                                        <field name="weight"/>
+                                        <field name="size"/>
+                                        <field name="glucose"/>
+                                        <field name="waist"/>
+                                        <field name="heart_frecuency"/>
+                                        <field name="breath_frecuency"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Valoración">
+                                <field name="patient_disease_ids" domain="[('patient_id','=',active_id),('active_treatment','=','1')]" context="{'default_doctor_id': primary_care_physician_id, 'default_patient_id': active_id}">
+                                    <tree>
+                                        <field name="is_on_treatment" invisible="1"/>
+                                        <field name="active_treatment" invisible="0"/>
+                                        <field name="diagnosis_date" string="Fecha"/>
+                                        <field name="pathology_id" string="Patología/Diagnóstico/Estudios"/>
+                                        <field name="date_start_treatment" string="Fecha inicio"/>
+                                        <field name="date_stop_treatment" string="Fecha alta"/>
+                                        <field name="medicament_ids" widget="many2many_tags"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Receta">
+                                <field name="patient_prescription_ids" context="{'default_doctor_id': primary_care_physician_id, 'default_patient_id': active_id}" domain="[('patient_id','=',active_id)]">
+                                    <tree>
+                                        <field name="name" string="Nombre"/>
+                                        <field name="patient_id" string="Paciente"/>
+                                        <field name="user_id" string="Usuario"/>
+                                        <field name="prescription_date" string="Fecha"/>
+                                        <field name="doctor_id" string="Medico"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Vacunas">
+                                <notebook>
+                                    <page string="0-11 años">
+                                        <field string="Vacunas" name="medical_vaccination_child_ids" context="{'default_medical_patient_vaccines_id': active_id}">
+                                            <tree editable="bottom" delete="0">
+                                                <field name="medical_patient_vaccines_id" invisible="1"/>
+                                                <field name="vaccine_product_id"/>
+                                                <field name="patient_age"/>
+                                                <field name="patient_stage" invisible="1"/>
+                                                <field name="dose" />
+                                                <field name="institution_partner_id" />
+                                                <field name="date" />
+                                                <field name="next_dose_date" />
+                                                <field name="vaccine_expiration_date" invisible="1"/>
+                                                <field name="vaccine_lot" />
+                                                <field name="observations" />
+                                            </tree>
+                                        </field>
+                                    </page>
+                                    <page string="Adolecente y adulto">
+                                        <field string="Vacunas" name="medical_vaccination_man_ids" context="{'default_medical_patient_vaccines_id': active_id}">
+                                            <tree editable="bottom" delete="0">
+                                                <field name="vaccine_product_id"/>
+                                                <field name="institution_partner_id"/>
+                                                <field name="next_dose_date"/>
+                                                <field name="vaccine_expiration_date"/>
+                                                <field name="observations"/>
+                                                <field name="dose"/>
+                                                <field name="date"/>
+                                                <field name="vaccine_lot"/>
+                                                <field name="medical_patient_vaccines_id"/>
+                                                <field name="patient_age"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                    <page string="Adulto mayor">
+                                        <field string="Vacunas" name="medical_vaccination_grand_ids" context="{'default_medical_patient_vaccines_id': active_id}">
+                                            <tree editable="bottom" delete="0">
+                                                <field name="vaccine_product_id"/>
+                                                <field name="institution_partner_id"/>
+                                                <field name="next_dose_date"/>
+                                                <field name="vaccine_expiration_date"/>
+                                                <field name="observations"/>
+                                                <field name="dose"/>
+                                                <field name="date"/>
+                                                <field name="vaccine_lot"/>
+                                                <field name="medical_patient_vaccines_id"/>
+                                                <field name="patient_age"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page string="Estudios de laboratorío">
+                                <field name="lab_test_ids" context="{'default_patient_id': patient_id}">
+                                    <tree string="Lab Tests">
+                                        <field name="medical_test_type_id" required="1" />
+                                        <field name="doctor_id" />
+                                        <field name="date" />
+                                        <field name="state" />
+                                    </tree>
+                                    <form string="Lab Tests">
+                                        <group>
+                                            <field name="medical_test_type_id" required="1" />
+                                            <field name="doctor_id" />
+                                            <field name="date" />
+                                            <field name="state" />
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+
+                            <page string="Documentos Digitales">
+                                <field name="attachment_ids" string="Lista de Documentos" nolabel="1" context="{'default_patient_id': active_id}">
+                                    <tree editable="bottom">
+                                      <field name="name"/>
+                                      <field name="datas"/> 
+                                      <field name="patient_id" invisible="1"/>
+                                      <field name="lab_test_id"/>
+                                      <field name="appointment_date" string="F. consulta"/>
+                                      <field name="received_date" string="F. recepción"/>
+                                      <field name="received_type" string="Formato"/>
+                                      <field name="exp_date" string="F. ECE"/>
+                                      <field name="description" string="Observaciones"/>
+                                    </tree>
+                                </field>
+                            </page>-->
+                            <page string="Informacion Extra" groups="basic_hms.group_medical_group" invisible="1">
+                                <notebook>
+                                    <page string="Informacion General">
+                                        <group string="Informacion General del Paciente">
+                                            <group>
+                                                <field name="blood_type" string="Tipo de Sangre"/>
+                                                <field name="current_insurance_id" string="Seguro Medico"/>
+                                            </group>
+                                            <group>
+                                                <field name="rh" />
+                                                <field name="receivable" string="Saldo"/>
+                                                
+                                            </group>
+                                        </group>
+                                        <separator colspan="4"
+                                                string="Acepta que sus datos serian se utilizaran por la institucion"/>
+                                        <group>
+                                            <group>
+                                                <field name="term_condition" widget="radio"/>
+                                            </group>
+                                            <group>
+                                                <field name="term_motive" attrs="{'invisible':[('term_condition','=','si')]}"/>
+                                            </group>
+                                        </group>
+                                        <group>
+                                            <separator colspan="4"
+                                                string="Informacion Critica del Paciente" />
+                                            <newline />
+                                            <field colspan="6" name="critical_info"
+                                                nolabel="1" />
+                                        </group>
+                                        <group colspan="4"
+                                            string="Informacion Extra">
+                                            <field colspan="4" name="general_info"
+                                                nolabel="1" />
+                                            <newline />
+                                            <group>
+                                                <field name="deceased" string="Finado" invisible="1"/>
+                                                <field name="date_of_death" string="Fecha de Defuncion"
+                                                    attrs="{'invisible':[('deceased','=',False)],'required':[('deceased','=',1)]}" />
+                                                <field name="cause_of_death" string="Causa de Defuncion"
+                                                    attrs="{'invisible':[('deceased','=',False)]}" />
+                                            </group>
+                                            <group>
+                                                <field name="patient_active" invisible="1"/>
+                                                <field name="inactive_motive" attrs="{'invisible':[('patient_active','=',True)], 'required':[('patient_active','=',False)]}"/>
+                                            </group>
+                                        </group>
+                                    </page>
+
+                                    <page string="Laboral" attrs="{'invisible':[('social_asistance','!=','si')]}">
+                                        <field name="patient_job_ids" string="Lista de Trabajos"
+                                            nolabel="1" widget="one2many_list" context="{'default_patient_id': active_id}">
+                                            <tree>
+                                                <field name="patient_id" invisible="1"/>
+                                                <field name="ocupations"/>
+                                                <field name="activities"/>
+                                                <field name="accidents"/>
+                                                <field name="risks"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+
+                                    <page string="Socioeconomico" attrs="{'invisible':[('social_asistance','!=','si')]}">
+                                        <notebook>
+                                            <page string="Principal">
+                                                <group string="General">
+                                                    <group>
+                                                        <field name="ses" string="Socioeconomico"/>
+                                                        <field name="housing"/>
+                                                        <field name="housing_type" widget="radio"/>
+                                                        <field name="housing_owner" widget="radio"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="education" string="Educacion"/>
+                                                        <field name="works_at_home" string="Trabaja en casa?"/>
+                                                        <field name="hours_outside" string="Horas fuera de casa"/>
+                                                        <field name="hostile_area" string="Area Hostil"/>
+                                                    </group>
+                                                </group>
+                                                <group string="Infraestructura">
+                                                    <group>
+                                                        <field name="sewers" string="Alcantarillado Sanitario"/>
+                                                        <field name="water" string="Agua Corriente"/>
+                                                        <field name="trash" string="Recoleccion de Basura"/>
+                                                        <field name="electricity" string="Suministro Electrico"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="gas" string="Suministro de Gas"/>
+                                                        <field name="telephone" string="Telefono"/>
+                                                        <field name="television" string="Television"/>
+                                                        <field name="internet" string="Internet"/>
+                                                    </group>
+                                                </group>
+                                                <group string="Info. Extra">
+                                                    <field name="ses_notes" string="Notas"
+                                                        nolabel="1" />
+                                                </group>
+                                            </page>
+                                            <page string="Familia">
+                                                <group string="APGAR Familiar">
+                                                    <group>
+                                                        <field name="fam_apgar_help" string="Ayuda Familiar"/>
+                                                        <field
+                                                            name="fam_apgar_discussion" string="Problemas Discutidos"/>
+                                                        <field
+                                                            name="fam_apgar_decisions" string="Decisiones Tomadas"/>
+                                                    </group>
+                                                    <group>
+                                                        <field
+                                                            name="fam_apgar_timesharing" string="Tiempo Compartido"/>
+                                                        <field
+                                                            name="fam_apgar_affection" string="Afecto Familiar"/>
+                                                    </group>
+                                                </group>
+                                                <group string="Otros Problemas Familiares">
+                                                    <group>
+                                                        <field name="single_parent" string="Padre/Madre Soltero[a)"/>
+                                                        <field
+                                                            name="domestic_violence" string="Violencia Domestica"/>
+                                                        <field
+                                                            name="working_children" string="Trabajo Infantil"/>
+                                                        <field
+                                                            name="teenage_pregnancy" string="Embarazo Adolocente"/>
+                                                        <field name="sexual_abuse" string="Abuso Sexual"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="drug_addiction" string="Familiar con adicción a las Drogas o Alcohólico?"/>
+                                                        <field
+                                                            name="school_withdrawal" string="Escolaridad Trunca" invisible="1"/>
+                                                        <field name="prison_past" string="Antecedentes Penales"/>
+                                                        <field name="prison_current" string="Actualmente en Prision"/>
+                                                        <field
+                                                            name="relative_in_prison" string="Pariente en Prision"/>
+                                                    </group>
+                                                </group>
+                                            </page>
+                                        </notebook>
+                                    </page>
+                                    <page string="Ginecologia / Obs"
+                                        attrs="{'invisible':[('sex','=','m')]}" groups="basic_hms.group_medical_group">
+                                        <group string="Ginecolocia">
+                                            <group string="General">
+                                                <field name="fertile" string="Fertilidad"/>
+                                                <field name="currently_pregnant" string="Embarazada"/>
+                                                <field name="menarche" string="Menarquia"/>
+                                                <field name="menopausal" string="Menopausica"/>
+                                                <field name="menopause" string="Menopausia"/>
+                                            </group>
+                                            <group string="Prevencion">
+                                                <field name="breast_self_examination" string="Examen Mamario"/>
+                                                <newline />
+                                                <field name="mammography" string="Mamografia"/>
+                                                <field name="mammography_last" string="Ultima Mamografia"/>
+                                                <field name="pap_test" string="Papanicolao"/>
+                                                <field name="pap_test_last" string="Ultimo Papanicolao"/>
+                                                <field name="colposcopy" string="Coloscopia"/>
+                                                <field name="colposcopy_last" string="Ultima Coloscopia"/>
+
+                                            </group>
+                                        </group>
+                                        <group string="Obstetricia">
+                                            <group>
+                                                <group>
+                                                    <field name="gpa" />
+                                                    <field name="full_term" string="Término completo"/>
+                                                    <field name="deaths_1st_week" string="Defuncion 1a Semana"/>
+                                                    <field name="deaths_2nd_week" string="Defuncion 2a Semana"/>
+                                                </group>
+                                                <group>
+                                                    <field name="gravida" string="Embarazos"/>
+                                                    <field name="born_alive" string="Nacido Vivo"/>
+                                                    <field name="premature" string="Prematuro"/>
+                                                    <field name="abortions" string="Abortos"/>
+                                                </group>
+                                            </group>
+                                        </group>
+                                    </page>
+                                </notebook>
+                            </page>
+                                                        
+                        </notebook>
+                    </sheet>
+                    <div class="o_attachment_preview"/>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+
+            </field>
+        </record>
+
+        <record id="medical_patients_tree_view" model="ir.ui.view">
+            <field name="name">medical.patients.tree.view</field>
+            <field name="model">medical.patient</field>
+            <field name="arch" type="xml">
+                <tree string="Informacion del Paciente">
+                    <field name="patient_id" string="Paciente"/>
+                    <field name="patient_ref" string="N°"/>
+                    <field name="sex" string="Genero"/>
+                    <field name="date_of_birth" string="Fecha Nac."/>
+                    <field name="primary_care_physician_id" string="Medico de Cabecera"/>
+                    <field name="deceased" string="Finado"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_medical_patient" model="ir.actions.act_window">
+            <field name="name">Expediente Electronico</field>
+            <field name="res_model">medical.patient</field>
+        </record>
+
+        <record id="medical_patient_window_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="medical_patients_tree_view"/>
+            <field name="act_window_id" ref="action_medical_patient"/>
+        </record>
+
+        <record id="medical_patient_window_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="medical_patients_form_view"/>
+            <field name="act_window_id" ref="action_medical_patient"/>
+        </record>
+
+        <menuitem id="menu_medical_patient_code" action="action_medical_patient"
+            name="Expedientes" parent="menu_patients" sequence="0" />
+
+        <menuitem id="menu_expediente" action="action_medical_patient"
+            name="Expedientes electrónicos" web_icon="basic_hms,static/description/hospital.png" sequence="1" />
+
+        <act_window id="action_view_priscription_id2" name="Ordenes de Prescripcion"
+            res_model="medical.prescription.order" 
+            view_mode="tree" domain="[('patient_id', '=', active_id)]" /><!--src_model="medical.patient"-->
+
+        <act_window id="action_view_lab_id" name="Reportes de Laboratorio"
+            res_model="medical.lab" 
+            view_mode="tree,form" domain="[('patient_id', '=', active_id)]" /><!--src_model="medical.patient"-->
+
+        <act_window id="action_psc_id" name="PSC"
+            res_model="medical.patient.psc"
+            view_mode="tree,form" domain="[('patient_id', '=', active_id)]" /><!--src_model="medical.patient"-->
+
+        <record id="medical_patient_attachment_form_view" model="ir.ui.view">
+            <field name="name">medical.patient.attachment.form.view</field>
+            <field name="model">ir.attachment</field>
+            <field name="arch" type="xml">
+                <form string="Documentos Digitales">
+                    <sheet>
+                        <notebook>
+                            <field name="name"/>
+                            <field name="datas"/>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="medical_patient_attachment_tree_view" model="ir.ui.view">
+            <field name="name">medical.patient.attachment.tree.view</field>
+            <field name="model">ir.attachment</field>
+            <field name="arch" type="xml">
+                <tree string="Documentos Digitales">
+                    <field name="name"/>
+                    <field name="datas"/>
+                </tree>
+            </field>
+        </record>
+
+    </data>
+</odoo>

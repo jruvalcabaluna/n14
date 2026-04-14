@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Tree view -->
+        <record id="medical_prescription_line_tree_view" model="ir.ui.view">
+            <field name="name">medical.prescription.line.tree.view</field>
+            <field name="model">medical.prescription.line</field>
+            <field name="priority">2</field>
+            <field name="arch" type="xml">
+                <tree string="Detalle Prescripcion">
+                    <field name="prnt" string="Impreso"/>
+                    <field name="medicament_id" string="Medicamento"/>
+                    <field name="indication" string="Indicaciones"/>
+                    <field name="dose" string="Docificacion"/>
+                    <field name="dose_unit_id" string="Unidad de Dosis"/>
+                    <field name="form" string="Formulario"/>
+                    <field name="medication_dosage_id" string="Docificacion Medica"/>
+                    <field name="quantity" string="Cantidad"/>
+                    <field name="duration" string="Duracion"/>
+                    <field name="duration_period" string="Periodo"/>
+                    <field name="allow_substitution" string="Permite Sustituciones"/>
+                    <field name="short_comment" string="Comentario"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="medical_prescription_line_form_view" model="ir.ui.view">
+            <field name="name">medical.prescription.line.form.view</field>
+            <field name="model">medical.prescription.line</field>
+            <field name="arch" type="xml">
+                <form string="Prescripcion">
+                    <group>
+                        <group>
+                            <field name="medicament_id" required="1" />
+                            <field name="indication"/>
+                            <field name="allow_substitution"/>
+                            <field name="prnt"/>
+                            <field name="form"/>
+                        </group>
+                        <group>
+                            <field name="medicament_url" widget="url"/>
+                            <field name="route"/>
+                            <field name="start_treatment"/>
+                            <field name="end_treatment"/>
+                        </group>
+                    </group>
+                    <group colspan="4" string="Docificación">
+                        <group colspan="6" col="6">
+                            <field name="dose"/>
+                            <field name="dose_unit_id" string="Unidad de Dosis"/>
+
+                            <field name="qty" string="Cantidad"/>
+                        </group>
+                        <separator string="Docificación Comun" />
+                        <group colspan="4" col="4">
+                            <field name="medication_dosage_id" string="Docificacion Medica"/>
+                            <field name="admin_times" string="Tiempos"/>
+                        </group>
+                        <separator string="Docificación Especifica" />
+                        <group colspan="4" col="4">
+                            <field name="frequency" string="Frecuencia"/>
+                            <field name="frequency_unit" string="Unidad de Frecuencia"/>
+                        </group>
+                    </group>
+                    <group colspan="4" col="4">
+                        <field name="duration" string="Duración"/>
+                        <field name="duration_period" string="Periodo"/>
+                        <field name="review" string="Reseña"/>
+                        <field name="quantity" string="Cantidad"/>
+                        <field name="refills" string="Recargas"/>
+                        <field name="short_comment" string="Comentarios"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

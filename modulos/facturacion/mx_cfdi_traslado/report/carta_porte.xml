@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <template id="mx_cfdi_traslado.carta_porte">
+            <t t-call="web.external_layout">
+                <t t-set="doc" t-value="doc.with_context({'lang':doc.partner_id.lang})"/>
+                 <!--<t t-foreach="docs" t-as="doc" >-->
+                    <div class="page">
+                        <div class="oe_structure"/>
+                            <!-- <div class="row"> -->
+                        <div>
+                            <h3 class="text-center"><strong>Carta porte de ingreso</strong></h3>
+                        </div>
+                            <!-- </div> -->
+
+                        <br/>
+                        <h5><strong>Datos del transportista</strong></h5>
+                        <div class="row">
+                            <div class="col-5" name="company_address">
+                                <div t-field="doc.partner_id" t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;], &quot;no_marker&quot;: true}"/>
+                            </div>
+                            <div class="col-4" name="company_address">
+                                <table>
+                                    <tr>
+                                      <td style="padding: 6px 10px;"><span style="font-weight: bold;">RFC: </span></td>
+                                      <td style="padding: 6px 10px;"><span t-field="doc.partner_id.vat"/></td>
+                                    </tr>
+                                    <tr>
+                                      <td style="padding: 6px 10px;"><span style="font-weight: bold;">Regimen fiscal: </span></td>
+                                      <td style="padding: 6px 10px;"><span t-field="doc.partner_id.property_account_position_id.name"/></td>
+                                    </tr>
+                                </table>
+                                <!--<div><span>RFC: </span><span t-field="doc.partner_id.vat"/></div>
+                                <div><span>Regimen fiscal: </span><span t-field="doc.partner_id.property_account_position_id.name"/></div>-->
+                            </div>
+                        </div>
+                        <br/>
+                        <h5><strong>Datos fiscales</strong></h5>
+                        <div class="row">
+                            <div class="col-12">
+                                <table>
+                                    <tr style="background-color: #F1F1F1">
+                                      <th style="width: 250px; padding: 10px 10px">Folio fiscal</th>
+                                      <th style="width: 250px; padding: 10px 10px">Lugar de expedición</th>
+                                      <th style="width: 300px; padding: 10px 10px">Fecha y hora de emisión</th>
+                                    </tr>
+                                    <tr>
+                                      <td style="width: 250px; padding: 10px 10px"><span t-field="doc.partner_id.vat"/></td>
+                                      <td style="width: 250px; padding: 10px 10px"><span t-field="doc.company_id.zip"/></td>
+                                      <td style="width: 300px; padding: 10px 10px"><span t-field="doc.delivery_date"/> </td><!--- <span t-field="doc.mx_cfdi_time_invoice"/>-->
+                                    </tr>
+                                    <tr style="background-color: #F1F1F1">
+                                      <th style="width: 250px; padding: 10px 10px">Número de certificado</th>
+                                      <th style="width: 250px; padding: 10px 10px">Fecha y hora de certificación</th>
+                                      <th style="width: 300px; padding: 10px 10px">Número de certificado del SAT</th>
+                                    </tr>
+                                    <tr>
+                                      <td style="width: 250px; padding: 10px 10px"><span t-field="doc.partner_id.vat"/></td>
+                                      <td style="width: 250px; padding: 10px 10px"><span t-field="doc.partner_id.vat"/></td>
+                                      <td style="width: 300px; padding: 10px 10px"><span t-field="doc.partner_id.vat"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <!--<div class="col-6" name="company_address">
+                                <div><span style="width: 150px"><strong>Folio fiscal: </strong></span><span t-field="doc.partner_id.vat"/></div>
+                                <div><span style="width: 100px"><strong>Lugar de expedición: </strong></span><span t-field="doc.partner_id.vat"/></div>
+                                <div><span style="width: 100px"><strong>Fecha y hora de emisión: </strong></span><span t-field="doc.partner_id.vat"/></div>
+                            </div>
+                            <div class="col-6" name="company_address">
+                                <div><span style="width: 100px"><strong>Número de certificado: </strong></span><span t-field="doc.partner_id.vat"/></div>
+                                <div><span style="width: 100px"><strong>Fecha y hora de certificación: </strong></span><span t-field="doc.partner_id.vat"/></div>
+                                <div><span style="width: 100px"><strong>Número de certificado del SAT: </strong></span><span t-field="doc.partner_id.vat"/></div>
+                            </div>-->
+                            <!--<div class="col-4" name="company_address">
+                                <h5>Transportista</h5>
+                                <div t-field="doc.partner_id" t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;], &quot;no_marker&quot;: true}"/>
+                            </div>-->
+                        </div>
+                        <h5><strong>Datos del envio</strong></h5>
+                        <div class="row">
+                            <div class="col-6" name="company_address">
+                                <strong style="background-color: #F1F1F1">Remitente</strong>
+                                <div t-field="doc.company_id.partner_id" t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;], &quot;no_marker&quot;: true}"/>
+                            </div>
+                            <div class="col-6" name="company_address">
+                                <strong style="background-color: #F1F1F1">Destino</strong>
+                                <div t-field="doc.partner_id" t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;], &quot;no_marker&quot;: true}"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6" name="company_address">
+                                <strong style="background-color: #F1F1F1">RFC</strong>
+                                <div t-field="doc.partner_id.vat"/>
+                            </div>
+                            <div class="col-6" name="company_address">
+                                <strong style="background-color: #F1F1F1">Fecha o plazo previsto de entrega</strong>
+                                <div t-field="doc.delivery_date"/>
+                            </div>
+                        </div>
+                        <br/>
+                        <h5><strong>Estimados</strong></h5>
+                        <div class="row">
+                            <div class="col-6" name="company_address">
+                                <strong style="background-color: #F1F1F1">Designación y/o descripción</strong>
+                                <div t-field="doc.product_description"/>
+                            </div>
+                            <div class="col-6" name="company_address">
+                                <strong style="background-color: #F1F1F1">Peso</strong>
+                                <div t-field="doc.estimate_weight"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6" name="company_address">
+                                <strong style="background-color: #F1F1F1">Metros cubicos</strong>
+                                <div t-field="doc.estimate_meters"/>
+                            </div>
+                            <div class="col-6" name="company_address">
+                                <strong style="background-color: #F1F1F1">Litros</strong>
+                                <div t-field="doc.estimate_liters"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6" name="company_address">
+                                <strong style="background-color: #F1F1F1">Material o residuo peligroso</strong>
+                                <div t-field="doc.dangerous_material"/>
+                            </div>
+                            <div class="col-6" name="company_address">
+                                <strong style="background-color: #F1F1F1">Valor declarado</strong>
+                                <div t-field="doc.declared_value"/>
+                            </div>
+                        </div>
+                        <br/>
+                        <table>
+                            <tr style="border-bottom: 1px solid black; background-color: #F1F1F1">
+                                <th style="width: 38%; padding: 10px 10px">CONCEPTO</th>
+                                <th style="width: 10%; padding: 10px 10px">UNIDAD</th>
+                                <th style="width: 12%; padding: 10px 10px">CANTIDAD</th>
+                                <th style="width: 20%; padding: 10px 10px">P.UNITARIO</th>
+                                <th style="width: 20%; padding: 10px 10px">IMPORTE</th>
+                            </tr>
+                            <t t-foreach="doc.invoice_line_ids" t-as="line">
+                                <tr>
+                                    <td style="width: 38%; padding: 10px 10px"><span t-esc="line.name"/></td>
+                                    <td style="width: 10%; padding: 10px 10px"><span t-esc="line.product_uom_id.name"/></td>
+                                    <td style="width: 12%; padding: 10px 10px"><span t-esc="line.quantity"/></td>
+                                    <td style="width: 20%; padding: 10px 10px"><span t-esc="line.price_unit"/></td>
+                                    <td style="width: 20%; padding: 10px 10px"><span t-esc="line.price_subtotal"/></td>
+                                </tr>
+                            </t>
+                        </table>
+                        <br/>
+                        <table>
+                            <tr>
+                                <td style="width: 100%; padding: 10px 10px; text-align: right"><strong>INDEMNIZACIÓN: </strong></td>
+                                <td><span t-esc="doc.indemnization"/></td>
+                            </tr>
+                            <tr>
+                                <td style="width: 100%; padding: 10px 10px; text-align: right"><strong>SUMA: </strong></td>
+                                <td><span t-esc="doc.amount_untaxed"/></td>
+                            </tr>
+                            <tr>
+                                <td style="width: 100%; padding: 10px 10px; text-align: right"><strong>IVA: </strong></td>
+                                <td><span t-esc="doc.amount_tax"/></td>
+                            </tr>
+                            <tr>
+                                <td style="width: 100%; padding: 10px 10px; text-align: right"><strong>TOTAL: </strong></td>
+                                <td><span t-esc="doc.amount_total"/></td>
+                            </tr>
+                            <tr>
+                                <td style="width: 100%; padding: 10px 10px; text-align: right"><strong>CANTIDAD CON LETRA: </strong></td>
+                                <td><span t-esc="doc.amount_total"/></td>
+                            </tr>
+                        </table>
+                        <br/>
+                        <div>
+                            <div class="col-12">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="col-6">
+                            </div>
+                            <div class="col-6">
+                            </div>
+                        </div>
+                        <br/>
+                        <div>
+                        <t t-set="xml" t-value="doc._mx_cfdi_decode_cfdi()"/><!--mx_cfdi_get_xml_etree()"/>-->
+                        <table>
+                            <tr>
+                                <th style="width: 50%; padding: 10px 10px;">Forma de pago</th>
+                                <th style="width: 50%; padding: 10px 10px;">Metodo de pago</th>
+                            </tr>
+                            <tr>
+                                <td style="width: 50%; padding: 10px 10px;"><span t-esc="doc.mx_cfdi_payment_method_id.name"/></td>
+                                <t t-if="xml">
+                                    <td style="width: 50%; padding: 10px 10px;"><span t-esc="xml.get('payment_method')"/></td>
+                                </t>
+                            </tr>
+                        </table>
+                        </div>
+                        <br/>
+                        <div>
+                            <div class="col-12" name="company_address">
+                                <strong style="background-color: #F1F1F1">Observaciones</strong>
+                                <div t-field="doc.traslado_comment"/>
+                            </div>
+                        </div>
+                        <br/>
+                        <div>
+                            <h6 class="text-center">RECIBI DE CONFORMIDAD</h6>
+                        </div>
+                        <br/>
+                        <div>
+                            <h6 class="text-center">_____________________________________</h6>
+                            <h6 class="text-center">Nombre y firma del derechohabiente o persona autorizada</h6>
+                        </div>
+                        <br/>
+                        <div style="border-top: 1px solid black; border-bottom: 1px solid black;">
+                            <h6 class="text-center">Este documento es una representación impresa de un cfdi</h6>
+                        </div>
+                    </div>
+                </t>
+        </template>
+
+        <template id="carta_porte_report">
+                <t t-call="web.html_container">
+                    <t t-foreach="docs" t-as="doc">
+                    <t t-call="mx_cfdi_traslado.carta_porte" t-lang="doc.partner_id.lang"/>
+                    </t>
+                </t>
+        </template>
+
+        <report
+            id="report_print_carta_porte"
+            model="account.move"
+            report_type="qweb-pdf"
+            string="Carta porte"
+            name="mx_cfdi_traslado.carta_porte_report"
+            file="mx_cfdi_traslado.carta_porte_report"
+            />
+
+    </data>
+</openerp>

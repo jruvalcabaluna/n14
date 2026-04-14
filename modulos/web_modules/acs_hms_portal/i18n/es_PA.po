@@ -1,0 +1,145 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* acs_hms_portal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 12.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2019-02-04 22:28+0000\n"
+"PO-Revision-Date: 2019-02-13 17:45-0500\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+"Language: es\n"
+"X-Generator: Poedit 2.0.4\n"
+
+#. module: acs_hms_portal
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_appointments_appointment
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_prescriptions_prescription
+msgid "<strong>Date:</strong>"
+msgstr "<strong>Fecha:</strong>"
+
+#. module: acs_hms_portal
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_appointments_appointment
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_prescriptions_prescription
+msgid "<strong>Description:</strong>"
+msgstr "<strong>Descripción:</strong>"
+
+#. module: acs_hms_portal
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_prescriptions_prescription
+msgid "<strong>Disease:</strong>"
+msgstr "<strong>Enfermedad:</strong>"
+
+#. module: acs_hms_portal
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_appointments_appointment
+msgid "<strong>Message and communication history</strong>"
+msgstr "<strong>Historia de mensajes y comunicaciones.</strong>"
+
+#. module: acs_hms_portal
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_appointments_appointment
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_prescriptions_prescription
+msgid "<strong>Physician:</strong>"
+msgstr "<strong>Médico:</strong>"
+
+#. module: acs_hms_portal
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_appointments_appointment
+msgid "Appointment"
+msgstr "Cita"
+
+#. module: acs_hms_portal
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_appointments
+msgid "Appointment Date"
+msgstr "Fecha de la Cita"
+
+#. module: acs_hms_portal
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_appointments
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.portal_my_home
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.portal_my_home_menu_hms
+msgid "Appointments"
+msgstr "Citas"
+
+#. module: acs_hms_portal
+#: model:ir.model.fields,field_description:acs_hms_portal.field_res_company__create_auto_users
+msgid "Create Users For Patients"
+msgstr "Crear usuarios para pacientes"
+
+#. module: acs_hms_portal
+#: model:ir.model,name:acs_hms_portal.model_res_company
+msgid "Hospital"
+msgstr "Hospital"
+
+#. module: acs_hms_portal
+#: model:ir.model,name:acs_hms_portal.model_hms_patient
+msgid "Patient"
+msgstr "Paciente"
+
+#. module: acs_hms_portal
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_prescriptions_prescription
+msgid "Prescription"
+msgstr "Prescripción"
+
+#. module: acs_hms_portal
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_prescriptions
+msgid "Prescription Date"
+msgstr "Fecha de la receta"
+
+#. module: acs_hms_portal
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_appointments
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_prescriptions
+msgid "Prescription Report"
+msgstr "Informe de Receta"
+
+#. module: acs_hms_portal
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_prescriptions
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.portal_my_home
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.portal_my_home_menu_hms
+msgid "Prescriptions"
+msgstr "Prescripciones"
+
+#. module: acs_hms_portal
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_appointments
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_prescriptions
+msgid "Print"
+msgstr "Imprimir"
+
+#. module: acs_hms_portal
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_appointments
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_prescriptions
+msgid "Reg. No #"
+msgstr "No. de reg."
+
+#. module: acs_hms_portal
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_appointments
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_prescriptions
+msgid "Report"
+msgstr "Informe"
+
+#. module: acs_hms_portal
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_appointments
+msgid "Service"
+msgstr "Servicio"
+
+#. module: acs_hms_portal
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_appointments
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_prescriptions
+msgid "Status"
+msgstr "Estado"
+
+#. module: acs_hms_portal
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_appointments
+msgid "There are currently no Appointments for your account."
+msgstr "Actualmente no hay cita en su cuenta."
+
+#. module: acs_hms_portal
+#: model_terms:ir.ui.view,arch_db:acs_hms_portal.my_prescriptions
+msgid "There are currently no Prescriptions for your account."
+msgstr "Actualmente no hay recetas para su cuenta."
+
+#. module: acs_hms_portal
+#: model:ir.model,name:acs_hms_portal.model_res_users
+msgid "Users"
+msgstr "Usuarios"

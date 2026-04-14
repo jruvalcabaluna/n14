@@ -1,0 +1,2245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<template id="report_prescription_document">
+    <t t-call="web.external_layout">
+        <t t-set="doc" t-value="doc.with_context(lang=doc.patient_id.patient_id.lang)"/>
+        
+        <div class="page">
+            <div class="oe_structure"/>
+
+            <h2 style=" color:blue">
+                <span t-field="doc.name"/>
+            </h2>
+            <br/>
+            <strong style="color:green">Domicilio del consultorio:</strong>
+            <br/>
+            <div>
+                <span t-field="doc.clinic_id" t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;], &quot;no_marker&quot;: true}"/>
+            </div>
+            <br/>
+            <strong style="color:green">Teléfono:</strong>
+            <br/>
+            <div>
+                <span t-field="doc.clinic_id.phone"/>
+            </div>
+            <br/>
+            <!--<div class="row" id="informations">
+                <div style="width=200px">
+                    <strong>Fecha:</strong>
+                    <span t-field="doc.prescription_date"/>
+                </div>
+                <div>
+                    <strong>Ced. Prof.:</strong>
+                    <span t-field="doc.doctor_id.partner_id.cedula"/>
+                </div>
+            </div>-->
+
+            <table class="table table-condensed"> 
+                <tr>
+                    <th>Fecha de Receta</th>
+                    <th>Ced. Profesional</th>
+                </tr>
+                <tr>
+                    <td><span t-field="doc.prescription_date"/></td>
+                    <td><span t-field="doc.doctor_id.partner_id.cedula"/></td>
+                </tr>
+            </table>
+            <table class="table table-condensed"> 
+                        <tr> 
+                            <th style="border: 0px ;" colspan="3" class="text-left">Nombre completo del paciente: 
+                                <span style="font-weight:normal;" t-field="doc.patient_id.patient_id.name"/> 
+                                <span style="font-weight:normal;" t-field="doc.patient_id.patient_id.last_name1"/> 
+                                <span style="font-weight:normal;" t-field="doc.patient_id.patient_id.last_name2"/>
+                            </th>
+                        </tr>
+                        <tr>
+                            <th style="border: 0px ; width: 15%;" class="text-left">Edad:
+                                <span style="font-weight:normal;" t-field="doc.patient_id.patient_id.age_int"/>
+                            </th>
+                            <th style="border: 0px ; width: 15%;" class="text-left">Sexo:
+                                <span style="font-weight:normal;" t-field="doc.patient_id.patient_id.sex"/>
+                            </th>
+                            <th style="border: 0px ;" colspan="3" class="text-left">Alergías:
+                              <t t-if="len(doc.patient_id.medical_allergy_ids) &gt; 0">
+                                <t t-foreach="doc.patient_id.medical_allergy_ids or []" t-as="ale">
+                                    <span style="font-weight:normal;" t-esc="ale.name"/>
+                                </t>
+                              </t>
+                              <t t-else="len(doc.patient_id.medical_allergy_ids) &gt; 0">
+                                <span style="font-weight:normal;">No</span>
+                              </t>
+                            </th>
+
+                        </tr> 
+                        <tr>
+                            <t t-if="len(doc.patient_id.medical_physical_check_ids) &gt; 0">
+                                <t t-foreach="doc.patient_id.medical_physical_check_ids[0] or []" t-as="check">
+                                    <th style="border: 0px ; width: 15%;" class="text-left">Talla:
+                                        <span style="font-weight:normal;" t-esc="check.size"/>
+                                    </th>
+                                    <th style="border: 0px ; width: 15%;" class="text-left">Peso:
+                                        <span style="font-weight:normal;" t-esc="check.weight"/>
+                                    </th>
+                                    <th style="border: 0px ; width: 15%;" class="text-left">IMC:
+                                        <span style="font-weight:normal;" t-esc="check.imc"/>
+                                    </th>
+                                    <th style="border: 0px ; width: 20%;" class="text-left">Temperatura:
+                                        <span style="font-weight:normal;" t-esc="check.temperature"/>
+                                    </th>
+                                    <th style="border: 0px ; width: 20%;" class="text-left">Presión arteríal:
+                                        <span style="font-weight:normal;" t-esc="check.preasure"/>
+                                    </th>
+                                </t>
+                            </t>
+                        </tr>
+                        </table>
+                    <br>
+                        <br/>
+                    </br>
+                    <div>
+                        <table class="table table-condensed">
+                            <thead>
+                                <div>
+                                    <strong>Diagnóstico médico:</strong>
+                                </div>
+                            </thead>
+                            <tbody class="sale_tbody">
+                                <t t-foreach="doc.treatment_ids" t-as="treat">
+                                  <tr>
+                                    <td><span t-field="treat.pathology_id.name"/></td>
+                                  </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <table class="table table-condensed">
+                            <thead>
+                                <div>
+                                    <strong>Tratamiento:</strong>
+                                </div>
+                            </thead>
+                            <tbody class="sale_tbody">
+                                <t t-foreach="doc.prescription_line_ids" t-as="test">
+                                    <tr t-if="test.medicament_id">
+                                        <td>
+                                            <strong style="color:green">Medicamento</strong>
+                                        </td>
+                                        <td>
+                                            <span t-field="test.medicament_id"/>
+                                        </td>
+                                    </tr>
+                                    <tr t-if="test.indication">
+                                        <td>
+                                            <strong>Indicación</strong>
+                                        </td>
+                                        <td>
+                                            Tomar cada
+                                            <span t-field="test.frequency"/>
+                                            <span t-field="test.frequency_unit"/>
+                                            <span>, vía </span>
+                                            <span t-field="test.route"/>
+                                            <span>, durante </span>
+                                            <span t-field="test.duration"/>
+                                            <span t-field="test.duration_period"/>
+                                            <span>, </span>
+                                            <span t-field="test.indication"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                    <br>
+                        <br>
+                            <br>
+                                <br/>
+                            </br>
+                        </br>
+                    </br>
+                    <div class="row mt32 mb32" id="informations">
+                        <div class="col-xs-3">
+                            <strong>Notas:</strong>
+                            <span t-field="doc.notes"/>
+                        </div>
+                    </div>
+                    <div class="row mt32 mb32" id="informations">
+                        <div class="text-center col-xs-3">
+                            <strong>Firma del doctor:</strong>
+                        </div>
+                    </div>
+            <div class="oe_structure"/>
+        </div>
+    </t>
+</template>
+
+
+<template id="report_medical_prescription">
+    <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="doc">
+            <t t-call="drable_tools.report_prescription_document" t-lang="doc.patient_id.patient_id.lang"/>
+        </t>
+    </t>
+</template>
+
+<report
+            id="medical_prescriptions"
+            model="medical.prescription.order"
+            string="Recetas"
+            report_type="qweb-pdf"
+            name="drable_tools.report_medical_prescription"
+            file="drable_tools.report_medical_prescription"
+            
+        /><!--
+            attachment="('Receta'+(object.name or '').replace('/','')+'.pdf')"
+            print_report_name="(object._get_report_base_filename())"
+            groups="account.group_account_invoice"-->
+
+<template id="report_clinical_history_document">
+    <t t-call="web.external_layout">
+        <t t-set="doc" t-value="doc.with_context(lang=doc.patient_id.lang)"/>
+        
+        <div class="page">
+            <div class="oe_structure"/>
+
+            <h2>
+                <!--<span>Receta médica # </span>-->
+                <strong>Nombre:</strong>
+                <span style="color: #0083FF" t-field="doc.patient_id.name"/> <span style="color: #0083FF" t-field="doc.patient_id.last_name1"/> <span style="color: #0083FF" t-field="doc.patient_id.last_name2"/>
+                <br/><strong>N°:</strong>
+                <span style="color: #0083FF" t-field="doc.patient_id.ref"/>
+            </h2>
+            
+            <table class="table table-condensed"> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> RFC: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> CURP: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Sexo: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Estado civil: </span>
+                    </th>
+                </tr>
+                <tr>            
+                    <td>
+                        <span t-field="doc.patient_id.vat"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.mx_cfdi_curp"/>
+                    </td>                      
+                    <td>
+                        <span t-field="doc.patient_id.sex"/>
+                    </td>  
+                    <td>
+                        <span t-field="doc.patient_id.marital_status"/>
+                    </td>
+                </tr>
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Fecha de nac.: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Edad: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Tipo de sangre: </span>
+                    </th>
+                </tr>
+                <tr>        
+                    <td>
+                        <span t-field="doc.patient_id.date_of_birth"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.age_int"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.blood_type"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.rh"/>
+                    </td>
+                </tr>
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Antivacuna: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Grupo etnico: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Grupo religioso: </span>
+                    </th>
+                </tr>
+                <tr>        
+                    <td>
+                        <span t-field="doc.patient_id.antivaccine_group"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.etnic_group"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.religious_group"/>
+                    </td> 
+                </tr>
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> ¿Tiene algún motivo de rechazo a atención médica? </span>
+                    </th>
+                </tr>
+                <tr>        
+                    <td>
+                        <span t-field="doc.patient_id.decline_atention"/>
+                    </td>  
+                </tr>
+            </table>
+            
+            <div class="row" id="general">
+                <strong style="color: #76D7C4;">Domicilio y contacto:</strong>
+            </div>
+            
+            <table class="table table-condensed"> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Calle: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> N° ext: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> N° int: </span>
+                    </th>
+                </tr>
+                <tr>            
+                    <td>
+                        <span t-field="doc.patient_id.street_name"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.street_number"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.street_number2"/>
+                    </td>
+                </tr>
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Colonia: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Ciudad: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Estado: </span>
+                    </th>
+                </tr>
+                <tr>            
+                    <td>
+                        <span t-field="doc.patient_id.mx_cfdi_colony"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.city"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.state_id.name"/>
+                    </td>
+                </tr>
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> CP: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Correo electronico: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Telefono: </span>
+                    </th>
+                </tr>
+                <tr>          
+                    <td>
+                        <span t-field="doc.patient_id.zip"/>
+                    </td>  
+                    <td>
+                        <span t-field="doc.patient_id.email"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.phone"/>
+                    </td>   
+                </tr>
+            </table>
+            
+            <div class="row" id="general">
+                <strong style="color: #76D7C4;">Patologias:</strong>
+            </div>
+            
+            <table class="table table-condensed"> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Patologia: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Tipo: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Especificar(si aplica): </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Estatus: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Padecimiento activo: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Infeccioso: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Permanente: </span>
+                    </th>
+                </tr>
+                <t t-foreach="doc.medical_history_ids or []" t-as="history">
+                    <tr>            
+                        <td><span t-esc="history.pathology_id.pathology_id.name"/></td>
+                        <td><t t-set="values" t-value="dict([('1','Cardiovasculares'), ('2','Pulmonares'), ('3','Disgestivos'), ('4','Diabetes'), ('5','Renales'), ('6','Quirúrgicos'), ('7','Alérgicos'), ('8','Transfusiones'), ('9','Cancer'), ('10','VIH'), ('11','Autoinmunes'), ('12','Enfermedades Neurologicas'), ('13','Hipertension'), ('14','Otra'), (False,False)])"/> 
+                        <span t-esc="values[history.type]"/></td>
+                        <td><span t-esc="history.other_type"/></td>
+                        <td><span t-esc="history.status"/></td>
+                        <td><span t-esc="history.state_active"/></td>
+                        <td><span t-esc="history.infeccious"/></td>
+                        <td><span t-esc="history.is_permanent"/></td>
+                    </tr>
+                </t>
+            </table>
+            
+            <div class="row" id="general">
+                <strong style="color: #76D7C4;">Alergias:</strong>
+            </div>
+            
+            <table class="table table-condensed"> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Código: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Alergía: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Tipo: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Grado: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Sintomas: </span>
+                    </th>
+                </tr>
+                <t t-foreach="doc.medical_allergy_ids or []" t-as="allergy">
+                    <tr>            
+                        <td><span t-esc="allergy.code"/></td>
+                        <td><span t-esc="allergy.name"/></td>
+                        <td><t t-set="values" t-value="dict([('da','Alergia Arrastrada'),('fa','Alergia Alimentaria'),('ma','Alergia Miscelánea'),('am','Alergia a Medicamento'),('mc','Contraindicacion Miscelánea'), (False,False)])"/> 
+                        <span t-esc="values[allergy.allergy_type]"/></td>
+                        <td><span t-esc="allergy.grade"/></td>
+                        <td><span t-esc="allergy.syntoms"/></td>
+                    </tr>
+                </t>
+            </table>
+            
+            <div class="row" id="general">
+                <strong style="color: #76D7C4;">Antecedentes quirúrgicos:</strong>
+            </div>
+            
+            <table class="table table-condensed"> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Procedimiento: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Tecnica utilizada: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Fecha aproximada: </span>
+                    </th>
+                </tr>
+                <t t-foreach="doc.medical_surgical_ids or []" t-as="surgical">
+                    <tr>            
+                        <td><span t-esc="surgical.name"/></td>
+                        <td><span t-esc="surgical.tecnique"/></td>
+                        <td><span t-esc="surgical.date"/></td>
+                    </tr>
+                </t>
+            </table>
+            
+            <div class="row" id="general">
+                <strong style="color: #76D7C4;">Adicciones:</strong>
+            </div>
+            
+            <table class="table table-condensed"> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Fumador: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Ex-fumador: </span>
+                    </th>
+                    <t t-if="doc.smoking == 'si' or doc.ex_smoker == 'si'">
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Cigarros al dia: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Edad que comenzo a fumar: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Edad en que dejo de fumar: </span>
+                        </th>
+                    </t>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Fumador pasivo: </span>
+                    </th>
+                </tr>
+                <tr>            
+                    <td><span t-esc="doc.smoking"/></td>
+                    <td><span t-esc="doc.ex_smoker"/></td>
+                    <t t-if="doc.smoking == 'si' or doc.ex_smoker == 'si'">
+                        <td><span t-esc="doc.smoking_number"/></td>
+                        <td><span t-esc="doc.age_start_smoking"/></td>
+                        <td><span t-esc="doc.age_quit_smoking"/></td>
+                    </t>
+                    <td><span t-esc="doc.second_hand_smoker"/></td>
+                </tr>
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Alcoholico: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Ex-alcoholico: </span>
+                    </th>
+                    <t t-if="doc.alcohol == 'si' or doc.ex_alcohol == 'si'">
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Edad que comenzo a tomar: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Edad en que dejo de tomar: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> N° cervezas: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Copas de vino: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Copas de licor: </span>
+                        </th>
+                    </t>
+                </tr>
+                <tr>            
+                    <td><span t-esc="doc.alcohol"/></td>
+                    <td><span t-esc="doc.ex_alcohol"/></td>
+                    <t t-if="doc.alcohol == 'si' or doc.ex_alcohol == 'si'">
+                        <td><span t-esc="doc.age_start_drinking"/></td>
+                        <td><span t-esc="doc.age_quit_drinking"/></td>
+                        <td><span t-esc="doc.alcohol_beer_number"/></td>
+                        <td><span t-esc="doc.alcohol_wine_number"/></td>
+                        <td><span t-esc="doc.alcohol_liquor_number"/></td>
+                    </t>
+                </tr>
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Uso de drogas: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Ex-drogadicto: </span>
+                    </th>
+                    <t t-if="doc.drug_usage == 'si' or doc.ex_drug_addict == 'si'">
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Edad que comenzo a usar drogas: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Edad en que dejo de usar drogas: </span>
+                        </th>
+                    </t>
+                </tr>
+                <tr>            
+                    <td><span t-esc="doc.drug_usage"/></td>
+                    <td><span t-esc="doc.ex_drug_addict"/></td>
+                    <t t-if="doc.drug_usage == 'si' or doc.ex_drug_addict == 'si'">
+                        <td><span t-esc="doc.age_start_drugs"/></td>
+                        <td><span t-esc="doc.age_quit_drugs"/></td>
+                    </t>
+                </tr>
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Tiene tatuajes o perforaciones: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Otros: </span>
+                    </th>
+                </tr>
+                <tr>            
+                    <td><span t-esc="doc.skin_mark"/></td>
+                    <td><span t-esc="doc.other"/></td>
+                </tr>
+            </table>
+            
+            <t t-if="doc.sex == 'f'">
+                <div class="row" id="general">
+                    <strong style="color: #76D7C4;">Ginecología:</strong>
+                </div>
+            
+                <table class="table table-condensed"> 
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Fertilidad: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Embarazada: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Menarquía: </span>
+                        </th>
+                        <t t-if="doc.menarche == 'si'">
+                            <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                <span style="font-weight:bold;"> Edad: </span>
+                            </th>
+                            <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                <span style="font-weight:bold;"> Ritmo: </span>
+                            </th>
+                        </t>
+                    </tr>
+                    <tr>            
+                        <td><span t-esc="doc.fertile"/></td>
+                        <td><span t-esc="doc.currently_pregnant"/></td>
+                        <td><span t-esc="doc.menarche"/></td>
+                        <t t-if="doc.menarche == 'si'">
+                            <td><span t-esc="doc.menarche_age"/></td>
+                            <td><span t-esc="doc.ritmo"/></td>
+                        </t>
+                    </tr>
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Menopausica: </span>
+                        </th>
+                        <t t-if="doc.menopausal == 'si'">
+                            <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                <span style="font-weight:bold;"> Edad: </span>
+                            </th>
+                        </t>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Uso de anticonceptivos: </span>
+                        </th>
+                        <t t-if="doc.anticonceptive_use == 'si'">
+                            <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                <span style="font-weight:bold;"> Especificar: </span>
+                            </th>
+                        </t>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Ultima mentruación: </span>
+                        </th>
+                    </tr>
+                    <tr>            
+                        <td><span t-esc="doc.menopausal"/></td>
+                        <t t-if="doc.menopausal == 'si'">
+                            <td><span t-esc="doc.menopause"/></td>
+                        </t>
+                        <td><span t-esc="doc.anticonceptive_use"/></td>
+                        <t t-if="doc.anticonceptive_use == 'si'">
+                            <td><span t-esc="doc.anticonceptive_espec"/></td>
+                        </t>
+                        <td><span t-esc="doc.fum"/></td>
+                    </tr>
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Inicio de vida sexual: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Autoexaminación mamaria: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Mamografía: </span>
+                        </th>
+                        <t t-if="doc.mammography == 'si'">
+                            <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                <span style="font-weight:bold;"> Ultima mamografïa: </span>
+                            </th>
+                        </t>
+                    </tr>
+                    <tr>            
+                        <td><span t-esc="doc.sexual_init"/></td>
+                        <td><span t-esc="doc.breast_self_examination"/></td>
+                        <td><span t-esc="doc.mammography"/></td>
+                        <t t-if="doc.mammography == 'si'">
+                            <td><span t-esc="doc.mammography_last"/></td>
+                        </t>
+                    </tr>
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Papanicolao: </span>
+                        </th>
+                        <t t-if="doc.pap_test == 'si'">
+                            <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                <span style="font-weight:bold;"> Ultimo papanicolao: </span>
+                            </th>
+                        </t>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Colposcopía: </span>
+                        </th>
+                        <t t-if="doc.colposcopy == 'si'">
+                            <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                <span style="font-weight:bold;"> Ultima colposcopía: </span>
+                            </th>
+                        </t>
+                    </tr>
+                    <tr>            
+                        <td><span t-esc="doc.pap_test"/></td>
+                        <t t-if="doc.pap_test == 'si'">
+                            <td><span t-esc="doc.pap_test_last"/></td>
+                        </t>
+                        <td><span t-esc="doc.colposcopy"/></td>
+                        <t t-if="doc.colposcopy == 'si'">
+                            <td><span t-esc="doc.colposcopy_last"/></td>
+                        </t>
+                    </tr>
+                </table>
+            </t>
+            
+            <t t-if="doc.sex == 'f'">
+                <div class="row" id="general">
+                    <strong style="color: #76D7C4;">Obstetricia:</strong>
+                </div>
+            
+                <table class="table table-condensed"> 
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Embarazos: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Partos: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Nacido vivo: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Termino completo: </span>
+                        </th>
+                    </tr>
+                    <tr>            
+                        <td><span t-esc="doc.gravida"/></td>
+                        <td><span t-esc="doc.gpa"/></td>
+                        <td><span t-esc="doc.born_alive"/></td>
+                        <td><span t-esc="doc.full_term"/></td>
+                    </tr>
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Defunción la 1a semana: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Defunción la 2a semana: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Prematuro: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Abortos: </span>
+                        </th>
+                    </tr>
+                    <tr>            
+                        <td><span t-esc="doc.deaths_1st_week"/></td>
+                        <td><span t-esc="doc.deaths_2nd_week"/></td>
+                        <td><span t-esc="doc.premature"/></td>
+                        <td><span t-esc="doc.abortions"/></td>
+                    </tr>
+                </table>
+            </t>
+            
+            <div class="row" id="general">
+                <strong style="color: #76D7C4;">Familiares:</strong>
+            </div>
+            
+            <table class="table table-condensed"> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Padre vivo? </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Padece o pedeció alguna enfermedad? </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Especificar: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.father_alive"/></td>            
+                    <td><span t-field="doc.father_ill"/></td>
+                    <!--<t t-foreach="doc.father_disease or []" t-as="disease">-->
+                    <td><span t-field="doc.father_disease"/></td>
+                    <!--</t>--><!--pathology_id.name-->
+                </tr> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Madre vivo? </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Padece o pedeció alguna enfermedad? </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Especificar: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.mother_alive"/></td>            
+                    <td><span t-field="doc.mother_ill"/></td>            
+                    <!--<t t-foreach="doc.mother_disease or []" t-as="disease">-->
+                    <td><span t-field="doc.mother_disease"/></td>
+                    <!--</t>--><!--pathology_id.name-->
+                </tr> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Hermanos(as) vivos(as)? </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Alguno padece o pedeció alguna enfermedad? </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Especificar: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.relatives"/></td>            
+                    <td><span t-field="doc.relatives_ill"/></td>            
+                    <!--<t t-foreach="doc.relatives_disease or []" t-as="disease">-->
+                    <td><span t-field="doc.relatives_disease"/></td>
+                    <!--</t>--><!--pathology_id.name-->
+                </tr>
+            </table>
+            
+            <div class="row" id="general">
+                <strong style="color: #76D7C4;">Dieta y ejercicio:</strong>
+            </div>
+            
+            <table class="table table-condensed"> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Ejercicio </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Minutos al día: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Horas de sueño: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Sueño durante el dia: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.excercise"/></td>            
+                    <td><span t-field="doc.excercise_minutes_day"/></td>
+                    <td><span t-field="doc.sleep_hours"/></td>
+                    <td><span t-field="doc.sleep_during_daytime"/></td>
+                </tr> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Come solo? </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> N° de comidas: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Sal: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Bebidas light: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.eats_alone"/></td>            
+                    <td><span t-field="doc.number_of_meals"/></td>
+                    <td><span t-field="doc.salt"/></td>
+                    <td><span t-field="doc.soft_drinks"/></td>
+                </tr> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Cafe: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Tazas de cafe: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Dieta: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Info. dieta: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.coffee"/></td>            
+                    <td><span t-field="doc.coffee_cups"/></td>
+                    <td><span t-field="doc.diet"/></td>
+                    <td><span t-field="doc.diet_info"/></td>
+                </tr>
+            </table>
+            
+            <div class="row" id="general">
+                <strong style="color: #76D7C4;">Sexualidad:</strong>
+            </div>
+            
+            <table class="table table-condensed"> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Orientación sexual: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Parejas sexuales: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> N° de parejas sexuales: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.sexual_preferences"/></td>            
+                    <td><span t-field="doc.sexual_partners"/></td>         
+                    <td><span t-field="doc.sexual_partners_number"/></td>
+                </tr> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Primer encuentro sexual: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Practicas sexuales: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Anticonceptivos: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.first_sexual_encounter"/></td>            
+                    <td><span t-field="doc.sexual_practices"/></td>
+                    <t t-foreach="doc.anticonceptive_ids or []" t-as="anti">
+                        <td><span t-field="anti.name"/></td>
+                    </t>
+                </tr> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Sexo oral: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Sexo anal: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Prostitución: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Sexo con prostitutas: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.sex_oral"/></td>            
+                    <td><span t-field="doc.sex_anal"/></td>
+                    <td><span t-field="doc.prostitute"/></td>
+                    <td><span t-field="doc.sex_with_prostitutes"/></td>
+                </tr>
+            </table>
+            
+            <div class="row" id="general">
+                <strong style="color: #76D7C4;">Seguridad:</strong>
+            </div>
+            
+            <table class="table table-condensed">
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Maneja motocicleta? </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Maneja otro vehiculo? </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Especificar: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Promedio de horas que maneja al día?: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.motorcycle_rider"/></td>            
+                    <td><span t-field="doc.another_ride"/></td>
+                    <td><span t-field="doc.other_vehicle"/></td>
+                    <td><span t-field="doc.driving_hours"/></td>
+                </tr>
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Casco: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Cinturon de seguridad: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Seguridad infantil en el vehiculo: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.helmet"/></td>            
+                    <td><span t-field="doc.car_seat_belt"/></td>         
+                    <td><span t-field="doc.car_child_safety"/></td>
+                </tr> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Reglas de transito: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Revisión vehicular: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Seguridad en el hogar: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.traffic_laws"/></td>            
+                    <td><span t-field="doc.car_revision"/></td>         
+                    <td><span t-field="doc.home_safety"/></td>
+                </tr> 
+            </table>
+            
+            <t t-if="doc.social_asistance == 'si'">
+                <t t-if="len(doc.patient_job_ids) > 0">
+                    <div class="row" id="general">
+                        <strong style="color: #76D7C4;">Laboral:</strong>
+                    </div>
+                
+                    <table class="table table-condensed">
+                        <t t-foreach="doc.patient_job_ids or []" t-as="job">
+                            <tr> 
+                                <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Ocupación </span></th>
+                                <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Actividades realizadas </span></th>
+                                <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Accidentes de trabajo </span></th>
+                                <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Riesgos de trabajo </span></th>
+                            </tr>
+                            <tr>            
+                                <td><span t-field="job.occupations"/></td>            
+                                <td><span t-field="job.activities"/></td>
+                                <td><span t-field="job.accidents"/></td>
+                                <td><span t-field="job.risks"/></td>
+                            </tr>
+                        </t>
+                    </table>
+                </t>
+                <div class="row" id="general">
+                    <strong style="color: #76D7C4;">Principal:</strong>
+                </div>
+            
+                <table class="table table-condensed">
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Socioeconómico: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Condiciones de vivienda: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Tipo de vivienda: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Propia o Rentada: </span></th>
+                    </tr>
+                    <tr>            
+                        <td><span t-field="doc.ses"/></td>            
+                        <td><span t-field="doc.housing"/></td>
+                        <td><span t-field="doc.housing_type"/></td>
+                        <td><span t-field="doc.housing_owner"/></td>
+                    </tr>
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Educación: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Trabaja en casa?: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Horas fuera de casa: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Area hostil: </span></th>
+                    </tr>
+                    <tr>            
+                        <td><span t-field="doc.education"/></td>            
+                        <td><span t-field="doc.works_at_home"/></td>
+                        <td><span t-field="doc.hours_outside"/></td>
+                        <td><span t-field="doc.hostile_area"/></td>
+                    </tr> 
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Alcantarillado sanitario: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Agua corriente: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Recolección de basura: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Suministro eléctrico: </span></th>
+                    </tr>
+                    <tr>            
+                        <td><span t-field="doc.sewers"/></td>            
+                        <td><span t-field="doc.water"/></td>
+                        <td><span t-field="doc.trash"/></td>
+                        <td><span t-field="doc.electricity"/></td>
+                    </tr>
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Suministro de gas: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Telefóno: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Televisión: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Internet: </span></th>
+                    </tr>
+                    <tr>            
+                        <td><span t-field="doc.gas"/></td>            
+                        <td><span t-field="doc.telephone"/></td>
+                        <td><span t-field="doc.television"/></td>
+                        <td><span t-field="doc.internet"/></td>
+                    </tr> 
+                </table>
+                
+                <div class="row" id="general">
+                    <strong style="color: #76D7C4;">Familia:</strong>
+                </div>
+
+                <div class="row" id="general">
+                    <strong style="color: #76D7C4;">APGAR Familiar</strong>
+                </div>
+
+                <table class="table table-condensed">
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Ayuda familiar: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Problemas discutidos: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Decisiones tomadas: </span></th>
+                    </tr>
+                    <tr>            
+                        <td><span t-field="doc.fam_apgar_help"/></td>            
+                        <td><span t-field="doc.fam_apgar_discussion"/></td>
+                        <td><span t-field="doc.fam_apgar_decisions"/></td>
+                    </tr>
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Tiempo compartido: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Afecto familiar: </span></th>
+                    </tr>
+                    <tr>            
+                        <td><span t-field="doc.fam_apgar_timesharing"/></td>            
+                        <td><span t-field="doc.fam_apgar_affection"/></td>
+                    </tr> 
+                </table>
+
+                <div class="row" id="general">
+                    <strong style="color: #76D7C4;">Otros Problemas Familiares</strong>
+                </div>
+
+                <table class="table table-condensed">
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Padre/Madre soltero[a): </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Violencia doméstica: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Trabajo infantil: </span></th>
+                    </tr>
+                    <tr>            
+                        <td><span t-field="doc.single_parent"/></td>            
+                        <td><span t-field="doc.domestic_violence"/></td>         
+                        <td><span t-field="doc.working_children"/></td>
+                    </tr> 
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Embarazo adolescente: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Abuso sexual: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Familiar con adicción a las drogas o alcohólico?: </span></th>
+                    </tr>
+                    <tr>            
+                        <td><span t-field="doc.teenage_pregnancy"/></td>            
+                        <td><span t-field="doc.sexual_abuse"/></td>         
+                        <td><span t-field="doc.drug_addiction"/></td>
+                    </tr> 
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Antecedentes penales: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Actualmente en prisión: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Pariente en prisión: </span></th>
+                    </tr>
+                    <tr>            
+                        <td><span t-field="doc.prison_past"/></td>            
+                        <td><span t-field="doc.prison_current"/></td>         
+                        <td><span t-field="doc.relative_in_prison"/></td>
+                    </tr> 
+                </table>
+
+            </t>
+        </div>
+        <br/>
+        <br/>
+        <div>
+            <div>
+                <string>he leído y acepto política de privacidad</string>
+                <br/>
+                <br/>
+                <strong>Nombre: </strong>
+                <span style="color: #0083FF" t-field="doc.patient_id.name"/> <span style="color: #0083FF" t-field="doc.patient_id.last_name1"/> <span style="color: #0083FF" t-field="doc.patient_id.last_name2"/>
+            </div>
+            <br/>
+            <div>
+                <strong>Firma: _____________________</strong>
+            </div>
+            <br/>
+            <div>
+                <strong>Fecha: </strong>
+                <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d %H:%M')"/>
+            </div>
+        </div>
+    </t>
+</template>
+
+
+<template id="report_clinical_history">
+    <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="doc">
+            <t t-call="drable_tools.report_clinical_history_document" t-lang="doc.patient_id.lang"/>
+        </t>
+    </t>
+</template>
+
+<report
+            id="clinical_history"
+            model="medical.patient.history"
+            string="Historia clinica inicial"
+            report_type="qweb-pdf"
+            name="drable_tools.report_clinical_history"
+            file="drable_tools.report_clinical_history"
+            
+        />
+
+<template id="report_clinical_history_document_medic">
+    <t t-call="web.external_layout">
+        <t t-set="doc" t-value="doc.with_context(lang=doc.patient_id.lang)"/>
+        
+        <div class="page">
+            <div class="oe_structure"/>
+
+            <h2>
+                <!--<span>Receta médica # </span>-->
+                <strong>Nombre:</strong>
+                <span style="color: #0083FF" t-field="doc.patient_id.name"/> <span style="color: #0083FF" t-field="doc.patient_id.last_name1"/> <span style="color: #0083FF" t-field="doc.patient_id.last_name2"/>
+                <br/><strong>N°:</strong>
+                <span style="color: #0083FF" t-field="doc.patient_id.ref"/>
+            </h2>
+            
+            <table class="table table-condensed"> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> RFC: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> CURP: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Sexo: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Estado civil: </span>
+                    </th>
+                </tr>
+                <tr>            
+                    <td>
+                        <span t-field="doc.patient_id.vat"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.mx_cfdi_curp"/>
+                    </td>                      
+                    <td>
+                        <span t-field="doc.patient_id.sex"/>
+                    </td>  
+                    <td>
+                        <span t-field="doc.patient_id.marital_status"/>
+                    </td>
+                </tr>
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Fecha de nac.: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Edad: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Tipo de sangre: </span>
+                    </th>
+                </tr>
+                <tr>        
+                    <td>
+                        <span t-field="doc.patient_id.date_of_birth"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.age_int"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.blood_type"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.rh"/>
+                    </td>
+                </tr>
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Antivacuna: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Grupo etnico: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Grupo religioso: </span>
+                    </th>
+                </tr>
+                <tr>        
+                    <td>
+                        <span t-field="doc.patient_id.antivaccine_group"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.etnic_group"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.religious_group"/>
+                    </td> 
+                </tr>
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> ¿Tiene algún motivo de rechazo a atención médica? </span>
+                    </th>
+                </tr>
+                <tr>        
+                    <td>
+                        <span t-field="doc.patient_id.decline_atention"/>
+                    </td>  
+                </tr>
+            </table>
+            
+            <div class="row" id="general">
+                <strong style="color: #76D7C4;">Domicilio y contacto:</strong>
+            </div>
+            
+            <table class="table table-condensed"> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Calle: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> N° ext: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> N° int: </span>
+                    </th>
+                </tr>
+                <tr>            
+                    <td>
+                        <span t-field="doc.patient_id.street_name"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.street_number"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.street_number2"/>
+                    </td>
+                </tr>
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Colonia: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Ciudad: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Estado: </span>
+                    </th>
+                </tr>
+                <tr>            
+                    <td>
+                        <span t-field="doc.patient_id.mx_cfdi_colony"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.city"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.state_id.name"/>
+                    </td>
+                </tr>
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> CP: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Correo electronico: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Telefono: </span>
+                    </th>
+                </tr>
+                <tr>          
+                    <td>
+                        <span t-field="doc.patient_id.zip"/>
+                    </td>  
+                    <td>
+                        <span t-field="doc.patient_id.email"/>
+                    </td>            
+                    <td>
+                        <span t-field="doc.patient_id.phone"/>
+                    </td>   
+                </tr>
+            </table>
+            
+            <div class="row" id="general">
+                <strong style="color: #76D7C4;">Patologias:</strong>
+            </div>
+            
+            <table class="table table-condensed"> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Patologia: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Tipo: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Especificar(si aplica): </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Estatus: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Padecimiento activo: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Infeccioso: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Permanente: </span>
+                    </th>
+                </tr>
+                <t t-foreach="doc.medical_history_ids or []" t-as="history">
+                    <tr>            
+                        <td><span t-esc="history.pathology_id.pathology_id.name"/></td>
+                        <td><t t-set="values" t-value="dict([('1','Cardiovasculares'), ('2','Pulmonares'), ('3','Disgestivos'), ('4','Diabetes'), ('5','Renales'), ('6','Quirúrgicos'), ('7','Alérgicos'), ('8','Transfusiones'), ('9','Cancer'), ('10','VIH'), ('11','Autoinmunes'), ('12','Enfermedades Neurologicas'), ('13','Hipertension'), ('14','Otra'), (False,False)])"/> 
+                        <span t-esc="values[history.type]"/></td>
+                        <td><span t-esc="history.other_type"/></td>
+                        <td><span t-esc="history.status"/></td>
+                        <td><span t-esc="history.state_active"/></td>
+                        <td><span t-esc="history.infeccious"/></td>
+                        <td><span t-esc="history.is_permanent"/></td>
+                    </tr>
+                </t>
+            </table>
+
+            <t t-if="len(doc.addendum_note_ids) > 0">
+                <table class="table table-condensed"> 
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Fecha: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Nota: </span>
+                        </th>
+                    </tr>
+                    <t t-foreach="doc.addendum_note_ids or []" t-as="nota">
+                        <tr style="color:blue">            
+                            <td><span t-esc="nota.date"/></td>
+                            <td><span t-esc="nota.description"/></td>
+                        </tr>
+                    </t>
+                </table>
+            </t>
+            
+            <div class="row" id="general">
+                <strong style="color: #76D7C4;">Alergias:</strong>
+            </div>
+            
+            <table class="table table-condensed"> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Código: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Alergía: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Tipo: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Grado: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Sintomas: </span>
+                    </th>
+                </tr>
+                <t t-foreach="doc.medical_allergy_ids or []" t-as="allergy">
+                    <tr>            
+                        <td><span t-esc="allergy.code"/></td>
+                        <td><span t-esc="allergy.name"/></td>
+                        <td><t t-set="values" t-value="dict([('da','Alergia Arrastrada'),('fa','Alergia Alimentaria'),('ma','Alergia Miscelánea'),('am','Alergia a Medicamento'),('mc','Contraindicacion Miscelánea'), (False,False)])"/> 
+                        <span t-esc="values[allergy.allergy_type]"/></td>
+                        <td><span t-esc="allergy.grade"/></td>
+                        <td><span t-esc="allergy.syntoms"/></td>
+                    </tr>
+                </t>
+            </table>
+
+            <t t-if="len(doc.allergy_addendum_ids) > 0">
+                <table class="table table-condensed"> 
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Fecha: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Nota: </span>
+                        </th>
+                    </tr>
+                    <t t-foreach="doc.allergy_addendum_ids or []" t-as="nota">
+                        <tr style="color:blue">            
+                            <td><span t-esc="nota.date"/></td>
+                            <td><span t-esc="nota.description"/></td>
+                        </tr>
+                    </t>
+                </table>
+            </t>
+            <div class="row" id="general">
+                <strong style="color: #76D7C4;">Antecedentes quirúrgicos:</strong>
+            </div>
+            
+            <table class="table table-condensed"> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Procedimiento: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Tecnica utilizada: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Fecha aproximada: </span>
+                    </th>
+                </tr>
+                <t t-foreach="doc.medical_surgical_ids or []" t-as="surgical">
+                    <tr>            
+                        <td><span t-esc="surgical.name"/></td>
+                        <td><span t-esc="surgical.tecnique"/></td>
+                        <td><span t-esc="surgical.date"/></td>
+                    </tr>
+                </t>
+            </table>
+
+            <t t-if="len(doc.surgical_addendum_ids) > 0">
+                <table class="table table-condensed"> 
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Fecha: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Nota: </span>
+                        </th>
+                    </tr>
+                    <t t-foreach="doc.surgical_addendum_ids or []" t-as="nota">
+                        <tr style="color:blue">            
+                            <td><span t-esc="nota.date"/></td>
+                            <td><span t-esc="nota.description"/></td>
+                        </tr>
+                    </t>
+                </table>
+            </t>
+            <div class="row" id="general">
+                <strong style="color: #76D7C4;">Adicciones:</strong>
+            </div>
+            
+            <table class="table table-condensed"> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Fumador: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Ex-fumador: </span>
+                    </th>
+                    <t t-if="doc.smoking == 'si' or doc.ex_smoker == 'si'">
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Cigarros al dia: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Edad que comenzo a fumar: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Edad en que dejo de fumar: </span>
+                        </th>
+                    </t>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Fumador pasivo: </span>
+                    </th>
+                </tr>
+                <tr>            
+                    <td><span t-esc="doc.smoking"/></td>
+                    <td><span t-esc="doc.ex_smoker"/></td>
+                    <t t-if="doc.smoking == 'si' or doc.ex_smoker == 'si'">
+                        <td><span t-esc="doc.smoking_number"/></td>
+                        <td><span t-esc="doc.age_start_smoking"/></td>
+                        <td><span t-esc="doc.age_quit_smoking"/></td>
+                    </t>
+                    <td><span t-esc="doc.second_hand_smoker"/></td>
+                </tr>
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Alcoholico: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Ex-alcoholico: </span>
+                    </th>
+                    <t t-if="doc.alcohol == 'si' or doc.ex_alcohol == 'si'">
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Edad que comenzo a tomar: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Edad en que dejo de tomar: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> N° cervezas: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Copas de vino: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Copas de licor: </span>
+                        </th>
+                    </t>
+                </tr>
+                <tr>            
+                    <td><span t-esc="doc.alcohol"/></td>
+                    <td><span t-esc="doc.ex_alcohol"/></td>
+                    <t t-if="doc.alcohol == 'si' or doc.ex_alcohol == 'si'">
+                        <td><span t-esc="doc.age_start_drinking"/></td>
+                        <td><span t-esc="doc.age_quit_drinking"/></td>
+                        <td><span t-esc="doc.alcohol_beer_number"/></td>
+                        <td><span t-esc="doc.alcohol_wine_number"/></td>
+                        <td><span t-esc="doc.alcohol_liquor_number"/></td>
+                    </t>
+                </tr>
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Uso de drogas: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Ex-drogadicto: </span>
+                    </th>
+                    <t t-if="doc.drug_usage == 'si' or doc.ex_drug_addict == 'si'">
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Edad que comenzo a usar drogas: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Edad en que dejo de usar drogas: </span>
+                        </th>
+                    </t>
+                </tr>
+                <tr>            
+                    <td><span t-esc="doc.drug_usage"/></td>
+                    <td><span t-esc="doc.ex_drug_addict"/></td>
+                    <t t-if="doc.drug_usage == 'si' or doc.ex_drug_addict == 'si'">
+                        <td><span t-esc="doc.age_start_drugs"/></td>
+                        <td><span t-esc="doc.age_quit_drugs"/></td>
+                    </t>
+                </tr>
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Tiene tatuajes o perforaciones: </span>
+                    </th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                        <span style="font-weight:bold;"> Otros: </span>
+                    </th>
+                </tr>
+                <tr>            
+                    <td><span t-esc="doc.skin_mark"/></td>
+                    <td><span t-esc="doc.other"/></td>
+                </tr>
+            </table>
+
+            <t t-if="len(doc.adiction_addendum_ids) > 0">
+                <table class="table table-condensed"> 
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Fecha: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Nota: </span>
+                        </th>
+                    </tr>
+                    <t t-foreach="doc.adiction_addendum_ids or []" t-as="nota">
+                        <tr style="color:blue">            
+                            <td><span t-esc="nota.date"/></td>
+                            <td><span t-esc="nota.description"/></td>
+                        </tr>
+                    </t>
+                </table>
+            </t>
+            <t t-if="doc.sex == 'f'">
+                <div class="row" id="general">
+                    <strong style="color: #76D7C4;">Ginecología:</strong>
+                </div>
+            
+                <table class="table table-condensed"> 
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Fertilidad: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Embarazada: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Menarquía: </span>
+                        </th>
+                        <t t-if="doc.menarche == 'si'">
+                            <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                <span style="font-weight:bold;"> Edad: </span>
+                            </th>
+                            <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                <span style="font-weight:bold;"> Ritmo: </span>
+                            </th>
+                        </t>
+                    </tr>
+                    <tr>            
+                        <td><span t-esc="doc.fertile"/></td>
+                        <td><span t-esc="doc.currently_pregnant"/></td>
+                        <td><span t-esc="doc.menarche"/></td>
+                        <t t-if="doc.menarche == 'si'">
+                            <td><span t-esc="doc.menarche_age"/></td>
+                            <td><span t-esc="doc.ritmo"/></td>
+                        </t>
+                    </tr>
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Menopausica: </span>
+                        </th>
+                        <t t-if="doc.menopausal == 'si'">
+                            <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                <span style="font-weight:bold;"> Edad: </span>
+                            </th>
+                        </t>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Uso de anticonceptivos: </span>
+                        </th>
+                        <t t-if="doc.anticonceptive_use == 'si'">
+                            <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                <span style="font-weight:bold;"> Especificar: </span>
+                            </th>
+                        </t>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Ultima mentruación: </span>
+                        </th>
+                    </tr>
+                    <tr>            
+                        <td><span t-esc="doc.menopausal"/></td>
+                        <t t-if="doc.menopausal == 'si'">
+                            <td><span t-esc="doc.menopause"/></td>
+                        </t>
+                        <td><span t-esc="doc.anticonceptive_use"/></td>
+                        <t t-if="doc.anticonceptive_use == 'si'">
+                            <td><span t-esc="doc.anticonceptive_espec"/></td>
+                        </t>
+                        <td><span t-esc="doc.fum"/></td>
+                    </tr>
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Inicio de vida sexual: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Autoexaminación mamaria: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Mamografía: </span>
+                        </th>
+                        <t t-if="doc.mammography == 'si'">
+                            <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                <span style="font-weight:bold;"> Ultima mamografïa: </span>
+                            </th>
+                        </t>
+                    </tr>
+                    <tr>            
+                        <td><span t-esc="doc.sexual_init"/></td>
+                        <td><span t-esc="doc.breast_self_examination"/></td>
+                        <td><span t-esc="doc.mammography"/></td>
+                        <t t-if="doc.mammography == 'si'">
+                            <td><span t-esc="doc.mammography_last"/></td>
+                        </t>
+                    </tr>
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Papanicolao: </span>
+                        </th>
+                        <t t-if="doc.pap_test == 'si'">
+                            <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                <span style="font-weight:bold;"> Ultimo papanicolao: </span>
+                            </th>
+                        </t>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Colposcopía: </span>
+                        </th>
+                        <t t-if="doc.colposcopy == 'si'">
+                            <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                <span style="font-weight:bold;"> Ultima colposcopía: </span>
+                            </th>
+                        </t>
+                    </tr>
+                    <tr>            
+                        <td><span t-esc="doc.pap_test"/></td>
+                        <t t-if="doc.pap_test == 'si'">
+                            <td><span t-esc="doc.pap_test_last"/></td>
+                        </t>
+                        <td><span t-esc="doc.colposcopy"/></td>
+                        <t t-if="doc.colposcopy == 'si'">
+                            <td><span t-esc="doc.colposcopy_last"/></td>
+                        </t>
+                    </tr>
+                </table>
+            </t>
+            
+            <t t-if="doc.sex == 'f'">
+                <div class="row" id="general">
+                    <strong style="color: #76D7C4;">Obstetricia:</strong>
+                </div>
+            
+                <table class="table table-condensed"> 
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Embarazos: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Partos: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Nacido vivo: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Termino completo: </span>
+                        </th>
+                    </tr>
+                    <tr>            
+                        <td><span t-esc="doc.gravida"/></td>
+                        <td><span t-esc="doc.gpa"/></td>
+                        <td><span t-esc="doc.born_alive"/></td>
+                        <td><span t-esc="doc.full_term"/></td>
+                    </tr>
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Defunción la 1a semana: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Defunción la 2a semana: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Prematuro: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Abortos: </span>
+                        </th>
+                    </tr>
+                    <tr>            
+                        <td><span t-esc="doc.deaths_1st_week"/></td>
+                        <td><span t-esc="doc.deaths_2nd_week"/></td>
+                        <td><span t-esc="doc.premature"/></td>
+                        <td><span t-esc="doc.abortions"/></td>
+                    </tr>
+                </table>
+
+                <t t-if="len(doc.ginecology_addendum_ids) > 0">
+                    <table class="table table-condensed"> 
+                        <tr> 
+                            <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                <span style="font-weight:bold;"> Fecha: </span>
+                            </th>
+                            <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                <span style="font-weight:bold;"> Nota: </span>
+                            </th>
+                        </tr>
+                        <t t-foreach="doc.ginecology_addendum_ids or []" t-as="nota">
+                            <tr style="color:blue">            
+                                <td><span t-esc="nota.date"/></td>
+                                <td><span t-esc="nota.description"/></td>
+                            </tr>
+                        </t>
+                    </table>
+                </t>
+            </t>
+            
+            <div class="row" id="general">
+                <strong style="color: #76D7C4;">Familiares:</strong>
+            </div>
+            
+            <table class="table table-condensed"> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Padre vivo? </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Padece o pedeció alguna enfermedad? </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Especificar: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.father_alive"/></td>            
+                    <td><span t-field="doc.father_ill"/></td>
+                    <!--<t t-foreach="doc.father_disease or []" t-as="disease">-->
+                    <td><span t-field="doc.father_disease"/></td>
+                    <!--</t>--><!--pathology_id.name-->
+                </tr> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Madre vivo? </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Padece o pedeció alguna enfermedad? </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Especificar: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.mother_alive"/></td>            
+                    <td><span t-field="doc.mother_ill"/></td>            
+                    <!--<t t-foreach="doc.mother_disease or []" t-as="disease">-->
+                    <td><span t-field="doc.mother_disease"/></td>
+                    <!--</t>--><!--pathology_id.name-->
+                </tr> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Hermanos(as) vivos(as)? </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Alguno padece o pedeció alguna enfermedad? </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Especificar: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.relatives"/></td>            
+                    <td><span t-field="doc.relatives_ill"/></td>            
+                    <!--<t t-foreach="doc.relatives_disease or []" t-as="disease">-->
+                    <td><span t-field="doc.relatives_disease"/></td>
+                    <!--</t>--><!--pathology_id.name-->
+                </tr>
+            </table>
+
+            <t t-if="len(doc.family_addendum_ids) > 0">
+                <table class="table table-condensed"> 
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Fecha: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Nota: </span>
+                        </th>
+                    </tr>
+                    <t t-foreach="doc.family_addendum_ids or []" t-as="nota">
+                        <tr style="color:blue">            
+                            <td><span t-esc="nota.date"/></td>
+                            <td><span t-esc="nota.description"/></td>
+                        </tr>
+                    </t>
+                </table>
+            </t>
+            
+            <div class="row" id="general">
+                <strong style="color: #76D7C4;">Dieta y ejercicio:</strong>
+            </div>
+            
+            <table class="table table-condensed"> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Ejercicio </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Minutos al día: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Horas de sueño: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Sueño durante el dia: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.excercise"/></td>            
+                    <td><span t-field="doc.excercise_minutes_day"/></td>
+                    <td><span t-field="doc.sleep_hours"/></td>
+                    <td><span t-field="doc.sleep_during_daytime"/></td>
+                </tr> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Come solo? </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> N° de comidas: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Sal: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Bebidas light: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.eats_alone"/></td>            
+                    <td><span t-field="doc.number_of_meals"/></td>
+                    <td><span t-field="doc.salt"/></td>
+                    <td><span t-field="doc.soft_drinks"/></td>
+                </tr> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Cafe: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Tazas de cafe: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Dieta: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Info. dieta: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.coffee"/></td>            
+                    <td><span t-field="doc.coffee_cups"/></td>
+                    <td><span t-field="doc.diet"/></td>
+                    <td><span t-field="doc.diet_info"/></td>
+                </tr>
+            </table>
+
+            <t t-if="len(doc.diet_addendum_ids) > 0">
+                <table class="table table-condensed"> 
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Fecha: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Nota: </span>
+                        </th>
+                    </tr>
+                    <t t-foreach="doc.diet_addendum_ids or []" t-as="nota">
+                        <tr style="color:blue">            
+                            <td><span t-esc="nota.date"/></td>
+                            <td><span t-esc="nota.description"/></td>
+                        </tr>
+                    </t>
+                </table>
+            </t>
+            <div class="row" id="general">
+                <strong style="color: #76D7C4;">Sexualidad:</strong>
+            </div>
+            
+            <table class="table table-condensed"> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Orientación sexual: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Parejas sexuales: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> N° de parejas sexuales: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.sexual_preferences"/></td>            
+                    <td><span t-field="doc.sexual_partners"/></td>         
+                    <td><span t-field="doc.sexual_partners_number"/></td>
+                </tr> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Primer encuentro sexual: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Practicas sexuales: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Anticonceptivos: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.first_sexual_encounter"/></td>            
+                    <td><span t-field="doc.sexual_practices"/></td>
+                    <t t-foreach="doc.anticonceptive_ids or []" t-as="anti">
+                        <td><span t-field="anti.name"/></td>
+                    </t>
+                </tr> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Sexo oral: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Sexo anal: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Prostitución: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Sexo con prostitutas: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.sex_oral"/></td>            
+                    <td><span t-field="doc.sex_anal"/></td>
+                    <td><span t-field="doc.prostitute"/></td>
+                    <td><span t-field="doc.sex_with_prostitutes"/></td>
+                </tr>
+            </table>
+
+            <t t-if="len(doc.sexuality_addendum_ids) > 0">
+                <table class="table table-condensed"> 
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Fecha: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Nota: </span>
+                        </th>
+                    </tr>
+                    <t t-foreach="doc.sexuality_addendum_ids or []" t-as="nota">
+                        <tr style="color:blue">            
+                            <td><span t-esc="nota.date"/></td>
+                            <td><span t-esc="nota.description"/></td>
+                        </tr>
+                    </t>
+                </table>
+            </t>
+            <div class="row" id="general">
+                <strong style="color: #76D7C4;">Seguridad:</strong>
+            </div>
+            
+            <table class="table table-condensed">
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Maneja motocicleta? </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Maneja otro vehiculo? </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Especificar: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Promedio de horas que maneja al día?: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.motorcycle_rider"/></td>            
+                    <td><span t-field="doc.another_ride"/></td>
+                    <td><span t-field="doc.other_vehicle"/></td>
+                    <td><span t-field="doc.driving_hours"/></td>
+                </tr>
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Casco: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Cinturon de seguridad: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Seguridad infantil en el vehiculo: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.helmet"/></td>            
+                    <td><span t-field="doc.car_seat_belt"/></td>         
+                    <td><span t-field="doc.car_child_safety"/></td>
+                </tr> 
+                <tr> 
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Reglas de transito: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Revisión vehicular: </span></th>
+                    <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Seguridad en el hogar: </span></th>
+                </tr>
+                <tr>            
+                    <td><span t-field="doc.traffic_laws"/></td>            
+                    <td><span t-field="doc.car_revision"/></td>         
+                    <td><span t-field="doc.home_safety"/></td>
+                </tr> 
+            </table>
+
+            <t t-if="len(doc.security_addendum_ids) > 0">
+                <table class="table table-condensed"> 
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Fecha: </span>
+                        </th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                            <span style="font-weight:bold;"> Nota: </span>
+                        </th>
+                    </tr>
+                    <t t-foreach="doc.security_addendum_ids or []" t-as="nota">
+                        <tr style="color:blue">            
+                            <td><span t-esc="nota.date"/></td>
+                            <td><span t-esc="nota.description"/></td>
+                        </tr>
+                    </t>
+                </table>
+            </t>
+            
+            <t t-if="doc.social_asistance == 'si'">
+                <t t-if="len(doc.patient_job_ids) > 0">
+                    <div class="row" id="general">
+                        <strong style="color: #76D7C4;">Laboral:</strong>
+                    </div>
+                
+                    <table class="table table-condensed">
+                        <t t-foreach="doc.patient_job_ids or []" t-as="job">
+                            <tr> 
+                                <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Ocupación </span></th>
+                                <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Actividades realizadas </span></th>
+                                <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Accidentes de trabajo </span></th>
+                                <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Riesgos de trabajo </span></th>
+                            </tr>
+                            <tr>            
+                                <td><span t-field="job.occupations"/></td>            
+                                <td><span t-field="job.activities"/></td>
+                                <td><span t-field="job.accidents"/></td>
+                                <td><span t-field="job.risks"/></td>
+                            </tr>
+                        </t>
+                    </table>
+
+                    <t t-if="len(doc.job_addendum_ids) > 0">
+                        <table class="table table-condensed"> 
+                            <tr> 
+                                <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                    <span style="font-weight:bold;"> Fecha: </span>
+                                </th>
+                                <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                    <span style="font-weight:bold;"> Nota: </span>
+                                </th>
+                            </tr>
+                            <t t-foreach="doc.job_addendum_ids or []" t-as="nota">
+                                <tr style="color:blue">            
+                                    <td><span t-esc="nota.date"/></td>
+                                    <td><span t-esc="nota.description"/></td>
+                                </tr>
+                            </t>
+                        </table>
+                    </t>
+                </t>
+                <div class="row" id="general">
+                    <strong style="color: #76D7C4;">Principal:</strong>
+                </div>
+            
+                <table class="table table-condensed">
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Socioeconómico: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Condiciones de vivienda: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Tipo de vivienda: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Propia o Rentada: </span></th>
+                    </tr>
+                    <tr>            
+                        <td><span t-field="doc.ses"/></td>            
+                        <td><span t-field="doc.housing"/></td>
+                        <td><span t-field="doc.housing_type"/></td>
+                        <td><span t-field="doc.housing_owner"/></td>
+                    </tr>
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Educación: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Trabaja en casa?: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Horas fuera de casa: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Area hostil: </span></th>
+                    </tr>
+                    <tr>            
+                        <td><span t-field="doc.education"/></td>            
+                        <td><span t-field="doc.works_at_home"/></td>
+                        <td><span t-field="doc.hours_outside"/></td>
+                        <td><span t-field="doc.hostile_area"/></td>
+                    </tr> 
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Alcantarillado sanitario: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Agua corriente: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Recolección de basura: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Suministro eléctrico: </span></th>
+                    </tr>
+                    <tr>            
+                        <td><span t-field="doc.sewers"/></td>            
+                        <td><span t-field="doc.water"/></td>
+                        <td><span t-field="doc.trash"/></td>
+                        <td><span t-field="doc.electricity"/></td>
+                    </tr>
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Suministro de gas: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Telefóno: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Televisión: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Internet: </span></th>
+                    </tr>
+                    <tr>            
+                        <td><span t-field="doc.gas"/></td>            
+                        <td><span t-field="doc.telephone"/></td>
+                        <td><span t-field="doc.television"/></td>
+                        <td><span t-field="doc.internet"/></td>
+                    </tr> 
+                </table>
+
+                <t t-if="len(doc.socioeconomic_addendum_ids) > 0">
+                    <table class="table table-condensed"> 
+                        <tr> 
+                            <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                <span style="font-weight:bold;"> Fecha: </span>
+                            </th>
+                            <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                <span style="font-weight:bold;"> Nota: </span>
+                            </th>
+                        </tr>
+                        <t t-foreach="doc.socioeconomic_addendum_ids or []" t-as="nota">
+                            <tr style="color:blue">            
+                                <td><span t-esc="nota.date"/></td>
+                                <td><span t-esc="nota.description"/></td>
+                            </tr>
+                        </t>
+                    </table>
+                </t>
+                
+                <div class="row" id="general">
+                    <strong style="color: #76D7C4;">Familia:</strong>
+                </div>
+
+                <div class="row" id="general">
+                    <strong style="color: #76D7C4;">APGAR Familiar</strong>
+                </div>
+
+                <table class="table table-condensed">
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Ayuda familiar: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Problemas discutidos: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Decisiones tomadas: </span></th>
+                    </tr>
+                    <tr>            
+                        <td><span t-field="doc.fam_apgar_help"/></td>            
+                        <td><span t-field="doc.fam_apgar_discussion"/></td>
+                        <td><span t-field="doc.fam_apgar_decisions"/></td>
+                    </tr>
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Tiempo compartido: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Afecto familiar: </span></th>
+                    </tr>
+                    <tr>            
+                        <td><span t-field="doc.fam_apgar_timesharing"/></td>            
+                        <td><span t-field="doc.fam_apgar_affection"/></td>
+                    </tr> 
+                </table>
+
+                <div class="row" id="general">
+                    <strong style="color: #76D7C4;">Otros Problemas Familiares</strong>
+                </div>
+
+                <table class="table table-condensed">
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Padre/Madre soltero[a): </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Violencia doméstica: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Trabajo infantil: </span></th>
+                    </tr>
+                    <tr>            
+                        <td><span t-field="doc.single_parent"/></td>            
+                        <td><span t-field="doc.domestic_violence"/></td>         
+                        <td><span t-field="doc.working_children"/></td>
+                    </tr> 
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Embarazo adolescente: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Abuso sexual: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> ¿Familiar con adicción a las drogas o alcohólico?: </span></th>
+                    </tr>
+                    <tr>            
+                        <td><span t-field="doc.teenage_pregnancy"/></td>            
+                        <td><span t-field="doc.sexual_abuse"/></td>         
+                        <td><span t-field="doc.drug_addiction"/></td>
+                    </tr> 
+                    <tr> 
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Antecedentes penales: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Actualmente en prisión: </span></th>
+                        <th style="border: 0px ; color: #2E86C1;" class="text-left"><span style="font-weight:bold;"> Pariente en prisión: </span></th>
+                    </tr>
+                    <tr>            
+                        <td><span t-field="doc.prison_past"/></td>            
+                        <td><span t-field="doc.prison_current"/></td>         
+                        <td><span t-field="doc.relative_in_prison"/></td>
+                    </tr> 
+                </table>
+
+                <t t-if="len(doc.familyeconomic_addendum_ids) > 0">
+                    <table class="table table-condensed"> 
+                        <tr> 
+                            <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                <span style="font-weight:bold;"> Fecha: </span>
+                            </th>
+                            <th style="border: 0px ; color: #2E86C1;" class="text-left"> 
+                                <span style="font-weight:bold;"> Nota: </span>
+                            </th>
+                        </tr>
+                        <t t-foreach="doc.familyeconomic_addendum_ids or []" t-as="nota">
+                            <tr style="color:blue">            
+                                <td><span t-esc="nota.date"/></td>
+                                <td><span t-esc="nota.description"/></td>
+                            </tr>
+                        </t>
+                    </table>
+                </t>
+
+            </t>
+        </div>
+        <br/>
+        <br/>
+        <div>
+            <div>
+                <string>he leído y acepto política de privacidad</string>
+                <br/>
+                <br/>
+                <strong>Nombre: </strong>
+                <span style="color: #0083FF" t-field="doc.patient_id.name"/> <span style="color: #0083FF" t-field="doc.patient_id.last_name1"/> <span style="color: #0083FF" t-field="doc.patient_id.last_name2"/>
+            </div>
+            <br/>
+            <div>
+                <strong>Firma: _____________________</strong>
+            </div>
+            <br/>
+            <div>
+                <strong>Fecha: </strong>
+                <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d %H:%M')"/>
+            </div>
+        </div>
+    </t>
+</template>
+
+
+<template id="report_clinical_history_medic">
+    <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="doc">
+            <t t-call="drable_tools.report_clinical_history_document_medic" t-lang="doc.patient_id.lang"/>
+        </t>
+    </t>
+</template>
+
+<report
+            id="clinical_history_medic"
+            model="medical.patient.history"
+            string="Historia clinica inicial con comentarios" 
+            report_type="qweb-pdf"
+            name="drable_tools.report_clinical_history_medic"
+            file="drable_tools.report_clinical_history_medic"
+            
+        />
+
+</odoo>

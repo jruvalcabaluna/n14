@@ -1,0 +1,22 @@
+name,is_vaccine,sale_ok,purchase_ok
+NCG,1,False,False
+Hepatitis B,1,False,False
+Pentavalente acelular,1,False,False
+Rotavirus,1,False,False
+Neumococo conjugada,1,False,False
+Influenza,1,False,False
+Influenza segunda dosis,1,False,False
+SRP,1,False,False
+Influenza refuerzo anual,1,False,False
+DPT(refuerzo),1,False,False
+Refuerzo anual influenza (octubre-enero),1,False,False
+OPV (polio oral) de los 6 a los 59 meses en 1 y 2 Semanas Nacionales de Salud,1,False,False
+SRP(refuerzo),1,False,False
+VPH(Virus de Papiloma Humano),1,False,False
+TD,1,False,False
+SR,1,False,False
+Antihepatitis B,1,False,False
+Tdpa,1,False,False
+Antiinflueza,1,False,False
+Antineoumocócica polivalente,1,False,False
+Anticovid,1,False,False

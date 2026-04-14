@@ -1,0 +1,1731 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+
+        <!--Account Invoice CFDI v3.3-->
+        <!-- Modificacion de la vista formulario del Diario -->
+        <record model="ir.ui.view" id="account_move_invoice_traslado_form_view">
+            <field name="name">account.move.traslado.form.view</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='payment_reference']" position="after">
+                    <!--<group attrs="{'invisible': [('move_type', 'not in', ('out_invoice', 'out_refund'))]}">
+                        <group string="Complemento carta porte">-->
+                    <field name="cfdi_traslado" string="¿Necesita carta porte?" attrs="{'invisible': [('move_type', 'not in', ('out_invoice', 'out_refund'))]}"/>
+                    <field name="tipo_transporte" attrs="{'invisible': [('cfdi_traslado','=',False)]}"/>
+                    <field name="comprobante" attrs="{'invisible': [('cfdi_traslado','=',False)]}"/>
+                    <field name="mx_cfdi_traslado_journal_id" invisible="1"/>
+                    <field name="mx_cfdi_traslado_pac_status" invisible="1"/>
+                    <!--    </group>
+                    </group>-->
+                </xpath>
+                <xpath expr="//page[@id='invoice_tab']" position="replace">
+                    <page string="Mercancias" id="invoice_tab" attrs="{'invisible': [('move_type', '=', 'entry')]}">
+                                <group attrs="{'invisible': [('cfdi_traslado','=',False)]}">
+                                    <group>
+                                        <field name="pbruto_total" attrs="{'required': [('cfdi_traslado','=',True)]}" invisible="1"/>
+                                        <field name="unidad_peso" domain="[('code','like','X%')]" attrs="{'required': [('cfdi_traslado','=',True)]}"/>
+                                        <field name="total_merc" attrs="{'required': [('cfdi_traslado','=',True)]}" invisible="1"/>
+                                    </group>
+                                    <group>
+                                        <field name="peso_total" invisible="1"/>
+                                        <field name="cargo_tasacion" invisible="1"/>
+                                    </group>
+                                </group>
+                                <field name="invoice_line_ids" nolabel="1" widget="section_and_note_one2many" mode="tree,kanban" context="{'type': move_type, 'journal_id': mx_cfdi_traslado_journal_id, 'default_invoice_id': id, 'default_unidad_peso': unidad_peso, 'default_tipo_transporte': tipo_transporte, 'default_cfdi_traslado': cfdi_traslado}">
+                                        <tree string="Invoice Lines">
+                                            <control>
+                                                <create string="Agregar producto/mercancia"/>
+                                            </control>
+
+                                            <field name="sequence" widget="handle"/>
+                                        <field name="cfdi_traslado" invisible="1"/>
+                                        <field name="move_id" invisible="1"/>
+                                        <field name="move_name" invisible="1"/>
+                                        <field name="product_id" string="Producto" optional="show" domain="                                                     context.get('default_move_type') in ('out_invoice', 'out_refund', 'out_receipt')                                                     and [('sale_ok', '=', True), '|', ('company_id', '=', False), ('company_id', '=', parent.company_id)]                                                     or [('purchase_ok', '=', True), '|', ('company_id', '=', False), ('company_id', '=', parent.company_id)]                                                " required="1"/>
+                                        <field name="name" string="Descripción" widget="section_and_note_text" attrs="{'required': [('parent.move_type', 'not in', ('in_invoice', 'in_refund','in_receipt'))]}"/>
+                                        <field name="account_id" groups="account.group_account_readonly" options="{'no_create': True}" domain="[('deprecated', '=', False), ('user_type_id.type', 'not in', ('receivable', 'payable')), ('company_id', '=', parent.company_id), ('is_off_balance', '=', False)]" invisible="1"/>
+                                        <field name="quantity" string="Cantidad"/>
+                                        <field name="product_uom_category_id" invisible="1"/>
+                                        <field name="product_uom_id" string="Unidad" groups="uom.group_uom" optional="show"/>
+                                        <field name="price_unit" string="Precio"/>
+                                        <field name="discount" string="Disc.%" optional="hide"/>
+                                        <field name="tax_ids" widget="many2many_tags" domain="[('type_tax_use', '=?', parent.invoice_filter_type_domain), ('company_id', '=', parent.company_id)]" context="{'append_type_to_tax_name': not parent.invoice_filter_type_domain}" options="{'no_create': True}" optional="show"/>
+                                        <field name="price_subtotal" string="Subtotal" groups="account.group_show_line_subtotals_tax_excluded"/>
+                                        <field name="price_total" string="Total" groups="account.group_show_line_subtotals_tax_included" invisible="1"/>
+                                        <field name="dimensiones" invisible="1"/>
+                                        <field name="material_peligroso" invisible="1"/>
+                                        <field name="material_id" invisible="1"/>
+                                        <field name="embalaje" invisible="1"/>
+                                        <field name="descemb" invisible="1"/>
+                                        <field name="pesokg" invisible="1"/>
+                                        <field name="currency_id" invisible="1"/>
+                                        <field name="uuid_comext" invisible="1"/>
+                                        
+                                        <field name="partner_id" invisible="1"/>
+                                        <field name="amount_currency" invisible="1"/>
+                                        <field name="debit" invisible="1"/>
+                                        <field name="credit" invisible="1"/>
+                                        <field name="date" invisible="1"/>
+                                        <field name="date_maturity" invisible="1"/>
+
+                                        <field name="tax_line_id" invisible="1"/>
+                                        <field name="tax_repartition_line_id" invisible="1"/>
+                                        <field name="tax_tag_ids" invisible="1"/>
+                                        <field name="tax_base_amount" invisible="1"/>
+                                        <field name="tax_exigible" invisible="1"/>
+                                        <field name="company_id" invisible="1"/>
+                                        <field name="company_currency_id" invisible="1"/>
+                                        <field name="recompute_tax_line" invisible="1" force_save="1"/>
+                                        <field name="display_type" force_save="1" invisible="1"/>
+                                        <field name="is_rounding_line" invisible="1"/>
+                                        <field name="exclude_from_invoice_tab" invisible="1"/>
+                                        <field name="account_internal_type" invisible="1"/>
+                                        <field name="account_internal_group" invisible="1"/>
+                                        </tree>
+                                        <form>
+                                            <sheet>
+                                                <group>
+                                                    <group>
+                                                        <field name="move_id" invisible="1"/>
+                                                        <field name="cfdi_traslado" invisible="1"/>
+                                                        <field name="product_id" string="Mercancia" required="1"/>
+                                                        <field name="quantity" string="Cantidad" required="1"/>
+                                                        <field name="pesokg" attrs="{'invisible':  [('cfdi_traslado','=',False)],'required': [('cfdi_traslado','=',True)]}"/>
+                                                        <field name="peso_bruto" attrs="{'invisible':  [('cfdi_traslado','=',False)]}" invisible="1"/>
+                                                        <field name="peso_neto" attrs="{'invisible':  [('cfdi_traslado','=',False)]}" invisible="1"/>
+                                                        <field name="price_unit" string="Precio"/>
+                                                        <field name="material_peligroso" attrs="{'invisible':  [('cfdi_traslado','=',False)]}"/>
+                                                        <field name="embalaje" attrs="{'invisible':  [('cfdi_traslado','=',False)]}"/>
+                                                        <field name="uuid_comext" attrs="{'invisible':  [('cfdi_traslado','=',False)]}"/>
+                                                        <field name="tipo_transporte" attrs="{'invisible':  [('cfdi_traslado','=',False)]}" invisible="1"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="name" string="Descripción" required="1"/>
+                                                        <field name="product_uom_category_id" invisible="1"/>
+                                                        <field name="product_uom_id" string="Unidad" required="1"/>
+                                                        <field name="peso_tara" attrs="{'invisible':  [('cfdi_traslado','=',False)]}" invisible="1"/>
+                                                        <field name="unidad_peso" attrs="{'invisible':  [('cfdi_traslado','=',False)],'required': [('cfdi_traslado','=',True)]}"/>
+                                                        <field name="dimensiones" attrs="{'invisible':  [('cfdi_traslado','=',False)]}"/>
+                                                        <field name="material_id" attrs="{'invisible': [('material_peligroso','!=','si')], 'required': [('material_peligroso','=','si')]}"/>
+                                                        <field name="descemb" attrs="{'invisible': [('embalaje','!=','si')], 'required': [('embalaje','=','si')]}"/>
+                                                        <field name="company_id" invisible="1"/>
+                                                        <field name="currency_id2" string="Moneda" attrs="{'invisible':  [('cfdi_traslado','=',False)]}"/>
+                                                        <field name="pedimento_ids" widget="many2many_tags" attrs="{'invisible':  [('cfdi_traslado','=',False)]}"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="move_name" invisible="1"/>
+                                                        <field name="account_id" groups="account.group_account_readonly" options="{'no_create': True}" domain="[('deprecated', '=', False), ('user_type_id.type', 'not in', ('receivable', 'payable')), ('company_id', '=', parent.company_id), ('is_off_balance', '=', False)]" invisible="1"/>
+                                                        <field name="discount" string="Disc.%" optional="hide" invisible="1"/>
+                                                        <field name="tax_ids" widget="many2many_tags" domain="[('type_tax_use', '=?', parent.invoice_filter_type_domain), ('company_id', '=', parent.company_id)]" context="{'append_type_to_tax_name': not parent.invoice_filter_type_domain}" options="{'no_create': True}" optional="show" invisible="1"/>
+                                                        <field name="price_subtotal" string="Subtotal" groups="account.group_show_line_subtotals_tax_excluded" invisible="1"/>
+                                                        <field name="price_total" string="Total" groups="account.group_show_line_subtotals_tax_included" invisible="1"/>
+                                                        <field name="partner_id" invisible="1"/>
+                                                        <field name="amount_currency" invisible="1"/>
+                                                        <field name="debit" invisible="1"/>
+                                                        <field name="credit" invisible="1"/>
+                                                        <field name="date" invisible="1"/>
+                                                        <field name="date_maturity" invisible="1"/>
+
+                                                        <field name="tax_line_id" invisible="1"/>
+                                                        <field name="tax_repartition_line_id" invisible="1"/>
+                                                        <field name="tax_tag_ids" invisible="1"/>
+                                                        <field name="tax_base_amount" invisible="1"/>
+                                                        <field name="tax_exigible" invisible="1"/>
+                                                        <field name="company_id" invisible="1"/>
+                                                        <field name="company_currency_id" invisible="1"/>
+                                                        <field name="recompute_tax_line" invisible="1" force_save="1"/>
+                                                        <field name="display_type" force_save="1" invisible="1"/>
+                                                        <field name="is_rounding_line" invisible="1"/>
+                                                        <field name="exclude_from_invoice_tab" invisible="1"/>
+                                                        <field name="account_internal_type" invisible="1"/>
+                                                        <field name="account_internal_group" invisible="1"/>
+                                                    </group>
+                                                </group>
+                                                <notebook colspan="4">
+                                                    <!--<page string="Detalle de mercancía">
+                                                        <group>
+                                                            <group>-->
+                                                                <!--<field name="num_piezas"/>-->
+                                                            <!--</group>
+                                                            <group>
+                                                            </group>
+                                                        </group>
+                                                    </page>-->
+                                                    <!--<page string="Pedimentos">
+                                                        <field name="pedimento_ids" widget="one2many_list">
+                                                            <tree editable="bottom">
+                                                                <control>
+                                                                    <create string="Agregar"/>
+                                                                </control>
+                                                                <field name="name"/>
+                                                                <field name="line_id" invisible="1"/>
+                                                            </tree>
+                                                        </field>
+                                                    </page>-->
+                                                    <page string="Guias" attrs="{'invisible':  [('cfdi_traslado','=',False)]}" context="{'default_peso_guia': peso_neto}">
+                                                        <field name="guia_ids" widget="one2many_list">
+                                                            <tree editable="bottom">
+                                                                <control>
+                                                                    <create string="Agregar"/>
+                                                                </control>
+                                                                <field name="name"/>
+                                                                <field name="desc_guia"/>
+                                                                <field name="peso_guia"/>
+                                                                <field name="line_id" invisible="1"/>
+                                                            </tree>
+                                                        </field>
+                                                    </page>
+                                                    <!--<page string="Cantidad tranportada" attrs="{'invisible':  [('cfdi_traslado','=',False)]}">
+                                                        <field name="cantidad_ids" widget="one2many_list" context="{'default_tipo_transporte': tipo_transporte}">
+                                                            <tree editable="bottom">
+                                                                <control>
+                                                                    <create string="Agregar"/>
+                                                                </control>
+                                                                <field name="qty"/>
+                                                                <field name="origen"/>
+                                                                <field name="destino"/>
+                                                                <field name="tipo_transporte" invisible="1"/>
+                                                                <field name="line_id" invisible="1"/>
+                                                            </tree>
+                                                        </field>
+                                                    </page>-->
+                                                </notebook>
+                                            </sheet>
+                                        </form>
+                                </field>        
+                            </page>
+                </xpath>
+
+                <xpath expr="//page[@name='other_info']" position="before">
+                    <page string="Servicio de envio" attrs="{'invisible': [('cfdi_traslado','=',False)]}">
+                        <group string="Servicio">
+                            <group>
+                                <field name="product_fleet_id" required="1" domain="[('type','=','service')]"/>
+                                <field name="fleet_qty" required="1"/>
+                                <field name="fleet_uom_id" required="1"/>
+                            </group>
+                            <group>
+                                <field name="fleet_name" required="1"/>
+                                <field name="fleet_price" required="1"/>
+                                <!--<field name="country_id"/>-->
+                            </group>
+                        </group>
+                    </page>
+                    <page string="Ubicaciones" attrs="{'invisible': [('cfdi_traslado','=',False)]}">
+                                <field name="ubicacion_ids" context="{'default_tipo_transporte': tipo_transporte}">
+                                    <tree>
+                                        <control>
+                                            <create string="Agregar ubicación"/>
+                                        </control>
+                                        <field name="move_id" invisible="1"/>
+                                        <field name="tipo_transporte" invisible="1"/>
+                                        <field name="tipo_ubicacion" required="1"/>
+                                        <field name="partner_id" required="1"/>
+                                        <field name="num_estacion" required="1"/>
+                                        <field name="nom_estacion" required="1"/>
+                                        <field name="nacional" required="1"/>
+                                        <field name="mx_cfdi_traslado_tipo_estacion" required="1"/>
+                                        <field name="dist_rec" attrs="{'invisible': [('tipo_ubicacion','!=','Destino')], 'required': [('tipo_ubicacion','=','Destino')]}"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            
+                            <page string="Autotransporte" attrs="{'invisible': ['|',('cfdi_traslado','=',False),('tipo_transporte','!=','01'),]}">
+                                <group>
+                                    <group>
+                                        <field name="permsct" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','01')]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="numpermsct" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','01')]}"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page string="Identificación vehicular">
+                                        <group>
+                                            <group>
+                                                <field name="cvehicular" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','01')]}"/>
+                                                <field name="amvm" placeholder="2022" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','01')]}"/>
+                                            </group>
+                                            <group>
+                                                <field name="placavm" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','01')]}"/>
+                                            </group>
+                                        </group>
+                                    </page>
+                                    <page string="Seguro">
+                                        <group>
+                                            <group>
+                                                <field name="aseguradora" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','01')]}"/>
+                                                <field name="aseguradora_ma"/>
+                                                <field name="aseguradora_carga"/>
+                                                <field name="prima_seguro"/>
+                                            </group>
+                                            <group>
+                                                <field name="poliza_seguro" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','01')]}"/>
+                                                <field name="poliza_ma"/>
+                                                <field name="poliza_carga"/>
+                                            </group>
+                                        </group>
+                                    </page>
+                                    <page string="Remolques">
+                                        <field name="remolque_ids">
+                                            <tree editable="bottom">
+                                                <control>
+                                                    <create string="Agregar"/>
+                                                </control>
+                                                <field name="subtipo_id"/>
+                                                <field name="name"/>
+                                                <field name="move_id" invisible="1"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page string="Maritimo" attrs="{'invisible': ['|',('cfdi_traslado','=',False),('tipo_transporte','!=','02')]}">
+                                <group>
+                                    <group>
+                                        <field name="permsct" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="tipoemb" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="omi" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="arqueo" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="an_name" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="itc" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="nomemb"/>
+                                        <field name="manga"/>
+                                        <field name="linanav"/>
+                                        <field name="numconemb"/>
+                                    </group>
+                                    <group>
+                                        <field name="numpermsct" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="matricula" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="nacemb" attrs="{'required': [('tipo_transporte','=','02')]}"/>
+                                        <field name="tipocarga" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="numautnav" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="embyear"/>
+                                        <field name="eslora"/>
+                                        <field name="calado"/>
+                                        <field name="numviaje"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page string="Seguro">
+                                        <group>
+                                            <group>
+                                                <field name="aseguradora" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                                <field name="aseguradora_ma"/>
+                                                <field name="aseguradora_carga"/>
+                                                <field name="prima_seguro"/>
+                                            </group>
+                                            <group>
+                                                <field name="poliza_seguro" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','02')]}"/>
+                                                <field name="poliza_ma"/>
+                                                <field name="poliza_carga"/>
+                                            </group>
+                                        </group>
+                                    </page>
+                                    <page string="Contenedores">
+                                        <field name="contenedor_ids">
+                                            <tree editable="bottom">
+                                                <control>
+                                                    <create string="Agregar"/>
+                                                </control>
+                                                <field name="name" required="1"/>
+                                                <field name="tipo" required="1"/>
+                                                <field name="precinto"/>
+                                                <field name="move_id" invisible="1"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page string="Aereo" attrs="{'invisible': ['|',('cfdi_traslado','=',False),('tipo_transporte','!=','03')]}">
+                                <group>
+                                    <group>
+                                        <field name="permsct" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','03')]}"/>
+                                        <field name="numguia" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','03')]}"/>
+                                        <field name="matricula" string="Matricula aeronave"/>
+                                        <field name="embarcador_id"/>
+                                    </group>
+                                    <group>
+                                        <field name="numpermsct" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','03')]}"/>
+                                        <field name="codetrans" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','03')]}"/>
+                                        <field name="lcontrato"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page string="Seguro">
+                                        <group>
+                                            <group>
+                                                <field name="aseguradora" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','03')]}"/>
+                                                <field name="aseguradora_ma"/>
+                                                <field name="aseguradora_carga"/>
+                                                <field name="prima_seguro"/>
+                                            </group>
+                                            <group>
+                                                <field name="poliza_seguro" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','03')]}"/>
+                                                <field name="poliza_ma"/>
+                                                <field name="poliza_carga"/>
+                                            </group>
+                                        </group>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page string="Ferroviario" attrs="{'invisible': ['|',('cfdi_traslado','=',False),('tipo_transporte','!=','04')]}">
+                                <group>
+                                    <group>
+                                        <field name="tiposervicio" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','04')]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="tipotrafico" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','04')]}"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page string="Derecho de paso">
+                                        <field name="derecho_ids">
+                                            <tree editable="bottom">
+                                                <control>
+                                                    <create string="Agregar"/>
+                                                </control>
+                                                <field name="tipoderecho" required="1"/>
+                                                <field name="kilometrajef" required="1"/>
+                                                <field name="move_id" invisible="1"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                    <page string="Carro">
+                                        <field name="carro_ids">
+                                            <tree>
+                                                <control>
+                                                    <create string="Agregar"/>
+                                                </control>
+                                                <field name="tipocarro"/>
+                                                <field name="matcarro"/>
+                                                <field name="guiacarro"/>
+                                                <field name="tncarro"/>
+                                                <field name="move_id" invisible="1"/>
+                                            </tree>
+                                            <form>
+                                                <group>
+                                                    <group>
+                                                        <field name="tipocarro" required="1"/>
+                                                        <field name="guiacarro" required="1"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="matcarro" required="1"/>
+                                                        <field name="tncarro" required="1"/>
+                                                        <field name="move_id" invisible="1"/>
+                                                    </group>
+                                                </group>
+                                                <notebook>
+                                                    <page string="Contenedor">
+                                                        <field name="contenedor_ids">
+                                                            <tree editable="bottom">
+                                                                <control>
+                                                                    <create string="Agregar"/>
+                                                                </control>
+                                                                <field name="tipo2" required="1"/>
+                                                                <field name="pesoc" required="1"/>
+                                                                <field name="pesomerc" required="1"/>
+                                                                <field name="carro_id" invisible="1"/>
+                                                            </tree>
+                                                        </field>
+                                                    </page>
+                                                </notebook>
+                                            </form>
+                                        </field>
+                                    </page>
+                                    <page string="Seguro">
+                                        <group>
+                                            <group>
+                                                <field name="aseguradora" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','01')]}"/>
+                                                <field name="aseguradora_ma"/>
+                                                <field name="aseguradora_carga"/>
+                                                <field name="prima_seguro"/>
+                                            </group>
+                                            <group>
+                                                <field name="poliza_seguro" attrs="{'required': [('cfdi_traslado','=',True),('tipo_transporte','=','01')]}"/>
+                                                <field name="poliza_ma"/>
+                                                <field name="poliza_carga"/>
+                                            </group>
+                                        </group>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page string="Figura transporte" attrs="{'invisible': [('cfdi_traslado','=',False)]}">
+                                <field name="tf_ids">
+                                    <tree editable="bottom">
+                                        <control>
+                                            <create string="Agregar"/>
+                                        </control>
+                                        <field name="operator_id" required="1"/>
+                                        <field name="tipofigura" required="1"/>
+                                        <field name="parte" required="1"/>
+                                        <field name="numlic"/>
+                                        <field name="move_id" invisible="1"/>
+                                    </tree>
+                                    <form>
+                                        <group>
+                                            <group>
+                                                <field name="operator_id" required="1"/>
+                                                <field name="tipofigura" required="1"/>
+                                                <field name="country_id" invisible="1"/>
+                                                <field name="country_code" invisible="1"/>
+                                            </group>
+                                            <group>
+                                                <field name="parte" required="1"/>
+                                                <field name="numlic"/>
+                                                <field name="vatf" attrs="{'invisible': [('country_code','=','MX')]}"/>
+                                            </group>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                </xpath>
+            </field>
+        </record>
+
+        <menuitem id="menu_carta_porte_traslado" name="Carta porte" sequence="10" web_icon="mx_cfdi_traslado,static/description/square_icon.png"/>
+
+        <record model="ir.ui.view" id="account_move_traslado_form_view">
+            <field name="name">account.move.traslado.form.view</field>
+            <field name="model">account.move</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form string="Carta porte">
+                    <header>
+                        <button name="button_generate_cfdi_traslado" type="object" class="oe_highlight" string="Generar CFDI de traslado" attrs="{'invisible': [('mx_cfdi_traslado_pac_status','in', ['signed','cancelled'])]}"/>
+                        <field name="traslado_state" widget="statusbar" statusbar_visible="draft,done"/>
+                    </header>
+                    <sheet>
+                        <group string="General">
+                            <group>
+                                <field name="partner_id" string="Cliente"/>
+                                <field name="cfdi_traslado" invisible="1"/>
+                                <field name="mx_cfdi_uso_traslado" invisible="1"/>
+                                <field name="state" invisible="1"/>
+                                <field name="mx_cfdi_traslado_journal_id" required="1"/>
+                                <field name="edi_state" invisible="1"/>
+                                <field name="tipo_transporte" required="1"/>
+                                <field name="traslado_sequence_id" groups="base.group_system"/>
+                                <!--<field name="order_number"/>-->
+                            </group>
+                            <group>
+                                <field name="invoice_date" required="1" string="Fecha de comprobante"/><!--<field name="departure_date"/>-->
+                                <field name="transporte_internacional" invisible="1"/>
+                                <label for="mx_cfdi_traslado_pac_status"/>
+                                <field name="invoice_date" string="Fecha de comprobante" invisible="1"/>
+                                <div class="o_row">
+                                    <field name="mx_cfdi_traslado_pac_status"/>
+                                    <button name="mx_cfdi_traslado_update_pac_status" string="Reintentar" class="oe_link" type="object" groups="account.group_account_invoice" attrs="{'invisible': [('mx_cfdi_traslado_pac_status','in', ['signed','cancelled'])]}"/>
+                                </div>
+                                <field name="mx_cfdi_usage" string="Uso de cfdi"/>
+                            </group>
+                        </group>
+                        <group string="Servicio">
+                            <group>
+                                <field name="product_fleet_id" required="1" domain="[('type','=','service')]"/>
+                                <field name="fleet_qty" required="1"/>
+                                <field name="fleet_uom_id" required="1"/>
+                            </group>
+                            <group>
+                                <field name="fleet_name" required="1"/>
+                                <field name="fleet_price" required="1"/>
+                                <!--<field name="country_id"/>-->
+                            </group>
+                        </group>
+                        <!--<group string="Datos de ubicaciones">
+                            <field name="ubicacion_ids">
+                                <tree>
+                                    <field name="move_id" invisible="1"/>
+                                    <field name="tipo_ubicacion" required="1"/>
+                                    <field name="partner_id" required="1"/>
+                                    <field name="num_estacion" required="1"/>
+                                    <field name="nom_estacion" required="1"/>
+                                    <field name="nacional" required="1"/>
+                                    <field name="mx_cfdi_traslado_tipo_estacion" required="1"/>
+                                    <field name="dist_rec" attrs="{'invisible': [('tipo_ubicacion','!=','Destino')], 'required': [('tipo_ubicacion','=','Destino')]}"/>
+                                </tree>
+                            </field>-->
+                            <!--<group>-->
+                                <!--<field name="partner_receipt_id"/>-->
+                                <!--<field name="mx_cfdi_traslado_tipo_estacion"/>-->
+                            <!--</group>
+                            <group>-->
+                                <!--<field name="partner_fleet_id"/>-->
+                                <!--<field name="invoice_date" required="1"/>-->
+                            <!--</group>-->
+                        <!--</group>-->
+                        <!--<group string="Descripción y/o designación de las mercancias a transportar">
+                            <group>
+                                <field name="peso_total"/>
+                                <field name="total_merc"/>
+                                <field name="cargo_tasacion"/>
+                            </group>
+                            <group>
+                                <field name="pbruto_total"/>
+                                <field name="unidad_peso"/>
+                            </group>-->
+                            <!--<group>
+                                <field name="product_description"/>
+                                <field name="estimate_weight"/>
+                                <field name="dangerous_material" widget="radio"/>
+                                <p>Adjuntar ticket en su caso</p>
+                            </group>
+                            <group>
+                                <field name="estimate_meters"/>
+                                <field name="estimate_liters"/>
+                                <field name="declared_value"/>
+                                <field name="indemnization"/>
+                            </group>-->
+                        <!--</group>
+                        <group>
+                            <field name="traslado_comment"/>
+                        </group>-->
+                        <group attrs="{'invisible': [('mx_cfdi_traslado_pac_status','!=','signed')]}">
+                            <group>
+                                <field name="mx_cfdi_traslado_name"/>
+                                <field name="mx_cfdi_traslado_uuid"/>
+                            </group>
+                            <group>
+                                <field name="mx_cfdi_traslado"/>
+                                <field name="company_id" invisible="1"/>
+                                <field name="move_type" invisible="1"/>
+                                <field name="invoice_filter_type_domain" invisible="1"/>
+                            </group>
+                        </group>
+                            
+                        <notebook colspan="4">
+                            <page string="Ubicaciones">
+                                <field name="ubicacion_ids" context="{'default_tipo_transporte': tipo_transporte}">
+                                    <tree>
+                                        <control>
+                                            <create string="Agregar ubicación"/>
+                                        </control>
+                                        <field name="move_id" invisible="1"/>
+                                        <field name="tipo_transporte" invisible="1"/>
+                                        <field name="tipo_ubicacion" required="1"/>
+                                        <field name="partner_id" required="1"/>
+                                        <field name="num_estacion" required="1"/>
+                                        <field name="nom_estacion" required="1"/>
+                                        <field name="nacional" required="1"/>
+                                        <field name="mx_cfdi_traslado_tipo_estacion" required="1"/>
+                                        <field name="dist_rec" attrs="{'invisible': [('tipo_ubicacion','!=','Destino')], 'required': [('tipo_ubicacion','=','Destino')]}"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Mercancias">
+                                <group>
+                                    <group>
+                                        <field name="pbruto_total" required="1"/>
+                                        <field name="unidad_peso" domain="[('code','like','X%')]" required="1"/>
+                                        <field name="total_merc" required="1"/>
+                                    </group>
+                                    <group>
+                                        <field name="peso_total"/>
+                                        <field name="cargo_tasacion"/>
+                                    </group>
+                                </group>
+                                <field name="invoice_line_ids" nolabel="1" widget="section_and_note_one2many" mode="tree,kanban" context="{'type': move_type, 'journal_id': mx_cfdi_traslado_journal_id, 'default_invoice_id': id, 'default_unidad_peso': unidad_peso, 'default_tipo_transporte': tipo_transporte}">
+                                        <tree string="Invoice Lines"><!-- editable="bottom">-->
+                                            <control>
+                                                <create string="Agregar mercancia"/>
+                                            </control>
+
+                                            <field name="sequence" widget="handle"/>
+                                        <field name="move_name" invisible="1"/>
+                                        <field name="product_id" string="Mercancia" optional="show" domain="                                                     context.get('default_move_type') in ('out_invoice', 'out_refund', 'out_receipt')                                                     and [('sale_ok', '=', True), '|', ('company_id', '=', False), ('company_id', '=', parent.company_id)]                                                     or [('purchase_ok', '=', True), '|', ('company_id', '=', False), ('company_id', '=', parent.company_id)]                                                " required="1"/>
+                                        <field name="name" string="Descripción" widget="section_and_note_text" attrs="{'required': [('parent.move_type', 'not in', ('in_invoice', 'in_refund','in_receipt'))]}"/>
+                                        <field name="account_id" groups="account.group_account_readonly" options="{'no_create': True}" domain="[('deprecated', '=', False), ('user_type_id.type', 'not in', ('receivable', 'payable')), ('company_id', '=', parent.company_id), ('is_off_balance', '=', False)]" invisible="1"/>
+                                        <field name="quantity" string="Cantidad"/>
+                                        <field name="product_uom_category_id" invisible="1"/>
+                                        <field name="product_uom_id" string="Unidad" groups="uom.group_uom" optional="show"/>
+                                        <field name="price_unit" string="Precio"/>
+                                        <field name="discount" string="Disc.%" optional="hide"/>
+                                        <field name="tax_ids" widget="many2many_tags" domain="[('type_tax_use', '=?', parent.invoice_filter_type_domain), ('company_id', '=', parent.company_id)]" context="{'append_type_to_tax_name': not parent.invoice_filter_type_domain}" options="{'no_create': True}" optional="show" invisible="1"/>
+                                        <field name="price_subtotal" string="Subtotal" groups="account.group_show_line_subtotals_tax_excluded" invisible="1"/>
+                                        <field name="price_total" string="Total" groups="account.group_show_line_subtotals_tax_included" invisible="1"/>
+                                        <field name="dimensiones" invisible="1"/>
+                                        <field name="material_peligroso"/>
+                                        <field name="material_id" invisible="1"/>
+                                        <field name="embalaje" invisible="1"/>
+                                        <field name="descemb" invisible="1"/>
+                                        <field name="pesokg"/>
+                                        <field name="currency_id" invisible="1"/>
+                                        <field name="uuid_comext" invisible="1"/>
+                                        <!-- Others fields -->
+                                        <field name="partner_id" invisible="1"/>
+                                        <field name="amount_currency" invisible="1"/>
+                                        <field name="debit" invisible="1"/>
+                                        <field name="credit" invisible="1"/>
+                                        <field name="date" invisible="1"/>
+                                        <field name="date_maturity" invisible="1"/>
+
+                                        <field name="tax_line_id" invisible="1"/>
+                                        <field name="tax_repartition_line_id" invisible="1"/>
+                                        <field name="tax_tag_ids" invisible="1"/>
+                                        <field name="tax_base_amount" invisible="1"/>
+                                        <field name="tax_exigible" invisible="1"/>
+                                        <field name="company_id" invisible="1"/>
+                                        <field name="company_currency_id" invisible="1"/>
+                                        <field name="recompute_tax_line" invisible="1" force_save="1"/>
+                                        <field name="display_type" force_save="1" invisible="1"/>
+                                        <field name="is_rounding_line" invisible="1"/>
+                                        <field name="exclude_from_invoice_tab" invisible="1"/>
+                                        <field name="account_internal_type" invisible="1"/>
+                                        <field name="account_internal_group" invisible="1"/>
+                                        </tree>
+                                        <form>
+                                            <sheet>
+                                                <group>
+                                                    <group>
+                                                        <field name="product_id" string="Mercancia" required="1"/>
+                                                        <field name="quantity" string="Cantidad" required="1"/>
+                                                        <field name="pesokg" required="1"/>
+                                                        <field name="price_unit" string="Precio"/>
+                                                        <field name="material_peligroso"/>
+                                                        <field name="embalaje"/>
+                                                        <field name="uuid_comext"/>
+                                                        <field name="tipo_transporte" invisible="1"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="name" string="Descripción" required="1"/>
+                                                        <field name="product_uom_category_id" invisible="1"/>
+                                                        <field name="product_uom_id" string="Unidad" required="1"/>
+                                                        <field name="dimensiones"/>
+                                                        <field name="material_id" attrs="{'invisible': [('material_peligroso','!=','si')], 'required': [('material_peligroso','=','si')]}"/>
+                                                        <field name="descemb" attrs="{'invisible': [('embalaje','!=','si')], 'required': [('embalaje','=','si')]}"/>
+                                                        <field name="currency_id2" string="Moneda"/>
+                                                        <!--<field name="detalle_id" options="{'no_quick_create': True, 'no_easy_create': True}"/>-->
+                                                    </group>
+                                                    <group>
+                                                        <field name="move_name" invisible="1"/>
+                                                        <field name="account_id" groups="account.group_account_readonly" options="{'no_create': True}" domain="[('deprecated', '=', False), ('user_type_id.type', 'not in', ('receivable', 'payable')), ('company_id', '=', parent.company_id), ('is_off_balance', '=', False)]" invisible="1"/>
+                                                        <field name="discount" string="Disc.%" optional="hide" invisible="1"/>
+                                                        <field name="tax_ids" widget="many2many_tags" domain="[('type_tax_use', '=?', parent.invoice_filter_type_domain), ('company_id', '=', parent.company_id)]" context="{'append_type_to_tax_name': not parent.invoice_filter_type_domain}" options="{'no_create': True}" optional="show" invisible="1"/>
+                                                        <field name="price_subtotal" string="Subtotal" groups="account.group_show_line_subtotals_tax_excluded" invisible="1"/>
+                                                        <field name="price_total" string="Total" groups="account.group_show_line_subtotals_tax_included" invisible="1"/>
+                                                        <!-- Others fields -->
+                                                        <field name="partner_id" invisible="1"/>
+                                                        <field name="amount_currency" invisible="1"/>
+                                                        <field name="debit" invisible="1"/>
+                                                        <field name="credit" invisible="1"/>
+                                                        <field name="date" invisible="1"/>
+                                                        <field name="date_maturity" invisible="1"/>
+
+                                                        <field name="tax_line_id" invisible="1"/>
+                                                        <field name="tax_repartition_line_id" invisible="1"/>
+                                                        <field name="tax_tag_ids" invisible="1"/>
+                                                        <field name="tax_base_amount" invisible="1"/>
+                                                        <field name="tax_exigible" invisible="1"/>
+                                                        <field name="company_id" invisible="1"/>
+                                                        <field name="company_currency_id" invisible="1"/>
+                                                        <field name="recompute_tax_line" invisible="1" force_save="1"/>
+                                                        <field name="display_type" force_save="1" invisible="1"/>
+                                                        <field name="is_rounding_line" invisible="1"/>
+                                                        <field name="exclude_from_invoice_tab" invisible="1"/>
+                                                        <field name="account_internal_type" invisible="1"/>
+                                                        <field name="account_internal_group" invisible="1"/>
+                                                    </group>
+                                                </group>
+                                                <notebook colspan="4">
+                                                    <page string="Detalle de mercancía">
+                                                        <group>
+                                                            <group>
+                                                                <field name="peso_bruto" required="1"/>
+                                                                <field name="peso_neto" required="1"/>
+                                                                <field name="num_piezas"/>
+                                                            </group>
+                                                            <group>
+                                                                <field name="peso_tara" required="1"/>
+                                                                <field name="unidad_peso" required="1"/>
+                                                            </group>
+                                                        </group>
+                                                    </page>
+                                                    <page string="Pedimentos">
+                                                        <field name="pedimento_ids" widget="one2many_list">
+                                                            <tree editable="bottom">
+                                                                <control>
+                                                                    <create string="Agregar"/>
+                                                                </control>
+                                                                <field name="name"/>
+                                                                <field name="line_id" invisible="1"/>
+                                                            </tree>
+                                                        </field>
+                                                    </page>
+                                                    <page string="Guias">
+                                                        <field name="guia_ids" widget="one2many_list">
+                                                            <tree editable="bottom">
+                                                                <control>
+                                                                    <create string="Agregar"/>
+                                                                </control>
+                                                                <field name="name"/>
+                                                                <field name="desc_guia"/>
+                                                                <field name="peso_guia"/>
+                                                                <field name="line_id" invisible="1"/>
+                                                            </tree>
+                                                        </field>
+                                                    </page>
+                                                    <page string="Cantidad tranportada">
+                                                        <field name="cantidad_ids" widget="one2many_list" context="{'default_tipo_transporte': tipo_transporte}">
+                                                            <tree editable="bottom">
+                                                                <control>
+                                                                    <create string="Agregar"/>
+                                                                </control>
+                                                                <field name="qty"/>
+                                                                <field name="origen"/>
+                                                                <field name="destino"/>
+                                                                <field name="tipo_transporte" invisible="1"/>
+                                                                <field name="line_id" invisible="1"/>
+                                                            </tree>
+                                                        </field>
+                                                    </page>
+                                                </notebook>
+                                            </sheet>
+                                        </form>
+                                </field>        
+                            </page>
+                            <page string="Autotransporte" attrs="{'invisible': [('tipo_transporte','!=','01')]}">
+                                <group>
+                                    <group>
+                                        <field name="permsct" attrs="{'required': [('tipo_transporte','=','01')]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="numpermsct" attrs="{'required': [('tipo_transporte','=','01')]}"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page string="Identificación vehicular">
+                                        <group>
+                                            <group>
+                                                <field name="cvehicular" attrs="{'required': [('tipo_transporte','=','01')]}"/>
+                                                <field name="amvm" placeholder="2022" attrs="{'required': [('tipo_transporte','=','01')]}"/>
+                                            </group>
+                                            <group>
+                                                <field name="placavm" attrs="{'required': [('tipo_transporte','=','01')]}"/>
+                                            </group>
+                                        </group>
+                                    </page>
+                                    <page string="Seguro">
+                                        <group>
+                                            <group>
+                                                <field name="aseguradora" attrs="{'required': [('tipo_transporte','=','01')]}"/>
+                                                <field name="aseguradora_ma"/>
+                                                <field name="aseguradora_carga"/>
+                                                <field name="prima_seguro"/>
+                                            </group>
+                                            <group>
+                                                <field name="poliza_seguro" attrs="{'required': [('tipo_transporte','=','01')]}"/>
+                                                <field name="poliza_ma"/>
+                                                <field name="poliza_carga"/>
+                                            </group>
+                                        </group>
+                                    </page>
+                                    <page string="Remolques">
+                                        <field name="remolque_ids">
+                                            <tree editable="bottom">
+                                                <control>
+                                                    <create string="Agregar"/>
+                                                </control>
+                                                <field name="subtipo_id"/>
+                                                <field name="name"/>
+                                                <field name="move_id" invisible="1"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page string="Maritimo" attrs="{'invisible': [('tipo_transporte','!=','02')]}">
+                                <group>
+                                    <group>
+                                        <field name="permsct" attrs="{'required': [('tipo_transporte','=','02')]}"/>
+                                        <field name="tipoemb" attrs="{'required': [('tipo_transporte','=','02')]}"/>
+                                        <field name="omi" attrs="{'required': [('tipo_transporte','=','02')]}"/>
+                                        <field name="arqueo" attrs="{'required': [('tipo_transporte','=','02')]}"/>
+                                        <field name="an_name" attrs="{'required': [('tipo_transporte','=','02')]}"/>
+                                        <field name="itc" attrs="{'required': [('tipo_transporte','=','02')]}"/>
+                                        <field name="nomemb"/>
+                                        <field name="manga"/>
+                                        <field name="linanav"/>
+                                        <field name="numconemb"/>
+                                    </group>
+                                    <group>
+                                        <field name="numpermsct" attrs="{'required': [('tipo_transporte','=','02')]}"/>
+                                        <field name="matricula" attrs="{'required': [('tipo_transporte','=','02')]}"/>
+                                        <field name="nacemb" attrs="{'required': [('tipo_transporte','=','02')]}"/>
+                                        <field name="tipocarga" attrs="{'required': [('tipo_transporte','=','02')]}"/>
+                                        <field name="numautnav" attrs="{'required': [('tipo_transporte','=','02')]}"/>
+                                        <field name="embyear"/>
+                                        <field name="eslora"/>
+                                        <field name="calado"/>
+                                        <field name="numviaje"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page string="Seguro">
+                                        <group>
+                                            <group>
+                                                <field name="aseguradora" attrs="{'required': [('tipo_transporte','=','02')]}"/>
+                                                <field name="aseguradora_ma"/>
+                                                <field name="aseguradora_carga"/>
+                                                <field name="prima_seguro"/>
+                                            </group>
+                                            <group>
+                                                <field name="poliza_seguro" attrs="{'required': [('tipo_transporte','=','02')]}"/>
+                                                <field name="poliza_ma"/>
+                                                <field name="poliza_carga"/>
+                                            </group>
+                                        </group>
+                                    </page>
+                                    <page string="Contenedores">
+                                        <field name="contenedor_ids">
+                                            <tree editable="bottom">
+                                                <control>
+                                                    <create string="Agregar"/>
+                                                </control>
+                                                <field name="name" required="1"/>
+                                                <field name="tipo" required="1"/>
+                                                <field name="precinto"/>
+                                                <field name="move_id" invisible="1"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page string="Aereo" attrs="{'invisible': [('tipo_transporte','!=','03')]}">
+                                <group>
+                                    <group>
+                                        <field name="permsct" attrs="{'required': [('tipo_transporte','=','03')]}"/>
+                                        <field name="numguia" attrs="{'required': [('tipo_transporte','=','03')]}"/>
+                                        <field name="matricula" string="Matricula aeronave"/>
+                                        <field name="embarcador_id"/>
+                                    </group>
+                                    <group>
+                                        <field name="numpermsct" attrs="{'required': [('tipo_transporte','=','03')]}"/>
+                                        <field name="codetrans" attrs="{'required': [('tipo_transporte','=','03')]}"/>
+                                        <field name="lcontrato"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page string="Seguro">
+                                        <group>
+                                            <group>
+                                                <field name="aseguradora" attrs="{'required': [('tipo_transporte','=','03')]}"/>
+                                                <field name="aseguradora_ma"/>
+                                                <field name="aseguradora_carga"/>
+                                                <field name="prima_seguro"/>
+                                            </group>
+                                            <group>
+                                                <field name="poliza_seguro" attrs="{'required': [('tipo_transporte','=','03')]}"/>
+                                                <field name="poliza_ma"/>
+                                                <field name="poliza_carga"/>
+                                            </group>
+                                        </group>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page string="Ferroviario" attrs="{'invisible': [('tipo_transporte','!=','04')]}">
+                                <group>
+                                    <group>
+                                        <field name="tiposervicio" attrs="{'required': [('tipo_transporte','=','04')]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="tipotrafico" attrs="{'required': [('tipo_transporte','=','04')]}"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page string="Derecho de paso">
+                                        <field name="derecho_ids">
+                                            <tree editable="bottom">
+                                                <control>
+                                                    <create string="Agregar"/>
+                                                </control>
+                                                <field name="tipoderecho" required="1"/>
+                                                <field name="kilometrajef" required="1"/>
+                                                <field name="move_id" invisible="1"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                    <page string="Carro">
+                                        <field name="carro_ids">
+                                            <tree>
+                                                <control>
+                                                    <create string="Agregar"/>
+                                                </control>
+                                                <field name="tipocarro"/>
+                                                <field name="matcarro"/>
+                                                <field name="guiacarro"/>
+                                                <field name="tncarro"/>
+                                                <field name="move_id" invisible="1"/>
+                                            </tree>
+                                            <form>
+                                                <group>
+                                                    <group>
+                                                        <field name="tipocarro" required="1"/>
+                                                        <field name="guiacarro" required="1"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="matcarro" required="1"/>
+                                                        <field name="tncarro" required="1"/>
+                                                        <field name="move_id" invisible="1"/>
+                                                    </group>
+                                                </group>
+                                                <notebook>
+                                                    <page string="Contenedor">
+                                                        <field name="contenedor_ids">
+                                                            <tree editable="bottom">
+                                                                <control>
+                                                                    <create string="Agregar"/>
+                                                                </control>
+                                                                <field name="tipo2" required="1"/>
+                                                                <field name="pesoc" required="1"/>
+                                                                <field name="pesomerc" required="1"/>
+                                                                <field name="carro_id" invisible="1"/>
+                                                            </tree>
+                                                        </field>
+                                                    </page>
+                                                </notebook>
+                                            </form>
+                                        </field>
+                                    </page>
+                                    <page string="Seguro">
+                                        <group>
+                                            <group>
+                                                <field name="aseguradora" attrs="{'required': [('tipo_transporte','=','01')]}"/>
+                                                <field name="aseguradora_ma"/>
+                                                <field name="aseguradora_carga"/>
+                                                <field name="prima_seguro"/>
+                                            </group>
+                                            <group>
+                                                <field name="poliza_seguro" attrs="{'required': [('tipo_transporte','=','01')]}"/>
+                                                <field name="poliza_ma"/>
+                                                <field name="poliza_carga"/>
+                                            </group>
+                                        </group>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page string="Figura transporte">
+                                <field name="tf_ids">
+                                    <tree editable="bottom">
+                                        <control>
+                                            <create string="Agregar"/>
+                                        </control>
+                                        <field name="operator_id" required="1"/>
+                                        <field name="tipofigura" required="1"/>
+                                        <field name="parte" required="1"/>
+                                        <!--<field name="rfcfigura"/>-->
+                                        <field name="numlic"/>
+                                        <!--<field name="name"/>
+                                        <field name="vatf"/>
+                                        <field name="country_id"/>-->
+                                        <field name="move_id" invisible="1"/>
+                                    </tree>
+                                    <form>
+                                        <group>
+                                            <group>
+                                                <!--<field name="name"/>-->
+                                                <field name="operator_id" required="1"/>
+                                                <field name="tipofigura" required="1"/>
+                                                <field name="country_id" invisible="1"/>
+                                                <field name="country_code" invisible="1"/>
+                                            </group>
+                                            <group>
+                                                <!--<field name="rfcfigura"/>-->
+                                                <field name="parte" required="1"/>
+                                                <field name="numlic"/>
+                                                <field name="vatf" attrs="{'invisible': [('country_code','=','MX')]}"/>
+                                            </group>
+                                        </group>
+                                        <!--<group>
+                                            <field name="pt_ids">
+                                                <tree editable="bottom">
+                                                    <control>
+                                                        <create string="Agregar ubicación"/>
+                                                    </control>
+                                                    <field name="dom_id" required="1"/>
+                                                    <field name="parte"/>
+                                                </tree>
+                                            </field>
+                                        </group>-->
+                                    </form>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <!-- Attachment preview -->
+                    <div class="o_attachment_preview"/>
+                    <!-- Chatter -->
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="account_move_traslado_tree_view">
+            <field name="name">account.move.traslado.tree.view</field>
+            <field name="model">account.move</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="state" invisible="1"/>
+                    <field name="cfdi_traslado" invisible="1"/>
+                    <field name="mx_cfdi_traslado_name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_carta_porte" model="ir.actions.act_window">
+            <field name="name">Carta porte</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">account.move</field>
+            <field name="view_mode">tree,form,graph,pivot,kanban,activity</field>
+            <field name="context">{'cfdi_traslado':True}</field>
+            <field name="domain">[('cfdi_traslado','=',True)]</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Carta porte
+              </p>
+            </field>
+        </record>
+
+        <record id="res_action_carta_porte_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="account_move_traslado_tree_view"/>
+            <field name="act_window_id" ref="action_carta_porte"/>
+        </record>
+
+        <record id="res_action_carta_porte_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="account_move_traslado_form_view"/>
+            <field name="act_window_id" ref="action_carta_porte"/>
+        </record>
+
+        <menuitem id="menu_action_carta_porte" action="action_carta_porte" sequence="3" parent="menu_carta_porte_traslado"/>
+
+        <menuitem id="menu_carta_porte_catalogos" name="Catalogos 2.0" sequence="4" parent="menu_carta_porte_traslado"/>
+
+        <record id="sequence_traslado" model="ir.sequence">
+            <field name="name">Traslado</field>
+            <field name="code">TLD</field>
+            <field name="prefix">T</field>
+            <field name="padding">1</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id"></field>
+            <field name="use_date_range">False</field>
+        </record>
+
+        <record model="ir.ui.view" id="translado_ubicaciones_form_view">
+            <field name="name">translado.ubicaciones.form.view</field>
+            <field name="model">translado.ubicaciones</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="move_id" invisible="1"/>
+                            <field name="tipo_transporte" invisible="1"/>
+                            <field name="tipo_ubicacion" required="1"/>
+                            <field name="partner_id" required="1"/>
+                            <field name="num_estacion" attrs="{'invisible': [('tipo_transporte','not in',['02','03','04'])], 'required': [('tipo_transporte','in',['02','03','04'])]}"/>
+                            <field name="departure_date" required="1"/>
+                            <!--<field name="landing_date" attrs="{'invisible': [('tipo_ubicacion','!=','Destino')], 'required': [('tipo_ubicacion','=','Destino')]}"/>-->
+                            <field name="navegacion_trafico" attrs="{'invisible': [('tipo_transporte','!=','02')], 'required': [('tipo_transporte','=','02')]}"/>
+                            <field name="dist_rec" attrs="{'invisible': [('tipo_ubicacion','!=','Destino')], 'required': [('tipo_ubicacion','=','Destino')]}"/>
+                        </group>
+                        <group>
+                            <field name="nacional" required="1"/>
+                            <field name="mx_cfdi_traslado_tipo_estacion" required="1"/> 
+                            <field name="nom_estacion" attrs="{'invisible': [('tipo_transporte','not in',['02','03','04'])], 'required': [('tipo_transporte','in',['02','03','04'])]}"/>
+                            <field name="departure_str" groups="base.group_system"/>
+                            <!--<field name="landing_str" groups="base.group_system"/>-->
+                            <field name="reference" attrs="{'invisible': [('tipo_ubicacion','!=','Destino')], 'required': [('tipo_ubicacion','=','Destino')]}"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="catalogo_estaciones_form_view">
+            <field name="name">catalogo.estaciones.form.view</field>
+            <field name="model">catalogo.estaciones</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="tipo_transporte"/>
+                            <field name="linea_ferrea" attrs="{'invisible': [('tipo_transporte','=','04')]}"/>
+                        </group>
+                        <group>
+                            <field name="code"/>
+                            <field name="country_id"/>
+                            <field name="iata"/> 
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="catalogo_estaciones_tree_view">
+            <field name="name">catalogo.estaciones.tree.view</field>
+            <field name="model">catalogo.estaciones</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="tipo_transporte"/>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="country_id"/>
+                    <field name="iata"/>
+                    <field name="linea_ferrea" attrs="{'invisible': [('tipo_transporte','=','04')]}"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_catalogo_estaciones" model="ir.actions.act_window">
+            <field name="name">Estaciones</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">catalogo.estaciones</field>
+            <field name="view_mode">tree,form,graph,pivot,kanban,activity</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Estaciones
+              </p>
+            </field>
+        </record>
+
+        <record id="action_catalogo_estaciones_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="catalogo_estaciones_tree_view"/>
+            <field name="act_window_id" ref="action_catalogo_estaciones"/>
+        </record>
+
+        <record id="action_catalogo_estaciones_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="catalogo_estaciones_form_view"/>
+            <field name="act_window_id" ref="action_catalogo_estaciones"/>
+        </record>
+
+        <menuitem id="menu_action_catalogo_estaciones" action="action_catalogo_estaciones" sequence="1" parent="menu_carta_porte_catalogos"/>
+
+        <!--<record id="mx_partner_transporte_form" model="ir.ui.view">
+            <field name="name">mx.partner.transporte.form</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="vat"/>
+                        </group>
+                    </group>    
+                </form>
+                
+            </field>
+        </record>-->
+
+        <record model="ir.ui.view" id="catalogo_colonia_form_view">
+            <field name="name">catalogo.colonia.form.view</field>
+            <field name="model">catalogo.colonia</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="code"/> 
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="catalogo_colonia_tree_view">
+            <field name="name">catalogo.colonia.tree.view</field>
+            <field name="model">catalogo.colonia</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="code"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_catalogo_colonia" model="ir.actions.act_window">
+            <field name="name">Colonias</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">catalogo.colonia</field>
+            <field name="view_mode">tree,form,graph,pivot,kanban,activity</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Colonias
+              </p>
+            </field>
+        </record>
+
+        <record id="action_catalogo_colonia_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="catalogo_colonia_tree_view"/>
+            <field name="act_window_id" ref="action_catalogo_colonia"/>
+        </record>
+
+        <record id="action_catalogo_colonia_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="catalogo_colonia_form_view"/>
+            <field name="act_window_id" ref="action_catalogo_colonia"/>
+        </record>
+
+        <menuitem id="menu_action_catalogo_colonia" action="action_catalogo_colonia" sequence="2" parent="menu_carta_porte_catalogos"/>
+
+        <record model="ir.ui.view" id="permiso_sct_form_view">
+            <field name="name">permiso.sct.form.view</field>
+            <field name="model">permiso.sct</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="code"/> 
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="permiso_sct_tree_view">
+            <field name="name">permiso.sct.tree.view</field>
+            <field name="model">permiso.sct</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="code"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_permiso_sct" model="ir.actions.act_window">
+            <field name="name">Permisos</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">permiso.sct</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Permisos
+              </p>
+            </field>
+        </record>
+
+        <record id="action_permiso_sct_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="permiso_sct_tree_view"/>
+            <field name="act_window_id" ref="action_permiso_sct"/>
+        </record>
+
+        <record id="action_permiso_sct_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="permiso_sct_form_view"/>
+            <field name="act_window_id" ref="action_permiso_sct"/>
+        </record>
+
+        <menuitem id="menu_action_permiso_sct" action="action_permiso_sct" sequence="3" parent="menu_carta_porte_catalogos"/>
+
+        <record model="ir.ui.view" id="config_autoparte_form_view">
+            <field name="name">config.autoparte.form.view</field>
+            <field name="model">config.autoparte</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="code"/> 
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="config_autoparte_tree_view">
+            <field name="name">config.autoparte.tree.view</field>
+            <field name="model">config.autoparte</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="code"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_config_autoparte" model="ir.actions.act_window">
+            <field name="name">Configuración vehicular</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">config.autoparte</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Configuración vehicular
+              </p>
+            </field>
+        </record>
+
+        <record id="action_config_autoparte_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="config_autoparte_tree_view"/>
+            <field name="act_window_id" ref="action_config_autoparte"/>
+        </record>
+
+        <record id="action_config_autoparte_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="config_autoparte_form_view"/>
+            <field name="act_window_id" ref="action_config_autoparte"/>
+        </record>
+
+        <menuitem id="menu_action_config_autoparte" action="action_config_autoparte" sequence="4" parent="menu_carta_porte_catalogos"/>
+
+        <record model="ir.ui.view" id="tipo_remolque_form_view">
+            <field name="name">tipo.remolque.form.view</field>
+            <field name="model">tipo.remolque</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="code"/> 
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="tipo_remolque_tree_view">
+            <field name="name">tipo.remolque.tree.view</field>
+            <field name="model">tipo.remolque</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="code"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_tipo_remolque" model="ir.actions.act_window">
+            <field name="name">Tipo de remolque</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">tipo.remolque</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Tipo de remolque
+              </p>
+            </field>
+        </record>
+
+        <record id="action_tipo_remolque_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="tipo_remolque_tree_view"/>
+            <field name="act_window_id" ref="action_tipo_remolque"/>
+        </record>
+
+        <record id="action_tipo_remolque_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="tipo_remolque_form_view"/>
+            <field name="act_window_id" ref="action_tipo_remolque"/>
+        </record>
+
+        <menuitem id="menu_action_tipo_remolque" action="action_tipo_remolque" sequence="5" parent="menu_carta_porte_catalogos"/>
+
+        <record model="ir.ui.view" id="auto_naviera_form_view">
+            <field name="name">auto.naviera.form.view</field>
+            <field name="model">auto.naviera</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="start_date"/>
+                        </group>
+                        <group>
+                            <field name="code"/> 
+                            <field name="end_date"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="auto_naviera_tree_view">
+            <field name="name">auto.naviera.tree.view</field>
+            <field name="model">auto.naviera</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_auto_naviera" model="ir.actions.act_window">
+            <field name="name">N° autorización naviera</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">auto.naviera</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                N° autorización naviera
+              </p>
+            </field>
+        </record>
+
+        <record id="action_auto_naviera_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="auto_naviera_tree_view"/>
+            <field name="act_window_id" ref="action_auto_naviera"/>
+        </record>
+
+        <record id="action_auto_naviera_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="auto_naviera_form_view"/>
+            <field name="act_window_id" ref="action_auto_naviera"/>
+        </record>
+
+        <menuitem id="menu_action_auto_naviera" action="action_auto_naviera" sequence="6" parent="menu_carta_porte_catalogos"/>
+
+        <record model="ir.ui.view" id="transportista_aereo_form_view">
+            <field name="name">transportista.aereo.form.view</field>
+            <field name="model">transportista.aereo</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="region"/>
+                        </group>
+                        <group>
+                            <field name="code"/> 
+                            <field name="oaci"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="transportista_aereo_tree_view">
+            <field name="name">transportista.aereo.tree.view</field>
+            <field name="model">transportista.aereo</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="region"/>
+                    <field name="oaci"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_transportista_aereo" model="ir.actions.act_window">
+            <field name="name">Transportista aereo</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">transportista.aereo</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Transportista aereo
+              </p>
+            </field>
+        </record>
+
+        <record id="action_transportista_aereo_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="transportista_aereo_tree_view"/>
+            <field name="act_window_id" ref="action_transportista_aereo"/>
+        </record>
+
+        <record id="action_transportista_aereo_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="transportista_aereo_form_view"/>
+            <field name="act_window_id" ref="action_transportista_aereo"/>
+        </record>
+
+        <menuitem id="menu_action_transportista_aereo" action="action_transportista_aereo" sequence="7" parent="menu_carta_porte_catalogos"/>
+
+        <menuitem id="menu_action_auto_naviera" action="action_auto_naviera" sequence="8" parent="menu_carta_porte_catalogos"/>
+
+        <record model="ir.ui.view" id="derecho_paso_form_view">
+            <field name="name">derecho.paso.form.view</field>
+            <field name="model">derecho.paso</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="entre"/>
+                            <field name="otorec"/>
+                        </group>
+                        <group>
+                            <field name="code"/> 
+                            <field name="hasta"/>
+                            <field name="concesionario"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="derecho_paso_tree_view">
+            <field name="name">derecho.paso.tree.view</field>
+            <field name="model">derecho.paso</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="entre"/>
+                    <field name="hasta"/>
+                    <field name="otorec"/>
+                    <field name="concesionario"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_derecho_paso" model="ir.actions.act_window">
+            <field name="name">Tipos derechos de paso</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">derecho.paso</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Tipos derechos de paso
+              </p>
+            </field>
+        </record>
+
+        <record id="action_derecho_paso_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="derecho_paso_tree_view"/>
+            <field name="act_window_id" ref="action_derecho_paso"/>
+        </record>
+
+        <record id="action_derecho_paso_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="derecho_paso_form_view"/>
+            <field name="act_window_id" ref="action_derecho_paso"/>
+        </record>
+
+        <menuitem id="menu_action_derecho_paso" action="action_derecho_paso" sequence="9" parent="menu_carta_porte_catalogos"/>
+
+        <record model="ir.ui.view" id="catalogo_material_form_view">
+            <field name="name">catalogo.material.form.view</field>
+            <field name="model">catalogo.material</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="clase"/>
+                            <field name="tecname"/>
+                        </group>
+                        <group>
+                            <field name="code"/>
+                            <field name="peligro"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="catalogo_material_tree_view">
+            <field name="name">catalogo.material.tree.view</field>
+            <field name="model">catalogo.material</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="clase"/>
+                    <field name="peligro"/>
+                    <field name="tecname"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_catalogo_material" model="ir.actions.act_window">
+            <field name="name">Material peligroso</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">catalogo.material</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Material peligroso
+              </p>
+            </field>
+        </record>
+
+        <record id="action_catalogo_material_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="catalogo_material_tree_view"/>
+            <field name="act_window_id" ref="action_catalogo_material"/>
+        </record>
+
+        <record id="action_catalogo_material_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="catalogo_material_form_view"/>
+            <field name="act_window_id" ref="action_catalogo_material"/>
+        </record>
+
+        <menuitem id="menu_action_catalogo_material" action="action_catalogo_material" sequence="10" parent="menu_carta_porte_catalogos"/>
+
+
+    </data>
+</odoo>

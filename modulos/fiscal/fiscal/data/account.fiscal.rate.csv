@@ -1,0 +1,7 @@
+id,apply,if_apply,base,code,code_year,factor,mode,name,operator,type_rate,value,condition_type
+afr1,Actual,False,Valor,CU,False,Suma,Manual,Coeficiente de Utilidad,Igual,Vista,,Valor
+afr2,Actual,False,Valor,FA,False,Suma,Calculado,Factor de Ajuste Anual por Inflacion,Igual,Vista,,Valor
+afr3,Actual,False,Valor,INVACUMPER,False,Suma,Manual,Inventario Acumulable,Igual,Vista,,Valor
+afr4,Actual,False,Valor,PERACTAMOR,False,Suma,Calculado,Perdidas Actualizadas por Amorti,Igual,Vista,1500,Valor
+afr5,Actual,False,Valor,PORPTU,False,Suma,Manual,Porcentaje de PTU,Igual,Vista,0.1,Valor
+afr6,Actual,False,Valor,ISRMORAL,False,Suma,Manual,Tasa ISR,Igual,Vista,0.3,Valor

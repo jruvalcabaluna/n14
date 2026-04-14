@@ -1,0 +1,147 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="account_fiscal_table_form_view">
+            <field name="name">account.fiscal.table.form.view</field>
+            <field name="model">account.fiscal.table</field>
+            <field name="arch" type="xml">
+                <form string="Calculadora Fiscal">
+                    <header>
+                        <button name="compute_isr" type="object" class="oe_highlight" style="background:red" string="Calcular Impuestos"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="period"/>
+                                <field name="adjustment_type"/>
+                            </group>
+                            <group>
+                                <field name="month"/><!-- attrs="{'invisible': [('period','=','a')], 'required': [('period','=','m')]}"/> -->
+                                <field name="year_id"/><!-- attrs="{'invisible': [('period','=','m')], 'required': [('period','=','a')]}"/> -->
+                            </group>
+                        </group>
+                        <notebook>
+                            <page id="child_tab" string="Conceptos">
+                                <field name="child_ids" widget="section_and_note_one2many" mode="tree,kanban" >
+                                    <tree editable="bottom" string="Journal Items" default_order="sequence" decoration-success="factor=='+' and sequence != 0" decoration-it="type_code == 'view' and sequence != 0" decoration-warning="factor=='/'"  decoration-info="factor=='x'"  decoration-danger="factor=='-'" decoration-bf="level in ['0','1']">
+                                        <field name="parent_sequence" invisible="1"/>
+                                        <field name="parent_id" invisible="1"/>
+                                        <field name="code_id" invisible="1"/>
+                                        <field name="type_code" invisible="1"/>
+                                        <field name="name"/>
+                                        <field name="factor"/>
+                                        <field name="amount"/>
+                                        <field name="result" invisible="1"/>
+                                        <field name="sequence" invisible="1"/>
+                                        <field name="isr_table_id" invisible="1"/>
+                                        <field name="level" invisible="1"/>
+                                    </tree>
+                                    <form>
+                                        <group>
+                                            <group>
+                                                <field name="name"/>
+                                                <field name="factor"/>
+                                            </group>
+                                            <group>                                        
+                                                <field name="amount"/>
+                                                <field name="sequence" invisible="1"/>
+                                                <field name="isr_table_id" invisible="1"/>
+                                            </group>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="account_fiscal_table_tree_view">
+            <field name="name">account.fiscal.table.tree.view</field>
+            <field name="model">account.fiscal.table</field>
+            <field name="arch" type="xml">
+                <tree string="Calculadora Fiscal">
+                    <field name="period"/>
+                    <field name="month"/><!-- attrs="{'invisible': [('period','=','a')], 'required': [('period','=','m')]}"/> -->
+                    <field name="year_id"/><!-- attrs="{'invisible': [('period','=','m')], 'required': [('period','=','a')]}"/> -->
+                </tree>
+            </field>
+        </record>    
+
+        <record model="ir.actions.act_window" id="action_account_fiscal_table_view">
+            <field name="name">Calculadora Fiscal</field>
+            <field name="res_model">account.fiscal.table</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <!-- Action - Codigo Fiscal -->
+        <record model="ir.actions.act_window.view" id="action_account_fiscal_table_tree_view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="account_fiscal_table_tree_view"/>
+            <field name="act_window_id" ref="action_account_fiscal_table_view"/>
+        </record>
+
+        <!-- Action - Codigo Fiscal -->
+        <record model="ir.actions.act_window.view" id="action_account_fiscal_table_form_view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="account_fiscal_table_form_view"/>
+            <field name="act_window_id" ref="action_account_fiscal_table_view"/>
+        </record>
+
+        <!-- <menuitem name="Configuracion Fiscal" id="menu_fiscal_table" parent="account_reports.account_reports_audit_reports_menu" sequence="40" action="action_account_fiscal_table_view"/> --><!--account.menu_finance_configuration-->
+
+        <record model="ir.ui.view" id="account_fiscal_year_form_view">
+            <field name="name">account.fiscal.year.form.view</field>
+            <field name="model">account.fiscal.year</field>
+            <field name="arch" type="xml">
+                <form string="Años fiscales">
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="account_fiscal_year_tree_view">
+            <field name="name">account.fiscal.year.tree.view</field>
+            <field name="model">account.fiscal.year</field>
+            <field name="arch" type="xml">
+                <tree string="Años fiscales">
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>    
+
+        <record model="ir.actions.act_window" id="action_account_fiscal_year_view">
+            <field name="name">Años fiscales</field>
+            <field name="res_model">account.fiscal.year</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <!-- Action - Codigo Fiscal -->
+        <record model="ir.actions.act_window.view" id="action_account_fiscal_year_tree_view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="account_fiscal_year_tree_view"/>
+            <field name="act_window_id" ref="action_account_fiscal_year_view"/>
+        </record>
+
+        <!-- Action - Codigo Fiscal -->
+        <record model="ir.actions.act_window.view" id="action_account_fiscal_year_form_view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="account_fiscal_year_form_view"/>
+            <field name="act_window_id" ref="action_account_fiscal_year_view"/>
+        </record>
+
+        <!--<menuitem name="Configuracion Fiscal" id="menu_fiscal_table" parent="account.menu_finance_configuration" sequence="900" action="action_account_fiscal_year_view"/>-->
+    </data>
+</odoo>

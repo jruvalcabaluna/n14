@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record model="ir.ui.view" id="locality_zip_form">
+        <field name="name">res.locality.zip.form</field>
+        <field name="model">res.locality.zip</field>
+        <field name="arch" type="xml">
+            <form string="Colonia">
+                <group>
+                    <field name="name"/>
+                    <field name="zip"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="locality_zip_tree">
+        <field name="name">res.locality.zip.tree</field>
+        <field name="model">res.locality.zip</field>
+        <field name="arch" type="xml">
+            <tree string="Colonias" editable="top">
+                <field name="name"/>
+                <field name="zip"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_locality_zip_filter" model="ir.ui.view">
+        <field name="name">res.locality.zip.select</field>
+        <field name="model">res.locality.zip</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Colonia">
+                <field name="name"/>
+                <field name="zip"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_locality_zip_tree" model="ir.actions.act_window">
+        <field name="name">Municipios</field>
+        <field name="res_model">res.locality.zip</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        <field ref="locality_zip_tree" name="view_id"/>
+        <field name="search_view_id" ref="view_locality_zip_filter"/>
+    </record>
+
+    <menuitem
+        name="Municipios"
+        id="locality_menu_zips"
+        parent="contacts.menu_localisation"
+        action="action_locality_zip_tree"
+        sequence="5"
+        />
+
+</odoo>

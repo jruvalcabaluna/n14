@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_contract_view_mx_form4" model="ir.ui.view">
+        <field name="name">hr.contract.view.form4_mx.inherit</field>
+        <field name="model">hr.contract</field>
+        <field name="inherit_id" ref="hr_payroll.hr_contract_form_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='other']" position="before">
+                <page string="Nomina mx" name="nominamx">
+                    <group>
+                        <group>
+                            <field name="isr_table" />
+                            <field name="tipo_regimen"/>
+                            <field name="contract_type"/>
+                        </group>
+                        <group>
+                            <field name="working_hours"/>
+                            <field name="riesgo_puesto"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group name="mx_cfdi" string="Prestaciones de Ley">
+                            <field name="vacaciones" />
+                            <field name="aguinaldo"/>
+                            <field name="prima_v" placeholder="%"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="hr_contract_type_view_form_mx_cfdi">
+        <field name="name">hr.contract.type.form.mx_cfdi</field>
+        <field name="model">hr.contract.type</field>
+        <field name="inherit_id" ref="hr_contract_types.hr_contract_type_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="code"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

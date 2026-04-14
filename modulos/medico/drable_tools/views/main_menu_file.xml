@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+		        
+       
+
+           
+        <menuitem 
+        	id="main_menu_hospital_management"
+        	name="Consultorio Virtual"
+            web_icon="drable_tools,static/description/icon.png"
+           >
+
+            <menuitem name="Configuracion"
+                id="main_menu_configartion"
+                sequence = '13'
+                >
+
+                <menuitem name="Laboratorio"
+                    id="main_menu_conf_laboratory"
+                    sequence='0'
+                   />
+
+                <menuitem id="menu_insurance" 
+                    name="Seguro" 
+                    sequence='9'/>
+
+                <menuitem id="menu_genetic" name="Genetica"
+                    sequence='10' />
+
+
+        
+
+                <!--     <menuitem id="menu_health_centers" name="Health Centers" -->
+                <!--         parent="main_menu_configartion" sequence='5' /> -->
+
+                <!-- <menuitem id="menu_imaging_configaration" name="Imaging"
+                    parent="main_menu_configartion" sequence="2" /> -->
+
+            </menuitem>
+
+            <menuitem id="menu_nursing" name="Enfermeria"
+
+                sequence="8" />
+
+            <menuitem id="menu_appointment"
+                name='Citas' sequence="1" />
+
+            <menuitem id="menu_medical_health_service" name="Servicio Medico"
+                sequence="11" />
+
+            <menuitem id="menu_inpatient_administration" name="Pacientes Internos"
+                sequence='2' >
+
+                <menuitem id="menu_intensive_care" name="Terapia Intensiva"
+                    />
+
+            </menuitem>
+
+            <menuitem id="menu_patients" name='Pacientes'
+                 sequence="0" />
+
+            <menuitem name="Pediatria" id="main_menu_pediatrics"
+                
+                sequence="6" />
+
+    <!--         <menuitem id="Invoice" name="Invoice" -->
+    <!--             parent="main_menu_hospital_management" sequence='8' /> -->
+
+            <menuitem id="menu_medical_paper_archive"
+                name='Archivo' sequence="4" />
+
+            <menuitem id="menu_medical_surgery"
+                name='Cirugia' 
+                sequence="9" />
+
+        </menuitem> 
+
+        <menuitem id="menu_medical_management" name="Medicos" />
+
+        <!-- <menuitem id="menu_general_information" name="General Information"
+            parent="main_menu_configartion" /> -->
+
+        
+
+        <menuitem name="C. medicos"
+            id="menu_catalogo_medico"
+            web_icon="drable_tools,static/description/catalogo.png"
+            sequence="99">
+
+            <menuitem id="menu_catalogo_medico_medicamento" name="Medicamentos" action="action_medical_medicament" sequence="1"/>
+
+            <menuitem id="menu_catalogo_medico_vacunas" name="Vacunas" action="action_medical_patient_vaccination_tree" sequence="2"/>
+
+
+            <menuitem id="menu_anticonceptive" action="action_medical_anticonceptive"
+                name="Anticonceptivos" sequence="3"/>
+
+        </menuitem>
+
+<!--         <menuitem id="menu_misc" name="Misc" name='Misc' -->
+<!--             parent="main_menu_configartion" sequence='11' /> -->
+
+    </data>
+</odoo>

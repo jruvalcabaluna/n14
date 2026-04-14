@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_payroll_view_tree" model="ir.ui.view">
+        <field name="name">hr.payroll.view.tree</field>
+        <field name="model">hr.payroll</field>
+        <field name='arch' type='xml'>
+            <tree string="Tabla de ISR">
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="smgvdf"/>
+                <field name="actual"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="hr_payroll_view_form" model="ir.ui.view">
+        <field name="name">hr.payroll.view.form</field>
+        <field name="model">hr.payroll</field>
+        <field name='arch' type='xml'>
+            <form string="Tabla de ISR">
+                <sheet string="Tabla de ISR">
+                    <group>
+                        <field name="date_start"/>
+                        <field name="date_end"/>
+                        <field name="smgvdf"/>
+                        <field name="actual"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_payroll_view_form" model="ir.actions.act_window">
+        <field name="name">Salarios Minimos</field>
+        <field name="res_model">hr.payroll</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="isr_table_type_view_tree" model="ir.ui.view">
+        <field name="name">isr.table.type.view.tree</field>
+        <field name="model">isr.table.type</field>
+        <field name='arch' type='xml'>
+            <tree string="Tabla de ISR">
+                <field name="name"/>
+                <field name="number_of_days"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_isr_table_type" model="ir.actions.act_window">
+        <field name="name">ISR Tables Types</field>
+        <field name="res_model">isr.table.type</field>
+        <field name="binding_view_types">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="isr_table_view_search" model="ir.ui.view">
+        <field name="name">isr.table.view.search</field>
+        <field name="model">isr.table</field>
+        <field name='arch' type='xml'>
+            <search string="Search">
+                <filter name="tipo" domain="[]" context="{'group_by':'type_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="isr_table_view_tree" model="ir.ui.view">
+        <field name="name">isr.table.view.tree</field>
+        <field name="model">isr.table</field>
+        <field name='arch' type='xml'>
+            <tree string="Tabla de ISR">
+                <field name="limite_min"/>
+                <field name="limite_max"/>
+                <field name="cuota_fija"/>
+                <field name="excedente"/>
+                <field name="type_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_isr_table" model="ir.actions.act_window">
+        <field name="name">ISR Tables</field>
+        <field name="res_model">isr.table</field>
+        <field name="binding_view_types">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="isr_subcidio_table_view_search" model="ir.ui.view">
+        <field name="name">isr.subcidio.table.view.search</field>
+        <field name="model">isr.subcidio.table</field>
+        <field name='arch' type='xml'>
+            <search string="Search">
+                <filter name="tipo" domain="[]" context="{'group_by':'type_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="isr_subcidio_table_view_tree" model="ir.ui.view">
+        <field name="name">isr.subcidio.table.view.tree</field>
+        <field name="model">isr.subcidio.table</field>
+        <field name='arch' type='xml'>
+            <tree string="Tabla de Subcidios de ISR">
+                <field name="limite_min"/>
+                <field name="limite_max"/>
+                <field name="subcidio"/>
+                <field name="type_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_isr_subcidio_table" model="ir.actions.act_window">
+        <field name="name">ISR Subcidio Tables</field>
+        <field name="res_model">isr.subcidio.table</field>
+        <field name="binding_view_types">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem action="action_isr_table_type" id="ienu_isr_table_type" parent="mx_cfdi_payroll_main" />
+    <menuitem action="action_isr_table" id="ienu_isr_table" parent="mx_cfdi_payroll_main" />
+    <menuitem action="action_isr_subcidio_table" id="ienu_isr_subcidio_table" parent="mx_cfdi_payroll_main" />
+    <menuitem action="action_hr_payroll_view_form" id="ienu_hr_payroll" parent="mx_cfdi_payroll_main" />
+
+    <!-- Régimen de Contratación del trabajador -->
+    <record model="ir.ui.view" id="view_regimen_tree">
+        <field name="name">Régimen de Contratación del trabajador</field>
+        <field name="model">regimen.employee</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Régimen de Contratación del trabajador">
+                <field name="clave"/>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_regimen_form">
+        <field name="name">Régimen de Contratación del trabajador</field>
+        <field name="model">regimen.employee</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Régimen de Contratación del trabajador" version="7.0">
+                <sheet>
+                    <group col="2">
+                        <field name="name"/>
+                        <field name="clave"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_regimen_config_view">
+        <field name="name">Régimen de Contratación del trabajador</field>
+        <field name="res_model">regimen.employee</field>
+        <field name="binding_view_types">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem name="Régimen de Contratación" sequence="30" parent="mx_cfdi_payroll_main" action="action_regimen_config_view" id="menu_regimen_config"/>
+
+    <!-- Riesgo Puesto -->
+    <record model="ir.ui.view" id="view_riesgo_puesto_tree">
+        <field name="name">Riesgo Puesto</field>
+        <field name="model">since.risk</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Riesgo Puesto">
+                <field name="clave"/>
+                <field name="name"/>
+                <field name="prime"/>
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_riesgo_puesto_form">
+        <field name="name">Riesgo Puesto</field>
+        <field name="model">since.risk</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Riesgo Puesto" version="7.0">
+                <sheet>
+                    <group col="2">
+                        <field name="name"/>
+                        <field name="clave"/>
+                        <field name="prime"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_riesgo_puesto_config_action">
+        <field name="name">Riesgo Puesto</field>
+        <field name="res_model">since.risk</field>
+        <field name="binding_view_types">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem name="Riesgo Puesto" sequence="30" parent="mx_cfdi_payroll_main" action="action_riesgo_puesto_config_action" id="riesgo_puesto"/>
+
+    <!--FACTOR DE INTEGRACIÓN DEL SALARIO PARA I.M.S.S.-->
+    <record model="ir.ui.view" id="view_factor_integracion_form">
+        <field name="name">Factor_integration_from</field>
+        <field name="model">factor.integration.imss</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Factor de integración" version="7.0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="yearsworking"/>
+                            <field name="holidays"/>
+                            <field name="vacation" on_change="change_prima_vac_value(vacation,holidays,day_years,factor)"/>
+                            <field name="porcentaje"/>
+                            <field name="day_years"/>
+                         </group>
+                         <group>
+                             <field name="factor_vacation"/>
+                             <field name="aguinaldo" on_change="change_aguinaldo_value(vacation, day_years, aguinaldo, factor_vacation)"/>
+                             <field name="name"/>
+                             <field name="factor"/>
+                             <field name="factor_integration"/>
+                         </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_factor_integracion_tree">
+        <field name="name">Factor_integration_tree</field>
+        <field name="model">factor.integration.imss</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Factor de integración">
+                <field name="yearsworking"/>
+                <field name="holidays"/>
+                <field name="vacation"/>
+                <field name="porcentaje"/>
+                <field name="day_years"/>
+                <field name="factor_vacation"/>
+                <field name="aguinaldo"/>
+                <field name="factor"/>
+                <field name="factor_integration"/>
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_factor_integracion_action">
+        <field name="name">Factor Integración </field>
+        <field name="res_model">factor.integration.imss</field>
+        <field name="binding_view_types">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem name="Factor de integración" id="factor_integration" parent="mx_cfdi_payroll_main" action="action_factor_integracion_action" />
+
+</odoo>

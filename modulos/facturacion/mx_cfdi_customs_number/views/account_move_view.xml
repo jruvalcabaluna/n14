@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+
+        <!--Account Invoice CFDI v3.3-->
+        <!-- Modificacion de la vista formulario del Diario -->
+        <record model="ir.ui.view" id="view_account_move_pedimento_form">
+            <field name="name">account.move.pedimento.form</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="mx_cfdi_extended.view_mx_cfdi_invoice_form_inherit" />
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='invoice_line_ids']/tree/field[@name='mx_cfdi_customs_number']" position="before">
+                    <field name="pedimento"/>
+                </xpath>
+                <xpath expr="//field[@name='invoice_line_ids']/form/sheet/group/field[@name='price_unit']" position="before">
+                    <field name="pedimento"/>
+                </xpath>
+                <xpath expr="//field[@name='invoice_line_ids']/tree/field[@name='mx_cfdi_customs_number']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

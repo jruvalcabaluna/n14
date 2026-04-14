@@ -1,0 +1,655 @@
+id,state_id:id,name,country_id:id
+cities1,Ciudad de México,Ciudad de México,México
+cities2,Aguascalientes,Aguascalientes,México
+cities3,Aguascalientes,San Francisco de los Romo,México
+cities4,Aguascalientes,Rincón de Romos,México
+cities5,Aguascalientes,Cosío,México
+cities6,Aguascalientes,Tepezalá,México
+cities7,Aguascalientes,Pabellón de Arteaga,México
+cities8,Aguascalientes,Asientos,México
+cities9,Aguascalientes,Calvillo,México
+cities10,Aguascalientes,Jesús María ,México
+cities11,Baja California,Mexicali,México
+cities12,Baja California,Tecate,México
+cities13,Baja California,San Felipe,México
+cities14,Baja California,Tijuana,México
+cities15,Baja California,Playas de Rosarito,México
+cities16,Baja California,Rodolfo Sánchez Taboada (Maneadero),México
+cities17,Baja California,Ensenada,México
+cities18,Baja California Sur,La Paz,México
+cities19,Baja California Sur,Todos Santos,México
+cities20,Baja California Sur,San José del Cabo,México
+cities21,Baja California Sur,Cabo San Lucas,México
+cities22,Baja California Sur,Ciudad Constitución,México
+cities23,Baja California Sur,Puerto Adolfo López Mateos,México
+cities24,Baja California Sur,Loreto,México
+cities25,Baja California Sur,Heroica Mulegé,México
+cities26,Baja California Sur,Santa Rosalía,México
+cities27,Baja California Sur,San Ignacio,México
+cities28,Baja California Sur,Villa Alberto Andrés Alvarado Arámburo,México
+cities29,Baja California Sur,Guerrero Negro,México
+cities30,Campeche,San Francisco de Campeche,México
+cities31,Campeche,Ciudad del Carmen,México
+cities32,Campeche,Sabancuy,México
+cities33,Campeche,Candelaria,México
+cities34,Campeche,Escárcega,México
+cities35,Campeche,Champotón,México
+cities36,Campeche,Hopelchén,México
+cities37,Campeche,Hecelchakán,México
+cities38,Campeche,Pomuch,México
+cities39,Campeche,Calkini,México
+cities40,Coahuila de Zaragoza,Saltillo,México
+cities41,Coahuila de Zaragoza,Arteaga,México
+cities42,Coahuila de Zaragoza,San Buenaventura,México
+cities43,Coahuila de Zaragoza,Frontera,México
+cities44,Coahuila de Zaragoza,Monclova,México
+cities45,Coahuila de Zaragoza,Castaños,México
+cities46,Coahuila de Zaragoza,Ramos Arizpe,México
+cities47,Coahuila de Zaragoza,Piedras Negras,México
+cities48,Coahuila de Zaragoza,Nava,México
+cities49,Coahuila de Zaragoza,Ciudad Acuña,México
+cities50,Coahuila de Zaragoza,Ciudad Melchor Múzquiz,México
+cities51,Coahuila de Zaragoza,Zaragoza,México
+cities52,Coahuila de Zaragoza,Morelos,México
+cities53,Coahuila de Zaragoza,Allende,México
+cities54,Coahuila de Zaragoza,Sabinas,México
+cities55,Coahuila de Zaragoza,Nueva Rosita,México
+cities56,Coahuila de Zaragoza,Torreón,México
+cities57,Coahuila de Zaragoza,Matamoros,México
+cities58,Coahuila de Zaragoza,Viesca,México
+cities59,Coahuila de Zaragoza,Nadadores,México
+cities60,Coahuila de Zaragoza,Cuatro Ciénegas de Carranza,México
+cities61,Coahuila de Zaragoza,San Pedro,México
+cities62,Coahuila de Zaragoza,Francisco I. Madero (Chávez),México
+cities63,Coahuila de Zaragoza,Parras de la Fuente,México
+cities64,Colima,Colima,México
+cities65,Colima,Tecomán,México
+cities66,Colima,Manzanillo,México
+cities67,Colima,Ciudad de Armería,México
+cities68,Colima,Ciudad de Villa de Álvarez,México
+cities69,Chiapas,Tuxtla Gutiérrez,México
+cities70,Chiapas,Ocozocoautla de Espinosa,México
+cities71,Chiapas,Chiapa de Corzo,México
+cities72,Chiapas,San Cristóbal de las Casas,México
+cities73,Chiapas,Acala,México
+cities74,Chiapas,Reforma,México
+cities75,Chiapas,Pichucalco,México
+cities76,Chiapas,Ocosingo,México
+cities77,Chiapas,Palenque,México
+cities78,Chiapas,Comitán de Domínguez,México
+cities79,Chiapas,Las Margaritas,México
+cities80,Chiapas,Venustiano Carranza,México
+cities81,Chiapas,Las Rosas,México
+cities82,Chiapas,Cintalapa de Figueroa,México
+cities83,Chiapas,Jiquipilas,México
+cities84,Chiapas,Arriaga,México
+cities85,Chiapas,Villaflores,México
+cities86,Chiapas,Tonalá (Chi),México
+cities87,Chiapas,Pijijiapan,México
+cities88,Chiapas,Mapastepec,México
+cities89,Chiapas,Huixtla,México
+cities90,Chiapas,Tapachula de Córdova y Ordóñez,México
+cities91,Chiapas,Puerto Madero (San Benito),México
+cities92,Chiapas,Cacahoatán,México
+cities93,Chiapas,Motozintla de Mendoza,México
+cities94,Chihuahua,Chihuahua,México
+cities95,Chihuahua,Cuauhtémoc,México
+cities96,Chihuahua,Colonia Anáhuac,México
+cities97,Chihuahua,Bachíniva,México
+cities98,Chihuahua,Nuevo Casas Grandes,México
+cities99,Chihuahua,Madera,México
+cities100,Chihuahua,Juárez,México
+cities101,Chihuahua,Manuel Ojinaga,México
+cities102,Chihuahua,Juan Aldama,México
+cities103,Chihuahua,Delicias,México
+cities104,Chihuahua,Saucillo,México
+cities105,Chihuahua,Santa Rosalía de Camargo,México
+cities106,Chihuahua,Hidalgo del Parral,México
+cities107,Chihuahua,José Mariano Jiménez,México
+cities108,Durango,Victoria de Durango,México
+cities109,Durango,Canatlán,México
+cities110,Durango,San Juan del Río del Centauro del Norte,México
+cities111,Durango,Santiago Papasquiaro,México
+cities112,Durango,Peñón Blanco,México
+cities113,Durango,Francisco I. Madero,México
+cities114,Durango,Nombre de Dios,México
+cities115,Durango,Vicente Guerrero,México
+cities116,Durango,El Salto (Durango),México
+cities117,Durango,Gómez Palacio,México
+cities118,Durango,Ciudad Lerdo,México
+cities119,Durango,Santa María del Oro,México
+cities120,Guanajuato,Guanajuato,México
+cities121,Guanajuato,Silao,México
+cities122,Guanajuato,Romita,México
+cities123,Guanajuato,Marfil,México
+cities124,Guanajuato,San Francisco del Rincón,México
+cities125,Guanajuato,Purísima de Bustos,México
+cities126,Guanajuato,Ciudad Manuel Doblado,México
+cities127,Guanajuato,Irapuato,México
+cities128,Guanajuato,Salamanca,México
+cities129,Guanajuato,Pénjamo,México
+cities130,Guanajuato,Cuerámaro,México
+cities131,Guanajuato,Abasolo,México
+cities132,Guanajuato,Huanímaro,México
+cities133,Guanajuato,León de los Aldama,México
+cities134,Guanajuato,San Miguel de Allende,México
+cities135,Guanajuato,Dolores Hidalgo Cuna de la Independencia Nacional,México
+cities136,Guanajuato,San Diego de la Unión,México
+cities137,Guanajuato,San Luis de la Paz,México
+cities138,Guanajuato,Doctor Mora,México
+cities139,Guanajuato,San José Iturbide,México
+cities140,Guanajuato,Celaya,México
+cities141,Guanajuato,Rincón de Tamayo,México
+cities142,Guanajuato,Apaseo el Grande,México
+cities143,Guanajuato,Comonfort,México
+cities144,Guanajuato,Empalme Escobedo,México
+cities145,Guanajuato,Santa Cruz Juventino Rosas,México
+cities146,Guanajuato,Villagrán,México
+cities147,Guanajuato,Cortazar,México
+cities148,Guanajuato,Valle de Santiago,México
+cities149,Guanajuato,Jaral del Progreso,México
+cities150,Guanajuato,Apaseo el Alto,México
+cities151,Guanajuato,Jerécuaro,México
+cities152,Guanajuato,Acámbaro,México
+cities153,Guanajuato,Tarandacuao,México
+cities154,Guanajuato,Moroleón,México
+cities155,Guanajuato,Salvatierra,México
+cities156,Guanajuato,Yuriria,México
+cities157,Guanajuato,Santiago Maravatío,México
+cities158,Guanajuato,Uriangato,México
+cities159,Guerrero,Chilpancingo de los Bravo,México
+cities160,Guerrero,Ocotito,México
+cities161,Guerrero,Tixtla de Guerrero,México
+cities162,Guerrero,Ayutla de los Libres,México
+cities163,Guerrero,Acapulco de Juárez,México
+cities164,Guerrero,Tierra Colorada,México
+cities165,Guerrero,San Marcos,México
+cities166,Guerrero,Iguala de la Independencia,México
+cities167,Guerrero,Huitzuco,México
+cities168,Guerrero,Zumpango del Río,México
+cities169,Guerrero,Taxco de Alarcón,México
+cities170,Guerrero,Buenavista de Cuéllar,México
+cities171,Guerrero,Teloloapan,México
+cities172,Guerrero,Arcelia,México
+cities173,Guerrero,Ciudad Apaxtla de Castrejón,México
+cities174,Guerrero,Tlapehuala,México
+cities175,Guerrero,Cutzamala de Pinzón,México
+cities176,Guerrero,Ciudad Altamirano,México
+cities177,Guerrero,Coyuca de Catalán,México
+cities178,Guerrero,La Unión,México
+cities179,Guerrero,Petatlán,México
+cities180,Guerrero,Zihuatanejo,México
+cities181,Guerrero,Técpan de Galeana,México
+cities182,Guerrero,San Luis San Pedro,México
+cities183,Guerrero,San Luis de la Loma,México
+cities184,Guerrero,Atoyac de Álvarez,México
+cities185,Guerrero,San Jerónimo de Juárez,México
+cities186,Guerrero,Coyuca de Benítez,México
+cities187,Guerrero,Olinalá,México
+cities188,Guerrero,Chilapa de Álvarez,México
+cities189,Guerrero,Huamuxtitlán,México
+cities190,Guerrero,Tlapa de Comonfort,México
+cities191,Guerrero,San Luis Acatlán,México
+cities192,Guerrero,Cruz Grande,México
+cities193,Guerrero,Copala,México
+cities194,Guerrero,Azoyú,México
+cities195,Guerrero,Marquelia,México
+cities196,Guerrero,Cuajinicuilapa,México
+cities197,Hidalgo,Pachuca de Soto,México
+cities198,Hidalgo,Ixmiquilpan,México
+cities199,Hidalgo,Zimapán,México
+cities200,Hidalgo,Actopan,México
+cities201,Hidalgo,Tula de Allende,México
+cities202,Hidalgo,San Miguel Vindho,México
+cities203,Hidalgo,Tepeji del Río de Ocampo,México
+cities204,Hidalgo,Tlaxcoapan,México
+cities205,Hidalgo,Huejutla de Reyes,México
+cities206,Hidalgo,Tulancingo,México
+cities207,Hidalgo,Santiago Tulantepec,México
+cities208,Hidalgo,Tizayuca,México
+cities209,Hidalgo,Apan,México
+cities210,Hidalgo,Tepeapulco,México
+cities211,Hidalgo,Fray Bernardino de Sahagún (Ciudad Sahagún),México
+cities212,Jalisco,Guadalajara,México
+cities213,Jalisco,Zapopan,México
+cities214,Jalisco,Tala,México
+cities215,Jalisco,Tonalá,México
+cities216,Jalisco,Tlaquepaque,México
+cities217,Jalisco,Tlajomulco de Zúñiga,México
+cities218,Jalisco,El Salto,México
+cities219,Jalisco,Las Pintitas,México
+cities220,Jalisco,San José el Verde (El Verde),México
+cities221,Jalisco,El Quince (San José el Quince),México
+cities222,Jalisco,Acatlán de Juárez,México
+cities223,Jalisco,Villa Corona,México
+cities224,Jalisco,Zacoalco de Torres,México
+cities225,Jalisco,Jocotepec,México
+cities226,Jalisco,Chapala,México
+cities227,Jalisco,Ajijic,México
+cities228,Jalisco,Poncitlán,México
+cities229,Jalisco,Huejuquilla el Alto,México
+cities230,Jalisco,Colotlán,México
+cities231,Jalisco,Tequila,México
+cities232,Jalisco,Magdalena,México
+cities233,Jalisco,Etzatlán,México
+cities234,Jalisco,Ameca,México
+cities235,Jalisco,Ahualulco de Mercado,México
+cities236,Jalisco,San Juan de los Lagos,México
+cities237,Jalisco,Jalostotitlán,México
+cities238,Jalisco,San Miguel el Alto,México
+cities239,Jalisco,San Julián,México
+cities240,Jalisco,Arandas,México
+cities241,Jalisco,San Ignacio Cerro Gordo,México
+cities242,Jalisco,Teocaltiche,México
+cities243,Jalisco,Villa Hidalgo,México
+cities244,Jalisco,Yahualica de González Gallo,México
+cities245,Jalisco,Valle de Guadalupe,México
+cities246,Jalisco,Lagos de Moreno,México
+cities247,Jalisco,Unión de San Antonio,México
+cities248,Jalisco,San Diego de Alejandría,México
+cities249,Jalisco,Tepatitlán de Morelos,México
+cities250,Jalisco,Tototlán,México
+cities251,Jalisco,Atotonilco el Alto,México
+cities252,Jalisco,Ocotlán,México
+cities253,Jalisco,Jamay,México
+cities254,Jalisco,La Barca,México
+cities255,Jalisco,Talpa de Allende,México
+cities256,Jalisco,Puerto Vallarta,México
+cities257,Jalisco,Cocula,México
+cities258,Jalisco,El Grullo,México
+cities259,Jalisco,Villa Purificación,México
+cities260,Jalisco,Autlán de Navarro,México
+cities261,Jalisco,La Resolana,México
+cities262,Jalisco,Cihuatlán,México
+cities263,Jalisco,Ciudad Guzmán,México
+cities264,Jalisco,Sayula,México
+cities265,Jalisco,Zapotiltic,México
+cities266,Jalisco,Tamazula de Gordiano,México
+cities267,Jalisco,Tuxpan,México
+cities268,Jalisco,Tecalitlán,México
+cities269,México,Toluca de Lerdo,México
+cities270,México,Almoloya de Juárez,México
+cities271,México,Tejupilco de Hidalgo,México
+cities272,México,Amatepec,México
+cities273,México,Xonacatlán,México
+cities274,México,San Mateo Atenco,México
+cities275,México,Metepec,México
+cities276,México,Capulhuac,México
+cities277,México,Ocoyoacac,México
+cities278,México,Huixquilucan de Degollado,México
+cities279,México,Ciudad Adolfo López Mateos,México
+cities280,México,Naucalpan de Juárez,México
+cities281,México,Tlalnepantla de Baz,México
+cities282,México,Ciudad Nicolás Romero,México
+cities283,México,Tepotzotlán,México
+cities284,México,Cuautitlán Izcalli,México
+cities285,México,Cuautitlán,México
+cities286,México,Melchor Ocampo,México
+cities287,México,Tultitlán de Mariano Escobedo,México
+cities288,México,Santa Maria Tultepec,México
+cities289,México,Ecatepec de Morelos,México
+cities290,México,Zumpango,México
+cities291,México,Tequixquiac,México
+cities292,México,Coacalco de Berriozabal,México
+cities293,México,Tecamac de Felipe Villanueva,México
+cities294,México,Texcoco de Mora,México
+cities295,México,Chiconcuac,México
+cities296,México,Chimalhuacán,México
+cities297,México,San Vicente Chicoloapan de Juárez,México
+cities298,México,Los Reyes Acaquilpan (La Paz),México
+cities299,México,Ixtapaluca,México
+cities300,México,Chalco de Díaz Covarrubias,México
+cities301,México,Valle de Chalco Solidaridad,México
+cities302,México,Juchitepec de Mariano Rivapalacio,México
+cities303,México,Ciudad Nezahualcóyotl,México
+cities304,Michoacán de Ocampo,Morelia,México
+cities305,Michoacán de Ocampo,Puruándiro,México
+cities306,Michoacán de Ocampo,Zacapu,México
+cities307,Michoacán de Ocampo,Cuitzeo del Porvenir,México
+cities308,Michoacán de Ocampo,Zinapécuaro de Figueroa,México
+cities309,Michoacán de Ocampo,Sahuayo de Morelos,México
+cities310,Michoacán de Ocampo,Yurécuaro,México
+cities311,Michoacán de Ocampo,La Piedad de Cabadas,México
+cities312,Michoacán de Ocampo,Jiquilpan de Juárez,México
+cities313,Michoacán de Ocampo,Zamora de Hidalgo,México
+cities314,Michoacán de Ocampo,Tangancícuaro de Arista,México
+cities315,Michoacán de Ocampo,Jacona de Plancarte,México
+cities316,Michoacán de Ocampo,Cotija de la Paz,México
+cities317,Michoacán de Ocampo,Uruapan,México
+cities318,Michoacán de Ocampo,Paracho de Verduzco,México
+cities319,Michoacán de Ocampo,Los Reyes de Salgado,México
+cities320,Michoacán de Ocampo,Apatzingán de la Constitución,México
+cities321,Michoacán de Ocampo,Ciudad Lázaro Cárdenas,México
+cities322,Michoacán de Ocampo,Las Guacamayas,México
+cities323,Michoacán de Ocampo,Ciudad Hidalgo,México
+cities324,Michoacán de Ocampo,Maravatío de Ocampo,México
+cities325,Michoacán de Ocampo,Tuxpan (Mic),México
+cities326,Michoacán de Ocampo,Heróica Zitácuaro,México
+cities327,Michoacán de Ocampo,Pátzcuaro,México
+cities328,Michoacán de Ocampo,Tacámbaro de Codallos,México
+cities329,Michoacán de Ocampo,Nueva Italia de Ruiz,México
+cities330,Michoacán de Ocampo,Huetamo de Núñez,México
+cities331,Morelos,Cuernavaca,México
+cities332,Morelos,Jiutepec,México
+cities333,Morelos,Temixco,México
+cities334,Morelos,Puente de Ixtla,México
+cities335,Morelos,Yautepec de Zaragoza,México
+cities336,Morelos,Cuautla,México
+cities337,Morelos,Santa Rosa Treinta,México
+cities338,Morelos,Zacatepec de Hidalgo,México
+cities339,Morelos,Galeana,México
+cities340,Morelos,Jojutla,México
+cities341,Morelos,Tlaquiltenango,México
+cities342,Nayarit,Tepic,México
+cities343,Nayarit,Tuxpan (Nay),México
+cities344,Nayarit,Santiago Ixcuintla,México
+cities345,Nayarit,Acaponeta,México
+cities346,Nayarit,Tecuala,México
+cities347,Nayarit,Francisco I. Madero (Puga),México
+cities348,Nayarit,Villa Hidalgo (El Nuevo),México
+cities349,Nayarit,Ruíz,México
+cities350,Nayarit,Compostela,México
+cities351,Nayarit,Las Varas,México
+cities352,Nayarit,La Peñita de Jaltemba,México
+cities353,Nayarit,Bucerías,México
+cities354,Nayarit,San Blas,México
+cities355,Nayarit,Xalisco,México
+cities356,Nayarit,San Pedro Lagunillas,México
+cities357,Nayarit,Jala,México
+cities358,Nayarit,Ahuacatlán,México
+cities359,Nayarit,Ixtlán del Río,México
+cities360,Nuevo León,Monterrey,México
+cities361,Nuevo León,Anáhuac,México
+cities362,Nuevo León,Ciudad Sabinas Hidalgo,México
+cities363,Nuevo León,Ciénega de Flores,México
+cities364,Nuevo León,García,México
+cities365,Nuevo León,Ciudad General Escobedo,México
+cities366,Nuevo León,Ciudad Santa Catarina,México
+cities367,Nuevo León,San Pedro Garza García,México
+cities368,Nuevo León,San Nicolás de los Garza,México
+cities369,Nuevo León,Ciudad Apodaca,México
+cities370,Nuevo León,Guadalupe,México
+cities371,Nuevo León,Ciudad Benito Juárez,México
+cities372,Nuevo León,Santiago,México
+cities373,Nuevo León,El cercado,México
+cities374,Nuevo León,Cadereyta Jiménez,México
+cities375,Nuevo León,Montemorelos,México
+cities376,Nuevo León,Linares,México
+cities377,Nuevo León,Hualahuises,México
+cities378,Nuevo León,Doctor Arroyo,México
+cities379,Oaxaca,Oaxaca de Juárez,México
+cities380,Oaxaca,San Francisco Telixtlahuaca,México
+cities381,Oaxaca,San Pablo Huitzo,México
+cities382,Oaxaca,Santiago Suchilquitongo,México
+cities383,Oaxaca,San Juan Bautista Tuxtepec,México
+cities384,Oaxaca,Loma Bonita,México
+cities385,Oaxaca,Cosolapa,México
+cities386,Oaxaca,Vicente Camalote,México
+cities387,Oaxaca,San Felipe Jalapa de Díaz,México
+cities388,Oaxaca,San Juan Bautista Valle Nacional,México
+cities389,Oaxaca,Teotitlán de Flores Magón,México
+cities390,Oaxaca,San Juan Bautista Cuicatlán,México
+cities391,Oaxaca,Natividad,México
+cities392,Oaxaca,Heroica Ciudad de Huajuapan de León,México
+cities393,Oaxaca,Mariscala de Juárez,México
+cities394,Oaxaca,Villa de Tamazulápam del Progreso,México
+cities395,Oaxaca,Asunción Nochixtlán,México
+cities396,Oaxaca,Santiago Juxtlahuaca,México
+cities397,Oaxaca,San Sebastián Tecomaxtlahuaca,México
+cities398,Oaxaca,Heroica Ciudad de Tlaxiaco,México
+cities399,Oaxaca,Juchitán (Juchitán de Zaragoza),México
+cities400,Oaxaca,Ciudad Ixtepec,México
+cities401,Oaxaca,Unión Hidalgo,México
+cities402,Oaxaca,San Francisco Ixhuatán,México
+cities403,Oaxaca,San Pedro Tapanatepec,México
+cities404,Oaxaca,Chahuites,México
+cities405,Oaxaca,Matías Romero Avendaño,México
+cities406,Oaxaca,Lagunas,México
+cities407,Oaxaca,Tlacolula de Matamoros,México
+cities408,Oaxaca,San Pablo Villa de Mitla,México
+cities409,Oaxaca,San Pedro Totolápam,México
+cities410,Oaxaca,El Camarón,México
+cities411,Oaxaca,Salina Cruz,México
+cities412,Oaxaca,Santo Domingo Tehuantepec,México
+cities413,Oaxaca,San Blas Atempa,México
+cities414,Oaxaca,Miahuatlán de Porfirio Díaz,México
+cities415,Oaxaca,San Pedro Pochutla,México
+cities416,Oaxaca,Santa María Huatulco,México
+cities417,Oaxaca,Bahias de Huatulco,México
+cities418,Oaxaca,Putla Villa de Guerrero,México
+cities419,Oaxaca,San Miguel el Grande,México
+cities420,Oaxaca,Santa Cruz Itundujia,México
+cities421,Oaxaca,Zimatlán de Álvarez,México
+cities422,Oaxaca,Santa Lucía del Camino,México
+cities423,Oaxaca,San Antonio de la Cal,México
+cities424,Oaxaca,Villa de Zaachila,México
+cities425,Oaxaca,El Rosario,México
+cities426,Oaxaca,Cuilápam de Guerrero,México
+cities427,Oaxaca,Villa Sola de Vega,México
+cities428,Oaxaca,Heroica Ciudad de Ejutla de Crespo,México
+cities429,Oaxaca,Ocotlán de Morelos,México
+cities430,Oaxaca,Santiago Pinotepa Nacional,México
+cities431,Oaxaca,San Juan Cacahuatepec,México
+cities432,Oaxaca,San Juan Bautista Lo de Soto,México
+cities433,Oaxaca,Santiago Jamiltepec,México
+cities434,Oaxaca,Río Grande o Piedra Parada,México
+cities435,Oaxaca,Puerto Escondido,México
+cities436,Oaxaca,San Pedro Mixtepec Distrito 22,México
+cities437,Puebla,Heroica Puebla de Zaragoza,México
+cities438,Puebla,Cuautlancingo,México
+cities439,Puebla,San Pedro Cholula,México
+cities440,Puebla,San Andrés Cholula,México
+cities441,Puebla,Amozoc,México
+cities442,Puebla,Xicotepec,México
+cities443,Puebla,Huauchinango,México
+cities444,Puebla,Zacatlán,México
+cities445,Puebla,Teziutlán,México
+cities446,Puebla,San Martín Texmelucan de Labastida,México
+cities447,Puebla,Atlixco,México
+cities448,Puebla,Izúcar de Matamoros,México
+cities449,Puebla,Acatlán de Osorio,México
+cities450,Puebla,Tepeaca,México
+cities451,Puebla,Tecamachalco,México
+cities452,Puebla,Ciudad Serdán,México
+cities453,Puebla,Tehuacán,México
+cities454,Querétaro,Santiago de Querétaro,México
+cities455,Querétaro,San Juan del Rio,México
+cities456,Querétaro,El Pueblito,México
+cities457,Quintana Roo,Chetumal,México
+cities458,Quintana Roo,Felipe Carrillo Puerto,México
+cities459,Quintana Roo,Kantunilkín,México
+cities460,Quintana Roo,Isla Mujeres,México
+cities461,Quintana Roo,Cancún,México
+cities462,Quintana Roo,Cozumel,México
+cities463,Quintana Roo,Playa del Carmen,México
+cities464,Quintana Roo,Bacalar,México
+cities465,San Luis Potosí,San Luis Potosí,México
+cities466,San Luis Potosí,Soledad de Graciano Sánchez,México
+cities467,San Luis Potosí,Cedral,México
+cities468,San Luis Potosí,Charcas,México
+cities469,San Luis Potosí,Salinas de Hidalgo,México
+cities470,San Luis Potosí,Matehuala,México
+cities471,San Luis Potosí,Ciudad Valles,México
+cities472,San Luis Potosí,Ébano,México
+cities473,San Luis Potosí,Tamuín,México
+cities474,San Luis Potosí,El Naranjo,México
+cities475,San Luis Potosí,Ciudad del Maíz,México
+cities476,San Luis Potosí,Cárdenas,México
+cities477,San Luis Potosí,Cerritos,México
+cities478,San Luis Potosí,Villa de Reyes,México
+cities479,San Luis Potosí,Santa María del Río,México
+cities480,San Luis Potosí,Tierra Nueva,México
+cities481,San Luis Potosí,Rioverde,México
+cities482,San Luis Potosí,Fracción el Refugio,México
+cities483,San Luis Potosí,Tamasopo,México
+cities484,San Luis Potosí,Tamazunchale,México
+cities485,Sinaloa,Culiacán Rosales,México
+cities486,Sinaloa,Navolato,México
+cities487,Sinaloa,Licenciado Benito Juárez (Campo Gobierno),México
+cities488,Sinaloa,Quilá,México
+cities489,Sinaloa,Cosalá,México
+cities490,Sinaloa,Mocorito,México
+cities491,Sinaloa,Guasave,México
+cities492,Sinaloa,Los Mochis,México
+cities493,Sinaloa,Ahome,México
+cities494,Sinaloa,Higuera de Zaragoza,México
+cities495,Sinaloa,Topolobampo,México
+cities496,Sinaloa,Guamúchil,México
+cities497,Sinaloa,Angostura,México
+cities498,Sinaloa,Choix,México
+cities499,Sinaloa,San Blas (Sinaloa),México
+cities500,Sinaloa,Sinaloa de Leyva,México
+cities501,Sinaloa,Estación Naranjo,México
+cities502,Sinaloa,Mazatlán,México
+cities503,Sinaloa,Villa Unión,México
+cities504,Sinaloa,Escuinapa de Hidalgo,México
+cities505,Sinaloa,La Cruz,México
+cities506,Sinaloa,El Rosario (Sinaloa),México
+cities507,Sinaloa,San Ignacio (Sin),México
+cities508,Sonora,Hermosillo,México
+cities509,Sonora,San Luis Río Colorado,México
+cities510,Sonora,Puerto Peñasco,México
+cities511,Sonora,Sonoita,México
+cities512,Sonora,Heroica Caborca,México
+cities513,Sonora,Heroica Nogales,México
+cities514,Sonora,Magdalena de Kino,México
+cities515,Sonora,Agua Prieta,México
+cities516,Sonora,Heroica Ciudad de Cananea,México
+cities517,Sonora,Ciudad Obregón,México
+cities518,Sonora,Empalme,México
+cities519,Sonora,Heroica Guaymas,México
+cities520,Sonora,Navojoa,México
+cities521,Sonora,Huatabampo,México
+cities522,Tabasco,Villahermosa,México
+cities523,Tabasco,Jalpa de Méndez,México
+cities524,Tabasco,Comalcalco,México
+cities525,Tabasco,Huimanguillo,México
+cities526,Tabasco,Cárdenas (Tabasco),México
+cities527,Tabasco,Paraíso,México
+cities528,Tabasco,Cunduacán,México
+cities529,Tabasco,Macuspana,México
+cities530,Tabasco,Frontera (Tab),México
+cities531,Tabasco,Teapa,México
+cities532,Tabasco,Tenosique de Pino Suárez,México
+cities533,Tabasco,Emiliano Zapata,México
+cities534,Tamaulipas,Ciudad Victoria,México
+cities535,Tamaulipas,Heroica Matamoros,México
+cities536,Tamaulipas,Valle Hermoso,México
+cities537,Tamaulipas,San Fernando,México
+cities538,Tamaulipas,Soto la Marina,México
+cities539,Tamaulipas,Ciudad Tula,México
+cities540,Tamaulipas,Jaumave,México
+cities541,Tamaulipas,Nuevo Laredo,México
+cities542,Tamaulipas,Ciudad Miguel Alemán,México
+cities543,Tamaulipas,Nueva Ciudad Guerrero,México
+cities544,Tamaulipas,Ciudad Gustavo Díaz Ordaz,México
+cities545,Tamaulipas,Ciudad Camargo,México
+cities546,Tamaulipas,Reynosa,México
+cities547,Tamaulipas,Ciudad Río Bravo,México
+cities548,Tamaulipas,Tampico,México
+cities549,Tamaulipas,Ciudad Madero,México
+cities550,Tamaulipas,Altamira,México
+cities551,Tamaulipas,González,México
+cities552,Tamaulipas,Estación Manuel (Úrsulo Galván),México
+cities553,Tamaulipas,Xicoténcatl,México
+cities554,Tamaulipas,Ciudad Mante,México
+cities555,Tlaxcala,Tlaxcala de Xicohténcatl,México
+cities556,Tlaxcala,Calpulalpan,México
+cities557,Tlaxcala,Apizaco,México
+cities558,Tlaxcala,Huamantla,México
+cities559,Tlaxcala,Chiautempan,México
+cities560,Tlaxcala,Villa Vicente Guerrero,México
+cities561,Veracruz de Ignacio de la Llave,Xalapa-Enríquez,México
+cities562,Veracruz de Ignacio de la Llave,Perote,México
+cities563,Veracruz de Ignacio de la Llave,Banderilla,México
+cities564,Veracruz de Ignacio de la Llave,Coatepec,México
+cities565,Veracruz de Ignacio de la Llave,Paso de Ovejas,México
+cities566,Veracruz de Ignacio de la Llave,José Cardel,México
+cities567,Veracruz de Ignacio de la Llave,Veracruz,México
+cities568,Veracruz de Ignacio de la Llave,Tampico Alto,México
+cities569,Veracruz de Ignacio de la Llave,Tempoal de Sánchez,México
+cities570,Veracruz de Ignacio de la Llave,Tantoyuca,México
+cities571,Veracruz de Ignacio de la Llave,Platón Sánchez,México
+cities572,Veracruz de Ignacio de la Llave,Naranjos,México
+cities573,Veracruz de Ignacio de la Llave,El Higo,México
+cities574,Veracruz de Ignacio de la Llave,Cerro Azul,México
+cities575,Veracruz de Ignacio de la Llave,Huayacocotla,México
+cities576,Veracruz de Ignacio de la Llave,Álamo,México
+cities577,Veracruz de Ignacio de la Llave,Túxpam de Rodríguez Cano,México
+cities578,Veracruz de Ignacio de la Llave,Tihuatlán,México
+cities579,Veracruz de Ignacio de la Llave,Cazones de Herrera,México
+cities580,Veracruz de Ignacio de la Llave,Coatzintla,México
+cities581,Veracruz de Ignacio de la Llave,Poza Rica de Hidalgo,México
+cities582,Veracruz de Ignacio de la Llave,Papantla de Olarte,México
+cities583,Veracruz de Ignacio de la Llave,Gutiérrez Zamora,México
+cities584,Veracruz de Ignacio de la Llave,Martínez de la Torre,México
+cities585,Veracruz de Ignacio de la Llave,San Rafael,México
+cities586,Veracruz de Ignacio de la Llave,Tlapacoyan,México
+cities587,Veracruz de Ignacio de la Llave,Altotonga,México
+cities588,Veracruz de Ignacio de la Llave,Yecuatla,México
+cities589,Veracruz de Ignacio de la Llave,Pánuco,México
+cities590,Veracruz de Ignacio de la Llave,Huatusco de Chicuellar,México
+cities591,Veracruz de Ignacio de la Llave,Soledad de Doblado,México
+cities592,Veracruz de Ignacio de la Llave,Boca del Río,México
+cities593,Veracruz de Ignacio de la Llave,Orizaba,México
+cities594,Veracruz de Ignacio de la Llave,Ixtaczoquitlán,México
+cities595,Veracruz de Ignacio de la Llave,Fortín de las Flores,México
+cities596,Veracruz de Ignacio de la Llave,Córdoba,México
+cities597,Veracruz de Ignacio de la Llave,Nogales,México
+cities598,Veracruz de Ignacio de la Llave,Río Blanco,México
+cities599,Veracruz de Ignacio de la Llave,Huiloapan de Cuauhtémoc,México
+cities600,Veracruz de Ignacio de la Llave,Cuitláhuac,México
+cities601,Veracruz de Ignacio de la Llave,Paraje Nuevo,México
+cities602,Veracruz de Ignacio de la Llave,Atoyac,México
+cities603,Veracruz de Ignacio de la Llave,General Miguel Alemán (Potrero Nuevo),México
+cities604,Veracruz de Ignacio de la Llave,Paso del Macho,México
+cities605,Veracruz de Ignacio de la Llave,Tezonapa,México
+cities606,Veracruz de Ignacio de la Llave,Tierra Blanca,México
+cities607,Veracruz de Ignacio de la Llave,Alvarado,México
+cities608,Veracruz de Ignacio de la Llave,Lerdo de Tejada,México
+cities609,Veracruz de Ignacio de la Llave,Tres Valles,México
+cities610,Veracruz de Ignacio de la Llave,Carlos A. Carrillo,México
+cities611,Veracruz de Ignacio de la Llave,Cosamaloapan,México
+cities612,Veracruz de Ignacio de la Llave,Tlacojalpan,México
+cities613,Veracruz de Ignacio de la Llave,Playa Vicente,México
+cities614,Veracruz de Ignacio de la Llave,Isla,México
+cities615,Veracruz de Ignacio de la Llave,Juan Rodríguez Clara,México
+cities616,Veracruz de Ignacio de la Llave,San Andrés Tuxtla,México
+cities617,Veracruz de Ignacio de la Llave,Sihuapan,México
+cities618,Veracruz de Ignacio de la Llave,Santiago Tuxtla,México
+cities619,Veracruz de Ignacio de la Llave,Ángel R. Cabada,México
+cities620,Veracruz de Ignacio de la Llave,Juan Díaz Covarrubias,México
+cities621,Veracruz de Ignacio de la Llave,Catemaco,México
+cities622,Veracruz de Ignacio de la Llave,Acayucan,México
+cities623,Veracruz de Ignacio de la Llave,Jáltipan de Morelos,México
+cities624,Veracruz de Ignacio de la Llave,Cosoleacaque,México
+cities625,Veracruz de Ignacio de la Llave,Cuichapa,México
+cities626,Veracruz de Ignacio de la Llave,Coatzacoalcos,México
+cities627,Veracruz de Ignacio de la Llave,Agua Dulce,México
+cities628,Veracruz de Ignacio de la Llave,Minatitlán,México
+cities629,Veracruz de Ignacio de la Llave,Las Choapas,México
+cities630,Yucatán,Mérida,México
+cities631,Yucatán,Kanasín,México
+cities632,Yucatán,Motul de Carrillo Puerto,México
+cities633,Yucatán,Tizimín,México
+cities634,Yucatán,Valladolid,México
+cities635,Yucatán,Ticul,México
+cities636,Zacatecas,Zacatecas,México
+cities637,Zacatecas,Juan Aldama (Zac),México
+cities638,Zacatecas,Río Grande,México
+cities639,Zacatecas,Villa de Cos,México
+cities640,Zacatecas,Víctor Rosales,México
+cities641,Zacatecas,Guadalupe (Zacatecas),México
+cities642,Zacatecas,Ciudad Cuauhtémoc,México
+cities643,Zacatecas,Ojocaliente,México
+cities644,Zacatecas,Luis Moya,México
+cities645,Zacatecas,Loreto (Zac),México
+cities646,Zacatecas,Villa Hidalgo (Zacatecas),México
+cities647,Zacatecas,Fresnillo,México
+cities648,Zacatecas,Sombrerete,México
+cities649,Zacatecas,Valparaíso,México
+cities650,Zacatecas,Jerez de García Salinas,México
+cities651,Zacatecas,Villanueva,México
+cities652,Zacatecas,Jalpa,México
+cities653,Zacatecas,Nochistlán de Mejía,México
+cities654,Zacatecas,Moyahua de Estrada,México

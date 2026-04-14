@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+   <template id="open_webcam" name="Webcam By AlmightyCS">
+        <t t-call="web.layout">
+            <script type="text/javascript" src="/acs_webcam_test/static/src/js/webcam.js"/>
+            <link type="text/css" rel="stylesheet" href="/acs_webcam_test/static/src/css/custom.css"/>
+            <link rel="stylesheet" href='/acs_webcam_test/static/src/css/bootstrap.min.css' />
+            <div class="container py-5">
+                <div class="row acs-webcam">
+                    <div class="row text-center" style="margin-bottom:32px;">
+                        <h1>Set Image for <spam t-esc='record_name'/>.</h1>
+                    </div>
+                    <div class="col-xs-1"/>
+                    <div class="col-xs-10">
+                        <div class="text-center">
+                            <video id="video" autoplay="" class="acs-webcam-video"></video>
+                        </div>
+                        <div class="text-center">
+                            <button id="snap" class="btn btn-primary mt16">Snap Photo</button>
+                            <button id="change" class="btn btn-primary mt16">Change Cam</button>
+                            <button id="close" class="btn btn-primary mt16">Close</button>
+                        </div>
+                    </div>
+                    <div class="col-xs-5" hidden="1">
+                        <div class="text-center">
+                            <canvas id="canvas" class="acs-webcam-canvas" width="800" height="600" ></canvas>
+                        </div>
+                        <div class="text-center">
+                            <form id="img_upload" t-attf-action="/acs/webcam/#{model}/#{record}/updateimage" method="post" enctype='multipart/form-data'>
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input name="image_field" type="hidden" t-att-value="image_field"/>
+                                <input name="image_data" id="image_data" type="hidden"  multiple="multiple"/>
+                                <button type="submit" class="btn btn-primary mt16">Save Image</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-xs-1"/>
+                </div>
+            </div>
+            <script type="text/javaScript">
+                function close_popup(){
+                    var CloseWindow = document.getElementById("acs_close_window");
+                    var counter = 1;
+                    var id;
+
+                    id = setInterval(function() {
+                        counter--;
+                        if(counter &lt; 0) {
+                            window.close();
+                        }
+                    }, 1000);
+                }
+
+                // Put event listeners into place
+                window.addEventListener("DOMContentLoaded", function() {
+                    // Grab elements, create settings, etc.
+                    var canvas = document.getElementById('canvas');
+                    var context = canvas.getContext('2d');
+                    var video = document.getElementById('video');
+                    var mediaConfig =  { video: true };
+                    var errBack = function(e) {
+                        console.log('An error has occurred!', e)
+                    };
+
+                    // Put video listeners into place
+                    if(navigator.mediaDevices &#38;&#38; navigator.mediaDevices.getUserMedia) {
+                        navigator.mediaDevices.getUserMedia(mediaConfig).then(function(stream) {
+                            //video.src = window.URL.createObjectURL(stream);
+                            video.srcObject = stream;
+                            video.play();
+                        });
+                    }
+
+                    /* Legacy code below! */
+                    else if(navigator.getUserMedia) { // Standard
+                        navigator.getUserMedia(mediaConfig, function(stream) {
+                            video.src = stream;
+                            video.play();
+                        }, errBack);
+                    } else if(navigator.webkitGetUserMedia) { // WebKit-prefixed
+                        navigator.webkitGetUserMedia(mediaConfig, function(stream){
+                            video.src = window.webkitURL.createObjectURL(stream);
+                            video.play();
+                        }, errBack);
+                    } else if(navigator.mozGetUserMedia) { // Mozilla-prefixed
+                        navigator.mozGetUserMedia(mediaConfig, function(stream){
+                            video.src = window.URL.createObjectURL(stream);
+                            video.play();
+                        }, errBack);
+                    }
+
+                    // Trigger photo take
+                    document.getElementById('snap').addEventListener('click', function() {
+                        context.drawImage(video, 0, 0, 800, 600);
+                        var img = canvas.toDataURL("image/png").replace(/^data:image\/(png|jpg);base64,/, "");
+                        document.getElementById('image_data').value = img;
+                        document.getElementById('img_upload').submit();
+                    });
+
+                    // Trigger camera change
+                    document.getElementById('change').addEventListener('click', function() {
+                        alert('Aqui');
+                    });
+
+                    // Close tab
+                    document.getElementById('close').addEventListener('click', function() {
+                        if (confirm("Close Window?")) {
+                            window.close();
+                          }
+                    });
+                }, false);
+            </script>
+        </t>
+    </template>
+
+    <template id="close_webcam">
+        <html>
+            <head>
+                <script type="text/javascript" src="/acs_webcam_test/static/src/js/webcam.js"/>
+            </head>
+            <body onLoad="setTimeout('close_popup()', 2)">
+               <div class="oe_structure oe_empty">
+                   <div id="wrap">
+                        <div class="oe_structure">
+                            <div class="container text-center mt72" style="margin-top: 50vh; text-align: center;">
+                                <h1 style="color:green;">Updated Image Successfully.<br/>
+                                        This Window will be closed automatically in 2 second.</h1>
+                            </div>
+                            <div>
+                                <span id="acs_close_window"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </body>
+            <script type="text/javaScript">
+                function close_popup(){
+                    var CloseWindow = document.getElementById("acs_close_window");
+                    var counter = 1;
+                    var id;
+
+                    id = setInterval(function() {
+                        counter--;
+                        if(counter &lt; 0) {
+                            window.close();
+                        }
+                    }, 1000);
+                }
+
+                // Put event listeners into place
+                window.addEventListener("DOMContentLoaded", function() {
+                    // Grab elements, create settings, etc.
+                    var canvas = document.getElementById('canvas');
+                    var context = canvas.getContext('2d');
+                    var video = document.getElementById('video');
+                    var mediaConfig =  { video: true };
+                    var errBack = function(e) {
+                        console.log('An error has occurred!', e)
+                    };
+
+                    // Put video listeners into place
+                    if(navigator.mediaDevices &#38;&#38; navigator.mediaDevices.getUserMedia) {
+                        navigator.mediaDevices.getUserMedia(mediaConfig).then(function(stream) {
+                            //video.src = window.URL.createObjectURL(stream);
+                            video.srcObject = stream;
+                            video.play();
+                        });
+                    }
+
+                    /* Legacy code below! */
+                    else if(navigator.getUserMedia) { // Standard
+                        navigator.getUserMedia(mediaConfig, function(stream) {
+                            video.src = stream;
+                            video.play();
+                        }, errBack);
+                    } else if(navigator.webkitGetUserMedia) { // WebKit-prefixed
+                        navigator.webkitGetUserMedia(mediaConfig, function(stream){
+                            video.src = window.webkitURL.createObjectURL(stream);
+                            video.play();
+                        }, errBack);
+                    } else if(navigator.mozGetUserMedia) { // Mozilla-prefixed
+                        navigator.mozGetUserMedia(mediaConfig, function(stream){
+                            video.src = window.URL.createObjectURL(stream);
+                            video.play();
+                        }, errBack);
+                    }
+
+                    // Trigger photo take
+                    document.getElementById('snap').addEventListener('click', function() {
+                        context.drawImage(video, 0, 0, 800, 600);
+                        var img = canvas.toDataURL("image/png").replace(/^data:image\/(png|jpg);base64,/, "");
+                        document.getElementById('image_data').value = img;
+                    });
+                }, false);
+            </script>
+        </html>
+    </template>
+
+</odoo>

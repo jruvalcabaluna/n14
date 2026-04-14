@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="OrderReceipt" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[@class='pos-receipt-contact']" position="replace">
+            <div class="pos-receipt-contact">
+                <t t-if="receipt.company.contact_address">
+                        <div style="font-size: 10px; font-weight: bold;"><t t-esc="receipt.company.contact_address" /></div>
+                    </t>
+                    <t t-if="receipt.company.phone">
+                        <div>Tel:<t t-esc="receipt.company.phone" /></div>
+                    </t>
+                    <t t-if="receipt.company.vat">
+                        <div style="font-size: 10px; font-weight: bold;"><t t-esc="receipt.company.vat_label"/>:<t t-esc="receipt.company.vat" /></div>
+                    </t>
+                    <t t-if="receipt.company.email">
+                        <div style="font-size: 10px; font-weight: bold;"><t t-esc="receipt.company.email" /></div>
+                    </t>
+                    <t t-if="receipt.company.website">
+                        <div style="font-size: 10px; font-weight: bold;"><t t-esc="receipt.company.website" /></div>
+                    </t>
+                    <t t-if="receipt.header_html">
+                        <t t-raw="receipt.header_html" />
+                    </t>
+                    <t t-if="!receipt.header_html and receipt.header">
+                        <div style="font-size: 10px; font-weight: bold;"><t t-esc="receipt.header" /></div>
+                    </t>
+                    <t t-if="receipt.cashier">
+                        <div class="cashier">
+
+                            <div style="font-size: 10px; font-weight: bold;">Cajero: <t t-esc="receipt.cashier" /></div>
+                        </div>
+                    </t>
+                </div>
+        </xpath>
+        <xpath expr="//div[@class='orderlines']" position="replace">
+            <div style="font-size: 10px; font-weight: bold;">--------------------------------------------------------------------------</div>
+
+                <table border="0" style="font-size: 11px; width: 100%;" >
+
+                    <tr>
+
+                    <th>PRODUCTO</th>
+                    <th>CANTIDAD</th>
+                    <th align="right">PRECIO</th>
+                    <th align="right">IMPORTE</th>
+
+                    </tr>
+
+               </table>
+
+            <div style="font-size: 10px; font-weight: bold;">--------------------------------------------------------------------------</div>
+                <!-- Orderlines -->
+
+                <div class="orderlines">
+
+                    <t t-foreach="receipt.orderlines" t-as="line" t-key="line.id">
+                        <t t-if="isSimple(line)">
+                            <div style="font-size: 10px; font-weight: bold;">
+                                <t style="font-size: 10px; font-weight: bold;" t-esc="line.product_name_wrapped[0]" />
+                                <span style="font-size: 10px; font-weight: bold;" t-esc="env.pos.format_currency_no_symbol(line.price_display)" class="price_display pos-receipt-right-align"/>
+                            </div>
+                            <WrappedProductNameLines line="line" style="font-size: 10px; font-weight: bold;" />
+                        </t>
+                        <t t-else="">
+                            <div style="font-size: 10px; font-weight: bold;" t-esc="line.product_name_wrapped[0]" />
+                           <WrappedProductNameLines line="line" style="font-size: 10px; font-weight: bold;" />
+                            <t t-if="line.display_discount_policy == 'without_discount' and line.price != line.price_lst">
+                                <div style="font-size: 10px; font-weight: bold;" class="pos-receipt-left-padding">
+                                    <t t-esc="env.pos.format_currency_no_symbol(line.price_lst)" />
+                                    ->
+                                    <t t-esc="env.pos.format_currency_no_symbol(line.price)" />
+                                </div>
+                            </t>
+                            <t t-elif="line.discount !== 0">
+                                <div style="font-size: 10px; font-weight: bold;" class="pos-receipt-left-padding">
+                                    <t style="font-size: 10px; font-weight: bold;" t-if="env.pos.config.iface_tax_included === 'total'">
+                                        <t style="font-size: 10px; font-weight: bold;" t-esc="env.pos.format_currency_no_symbol(line.price_with_tax_before_discount)"/>
+                                    </t>
+                                    <t style="font-size: 10px; font-weight: bold;" t-else="">
+                                        <t t-esc="env.pos.format_currency_no_symbol(line.price)"/>
+                                    </t>
+                                </div>
+                            </t>
+                            <t t-if="line.discount !== 0">
+                                <div style="font-size: 10px; font-weight: bold;" class="pos-receipt-left-padding">
+                                    Desc: <t t-esc="line.discount" />%
+                                </div>
+                            </t>
+                            <div style="font-size: 10px; font-weight: bold;" class="pos-receipt-left-padding">
+
+                                <t style="font-size: 10px; font-weight: bold;" t-esc="Math.round(line.quantity * Math.pow(10, env.pos.dp['Product Unit of Measure'])) / Math.pow(10, env.pos.dp['Product Unit of Measure'])"/>
+
+
+                                <t style="font-size: 10px; font-weight: bold;" t-if="line.unit_name !== 'Units'" t-esc="line.unit_name" /> x
+
+
+
+                                <t style="font-size: 10px; font-weight: bold;" t-esc="env.pos.format_currency_no_symbol(line.price_display_one)" />
+                                <span style="font-size: 10px; font-weight: bold;" class="price_display pos-receipt-right-align">
+                                    <t t-esc="env.pos.format_currency_no_symbol(line.price_display)" />
+                                </span>
+                            </div>
+                        </t>
+                        <t t-if="line.pack_lot_lines">
+                            <div style="font-size: 10px; font-weight: bold;" class="pos-receipt-left-padding">
+                                <ul>
+                                    <t t-foreach="line.pack_lot_lines" t-as="lot">
+                                        <li>
+                                            SN <t t-esc="lot.attributes['lot_name']"/>
+                                        </li>
+                                    </t>
+                                </ul>
+                            </div>
+                        </t>
+                    </t>
+                </div>
+        </xpath>
+
+        <xpath expr="//div[@class='after-footer']" position="replace">
+            <div style="font-size: 10px; font-weight: bold;" class="after-footer">
+                    <t t-foreach="receipt.paymentlines" t-as="line">
+                        <t t-if="line.ticket">
+                            <br />
+                            <div class="pos-payment-terminal-receipt">
+                                <t t-raw="line.ticket" />
+                            </div>
+                        </t>
+                    </t>
+                </div>
+        </xpath>
+
+        <xpath expr="//t[@t-if='!isTaxIncluded']" position="replace">
+            <t t-if="!isTaxIncluded">
+                    <div style="font-size: 10px; font-weight: bold;" class="pos-receipt-right-align">--------</div>
+                    <br/>
+                    <div style="font-size: 10px; font-weight: bold;">Subtotal<span t-esc="env.pos.format_currency(receipt.subtotal)" class="pos-receipt-right-align"/></div>
+                    <t t-foreach="receipt.tax_details" t-as="tax" t-key="tax.name">
+                        <div>
+                            <t t-esc="tax.name" />
+                            <span t-esc='env.pos.format_currency_no_symbol(tax.amount)' class="pos-receipt-right-align"/>
+                        </div>
+                    </t>
+                </t>
+        </xpath>
+
+        <xpath expr="//t[@t-foreach='receipt.paymentlines']" position="replace">
+            <t t-foreach="receipt.paymentlines" t-as="line" t-key="line.cid">
+                    <div style="font-size: 10px; font-weight: bold;">
+                        <t t-esc="line.name" />
+                        <span t-esc="env.pos.format_currency_no_symbol(line.amount)" class="pos-receipt-right-align"/>
+                    </div>
+                </t>
+        </xpath>
+
+        <xpath expr="//t[@t-if='receipt.total_discount']" position="replace">
+            <t t-if="receipt.total_discount">
+                    <div style="font-size: 10px; font-weight: bold;">
+                        Discounts
+                        <span t-esc="env.pos.format_currency(receipt.total_discount)" class="pos-receipt-right-align"/>
+                    </div>
+                </t>
+        </xpath>
+
+        <xpath expr="//t[@t-if='isTaxIncluded']" position="replace">
+            <t t-if="isTaxIncluded">
+                    <t t-foreach="receipt.tax_details" t-as="tax" t-key="tax.name">
+                        <div style="font-size: 10px; font-weight: bold;">
+                            <t t-esc="tax.name" />
+                            <span t-esc="env.pos.format_currency_no_symbol(tax.amount)" class="pos-receipt-right-align"/>
+                        </div>
+                    </t>
+                    <div style="font-size: 10px; font-weight: bold;">
+                        Total Taxes
+                        <span t-esc="env.pos.format_currency(receipt.total_tax)" class="pos-receipt-right-align"/>
+                    </div>
+                </t>
+        </xpath>
+
+        <xpath expr="//div[@class='pos-receipt-amount receipt-change']" position="replace">
+            <div style="font-size: 10px; font-weight: bold;" class="pos-receipt-amount receipt-change">
+                    CHANGE
+                    <span t-esc="env.pos.format_currency(receipt.change)" class="pos-receipt-right-align"/>
+                </div>
+        </xpath>
+
+        <xpath expr="//div[@class='pos-receipt-amount']" position="replace">
+            <div style="font-size: 10px; font-weight: bold;" class="pos-receipt-amount">
+                    TOTAL
+                    <span t-esc="env.pos.format_currency(receipt.total_with_tax)" class="pos-receipt-right-align"/>
+                </div>
+        </xpath>
+
+        <xpath expr="//t[@t-if='receipt.total_rounded != receipt.total_with_tax']" position="replace">
+            <t t-if="receipt.total_rounded != receipt.total_with_tax">
+                    <div style="font-size: 10px; font-weight: bold;" class="pos-receipt-amount">
+                      Rounding
+                    <span t-esc='env.pos.format_currency(receipt.rounding_applied)' class="pos-receipt-right-align"/>
+                    </div>
+                    <div style="font-size: 10px; font-weight: bold;" class="pos-receipt-amount">
+                      To Pay
+                     <span t-esc='env.pos.format_currency(receipt.total_rounded)' class="pos-receipt-right-align"/>
+                  </div>
+                </t>
+        </xpath>
+    	
+        <xpath expr="//div[@class='pos-receipt-order-data']" position="replace">
+
+                <div style="font-size: 10px; font-weight: bold;" class="pos-receipt-order-data">
+                    <div><t t-esc="receipt.name" /></div>
+                    <div><t t-esc="receipt.date.localestring" /></div>
+                </div>
+        </xpath>
+
+    </t>
+</templates>

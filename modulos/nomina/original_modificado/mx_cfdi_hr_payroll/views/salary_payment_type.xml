@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="salary_payment_type_tree" model="ir.ui.view">
+        <field name="name">salary.payment.type.tree</field>
+        <field name="model">salary.payment.type</field>
+        <field name='arch' type='xml'>
+            <tree string="Salary payment type">
+                <field name="code"/>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+    <record id="salary_payment_type_form" model="ir.ui.view">
+        <field name="name">salary.payment.type.form</field>
+        <field name="model">salary.payment.type</field>
+        <field name='arch' type='xml'>
+            <form>
+                <sheet string="Tipo de Otro Pago">
+                    <field name="code"/>
+                    <field name="name"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="salary_payment_type_action" model="ir.actions.act_window">
+        <field name="name">Salary Payment Type</field>
+        <field name="res_model">salary.payment.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="salary_payment_type_menu" action="salary_payment_type_action" parent="mx_cfdi_payroll_main" />
+
+</odoo>

@@ -1,0 +1,33 @@
+ID externo,curp_state_code,country_id/id,name,code
+base.state_mx_ags,AS,base.mx,Aguascalientes,AGU
+base.state_mx_bc,BC,base.mx,Baja California,BCN
+base.state_mx_bcs,BS,base.mx,Baja California Sur,BCS
+base.state_mx_camp,CC,base.mx,Campeche,CAM
+base.state_mx_chih,CH,base.mx,Chihuahua,CHH
+base.state_mx_chis,CS,base.mx,Chiapas,CHP
+base.state_mx_coah,CL,base.mx,Coahuila de Zaragoza,COA
+base.state_mx_col,CM,base.mx,Colima,COL
+base.state_mx_df,DF,base.mx,Ciudad de México,DIF
+base.state_mx_dgo,DG,base.mx,Durango,DUR
+base.state_mx_gro,GR,base.mx,Guerrero,GRO
+base.state_mx_gto,GT,base.mx,Guanajuato,GUA
+base.state_mx_hgo,HG,base.mx,Hidalgo,HID
+base.state_mx_jal,JC,base.mx,Jalisco,JAL
+base.state_mx_mex,MC,base.mx,México,MEX
+base.state_mx_mich,MN,base.mx,Michoacán de Ocampo,MIC
+base.state_mx_mor,MS,base.mx,Morelos,MOR
+base.state_mx_nay,NT,base.mx,Nayarit,NAY
+base.state_mx_nl,NL,base.mx,Nuevo León,NLE
+base.state_mx_oax,OC,base.mx,Oaxaca,OAX
+base.state_mx_pue,PL,base.mx,Puebla,PUE
+base.state_mx_qro,QT,base.mx,Querétaro,QUE
+base.state_mx_q roo,QR,base.mx,Quintana Roo,ROO
+base.state_mx_sin,SL,base.mx,Sinaloa,SIN
+base.state_mx_slp,SP,base.mx,San Luis Potosí,SLP
+base.state_mx_son,SR,base.mx,Sonora,SON
+base.state_mx_tab,TC,base.mx,Tabasco,TAB
+base.state_mx_tamps,TS,base.mx,Tamaulipas,TAM
+base.state_mx_tlax,TL,base.mx,Tlaxcala,TLA
+base.state_mx_ver,VZ,base.mx,Veracruz de Ignacio de la Llave,VER
+base.state_mx_yuc,YN,base.mx,Yucatán,YUC
+base.state_mx_zac,ZS,base.mx,Zacatecas,ZAC

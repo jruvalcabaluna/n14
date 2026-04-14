@@ -1,0 +1,51 @@
+id,name
+ae1,Administración
+ae2,Arquitectura
+ae3,Arquitectura de interiores
+ae4,Contabilidad
+ae5,Contabilidad y Fiscal
+ae6,Control de gestión
+ae7,Cumplimiento normativo
+ae8,Desarrollo científico
+ae9,Diseño gráfico
+ae10,Diseño industrial
+ae11,"Sector financiero, banca corporativa"
+ae12,"Sector financiero, banca empresarial"
+ae13,"Sector financiero, banca comercial"
+ae14,"Sector financiero, banca patrimonial"
+ae15,"Sector financiero, desarrollo de productos"
+ae16,"Sector financiero, seguros y pensiones"
+ae17,"Sector financiero, operaciones"
+ae18,"Sector financiero, cumplimiento normativo"
+ae19,"Sector financiero, SOFOM"
+ae20,Formación y capacitación
+ae21,Ingeniería industrial
+ae22,Ingeniería civil
+ae23,Ingeniería electrica y/o mecánica
+ae24,Ingeniería química
+ae25,Ingeniería otra rama
+ae26,Legal - laboral
+ae27,Legal - civil
+ae28,Legal - mercantil
+ae29,Legal - penal
+ae30,Legal - corporativa
+ae31,Marketing tradicional
+ae32,Marketing digital
+ae33,Medicina clínica
+ae34,Medicina clínica y quirúrgica
+ae35,Planeación estratégica
+ae36,Planeación financiera
+ae37,Operación
+ae38,Producción
+ae39,Recursos humanos
+ae40,Sector inmobiliario
+ae41,Sistemas - comunicación
+ae42,Sistemas - programación
+ae43,Sistemas - hardware
+ae44,Ventas - calidad y atención a clientes
+ae45,Ventas - control y seguimiento
+ae46,Ventas - plan comercial
+ae47,Ventas - cambaceo
+ae48,Ventas - mayoreo
+ae49,Ventas - menudeo
+ae50,Otro

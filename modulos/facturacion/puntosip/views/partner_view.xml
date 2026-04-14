@@ -1,0 +1,1262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="puntosip_partner_empresa_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.empresa.form</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <form string="Empresa"> 
+                    <sheet>
+                        <!--<field name="image" widget="image" class="oe_avatar" options="{&quot;preview_image&quot;: &quot;image_medium&quot;, &quot;size&quot;: [90, 90]}"/>-->
+                        <field name="image_1920" widget="image" class="oe_avatar" options="{&quot;preview_image&quot;: &quot;image_128&quot;}"/>
+                        <div class="oe_title">
+                            <h1>
+                              <field name="name" default_focus="1" placeholder="Nombre o Razon Social"/>
+                            </h1>
+                        </div>
+                        <notebook>
+                            <page string="Informacion General">
+                                <group>
+                                    <group>
+                                        <field name="comercial_name"/>
+                                        <field name="geo_impact" required="1"/>
+                                        <field name="human_capital" required="1"/>
+                                        <field name="sector_id" widget="selection" required="1"/>
+                                        <field name="subsector_id" widget="selection" domain="[('sector_id','=',sector_id)]" required="1"/>
+                                        <field name="sector_activity_id" widget="selection" domain="[('subsector_id','=',subsector_id)]" required="1"/>
+                                        <field name="activity_reference" invisible="1"/>
+                                    </group>
+                                    <group>
+                                        <field name="vat" string="RFC"/>
+                                        <!--<field name="property_account_position_id" string="Regimen Fiscal"/>-->
+                                        <field name="classified"/>
+                                        <field name="operation_years" required="1"/>
+                                        <field name="anual_income" required="1"/>
+                                        <field name="other_activity" attrs="{'invisible':[('activity_reference','!=','Otro')]}"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                      <field name="zip" string="Código Postal"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="state_id" string="Estado"/>
+                                        <!--<field name="" string="Municipio"/>-->
+                                    </group>
+                                    <!--<group>
+                                        <field name="" string="Localidad / Colonia"/>
+                                    </group>-->
+                                </group>
+                                <group>
+                                    <group>
+                                      <field name="street"/>  
+                                    </group>
+                                </group>
+                                <group>
+                                    <!--<group>
+                                        <field name="house" string="N° Ext."/>
+                                    </group>
+                                    <group>
+                                        <field name="door" string="N° Int."/>
+                                    </group>-->
+                                </group>
+                            </page>
+                            <!--<page string="Aportación de valor al mercado">
+                                <group string="Segmento o tipo de cliente objetivo para las actividades desarrolladas">
+                                    <group>
+                                        <field name="priority_segment" required="1" string="Prioritario"/>
+                                        <field name="secondary_segment" string="Secundario"/>
+                                    </group>
+                                    <group>
+                                        <field name="primary_segment" string="Primario"/>
+                                    </group>
+                                </group>
+                                <group string="Factor de diferenciación y competitividad">
+                                    <group>
+                                        <field name="priority_factor" required="1" string="Prioritario"/>
+                                        <field name="secondary_factor" string="Secundario"/>
+                                    </group>
+                                    <group>
+                                        <field name="primary_factor" string="Primario"/>
+                                    </group>
+                                </group>
+                                <group string="Producto o servicio al segmento o tipo de cliente objetivo">
+                                    <group>
+                                        <field name="priority_objective" required="1" string="Prioritario"/>
+                                        <field name="secondary_objective" string="Secundario"/>
+                                    </group>
+                                    <group>
+                                        <field name="primary_objective" string="Primario"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <label for="proposal_value" string="¿Cuál es tu propuesta de valor al segmento o tipo de cliente objetivo?"/>
+                                    <field name="proposal_value" required="1"/>
+                                </group>
+                                <group>
+                                    <label for="effectiveness_security" string="¿Cómo aseguras la efectividad de tu modelo de negocio?"/>
+                                    <field name="effectiveness_security" required="1"/>
+                                </group>
+                            </page>
+                            <page string="Fortalezas y requerimientos">
+                                <group string="Visión Empresarial">
+                                    <group>
+                                        <field name="vision_strength1_id" widget="selection" required="1" string="Fortaleza 1"/>
+                                        <field name="vision_strength2_id" widget="selection" required="1" string="Fortaleza 2"/>
+                                        <field name="vision_strength3_id" widget="selection" string="Fortaleza 3"/>
+                                    </group>
+                                    <group>     
+                                        <field name="vision_requirement1_id" widget="selection" required="1" string="Requerimiento 1"/>
+                                        <field name="vision_requirement2_id" widget="selection" string="Requerimiento 2"/>
+                                        <field name="vision_requirement3_id" widget="selection" string="Requerimiento 3"/>
+                                        <field name="vision_reference" invisible="1"/>
+                                        <field name="vision_other_requirement" string="Otro (Especificar)" attrs="{'invisible': [('vision_reference','!=','Otro')]}"/>
+                                    </group>    
+                                </group>
+                                <group string="Cultura Corporativa">
+                                    <group>
+                                        <field name="culture_strength1_id" widget="selection" required="1" string="Fortaleza 1"/>
+                                        <field name="culture_strength2_id" widget="selection" required="1" string="Fortaleza 2"/>
+                                        <field name="culture_strength3_id" widget="selection" string="Fortaleza 3"/>
+                                    </group>
+                                    <group>
+                                        <field name="culture_requirement1_id" widget="selection" required="1" string="Requerimiento 1"/>
+                                        <field name="culture_requirement2_id" widget="selection" string="Requerimiento 2"/>
+                                        <field name="culture_requirement3_id" widget="selection" string="Requerimiento 3"/>
+                                        <field name="culture_reference" invisible="1"/>
+                                        <field name="culture_other_requirement" string="Otro (Especificar)" attrs="{'invisible': [('culture_reference','!=','Otro')]}"/>
+                                    </group>
+                                </group>
+                                <group string="Institucionalización">
+                                    <group>
+                                        <field name="inst_strength1_id" widget="selection" required="1" string="Fortaleza 1"/>
+                                        <field name="inst_strength2_id" widget="selection" required="1" string="Fortaleza 2"/>
+                                        <field name="inst_strength3_id" widget="selection" string="Fortaleza 3"/>
+                                    </group>
+                                    <group>
+                                        <field name="inst_requirement1_id" widget="selection" required="1" string="Requerimiento 1"/>
+                                        <field name="inst_requirement2_id" widget="selection" string="Requerimiento 2"/>
+                                        <field name="inst_requirement3_id" widget="selection" string="Requerimiento 3"/>
+                                        <field name="inst_reference" invisible="1"/>
+                                        <field name="inst_other_requirement" string="Otro (Especificar)" attrs="{'invisible': [('inst_reference','!=','Otro')]}"/>
+                                    </group>
+                                </group>
+                                <group string="Saber Hacer">
+                                    <group>
+                                        <field name="know_strength1_id" widget="selection" required="1" string="Fortaleza 1"/>
+                                        <field name="know_strength2_id" widget="selection" required="1" string="Fortaleza 2"/>
+                                        <field name="know_strength3_id" widget="selection" string="Fortaleza 3"/>
+                                    </group>
+                                    <group>
+                                        <field name="know_requirement1_id" widget="selection" required="1" string="Requerimiento 1"/>
+                                        <field name="know_requirement2_id" widget="selection" string="Requerimiento 2"/>
+                                        <field name="know_requirement3_id" widget="selection" string="Requerimiento 3"/>
+                                        <field name="know_reference" invisible="1"/>
+                                        <field name="know_other_requirement" string="Otro (Especificar)" attrs="{'invisible': [('know_reference','!=','Otro')]}"/>
+                                    </group>
+                                </group>
+                                <group string="Medición Desempeño">
+                                    <group>
+                                        <field name="performance_strength1_id" widget="selection" required="1" string="Fortaleza 1"/>
+                                        <field name="performance_strength2_id" widget="selection" required="1" string="Fortaleza 2"/>
+                                        <field name="performance_strength3_id" widget="selection" string="Fortaleza 3"/>
+                                    </group>
+                                    <group>
+                                        <field name="performance_requirement1_id" widget="selection" required="1" string="Requerimiento 1"/>
+                                        <field name="performance_requirement2_id" widget="selection" string="Requerimiento 2"/>
+                                        <field name="performance_requirement3_id" widget="selection" string="Requerimiento 3"/>
+                                        <field name="performance_reference" invisible="1"/>
+                                        <field name="performance_other_requirement" string="Otro (Especificar)" attrs="{'invisible': [('performance_reference','!=','Otro')]}"/>
+                                    </group>
+                                </group>
+                                <group string="Gestión Capital Humano">
+                                    <group>
+                                        <field name="hc_strength1_id" widget="selection" required="1" string="Fortaleza 1"/>
+                                        <field name="hc_strength2_id" widget="selection" required="1" string="Fortaleza 2"/>
+                                        <field name="hc_strength3_id" widget="selection" string="Fortaleza 3"/>
+                                    </group>
+                                    <group>
+                                        <field name="hc_requirement1_id" widget="selection" required="1" string="Requerimiento 1"/>
+                                        <field name="hc_requirement2_id" widget="selection" string="Requerimiento 2"/>
+                                        <field name="hc_requirement3_id" widget="selection" string="Requerimiento 3"/>
+                                        <field name="hc_reference" invisible="1"/>
+                                        <field name="hc_other_requirement" string="Otro (Especificar)" attrs="{'invisible': [('hc_reference','!=','Otro')]}"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="talent_required" widget="radio"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="talent_kind1" string="Que talento requires?" attrs="{'invisible': [('talent_required','=','no')]}" widget="selection"/>
+                                        <field name="positions_number1" string="# de posiciónes" attrs="{'invisible': [('talent_required','=','no')]}"/>
+                                        <field name="talent_kind2" string="Que talento requires?" attrs="{'invisible': [('talent_required','=','no')]}" widget="selection"/>
+                                        <field name="positions_number2" string="# de posiciónes" attrs="{'invisible': [('talent_required','=','no')]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="kind_position1" string="Que posición?" attrs="{'invisible': [('talent_required','=','no')]}" widget="selection"/>
+                                        <field name="contract_priority1" string="Prioridad de contratacion" attrs="{'invisible': [('talent_required','=','no')]}"/>
+                                        <field name="kind_position2" string="Que posición?" attrs="{'invisible': [('talent_required','=','no')]}" widget="selection"/>
+                                        <field name="contract_priority2" string="Prioridad de contratacion" attrs="{'invisible': [('talent_required','=','no')]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="talent_kind3" string="Que talento requires?" attrs="{'invisible': [('talent_required','=','no')]}" widget="selection"/>
+                                        <field name="positions_number3" string="# de posiciónes" attrs="{'invisible': [('talent_required','=','no')]}"/>
+                                        <field name="talent_kind4" string="Que talento requires?" attrs="{'invisible': [('talent_required','=','no')]}" widget="selection"/>
+                                        <field name="positions_number4" string="# de posiciónes" attrs="{'invisible': [('talent_required','=','no')]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="kind_position3" string="Que posición?" attrs="{'invisible': [('talent_required','=','no')]}" widget="selection"/>
+                                        <field name="contract_priority3" string="Prioridad de contratacion" attrs="{'invisible': [('talent_required','=','no')]}"/>
+                                        <field name="kind_position4" string="Que posición?" attrs="{'invisible': [('talent_required','=','no')]}" widget="selection"/>
+                                        <field name="contract_priority4" string="Prioridad de contratacion" attrs="{'invisible': [('talent_required','=','no')]}"/>
+                                    </group>
+                                </group>
+                                <group string="Procesos de Negocio">
+                                    <group>
+                                        <field name="bp_strength1_id" widget="selection" required="1" string="Fortaleza 1"/>
+                                        <field name="bp_strength2_id" widget="selection" required="1" string="Fortaleza 2"/>
+                                        <field name="bp_strength3_id" widget="selection" string="Fortaleza 3"/>
+                                    </group>
+                                    <group>
+                                        <field name="bp_requirement1_id" widget="selection" required="1" string="Requerimiento 1"/>
+                                        <field name="bp_requirement2_id" widget="selection" string="Requerimiento 2"/>
+                                        <field name="bp_requirement3_id" widget="selection" string="Requerimiento 3"/>
+                                        <field name="bp_reference" invisible="1"/>
+                                        <field name="bp_other_requirement" string="Otro (Especificar)" attrs="{'invisible': [('bp_reference','!=','Otro')]}"/>
+                                    </group>
+                                </group>
+                                <group string="Ingenieria de Negocio">
+                                    <group>
+                                        <field name="be_strength1_id" widget="selection" required="1" string="Fortaleza 1"/>
+                                        <field name="be_strength2_id" widget="selection" required="1" string="Fortaleza 2"/>
+                                        <field name="be_strength3_id" widget="selection" string="Fortaleza 3"/>
+                                    </group>
+                                    <group>
+                                        <field name="be_requirement1_id" widget="selection" required="1" string="Requerimiento 1"/>
+                                        <field name="be_requirement2_id" widget="selection" string="Requerimiento 2"/>
+                                        <field name="be_requirement3_id" widget="selection" string="Requerimiento 3"/>
+                                        <field name="be_reference" invisible="1"/>
+                                        <field name="be_other_requirement" string="Otro (Especificar)" attrs="{'invisible': [('be_reference','!=','Otro')]}"/>
+                                    </group>
+                                </group>
+                                <group string="Estructura de Soporte">
+                                    <group>
+                                        <field name="ss_strength1_id" widget="selection" required="1" string="Fortaleza 1"/>
+                                        <field name="ss_strength2_id" widget="selection" required="1" string="Fortaleza 2"/>
+                                        <field name="ss_strength3_id" widget="selection" string="Fortaleza 3"/>
+                                    </group>
+                                    <group>
+                                        <field name="ss_requirement1_id" widget="selection" required="1" string="Requerimiento 1"/>
+                                        <field name="ss_requirement2_id" widget="selection" string="Requerimiento 2"/>
+                                        <field name="ss_requirement3_id" widget="selection" string="Requerimiento 3"/>
+                                        <field name="ss_reference" invisible="1"/>
+                                        <field name="ss_other_requirement" string="Otro (Especificar)" attrs="{'invisible': [('ss_reference','!=','Otro')]}"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Poténciate y datos de contacto">
+                                <group>
+                                    <label for="contact_name"/>
+                                    <field name="contact_name"/>
+                                    <group>
+                                        <field name="website"/>
+                                        <field name="linkedin"/>
+                                        <field name="facebook"/>
+                                    </group>
+                                    <group>
+                                        <field name="email" string="Correo Electronico" placeholder="Correo de la persona se comunicará con otros afiliados"/>
+                                        <field name="mobile" string="Whatsapp"/>
+                                        <field name="youtube" string="Youtube"/>
+                                    </group>
+                                </group>
+                            </page>-->
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+
+        <!--<record id="puntosip_partner_empresa_action" model="ir.actions.act_window">
+            <field name="name">Empresa</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('company_profile','=',True)]</field>
+            <field name="context">{'default_eḿpresa_profile':True}</field>
+        </record>-->
+
+        <!--<record id="puntosip_partner_empresa_tree" model="ir.ui.view">
+            <field name="name">puntosip.partner.empresa.tree</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="puntosip_partner_empresa_window_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="puntosip_partner_empresa_tree"/>
+            <field name="act_window_id" ref="puntosip_partner_empresa_action"/>
+        </record>
+
+        <record id="puntosip_partner_empresa_window" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="puntosip_partner_empresa_form"/>
+            <field name="act_window_id" ref="puntosip_partner_empresa_action"/>
+        </record>-->
+
+        
+
+         <!--<record id="puntosip_partner_talento_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.talento.form</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <form string="Talento"> 
+                    <sheet>
+                        <field name="image" widget="image" class="oe_avatar" options="{&quot;preview_image&quot;: &quot;image_medium&quot;, &quot;size&quot;: [90, 90]}"/>
+                        <div class="oe_title">
+                            <h1>
+                              <field name="name" default_focus="1" placeholder="Nombre Completo"/>
+                            </h1>
+                        </div>
+                        <notebook>
+                            <page string="Informacion General">
+                                <group>
+                                    <group>
+                                        <field name="vat" string="RFC"/>
+                                        <field name="grade"/>
+                                        <field name="grade_other" attrs="{'invisible': [('residencial_change','=','n')]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="gender"/>
+                                        <field name="years_of_experience"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Aportación de valor al mercado laboral">
+                                <group>
+                                    <group>
+                                        <field name="ideal_work"/>
+                                        <field name="ideal_other" attrs="{'invisible': [('residencial_change','=','n')]}"/>
+                                        <field name="experience_area" widget="selection"/>
+                                    </group>
+                                    <group>
+                                        <field name="modality_work"/>
+                                        <field name="modality_other" attrs="{'invisible': [('residencial_change','=','n')]}"/>
+                                        <field name="experience_position" widget="selection"/>
+                                    </group>
+                                    <label for="specific_activities"/>
+                                    <field name="specific_activities"/>
+                                    <label for="proposal_value"/>
+                                    <field name="proposal_value"/>
+                                    <label for="effectiveness_security"/>
+                                    <field name="effectiveness_security"/>
+                                </group>
+                                <group string="Lugar de residencia">
+                                    <group>
+                                      <field name="zip" string="Código Postal"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="state_id" string="Estado"/>-->
+                                        <!--<field name="" string="Municipio"/>-->
+                                    <!--</group>-->
+                                    <!--<group>
+                                        <field name="" string="Localidad / Colonia"/>
+                                    </group>-->
+                                <!--</group>
+                                <group>
+                                    <group>
+                                      <field name="street"/>  
+                                    </group>
+                                </group>
+                                <group>
+                                    <group><field name="residencial_change"/></group>
+                                    <group><field name="place_of_change" attrs="{'invisible': [('residencial_change','=','n')], 'required': [('residencial_change','=','s')]}"/></group>
+                                </group>
+                            </page>
+                            <page string="Comparte tus competencias desarrolladas y por mejorar">
+                                <group string="Actitud">
+                                    <group>
+                                        <field name="ta_developed1" string="Desarrollada" widget="selection"/>
+                                        <field name="ta_developed2" string="Desarrollada" widget="selection"/>
+                                        <field name="ta_developed3" string="Desarrollada" widget="selection"/>
+                                    </group>
+                                    <group>
+                                        <field name="ta_to_improve1" string="Por desarrollar" widget="selection"/>
+                                        <field name="ta_to_improve2" string="Por desarrollar" widget="selection"/>
+                                        <field name="ta_to_improve3" string="Por desarrollar" widget="selection"/>
+                                    </group>
+                                </group>
+                                <group string="Conocimiento">
+                                    <group>
+                                        <field name="tk_developed1" string="Desarrollada" widget="selection"/>
+                                        <field name="tk_developed2" string="Desarrollada" widget="selection"/>
+                                        <field name="tk_developed3" string="Desarrollada" widget="selection"/>
+                                    </group>
+                                    <group>
+                                        <field name="tk_to_improve1" string="Por desarrollar" widget="selection"/>
+                                        <field name="tk_to_improve2" string="Por desarrollar" widget="selection"/>
+                                        <field name="tk_to_improve3" string="Por desarrollar" widget="selection"/>
+                                    </group>
+                                </group>
+                                <group string="Comunicación Efectiva">
+                                    <group>
+                                        <field name="tc_developed1" string="Desarrollada" widget="selection"/>
+                                        <field name="tc_developed2" string="Desarrollada" widget="selection"/>
+                                        <field name="tc_developed3" string="Desarrollada" widget="selection"/>
+                                    </group>
+                                    <group>
+                                        <field name="tc_to_improve1" string="Por desarrollar" widget="selection"/>
+                                        <field name="tc_to_improve2" string="Por desarrollar" widget="selection"/>
+                                        <field name="tc_to_improve3" string="Por desarrollar" widget="selection"/>
+                                    </group>
+                                </group>
+                                <group string="Influencia y Persuación">
+                                    <group>
+                                        <field name="ti_developed1" string="Desarrollada" widget="selection"/>
+                                        <field name="ti_developed2" string="Desarrollada" widget="selection"/>
+                                        <field name="ti_developed3" string="Desarrollada" widget="selection"/>
+                                    </group>
+                                    <group>
+                                        <field name="ti_to_improve1" string="Por desarrollar" widget="selection"/>
+                                        <field name="ti_to_improve2" string="Por desarrollar" widget="selection"/>
+                                        <field name="ti_to_improve3" string="Por desarrollar" widget="selection"/>
+                                    </group>
+                                </group>
+                                <group string="Intrapersonales">
+                                    <group>
+                                        <field name="intra_developed1" string="Desarrollada" widget="selection"/>
+                                        <field name="intra_developed2" string="Desarrollada" widget="selection"/>
+                                        <field name="intra_developed3" string="Desarrollada" widget="selection"/>
+                                    </group>
+                                    <group>
+                                        <field name="intra_to_improve1" string="Por desarrollar" widget="selection"/>
+                                        <field name="intra_to_improve2" string="Por desarrollar" widget="selection"/>
+                                        <field name="intra_to_improve3" string="Por desarrollar" widget="selection"/>
+                                    </group>
+                                </group>
+                                <group string="Interpersonales">
+                                    <group>
+                                        <field name="inter_developed1" string="Desarrollada" widget="selection"/>
+                                        <field name="inter_developed2" string="Desarrollada" widget="selection"/>
+                                        <field name="inter_developed3" string="Desarrollada" widget="selection"/>
+                                    </group>
+                                    <group>
+                                        <field name="inter_to_improve1" string="Por desarrollar" widget="selection"/>
+                                        <field name="inter_to_improve2" string="Por desarrollar" widget="selection"/>
+                                        <field name="inter_to_improve3" string="Por desarrollar" widget="selection"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Poténciate y datos de contacto">
+                                <group>
+                                    <group>
+                                        <field name="website"/>
+                                        <field name="linkedin"/>
+                                        <field name="facebook"/>
+                                    </group>
+                                    <group>
+                                        <field name="email" string="Correo Electronico" placeholder="Correo de la persona se comunicará con otros afiliados"/>
+                                        <field name="mobile" string="Whatsapp"/>
+                                        <field name="youtube" string="Youtube"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="puntosip_partner_talento_action" model="ir.actions.act_window">
+            <field name="name">Talento</field>
+            <field name="res_model">res.partner</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+            <field name="domain">[('talent_profile','=',True)]</field>
+            <field name="context">{'default_talent_profile':True}</field>
+        </record>
+
+        <record id="puntosip_partner_talento_tree" model="ir.ui.view">
+            <field name="name">puntosip.partner.talento.tree</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="puntosip_partner_talento_window_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="puntosip_partner_talento_tree"/>
+            <field name="act_window_id" ref="puntosip_partner_talento_action"/>
+        </record>        
+
+        <record id="puntosip_partner_talento_window" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="puntosip_partner_talento_form"/>
+            <field name="act_window_id" ref="puntosip_partner_talento_action"/>
+        </record>
+
+        <menuitem id="menu_puntosip_partner_talento_action" 
+            action="puntosip_partner_talento_action" 
+            string="Talento"
+            web_icon="puntosip,static/description/talento.png"
+            parent="menu_puntosip"
+            sequence="1"/>-->
+
+        
+
+        <!-- Vistas y Menu Sector -->
+        <!--<record id="puntosip_partner_sector_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.sector.form</field>
+            <field name="model">partner.sector</field>
+            <field name="arch" type="xml">
+                <form string="Sectores"> 
+                    <sheet>
+                        <notebook>
+                            <page string="Sector">
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="puntosip_partner_sector_action" model="ir.actions.act_window">
+            <field name="name">Sector</field>
+            <field name="res_model">partner.sector</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="menu_puntosip_partner_sector_action" 
+            action="puntosip_partner_sector_action" 
+            parent="menu_puntosip_catalogo"
+            sequence="0"/>-->
+
+        <!-- Vistas y Menu Subsector -->
+        <!--<record id="puntosip_partner_subsector_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.subsector.form</field>
+            <field name="model">partner.subsector</field>
+            <field name="arch" type="xml">
+                <form string="Subsectores"> 
+                    <sheet>
+                        <notebook>
+                            <page string="Subsector">
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                        <field name="sector_id"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="puntosip_partner_subsector_action" model="ir.actions.act_window">
+            <field name="name">Subsector</field>
+            <field name="res_model">partner.subsector</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="menu_puntosip_partner_subsector_action" 
+            action="puntosip_partner_subsector_action" 
+            parent="menu_puntosip_catalogo"
+            sequence="1"/>-->
+
+        <!-- Vistas y Menu Actividades -->
+        <!--<record id="puntosip_partner_activity_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.activity.form</field>
+            <field name="model">partner.activities</field>
+            <field name="arch" type="xml">
+                <form string="Actividades"> 
+                    <sheet>
+                        <notebook>
+                            <page string="Actividad">
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                        <field name="subsector_id"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="puntosip_partner_activity_action" model="ir.actions.act_window">
+            <field name="name">Actividad</field>
+            <field name="res_model">partner.activities</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="menu_puntosip_partner_activity_action" 
+            action="puntosip_partner_activity_action" 
+            parent="menu_puntosip_catalogo"
+            sequence="2"/>-->
+
+        <!-- Vistas y Menu Vision Empresarial -->
+        <!--<record id="puntosip_partner_vision_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.vision.form</field>
+            <field name="model">partner.vision</field>
+            <field name="arch" type="xml">
+                <form string="Vision Empresarial"> 
+                    <sheet>
+                        <notebook>
+                            <page string="Vision">
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="puntosip_partner_vision_action" model="ir.actions.act_window">
+            <field name="name">Vision Empresarial</field>
+            <field name="res_model">partner.vision</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="menu_puntosip_partner_vision_action" 
+            action="puntosip_partner_vision_action" 
+            parent="menu_puntosip_catalogo"
+            sequence="3"/>-->
+
+        <!-- Vistas y Menu Cultura Corporativa -->
+        <!--<record id="puntosip_partner_culture_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.culture.form</field>
+            <field name="model">partner.culture</field>
+            <field name="arch" type="xml">
+                <form string="Cultura Corporativa"> 
+                    <sheet>
+                        <notebook>
+                            <page string="Cultura">
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="puntosip_partner_culture_action" model="ir.actions.act_window">
+            <field name="name">Cultura Coporativa</field>
+            <field name="res_model">partner.culture</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="menu_puntosip_partner_culture_action" 
+            action="puntosip_partner_culture_action" 
+            parent="menu_puntosip_catalogo"
+            sequence="4"/>-->
+
+        <!-- Vistas y Menu Institucionalización -->
+        <!--<record id="puntosip_partner_institutionalization_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.institutionalization.form</field>
+            <field name="model">partner.institutionalization</field>
+            <field name="arch" type="xml">
+                <form string="Institucionalización"> 
+                    <sheet>
+                        <notebook>
+                            <page string="Institucionalización">
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="puntosip_partner_institutionalization_action" model="ir.actions.act_window">
+            <field name="name">Institucionalización</field>
+            <field name="res_model">partner.institutionalization</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="menu_puntosip_partner_institutionalization_action" 
+            action="puntosip_partner_institutionalization_action" 
+            parent="menu_puntosip_catalogo"
+            sequence="5"/>-->
+
+        <!-- Vistas y Menu Saber Hacer -->
+        <!--<record id="puntosip_partner_knowledge_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.knowledge.form</field>
+            <field name="model">partner.knowledge</field>
+            <field name="arch" type="xml">
+                <form string="Saber Hacer"> 
+                    <sheet>
+                        <notebook>
+                            <page string="Saber Hacer">
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="puntosip_partner_knowledge_action" model="ir.actions.act_window">
+            <field name="name">Saber Hacer</field>
+            <field name="res_model">partner.knowledge</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="menu_puntosip_partner_knowledge_action" 
+            action="puntosip_partner_knowledge_action" 
+            parent="menu_puntosip_catalogo"
+            sequence="6"/>-->
+
+        <!-- Vistas y Menu Medición Desempeño -->
+        <!--<record id="puntosip_partner_performance_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.performance.form</field>
+            <field name="model">partner.performance</field>
+            <field name="arch" type="xml">
+                <form string="Medición Desempeño"> 
+                    <sheet>
+                        <notebook>
+                            <page string="Medición Desempeño">
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="puntosip_partner_performance_action" model="ir.actions.act_window">
+            <field name="name">Medición Desempeño</field>
+            <field name="res_model">partner.performance</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="menu_puntosip_partner_performance_action" 
+            action="puntosip_partner_performance_action" 
+            parent="menu_puntosip_catalogo"
+            sequence="7"/>-->
+
+        <!-- Vistas y Menu Gestion Capital Humano -->
+        <!--<record id="puntosip_partner_hc_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.hc.form</field>
+            <field name="model">partner.hc</field>
+            <field name="arch" type="xml">
+                <form string="Gestión Capital Humano"> 
+                    <sheet>
+                        <notebook>
+                            <page string="Gestión Capital Humano">
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="puntosip_partner_hc_action" model="ir.actions.act_window">
+            <field name="name">Gestión Capital Humano</field>
+            <field name="res_model">partner.hc</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="menu_puntosip_partner_hc_action" 
+            action="puntosip_partner_hc_action" 
+            parent="menu_puntosip_catalogo"
+            sequence="8"/>-->
+
+        <!-- Vistas y Menu Areas de Experiencia -->
+        <!--<record id="puntosip_partner_ea_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.ea.form</field>
+            <field name="model">partner.experience.area</field>
+            <field name="arch" type="xml">
+                <form string="Area de Experiencia"> 
+                    <sheet>
+                        <notebook>
+                            <page string="Area">
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="puntosip_partner_ea_action" model="ir.actions.act_window">
+            <field name="name">Area de Experiencia</field>
+            <field name="res_model">partner.experience.area</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="menu_puntosip_partner_ea_action" 
+            action="puntosip_partner_ea_action" 
+            parent="menu_puntosip_catalogo"
+            sequence="9"/>-->
+
+        <!-- Vistas y Menu Posición de Experiencia -->
+        <!--<record id="puntosip_partner_ap_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.ap.form</field>
+            <field name="model">partner.area.position</field>
+            <field name="arch" type="xml">
+                <form string="Posicion de Experiencia"> 
+                    <sheet>
+                        <notebook>
+                            <page string="Posición">
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="puntosip_partner_ap_action" model="ir.actions.act_window">
+            <field name="name">Posición de Experiencia</field>
+            <field name="res_model">partner.area.position</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="menu_puntosip_partner_ap_action" 
+            action="puntosip_partner_ap_action" 
+            parent="menu_puntosip_catalogo"
+            sequence="10"/>-->
+
+        <!-- Vistas y Menu Procesos de Negocio -->
+        <!--<record id="puntosip_partner_bp_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.bp.form</field>
+            <field name="model">partner.bp</field>
+            <field name="arch" type="xml">
+                <form string="Procesos de Negocio"> 
+                    <sheet>
+                        <notebook>
+                            <page string="Proceso">
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                    </group>
+                                    <group>
+                                        
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="puntosip_partner_bp_action" model="ir.actions.act_window">
+            <field name="name">Procesos de Negocio</field>
+            <field name="res_model">partner.bp</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="menu_puntosip_partner_bp_action" 
+            action="puntosip_partner_bp_action" 
+            parent="menu_puntosip_catalogo"
+            sequence="11"/>-->
+
+        <!-- Vistas y Menu Ingenieria de Negocio -->
+        <!--<record id="puntosip_partner_be_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.be.form</field>
+            <field name="model">partner.be</field>
+            <field name="arch" type="xml">
+                <form string="Ingeniería de Negocio"> 
+                    <sheet>
+                        <notebook>
+                            <page string="Ingeniería">
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="puntosip_partner_be_action" model="ir.actions.act_window">
+            <field name="name">Ingeniería de Negocio</field>
+            <field name="res_model">partner.be</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="menu_puntosip_partner_be_action" 
+            action="puntosip_partner_be_action" 
+            parent="menu_puntosip_catalogo"
+            sequence="12"/>-->
+
+        <!-- Vistas y Menu Estructura de Soporte -->
+        <!--<record id="puntosip_partner_ss_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.ss.form</field>
+            <field name="model">partner.ss</field>
+            <field name="arch" type="xml">
+                <form string="Estructura de Soporte"> 
+                    <sheet>
+                        <notebook>
+                            <page string="Estructura">
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="puntosip_partner_ss_action" model="ir.actions.act_window">
+            <field name="name">Estructura de Soporte</field>
+            <field name="res_model">partner.ss</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="menu_puntosip_partner_ss_action" 
+            action="puntosip_partner_ss_action" 
+            parent="menu_puntosip_catalogo"
+            sequence="13"/>-->
+
+        <!-- Vistas y Menu Actitud -->
+        <!--<record id="puntosip_partner_ta_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.ta.form</field>
+            <field name="model">partner.ta</field>
+            <field name="arch" type="xml">
+                <form string="Actitud"> 
+                    <sheet>
+                        <notebook>
+                            <page string="Actitud">
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="puntosip_partner_ta_action" model="ir.actions.act_window">
+            <field name="name">Actitud</field>
+            <field name="res_model">partner.ta</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="menu_puntosip_partner_ta_action" 
+            action="puntosip_partner_ta_action" 
+            parent="menu_puntosip_catalogo"
+            sequence="14"/>-->
+
+        <!-- Vistas y Menu Conocimiento -->
+        <!--<record id="puntosip_partner_tk_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.tk.form</field>
+            <field name="model">partner.tk</field>
+            <field name="arch" type="xml">
+                <form string="Conocimiento"> 
+                    <sheet>
+                        <notebook>
+                            <page string="Conocimiento">
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="puntosip_partner_tk_action" model="ir.actions.act_window">
+            <field name="name">Conocimiento</field>
+            <field name="res_model">partner.tk</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="menu_puntosip_partner_tk_action" 
+            action="puntosip_partner_tk_action" 
+            parent="menu_puntosip_catalogo"
+            sequence="15"/>-->
+
+        <!-- Vistas y Menu Comunicación Efectiva -->
+        <!--<record id="puntosip_partner_tc_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.tc.form</field>
+            <field name="model">partner.tc</field>
+            <field name="arch" type="xml">
+                <form string="Comunicación Efectiva"> 
+                    <sheet>
+                        <notebook>
+                            <page string="Comunicación">
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="puntosip_partner_tc_action" model="ir.actions.act_window">
+            <field name="name">Comunicación Efectiva</field>
+            <field name="res_model">partner.tc</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="menu_puntosip_partner_tc_action" 
+            action="puntosip_partner_tc_action" 
+            parent="menu_puntosip_catalogo"
+            sequence="16"/>-->
+
+        <!-- Vistas y Menu Estructura de Soporte -->
+        <!--<record id="puntosip_partner_ti_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.ti.form</field>
+            <field name="model">partner.ti</field>
+            <field name="arch" type="xml">
+                <form string="Influencia y Persuación"> 
+                    <sheet>
+                        <notebook>
+                            <page string="Influencia">
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="puntosip_partner_ti_action" model="ir.actions.act_window">
+            <field name="name">Influencia y Persuación</field>
+            <field name="res_model">partner.ti</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="menu_puntosip_partner_ti_action" 
+            action="puntosip_partner_ti_action" 
+            parent="menu_puntosip_catalogo"
+            sequence="17"/>-->
+
+        <!-- Vistas y Menu Intrapersonales -->
+        <!--<record id="puntosip_partner_intra_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.intra.form</field>
+            <field name="model">partner.intra</field>
+            <field name="arch" type="xml">
+                <form string="Intrapersonales"> 
+                    <sheet>
+                        <notebook>
+                            <page string="Intrapersonal">
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="puntosip_partner_intra_action" model="ir.actions.act_window">
+            <field name="name">Intrapersonales</field>
+            <field name="res_model">partner.intra</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="menu_puntosip_partner_intra_action" 
+            action="puntosip_partner_intra_action" 
+            parent="menu_puntosip_catalogo"
+            sequence="18"/>-->
+
+        <!-- Vistas y Menu Interpersonales -->
+        <!--<record id="puntosip_partner_inter_form" model="ir.ui.view">
+            <field name="name">puntosip.partner.inter.form</field>
+            <field name="model">partner.inter</field>
+            <field name="arch" type="xml">
+                <form string="Interpersonales"> 
+                    <sheet>
+                        <notebook>
+                            <page string="Interpersonal">
+                                <group>
+                                    <group>
+                                        <field name="name"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="puntosip_partner_inter_action" model="ir.actions.act_window">
+            <field name="name">Interpersonales</field>
+            <field name="res_model">partner.inter</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="menu_puntosip_partner_inter_action" 
+            action="puntosip_partner_inter_action" 
+            parent="menu_puntosip_catalogo"
+            sequence="19"/>-->
+    </data>
+</odoo>

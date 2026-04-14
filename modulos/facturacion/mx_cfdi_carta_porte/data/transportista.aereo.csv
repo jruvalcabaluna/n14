@@ -1,0 +1,157 @@
+code,region,name,oaci
+CA001,Asiáticas,All Nippon Airways LTD,ANA
+CA002,Asiáticas,Cathay Pacific Airways Limited,CPA
+CA003,Asiáticas,China Southern Airlines,CSN
+CA004,Asiáticas,Emirates,UAE
+CA005,Asiáticas,Hainan Airlines,CHH
+CA006,Asiáticas,Korean Air,KAL
+CA007,Asiáticas,Qatar Airlines ,QTR
+CA008,Canadienses,Air Canada,ACA
+CA009,Canadienses,Air Transat (Transat A. T.),TSC
+CA010,Canadienses,Canjet (Imp Group Limited/Canjet Airlines),CJA
+CA011,Canadienses,Cargojet Airways Ltd,CJT
+CA012,Canadienses,Flair Airlines,FLE
+CA013,Canadienses,Jazz  Air  LP,JZA
+CA014,Canadienses,Sunwing (Sunwing Airlines),SWG
+CA015,Canadienses,Swoop Airlines,WSW
+CA016,Canadienses,West Jet (Westjet Airlines Ltd),WJA
+CA017,Centro y Sudamericanas,Aerolíneas Argentinas,ARG
+CA018,Centro y Sudamericanas,Aerorepública,RPB
+CA019,Centro y Sudamericanas,Avianca (Aerovías Del Continente Americano),AVA
+CA020,Centro y Sudamericanas,Copa (Compañía Panameña De Aviación),CMP
+CA021,Centro y Sudamericanas,Cubana (Cubana De Aviación),CUB
+CA022,Centro y Sudamericanas,DHL De Guatemala (DHL De Guatemala),JOS
+CA023,Centro y Sudamericanas,GOL Linhas Aéreas,GLO
+CA024,Centro y Sudamericanas,Lacsa (Líneas Aéreas Costarricences),LRC
+CA025,Centro y Sudamericanas,LAN Cargo,LCO
+CA026,Centro y Sudamericanas,Lan Chile Airlines (Línea Aérea Nacional De Chile),LAN
+CA027,Centro y Sudamericanas,Lan Colombia,ARE
+CA028,Centro y Sudamericanas,Lanperu,LPE
+CA029,Centro y Sudamericanas,Taca (Taca International Airlines),TAI
+CA030,Centro y Sudamericanas,Taca Peru (Trans American Airlines),TPU
+CA031,Centro y Sudamericanas,Tam Linhas Aereas,TAM
+CA032,Centro y Sudamericanas,Tampa (Tampa Cargo),TPA
+CA033,Centro y Sudamericanas,Transcarga International Airways,TIW
+CA034,Centro y Sudamericanas,Tropic Air Limited,TOS
+CA035,Centro y Sudamericanas,Viva Air Colombia,VVC
+CA036,Centro y Sudamericanas,Volaris Costa Rica,VOC
+CA037,Centro y Sudamericanas,VRG Linhas Aereas, S.A.,VRN
+CA038,El Caribe,BahamasAir Holdings LTD,BHS
+CA039,Estadounidenses,21 Air,UBA
+CA040,Estadounidenses,Abx (Abx Air),ABX
+CA041,Estadounidenses,Alaska Airlines,ASA
+CA042,Estadounidenses,American Airlines,AAL
+CA043,Estadounidenses,Amerijet International,AJT
+CA044,Estadounidenses,Ameristar Air Cargo,AJI
+CA045,Estadounidenses,Atlas Air,GTI
+CA046,Estadounidenses,BOSTON MAINE,CXS
+CA047,Estadounidenses,C&M AIRWAYS,RWG
+CA048,Estadounidenses,Caribbean Sun Airlines,WAL
+CA049,Estadounidenses,CENTURION,CWC
+CA050,Estadounidenses,Compass Airlines,CPZ
+CA051,Estadounidenses,Continental Express (Express Jet),ASQ
+CA052,Estadounidenses,Delta Airlines,DAL
+CA053,Estadounidenses,Delux Public Air Charter Inc,JSX
+CA054,Estadounidenses,Envoy Air, Inc,ENY
+CA055,Estadounidenses,FALCON AIR EXPRESS,FAO
+CA056,Estadounidenses,FEDEX (Federal Express),FDX
+CA057,Estadounidenses,Florida West,FWL
+CA058,Estadounidenses,Frontier,FFT
+CA059,Estadounidenses,Gulf & Caribbean Cargo,TSU
+CA060,Estadounidenses,Horizont Air (Horizont Air Industries),QXE
+CA061,Estadounidenses,Interjet West Inc,IJW
+CA062,Estadounidenses,Jet Blue Air (Jet Blue Airways Corporation),JBU
+CA063,Estadounidenses,Kalitta (Kalitta Charters II),KII
+CA064,Estadounidenses,Kalitta Air,CKS
+CA065,Estadounidenses,Key Air Llc.,KEY
+CA066,Estadounidenses,Mesa Airlines (Mesa Airlines, Inc.),ASH
+CA067,Estadounidenses,Miami Air  (Miami Air International Inc),BSK
+CA068,Estadounidenses,MN Airlines,SCX
+CA069,Estadounidenses,National Air Cargo Group. Inc.(National Airlines),NCR
+CA070,Estadounidenses,Northern Air Cargo Inc.,NAC
+CA071,Estadounidenses,ORANGE AIR LLC,ORN
+CA072,Estadounidenses,Republic Airlines,RPA
+CA073,Estadounidenses,Sky Lease I, Inc,KYE
+CA074,Estadounidenses,Skywest Airlines,SKW
+CA075,Estadounidenses,Southwest Airlines,SWA
+CA076,Estadounidenses,Spirit Airlines,NKS
+CA077,Estadounidenses,Sun Country,SCX
+CA078,Estadounidenses,Swift Air,SWK
+CA079,Estadounidenses,Tatonduk Outfitters Limited DBA Everts Air Cargo,VTS
+CA080,Estadounidenses,Tem Enterprises,CXP
+CA081,Estadounidenses,U.S.A. Jet Airlines,JUS
+CA082,Estadounidenses,Ultimate Jet Charter,UJC
+CA083,Estadounidenses,United Airlines, Inc.,UAL
+CA084,Estadounidenses,Ups (United Parcel Service),UPS
+CA085,Estadounidenses,US Air (U.S. Airways),AWE
+CA086,Estadounidenses,Virgin America, Inc,VRD
+CA087,Europeas,Eurowings GMBH.,EWG
+CA088,Europeas,Air Atlanta Icelandic,ABD
+CA089,Europeas,Air Berlín,VER
+CA090,Europeas,Air Europa (Air España),AEA
+CA091,Europeas,Air France (Société Air France),AFR
+CA092,Europeas,Alitalia,AZA
+CA093,Europeas,Antonov Company (Aerolíneas Antonov),ADB
+CA094,Europeas,Azur Air,AZV
+CA095,Europeas,Blue Panorama,BPA
+CA096,Europeas,British Airways,BAW
+CA097,Europeas,C.A.L. Cargo Airlines,ICL
+CA098,Europeas,CargoLogicAir,CLA
+CA099,Europeas,Cargolux Airlines,CLX
+CA100,Europeas,Cargolux Italia S. P. A.,ICV
+CA101,Europeas,Corsair (Corse Air Int.),CRL
+CA102,Europeas,Edelweiss (Edelweiss Air Ag) Air Ag,EDW
+CA103,Europeas,Evelop Airlines,EVE
+CA104,Europeas,Finn Air,FIN
+CA105,Europeas,Flugleidir Hf. D/B/A Icelandair,ICE
+CA106,Europeas,Hi-Fly Transportes Aereos,HFY
+CA107,Europeas,Iberia (Iberia Líneas Aéreas De España),IBE
+CA108,Europeas,IKAR LLC.,KAR
+CA109,Europeas,K L M (Royal Dutch Airlines),KLM
+CA110,Europeas,Lufthansa (Deutsche Lufthansa Ag),DLH
+CA111,Europeas,Lufthansa Cargo Ag,GEC
+CA112,Europeas,Martin Air (Martin Air Holland N.V),MPH
+CA113,Europeas,Neos Air (Neos S.P.A.),NOS
+CA114,Europeas,Nordwind,NWS
+CA115,Europeas,Norwegian Air Shuttle ,NAX
+CA116,Europeas,NOVA AIRLINES,NVR
+CA117,Europeas,Orbest,OBS
+CA118,Europeas,Polskie Linie Lotnicze,LOT
+CA119,Europeas,Privilege Style,PVG
+CA120,Europeas,Pullmantur,PLM
+CA121,Europeas,Royal Flight,ABG
+CA122,Europeas,SATA International  Servicios de Transportes Aereos, s.a.,RZO
+CA123,Europeas,Scandinavia (Thomas Cook Airlines Scandinavia ),VKG
+CA124,Europeas,Thomas Cook (Thomas Cook Ltd),TCX
+CA125,Europeas,Thomson Airways (Thomson Airways Ltd) Ltd,TOM
+CA126,Europeas,Thomson Fly Limited,TOM
+CA127,Europeas,Titan Airways,AWC
+CA128,Europeas,Transaero Airlines,TSO
+CA129,Europeas,TRAVEL SERVICE,TVL
+CA130,Europeas,TUI Airways,TOM
+CA131,Europeas,Tui Belgium,JAF
+CA132,Europeas,Tui Nederland,TFL
+CA133,Europeas,TUIFLY GMBH,TUI
+CA134,Europeas,Tuifly Nordic,BLX
+CA135,Europeas,Turkish Airlines,THY
+CA136,Europeas,Virgin Atlantic Airways, Limited,VIR
+CA137,Europeas,Wamos Air, S.A.,PLM
+CA138,Europeas,White Airways,WHT
+CA139,Europeas,Xl Airways (Xl Airways France),SEU
+CA140,Mexicanas,Aéreo Calafia,CFV
+CA141,Mexicanas,Aerolíneas Damojh (Global Air ),DMJ
+CA142,Mexicanas,Aeromar,TAO
+CA143,Mexicanas,Aeroméxico (Aerovías De México),AMX
+CA144,Mexicanas,Aeroméxico Connect (Aerolitoral),SLI
+CA145,Mexicanas,Aeronaves TSM,VTM
+CA146,Mexicanas,Aeroservicios de La Costa,TAA
+CA147,Mexicanas,Aerounión (Aerotransportes De Carga Union),TNO
+CA148,Mexicanas,Estafeta (Carga Aérea),ESF
+CA149,Mexicanas,Interjet (Abc Aerolíneas),AIJ
+CA150,Mexicanas,Magnicharters (Grupo Aéreo Monterrey),GMT
+CA151,Mexicanas,Mas Air (Más De Carga),MAA
+CA152,Mexicanas,MCS Aerocarga De México, S.A De C.V.,MCS
+CA153,Mexicanas,Servicios Integrales De Aviacion, S.A. De C.V.,NTG
+CA154,Mexicanas,Transportes Aéreos Regionales (TAR),LCT
+CA155,Mexicanas,Vivaaerobus (Aeroenlaces),VIV
+CA156,Mexicanas,Volaris (Concesionaria Vuela Cia De Aviación),VOI

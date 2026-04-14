@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_registro_istmo,registro.istmo,model_registro_istmo,base.group_user,1,1,1,1
+access_documentacion_aduanera,documentacion.aduanera,model_documentacion_aduanera,base.group_user,1,1,1,1
+model_regimen_aduanero,regimen.aduanero,model_regimen_aduanero,base.group_user,1,1,1,1
+model_sector_cofepris,sector.cofepris,model_sector_cofepris,base.group_user,1,1,1,1
+model_forma_farmaceutica,forma.farmaceutica,model_forma_farmaceutica,base.group_user,1,1,1,1
+model_condiciones_especiales,condiciones.especiales,model_condiciones_especiales,base.group_user,1,1,1,1

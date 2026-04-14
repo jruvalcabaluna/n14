@@ -1,0 +1,33 @@
+id,name,code,country_id:id
+base.state_mx_ags,Aguascalientes,AGU,base.mx
+base.state_mx_bc,Baja California,BCN,base.mx
+base.state_mx_bcs,Baja California Sur,BCS,base.mx
+base.state_mx_camp,Campeche,CAM,base.mx
+base.state_mx_chih,Chihuahua,CHH,base.mx
+base.state_mx_chis,Chiapas,CHP,base.mx
+base.state_mx_coah,Coahuila de Zaragoza,COA,base.mx
+base.state_mx_col,Colima,COL,base.mx
+base.state_mx_df,Ciudad de México,DIF,base.mx
+base.state_mx_dgo,Durango,DUR,base.mx
+base.state_mx_gro,Guerrero,GRO,base.mx
+base.state_mx_gto,Guanajuato,GUA,base.mx
+base.state_mx_hgo,Hidalgo,HID,base.mx
+base.state_mx_jal,Jalisco,JAL,base.mx
+base.state_mx_mex,México,MEX,base.mx
+base.state_mx_mich,Michoacán de Ocampo,MIC,base.mx
+base.state_mx_mor,Morelos,MOR,base.mx
+base.state_mx_nay,Nayarit,NAY,base.mx
+base.state_mx_nl,Nuevo León,NLE,base.mx
+base.state_mx_oax,Oaxaca,OAX,base.mx
+base.state_mx_pue,Puebla,PUE,base.mx
+base.state_mx_qro,Querétaro,QUE,base.mx
+base.state_mx_q roo,Quintana Roo,ROO,base.mx
+base.state_mx_sin,Sinaloa,SIN,base.mx
+base.state_mx_slp,San Luis Potosí,SLP,base.mx
+base.state_mx_son,Sonora,SON,base.mx
+base.state_mx_tab,Tabasco,TAB,base.mx
+base.state_mx_tamps,Tamaulipas,TAM,base.mx
+base.state_mx_tlax,Tlaxcala,TLA,base.mx
+base.state_mx_ver,Veracruz de Ignacio de la Llave,VER,base.mx
+base.state_mx_yuc,Yucatán,YUC,base.mx
+base.state_mx_zac,Zacatecas,ZAC,base.mx

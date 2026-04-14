@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<record id="account_cfdi_download_form" model="ir.ui.view">
+        <field name="name">account.cfdi.download.form</field>
+        <field name="model">account.cfdi.download</field>
+        <field name="arch" type="xml">
+            <form>
+                Escoge la Fecha desde la que decias sincronizar tus cfdis
+                <group>
+                    <group>
+                        <field name="last_cfdi_fetch_date"/>
+                    </group>
+                </group>
+            <footer>
+                <button name="import_sat_invoice" string="Sincronizar" type="object" class="oe_highlight"/>
+            </footer>
+
+            </form>
+        </field>
+    </record>
+
+   <!-- <record id="account_cfdi_download_action" model="ir.actions.act_window">
+        <field name="name">Descarga de Documentos digitales</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">account.cfdi.download</field>
+        <field name="view_type">form</field>
+        <field name="view_id" eval="False"/>
+        <field name="view_id" ref="account_cfdi_download_form"/>
+        <field name="target">new</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Click here to create new documents.
+            </p>
+            <p>
+                Also you will find here all the related documents and download it by clicking on any individual document.
+            </p>
+        </field>
+    </record>
+
+    <menuitem action="account_cfdi_download_action" 
+              id="menu_account_cfdi_download_action" 
+              parent="l10n_mx_sat_sync_nubus.main_manu_attachment_cfdi_invoices"
+              name="Descarga de Documentos digitales"   
+              sequence="10"/>-->
+
+</odoo>

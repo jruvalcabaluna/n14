@@ -1,0 +1,4 @@
+ID externo,Nombre del grupo,Nombre,Acceso a menús/Menú,Acceso a menús/ID externo
+basic_hms.paciente_group,Paciente,Paciente,Mi Perfil,basic_hms.menu_paciente_perfil
+,,,Historia clinica inicial,basic_hms.menu_history
+,,,Citas programadas,basic_hms.menu_medical_appointment_patient

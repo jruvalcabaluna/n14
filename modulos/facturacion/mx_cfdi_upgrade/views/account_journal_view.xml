@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+
+        <!--Account Invoice CFDI v3.3-->
+        <!-- Modificacion de la vista formulario del Diario -->
+        <record model="ir.ui.view" id="view_account_journal_edi_upgrade_form">
+            <field name="name">account.journal.edi.upgrade.form</field>
+            <field name="model">account.journal</field>
+            <field name="inherit_id" ref="account.view_account_journal_form" />
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <field name="code" position="after">
+                    <field name="timbrar" attrs="{'invisible':[('type','not in',['sale','bank'])]}"/>
+                </field>
+            </field>
+        </record>
+
+        <!--<record model="ir.ui.view" id="pos_payment_method_upgrade_form">
+            <field name="name">pos.payment.method.upgrade.form</field>
+            <field name="model">pos.payment.method</field>
+            <field name="inherit_id" ref="point_of_sale.pos_payment_method_view_form" />
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <field name="split_transactions" position="after">
+                    <field name="mx_cfdi_ppd"/>
+                    <field name="mx_cfdi_payment_method_id"/>
+                </field>
+            </field>
+        </record>-->
+
+    </data>
+</odoo>

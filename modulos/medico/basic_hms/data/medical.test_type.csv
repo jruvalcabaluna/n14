@@ -1,0 +1,314 @@
+id,name,code,service_product_id/id
+pl1,Rayos X (radiología),pl1,__export__.product_template_5_466886e7
+pl2,Ultrasonido,pl2,__export__.product_template_5_466886e7
+pl3,Tomografía ,pl3,__export__.product_template_5_466886e7
+pl4,Ecocardiografía,pl4,__export__.product_template_5_466886e7
+pl5,Resonancia Magnética,pl5,__export__.product_template_5_466886e7
+pl6,Electrocardiología,pl6,__export__.product_template_5_466886e7
+pl7,Medicina Nuclear,pl7,__export__.product_template_5_466886e7
+pl8,Mastografía,pl8,__export__.product_template_5_466886e7
+pl9,PEM,pl9,__export__.product_template_5_466886e7
+pl10,PET/CT,pl10,__export__.product_template_5_466886e7
+pl11,Densitometría,pl11,__export__.product_template_5_466886e7
+pl12,Antiestrepotolisina O Total,pl12,__export__.product_template_5_466886e7
+pl13,Bicarbonato Orina,pl13,__export__.product_template_5_466886e7
+pl14,Bilirrubinas,pl14,__export__.product_template_5_466886e7
+pl15,Biometría Hemática con Diferencial,pl15,__export__.product_template_5_466886e7
+pl16,Calcio Suero Total,pl16,__export__.product_template_5_466886e7
+pl17,CO2 Dioxido de Carbono,pl17,__export__.product_template_5_466886e7
+pl18,Coombs Directo,pl18,__export__.product_template_5_466886e7
+pl19,Coprológico,pl19,__export__.product_template_5_466886e7
+pl20,Coproparasitoscópico 1 muestra,pl20,__export__.product_template_5_466886e7
+pl21,Coproparasitoscópico 3 muestras,pl21,__export__.product_template_5_466886e7
+pl22,Cultivo de exudado faringeo,pl22,__export__.product_template_5_466886e7
+pl23,Cultivo Heces,pl23,__export__.product_template_5_466886e7
+pl24,Cultivo Nasal Rutina,pl24,__export__.product_template_5_466886e7
+pl25,Cultivo Orina Rutina,pl25,__export__.product_template_5_466886e7
+pl26,Eosinófilos de Moco Fecal,pl26,__export__.product_template_5_466886e7
+pl27,Eosinófilos de Moco Nasal,pl27,__export__.product_template_5_466886e7
+pl28,Examen general de orina,pl28,__export__.product_template_5_466886e7
+pl29,Fresco Examen,pl29,__export__.product_template_5_466886e7
+pl30,Gasometría Venosa,pl30,__export__.product_template_5_466886e7
+pl31,Glucosa Suero,pl31,__export__.product_template_5_466886e7
+pl32,Grupo Sanguíneo ABO y Rh,pl32,__export__.product_template_5_466886e7
+pl33,Helicobacter Pylori Prueba de Aliento,pl33,__export__.product_template_5_466886e7
+pl34,Heterófilos AC Monotest,pl34,__export__.product_template_5_466886e7
+pl35,"Hierro, %Stauración, Ferritina",pl35,__export__.product_template_5_466886e7
+pl36,IgA Total,pl36,__export__.product_template_5_466886e7
+pl37,IgE específico a : ,pl37,__export__.product_template_5_466886e7
+pl38,IgE Total,pl38,__export__.product_template_5_466886e7
+pl39,"Inmunoglobulinas (A,G,M,E) ",pl39,__export__.product_template_5_466886e7
+pl40,Leucocitos en Moco Fecal,pl40,__export__.product_template_5_466886e7
+pl41,Panel Patógenos Transmisión Sexual PCR,pl41,__export__.product_template_5_466886e7
+pl42,Panel Respiratorios Virus y Bacterias (PCR) ,pl42,__export__.product_template_5_466886e7
+pl43,Perfil Alergia Alimenticio,pl43,__export__.product_template_5_466886e7
+pl44,Perfil Alergia Combinado,pl44,__export__.product_template_5_466886e7
+pl45,Perfil Alergia Inhalatorio,pl45,__export__.product_template_5_466886e7
+pl46,Perfil Básico,pl46,__export__.product_template_5_466886e7
+pl47,Perfil Clínico,pl47,__export__.product_template_5_466886e7
+pl48,"Perfil Electrolitos 4 (NA,K,CL,CO2) ",pl48,__export__.product_template_5_466886e7
+pl49,Perfil Función Hepática,pl49,__export__.product_template_5_466886e7
+pl50,Perfil Metabólico Neonatal Ampliado,pl50,__export__.product_template_5_466886e7
+pl51,Perfil Tiroideo,pl51,__export__.product_template_5_466886e7
+pl52,Perfil TORCH IgG e IgM,pl52,__export__.product_template_5_466886e7
+pl53,Preoperatorio Completo,pl53,__export__.product_template_5_466886e7
+pl54,Proteína C Reactiva,pl54,__export__.product_template_5_466886e7
+pl55,Perfil de Virus Respiratorios PCR,pl55,__export__.product_template_5_466886e7
+pl56,Prueba del virus COVID-19 (SARS-CoV-2) ,pl56,__export__.product_template_5_466886e7
+pl57,Prueba del virus del herpes simple (VHS) ,pl57,__export__.product_template_5_466886e7
+pl58,Prueba del virus del papiloma humano (VPH) ,pl58,__export__.product_template_5_466886e7
+pl59,Prueba del virus del Zika,pl59,__export__.product_template_5_466886e7
+pl60,Química Sanguinea 3 Elementos,pl60,__export__.product_template_5_466886e7
+pl61,Química Sanguinea 4 Elementos,pl61,__export__.product_template_5_466886e7
+pl62,Química Sanguinea 5 Elementos,pl62,__export__.product_template_5_466886e7
+pl63,Química Sanguinea 6 Elementos,pl63,__export__.product_template_5_466886e7
+pl64,Química Sanguinea 27 Elementos,pl64,__export__.product_template_5_466886e7
+pl65,Química Sanguinea LMP,pl65,__export__.product_template_5_466886e7
+pl66,Reacciones Febriles,pl66,__export__.product_template_5_466886e7
+pl67,Reticulocitos,pl67,__export__.product_template_5_466886e7
+pl68,Rotavirus – Adenovirus AG,pl68,__export__.product_template_5_466886e7
+pl69,Sedimentación Globular (Westergren) ,pl69,__export__.product_template_5_466886e7
+pl70,Tiempo de Protrombina,pl70,__export__.product_template_5_466886e7
+pl71,Tiempo Tromboplatina Parcial,pl71,__export__.product_template_5_466886e7
+pl72,Amniocentesis (análisis del líquido amniótico),pl72,__export__.product_template_5_466886e7
+pl73,Amplitud de distribución eritrocitaria,pl73,__export__.product_template_5_466886e7
+pl74,Análisis de cálculos renales,pl74,__export__.product_template_5_466886e7
+pl75,Análisis de globulinas,pl75,__export__.product_template_5_466886e7
+pl76,Análisis de hemoglobina,pl76,__export__.product_template_5_466886e7
+pl77,Análisis de sangre de la brecha aniónica,pl77,__export__.product_template_5_466886e7
+pl78,Análisis de sangre de lipoproteína (a),pl78,__export__.product_template_5_466886e7
+pl79,Análisis de semen,pl79,__export__.product_template_5_466886e7
+pl80,Análisis del complemento,pl80,__export__.product_template_5_466886e7
+pl81,Análisis del líquido cefalorraquídeo,pl81,__export__.product_template_5_466886e7
+pl82,Análisis del líquido pleural,pl82,__export__.product_template_5_466886e7
+pl83,Análisis del líquido sinovial,pl83,__export__.product_template_5_466886e7
+pl84,Anoscopia,pl84,__export__.product_template_5_466886e7
+pl85,Anticuerpos antitiroideos,pl85,__export__.product_template_5_466886e7
+pl86,Ayuno para exámenes de sangre,pl86,__export__.product_template_5_466886e7
+pl87,Biopsia de piel,pl87,__export__.product_template_5_466886e7
+pl88,Biopsia de seno,pl88,__export__.product_template_5_466886e7
+pl89,Broncoscopia con lavado broncoalveolar,pl89,__export__.product_template_5_466886e7
+pl90,Cadenas ligeras libres,pl90,__export__.product_template_5_466886e7
+pl91,Cociente de microalbúmina y creatinina,pl91,__export__.product_template_5_466886e7
+pl92,Colposcopia,pl92,__export__.product_template_5_466886e7
+pl93,Conteo de glóbulos blancos,pl93,__export__.product_template_5_466886e7
+pl94,Conteo de reticulocitos,pl94,__export__.product_template_5_466886e7
+pl95,Conteo sanguíneo completo,pl95,__export__.product_template_5_466886e7
+pl96,Creatina cinasa,pl96,__export__.product_template_5_466886e7
+pl97,Cultivo de esputo,pl97,__export__.product_template_5_466886e7
+pl98,Diagnóstico diferencial,pl98,__export__.product_template_5_466886e7
+pl99,Dióxido de carbono (CO2) en la sangre,pl99,__export__.product_template_5_466886e7
+pl100,Ecografía,pl100,__export__.product_template_5_466886e7
+pl101,Ecografía Doppler,pl101,__export__.product_template_5_466886e7
+pl102,Elastasa fecal,pl102,__export__.product_template_5_466886e7
+pl103,Elastografía,pl103,__export__.product_template_5_466886e7
+pl104,Electrocardiograma,pl104,__export__.product_template_5_466886e7
+pl105,Electroforesis de hemoglobina,pl105,__export__.product_template_5_466886e7
+pl106,Electromiografía y estudios de conducción nerviosa,pl106,__export__.product_template_5_466886e7
+pl107,Evaluación de depresión,pl107,__export__.product_template_5_466886e7
+pl108,Evaluación de la depresión posparto,pl108,__export__.product_template_5_466886e7
+pl109,Evaluación de obesidad,pl109,__export__.product_template_5_466886e7
+pl110,Evaluación de quemaduras,pl110,__export__.product_template_5_466886e7
+pl111,Evaluación de salud mental,pl111,__export__.product_template_5_466886e7
+pl112,Evaluación de sarpullido,pl112,__export__.product_template_5_466886e7
+pl113,Evaluación de trastornos del espectro autista (TEA),pl113,__export__.product_template_5_466886e7
+pl114,Evaluación del riesgo de caídas,pl114,__export__.product_template_5_466886e7
+pl115,Evaluación del riesgo de suicidio,pl115,__export__.product_template_5_466886e7
+pl116,Evaluación del TDAH,pl116,__export__.product_template_5_466886e7
+pl117,Examen de bilirrubina en sangre,pl117,__export__.product_template_5_466886e7
+pl118,Examen de cáncer de piel,pl118,__export__.product_template_5_466886e7
+pl119,Examen de isoenzimas de la lactato deshidrogenasa (LDH),pl119,__export__.product_template_5_466886e7
+pl120,Examen de la vista,pl120,__export__.product_template_5_466886e7
+pl121,Examen de nitrógeno ureico en sangre (NUS),pl121,__export__.product_template_5_466886e7
+pl122,Examen del pie diabético,pl122,__export__.product_template_5_466886e7
+pl123,Examen dental,pl123,__export__.product_template_5_466886e7
+pl124,Examen neurológico,pl124,__export__.product_template_5_466886e7
+pl125,Fluoroscopia,pl125,__export__.product_template_5_466886e7
+pl126,Fórmula leucocitaria,pl126,__export__.product_template_5_466886e7
+pl127,Fosfatasa alcalina,pl127,__export__.product_template_5_466886e7
+pl128,Frotis de sangre,pl128,__export__.product_template_5_466886e7
+pl129,Glóbulos blancos en las heces,pl129,__export__.product_template_5_466886e7
+pl130,Hematocrito,pl130,__export__.product_template_5_466886e7
+pl131,Hisopado nasal,pl131,__export__.product_template_5_466886e7
+pl132,Histeroscopia,pl132,__export__.product_template_5_466886e7
+pl133,Hormona adrenocorticotrópica (ACTH),pl133,__export__.product_template_5_466886e7
+pl134,Índice de IgG en LCR,pl134,__export__.product_template_5_466886e7
+pl135,Insulina en la sangre,pl135,__export__.product_template_5_466886e7
+pl136,Ionograma,pl136,__export__.product_template_5_466886e7
+pl137,Marcadores tumorales,pl137,__export__.product_template_5_466886e7
+pl138,Mielografía,pl138,__export__.product_template_5_466886e7
+pl139,Monitorización de fármacos,pl139,__export__.product_template_5_466886e7
+pl140,Nivel de acetaminofén,pl140,__export__.product_template_5_466886e7
+pl141,Nivel de oxígeno en la sangre,pl141,__export__.product_template_5_466886e7
+pl142,Nivel de salicilatos,pl142,__export__.product_template_5_466886e7
+pl143,Niveles de amoníaco,pl143,__export__.product_template_5_466886e7
+pl144,Niveles de colesterol,pl144,__export__.product_template_5_466886e7
+pl145,Niveles de prolactina,pl145,__export__.product_template_5_466886e7
+pl146,Panel de patógenos respiratorios,pl146,__export__.product_template_5_466886e7
+pl147,Panel metabólico completo (PMC),pl147,__export__.product_template_5_466886e7
+pl148,Pielografía intravenosa (PIV),pl148,__export__.product_template_5_466886e7
+pl149,Prueba de ACE,pl149,__export__.product_template_5_466886e7
+pl150,Prueba de ácido láctico,pl150,__export__.product_template_5_466886e7
+pl151,Prueba de ácido metilmalónico,pl151,__export__.product_template_5_466886e7
+pl152,Prueba de ácido úrico,pl152,__export__.product_template_5_466886e7
+pl153,Prueba de ADN fetal libre,pl153,__export__.product_template_5_466886e7
+pl154,Prueba de AFP (alfafetoproteína),pl154,__export__.product_template_5_466886e7
+pl155,Prueba de albúmina en la sangre,pl155,__export__.product_template_5_466886e7
+pl156,Prueba de alcohol en la sangre,pl156,__export__.product_template_5_466886e7
+pl157,Prueba de aldosterona,pl157,__export__.product_template_5_466886e7
+pl158,Prueba de alergias,pl158,__export__.product_template_5_466886e7
+pl159,Prueba de alergias en la piel,pl159,__export__.product_template_5_466886e7
+pl160,Prueba de alfa-1 antitripsina,pl160,__export__.product_template_5_466886e7
+pl161,Prueba de amilasa,pl161,__export__.product_template_5_466886e7
+pl162,Prueba de anticuerpos antinucleares,pl162,__export__.product_template_5_466886e7
+pl163,Prueba de anticuerpos antipéptido cíclico citrulinado (anti-CCP),pl163,__export__.product_template_5_466886e7
+pl164,Prueba de anticuerpos contra el músculo liso,pl164,__export__.product_template_5_466886e7
+pl165,Prueba de anticuerpos contra los glóbulos rojos,pl165,__export__.product_template_5_466886e7
+pl166,Prueba de anticuerpos frente al citoplasma de los neutrófilos,pl166,__export__.product_template_5_466886e7
+pl167,Prueba de antígeno de cáncer 125 (para cáncer de ovario),pl167,__export__.product_template_5_466886e7
+pl168,Prueba de AST,pl168,__export__.product_template_5_466886e7
+pl169,Prueba de BRCA,pl169,__export__.product_template_5_466886e7
+pl170,Prueba de calcio en la sangre,pl170,__export__.product_template_5_466886e7
+pl171,Prueba de calcio en orina,pl171,__export__.product_template_5_466886e7
+pl172,Prueba de calcitonina,pl172,__export__.product_template_5_466886e7
+pl173,Prueba de cáncer de seno HER2,pl173,__export__.product_template_5_466886e7
+pl174,Prueba de carga viral,pl174,__export__.product_template_5_466886e7
+pl175,Prueba de cariotipo,pl175,__export__.product_template_5_466886e7
+pl176,Prueba de CA-19-9 en sangre (cáncer de páncreas),pl176,__export__.product_template_5_466886e7
+pl177,Prueba de ceruloplasmina,pl177,__export__.product_template_5_466886e7
+pl178,Prueba de cetonas en la orina,pl178,__export__.product_template_5_466886e7
+pl179,Prueba de cetonas en sangre,pl179,__export__.product_template_5_466886e7
+pl180,Prueba de clamidia,pl180,__export__.product_template_5_466886e7
+pl181,Prueba de cloruro en sangre,pl181,__export__.product_template_5_466886e7
+pl182,Prueba de cortisol,pl182,__export__.product_template_5_466886e7
+pl183,Prueba de creatinina,pl183,__export__.product_template_5_466886e7
+pl184,Prueba de cristales en la orina,pl184,__export__.product_template_5_466886e7
+pl185,Prueba de cultivo de bacterias,pl185,__export__.product_template_5_466886e7
+pl186,Prueba de cultivo fúngico,pl186,__export__.product_template_5_466886e7
+pl187,Prueba de detección de fenilcetonuria (FCU),pl187,__export__.product_template_5_466886e7
+pl188,Prueba de embarazo,pl188,__export__.product_template_5_466886e7
+pl189,Prueba de enfermedad celíaca,pl189,__export__.product_template_5_466886e7
+pl190,Prueba de estreptococos A,pl190,__export__.product_template_5_466886e7
+pl191,Prueba de estreptococos del grupo B,pl191,__export__.product_template_5_466886e7
+pl192,Prueba de estrógeno,pl192,__export__.product_template_5_466886e7
+pl193,Prueba de factor reumatoideo (FR),pl193,__export__.product_template_5_466886e7
+pl194,Prueba de fosfato en la orina,pl194,__export__.product_template_5_466886e7
+pl195,Prueba de fosfato en la sangre,pl195,__export__.product_template_5_466886e7
+pl196,Prueba de gamma-glutamil transferasa (GGT),pl196,__export__.product_template_5_466886e7
+pl197,Prueba de glucosa en la orina,pl197,__export__.product_template_5_466886e7
+pl198,Prueba de glucosa en la sangre,pl198,__export__.product_template_5_466886e7
+pl199,Prueba de gonorrea,pl199,__export__.product_template_5_466886e7
+pl200,Prueba de haptoglobina,pl200,__export__.product_template_5_466886e7
+pl201,Prueba de hemoglobina A1c,pl201,__export__.product_template_5_466886e7
+pl202,Prueba de hepatitis,pl202,__export__.product_template_5_466886e7
+pl203,Prueba de homocisteína,pl203,__export__.product_template_5_466886e7
+pl204,Prueba de hormona paratiroidea (PTH),pl204,__export__.product_template_5_466886e7
+pl205,Prueba de huevos y parásitos,pl205,__export__.product_template_5_466886e7
+pl206,Prueba de inmunofijación,pl206,__export__.product_template_5_466886e7
+pl207,Prueba de la fiebre del dengue,pl207,__export__.product_template_5_466886e7
+pl208,Prueba de la gripe (influenza),pl208,__export__.product_template_5_466886e7
+pl209,Prueba de la hormona antimulleriana,pl209,__export__.product_template_5_466886e7
+pl210,Prueba de la médula ósea,pl210,__export__.product_template_5_466886e7
+pl211,Prueba de lactato deshidrogenasa (LDH),pl211,__export__.product_template_5_466886e7
+pl212,Prueba de lipasa,pl212,__export__.product_template_5_466886e7
+pl213,Prueba de magnesio en la sangre,pl213,__export__.product_template_5_466886e7
+pl214,Prueba de marcador tumoral AFP (alfafetoproteína),pl214,__export__.product_template_5_466886e7
+pl215,Prueba de marcador tumoral de microglobulina Beta-2 (B2M),pl215,__export__.product_template_5_466886e7
+pl216,Prueba de marcadores tumorales de cáncer de pulmón,pl216,__export__.product_template_5_466886e7
+pl217,Prueba de moco en la orina,pl217,__export__.product_template_5_466886e7
+pl218,Prueba de mutaciones de MTHFR,pl218,__export__.product_template_5_466886e7
+pl219,Prueba de nitritos en la orina,pl219,__export__.product_template_5_466886e7
+pl220,Prueba de niveles de la hormona foliculoestimulante (FSH),pl220,__export__.product_template_5_466886e7
+pl221,Prueba de niveles de la hormona luteinizante (HL),pl221,__export__.product_template_5_466886e7
+pl222,Prueba de niveles de testosterona,pl222,__export__.product_template_5_466886e7
+pl223,Prueba de Papanicolaou,pl223,__export__.product_template_5_466886e7
+pl224,Prueba de PD-L1 (inmunoterapia),pl224,__export__.product_template_5_466886e7
+pl225,Prueba de péptido C,pl225,__export__.product_template_5_466886e7
+pl226,Prueba de potasio en sangre,pl226,__export__.product_template_5_466886e7
+pl227,Prueba de procalcitonina,pl227,__export__.product_template_5_466886e7
+pl228,Prueba de progesterona,pl228,__export__.product_template_5_466886e7
+pl229,Prueba de proteína C reactiva (PCR),pl229,__export__.product_template_5_466886e7
+pl230,Prueba de proteínas en la orina,pl230,__export__.product_template_5_466886e7
+pl231,Prueba de PSA (antígeno prostático específico),pl231,__export__.product_template_5_466886e7
+pl232,Prueba de sangre de ALT,pl232,__export__.product_template_5_466886e7
+pl233,Prueba de sangre de ferritina,pl233,__export__.product_template_5_466886e7
+pl234,Prueba de sangre de inmunoglobulinas,pl234,__export__.product_template_5_466886e7
+pl235,Prueba de sangre de metales pesados,pl235,__export__.product_template_5_466886e7
+pl236,Prueba de sangre de prealbúmina,pl236,__export__.product_template_5_466886e7
+pl237,Prueba de sangre de SHBG,pl237,__export__.product_template_5_466886e7
+pl238,Prueba de sangre de VCM,pl238,__export__.product_template_5_466886e7
+pl239,Prueba de sangre de VPM,pl239,__export__.product_template_5_466886e7
+pl240,Prueba de sangre en la orina,pl240,__export__.product_template_5_466886e7
+pl241,Prueba de sangre oculta en heces,pl241,__export__.product_template_5_466886e7
+pl242,Prueba de síndrome de Down,pl242,__export__.product_template_5_466886e7
+pl243,Prueba de sodio en la sangre,pl243,__export__.product_template_5_466886e7
+pl244,Prueba de sudor,pl244,__export__.product_template_5_466886e7
+pl245,Prueba de sulfato de DHEA,pl245,__export__.product_template_5_466886e7
+pl246,Prueba de tasa de filtración glomerular (TFG),pl246,__export__.product_template_5_466886e7
+pl247,Prueba de tiempo de protrombina e INR (TP/INR),pl247,__export__.product_template_5_466886e7
+pl248,Prueba de tiroxina (T4),pl248,__export__.product_template_5_466886e7
+pl249,Prueba de tos ferina,pl249,__export__.product_template_5_466886e7
+pl250,Prueba de TPT (tiempo parcial de tromboplastina),pl250,__export__.product_template_5_466886e7
+pl251,Prueba de tricomoniasis,pl251,__export__.product_template_5_466886e7
+pl252,Prueba de triglicéridos,pl252,__export__.product_template_5_466886e7
+pl253,Prueba de troponina,pl253,__export__.product_template_5_466886e7
+pl254,Prueba de TSH,pl254,__export__.product_template_5_466886e7
+pl255,Prueba de tuberculosis,pl255,__export__.product_template_5_466886e7
+pl256,Prueba de uribilinógeno en orina,pl256,__export__.product_template_5_466886e7
+pl257,Prueba de vaginosis bacteriana,pl257,__export__.product_template_5_466886e7
+pl258,Prueba de varicela y herpes zóster,pl258,__export__.product_template_5_466886e7
+pl259,Prueba de VIH,pl259,__export__.product_template_5_466886e7
+pl260,Prueba de vitamina B,pl260,__export__.product_template_5_466886e7
+pl261,Prueba de vitamina D,pl261,__export__.product_template_5_466886e7
+pl262,Prueba de vitamina E (tocoferol),pl262,__export__.product_template_5_466886e7
+pl263,Prueba del dímero D,pl263,__export__.product_template_5_466886e7
+pl264,Prueba del trastorno de pánico,pl264,__export__.product_template_5_466886e7
+pl265,Prueba del trastorno obsesivo-compulsivo (TOC),pl265,__export__.product_template_5_466886e7
+pl266,Prueba del virus sincicial respiratorio (VSR),pl266,__export__.product_template_5_466886e7
+pl267,Prueba genética BCR-ABL,pl267,__export__.product_template_5_466886e7
+pl268,Prueba genética del BRAF,pl268,__export__.product_template_5_466886e7
+pl269,Prueba genética del PTEN,pl269,__export__.product_template_5_466886e7
+pl270,Prueba genética TP 53 (proteína tumoral 53),pl270,__export__.product_template_5_466886e7
+pl271,Pruebas cognitivas,pl271,__export__.product_template_5_466886e7
+pl272,Pruebas de alergias alimentarias,pl272,__export__.product_template_5_466886e7
+pl273,Pruebas de apendicitis,pl273,__export__.product_template_5_466886e7
+pl274,Pruebas de audición para adultos,pl274,__export__.product_template_5_466886e7
+pl275,Pruebas de audición para niños,pl275,__export__.product_template_5_466886e7
+pl276,Pruebas de bacilos acidorresistentes (BAAR),pl276,__export__.product_template_5_466886e7
+pl277,Pruebas de bilirrubina en la orina,pl277,__export__.product_template_5_466886e7
+pl278,Pruebas de C. difficile,pl278,__export__.product_template_5_466886e7
+pl279,Pruebas de células epiteliales en la orina,pl279,__export__.product_template_5_466886e7
+pl280,Pruebas de conmoción cerebral,pl280,__export__.product_template_5_466886e7
+pl281,Pruebas de coronavirus,pl281,__export__.product_template_5_466886e7
+pl282,Pruebas de drogas,pl282,__export__.product_template_5_466886e7
+pl283,Pruebas de esfuerzo,pl283,__export__.product_template_5_466886e7
+pl284,Pruebas de función pulmonar,pl284,__export__.product_template_5_466886e7
+pl285,Pruebas de glaucoma,pl285,__export__.product_template_5_466886e7
+pl286,Pruebas de Helicobacter pylori (H. Pylori),pl286,__export__.product_template_5_466886e7
+pl287,Pruebas de hierro,pl287,__export__.product_template_5_466886e7
+pl288,Pruebas de la enfermedad de Lyme,pl288,__export__.product_template_5_466886e7
+pl289,Pruebas de legionela,pl289,__export__.product_template_5_466886e7
+pl290,Pruebas de los factores de la coagulación,pl290,__export__.product_template_5_466886e7
+pl291,Pruebas de malaria,pl291,__export__.product_template_5_466886e7
+pl292,Pruebas de mononucleosis,pl292,__export__.product_template_5_466886e7
+pl293,Pruebas de opiáceos,pl293,__export__.product_template_5_466886e7
+pl294,Pruebas de osmolalidad,pl294,__export__.product_template_5_466886e7
+pl295,"Pruebas de péptidos natriuréticos (BNP, NT-proBNP)",pl295,__export__.product_template_5_466886e7
+pl296,Pruebas de porfirina,pl296,__export__.product_template_5_466886e7
+pl297,Pruebas de proteína C y proteína S,pl297,__export__.product_template_5_466886e7
+pl298,Pruebas de sarampión y paperas,pl298,__export__.product_template_5_466886e7
+pl299,Pruebas de SARM,pl299,__export__.product_template_5_466886e7
+pl300,Pruebas de sífilis,pl300,__export__.product_template_5_466886e7
+pl301,Pruebas de triyodotironina (T3),pl301,__export__.product_template_5_466886e7
+pl302,Pruebas del equilibrio,pl302,__export__.product_template_5_466886e7
+pl303,Pruebas farmacogenéticas,pl303,__export__.product_template_5_466886e7
+pl304,Pruebas funcionales hepáticas,pl304,__export__.product_template_5_466886e7
+pl305,Pruebas para detectar infecciones por cándida,pl305,__export__.product_template_5_466886e7
+pl306,Pruebas y bancos de sangre del cordón umbilical,pl306,__export__.product_template_5_466886e7
+pl307,Recuento de linfocitos CD4,pl307,__export__.product_template_5_466886e7
+pl308,Tasa de sedimentación eritrocítica,pl308,__export__.product_template_5_466886e7
+pl309,Tinción de Gram,pl309,__export__.product_template_5_466886e7
+pl310,Tiroglobulina,pl310,__export__.product_template_5_466886e7
+pl311,Tránsito esofagogastroduodenal,pl311,__export__.product_template_5_466886e7
+pl312,Videonistagmografía (VNG),pl312,__export__.product_template_5_466886e7
+pl313,17-hidroxiprogesterona,pl313,__export__.product_template_5_466886e7

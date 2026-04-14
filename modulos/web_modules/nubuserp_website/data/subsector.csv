@@ -1,0 +1,21 @@
+id,name,sector_id
+subsector1,"Agricultura, animales, forestal, pesca, caza",Primario
+subsector2,Minería,Industria
+subsector3,"Energía eléctrica, suministro agua y gas ",Industria
+subsector4,Construcción,Industria
+subsector5,Industrias manufactureras,Industria
+subsector6,Comercio al por mayor,Comercio
+subsector7,Comercio al por menor,Comercio
+subsector8,"Transportes, correos y almacenamiento",Servicio
+subsector9,Información en medios masivos,Servicio
+subsector10,Servicios financieros y de seguros,Servicio
+subsector11,Inmobiliarios/alquiler b.muebles/intangibles,Servicio
+subsector12,"Profesionales, científicos y técnicos",Servicio
+subsector13,Servicios corporativos,Servicio
+subsector14,Apoyo negocios/ manejo desechos/ remediación,Servicio
+subsector15,Servicios educativos,Servicio
+subsector16,Servicios de salud y de asistencia social,Servicio
+subsector17,Esparcimiento cultural/dep. /otro recreativo,Servicio
+subsector18,Alojamiento temporal y esparcimiento,Servicio
+subsector19,Preparación de alimentos y bebidas,Servicio
+subsector20,Otros servicios,Servicio

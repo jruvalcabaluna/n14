@@ -1,0 +1,111 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+
+        <!--Account Invoice CFDI v4.0 Carta Porte 3.0 -->
+        <!-- Modificacion de la vista formulario del Diario -->
+        <record model="ir.ui.view" id="stock_picking_carta_porte_40_30_form_view">
+            <field name="name">stock.picking.carta.porte.40.30.form.view</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="mx_cfdi_carta_porte.stock_picking_invoice_traslado_form_view"/>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <field name="use_cp" position="after">
+                    <field name="logistic" attrs="{'invisible': [('use_cp','=',False)]}"/>
+                </field>
+                <field name="numviaje" position="after">
+                    <field name="puntal"/>
+                </field>
+                <field name="numconemb" position="after">
+                    <field name="permiso_tempnavegacion"/>
+                </field>
+                <field name="placavm" position="after">
+                    <field name="peso_brutovehicular"/>
+                </field>
+                <field name="mx_cfdi_origin" position="after">
+                    <field name="idccp"/>
+                    <field name="regimen_aduanero"/>
+                </field>
+                <field name="transporte_internacional" position="after">
+                        <field name="registro_istmo"/>
+                </field>
+                <field name="ubicacion_ids" position="before">
+                    <group>
+                        <group>
+                            <field name="ubicacion_polo_origen" attrs="{'invisible': [('registro_istmo','=',False)], 'required': [('registro_istmo','=',True)]}"/>
+                        </group>
+                        <group>
+                            <field name="ubicacion_polo_destino" attrs="{'invisible': [('registro_istmo','=',False)], 'required': [('registro_istmo','=',True)]}"/>
+                        </group>
+                    </group>
+                </field>
+                <xpath expr="//page[@name='other_info']" position="before">
+                    <page string="Pedimento" attrs="{'invisible': [('use_cp','=',False)]}">
+                        <group>
+                            <group>
+                                <field name="tipo_documento"/>
+                                <field name="ident_docaduanero"/>
+                            </group>
+                            <group>
+                                <field name="num_pedimento"/>
+                                <field name="rfc_impo"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+                <xpath expr="//field[@name='mercancia_ids']/form/sheet/group[1]/group[1]/field[@name='tipo_transporte']" position="after">
+                    <field name="medicina"/>
+                </xpath>
+                <xpath expr="//field[@name='mercancia_ids']/form/sheet/notebook" position="inside">
+                    <page name="cofepris" string="Cofepris" attrs="{'invisible': [('medicina','=',False)]}">
+                        <group>
+                            <group>
+                                <field name="sector_cofepris"/>
+                                <field name="nombre_quimico"/>
+                                <field name="denominacion_distintivaprod"/>
+                                <field name="fecha_caducidad"/>
+                                <field name="forma_farmaceutica"/>
+                                <field name="registro_sanitariofolioautorizacion"/>
+                                <field name="folio_impovucem"/>
+                                <field name="razon_socialempimp"/>
+                                <field name="datos_fabricante"/>
+                                <field name="datos_maquilador"/>
+                            </group>
+                            <group>
+                                <field name="nombre_ingredienteactivo"/>
+                                <field name="denominacion_genericaprod"/>
+                                <field name="fabricante"/>
+                                <field name="lote_medicamento"/>
+                                <field name="condiciones_esptransp"/>
+                                <field name="permiso_importacion"/>
+                                <field name="numcas"/>
+                                <field name="numregsanplag_cofepris"/>
+                                <field name="datos_formulador"/>
+                                <field name="uso_autorizado"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="mx_cfdi_carta_porte_fleet_form_view_" model="ir.ui.view">
+            <field name="name">mx.cfdi.carta.porte.fleet.form.view</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="mx_cfdi_carta_porte.stock_picking_invoice_traslado_form_view"/>
+            <field name="arch" type="xml">
+                <field name="permsct" position="before">
+                    <field name="vehicle_id"/>
+                </field>
+                <field name="permsct" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </field>
+                <field name="numpermsct" position="before">
+                    <field name="permsct" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','01')]}"/>
+                </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

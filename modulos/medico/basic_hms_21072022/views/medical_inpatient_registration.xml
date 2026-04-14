@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="medical_inpatient_registration_form_view" model="ir.ui.view">
+            <field name="name">medical.inpatient.registration.form.view</field>
+            <field name="model">medical.inpatient.registration</field>
+            <field name="arch" type="xml">
+                <form string="Registro de Pacientes">
+                    <header>
+                        <button name="registration_confirm"
+                            states="free" string="Confirmar Registro" class="oe_highlight"
+                             type="object" />
+                        <button name="registration_cancel"
+                            states="confirmed" class="oe_highlight" string="Cancelar Registro"
+                            type="object" />
+                        <button name="registration_admission"
+                            states="confirmed" class="oe_highlight" string="Admision de Paciente"
+                             type="object" />
+                        <button name="patient_discharge" states="hospitalized" class="oe_highlight"
+                            string="Alta de Paciente" 
+                            type="object" />
+                        <field name="state" widget="statusbar"
+                            statusbar_visible="free,confirmed,cancelled,hospitalized"
+                            statusbar_colors="{&quot;confirmed&quot;:&quot;red&quot;,&quot;hospitalized&quot;:&quot;red&quot;,&quot;free&quot;:&quot;blue&quot;}"
+                            readonly="1" />
+                    </header>
+                    <sheet>
+                        <group string="Info. Administrativa">
+                            <group>
+                                <field name="name" required="1" string="Nombre"/>
+                                <field name="patient_id" required="1" string="Paciente"/>
+<!--                                 <field name="medical_hospital_bed_id" required="1" domain="[('state','=','free')]" /> -->
+                                <field name="hospitalization_date"
+                                    required="1" string="Fecha de Hospitalizacion"/>
+                                <field name="discharge_date"
+                                    required="1" string="Fecha de Alta"/>
+                            </group>
+                            <group>
+                                <field name="attending_physician_id" string="Medico Atencion"/>
+                                <field name="operating_physician_id" string="Medico Operador"/>
+                                <field name="admission_type"
+                                    required="1" string="Tipo de Admision"/>
+                                <field name="medical_pathology_id" string="Patologia"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="info" string="Info."/>
+                        </group>
+                        <group colspan="4" col="4">
+                                    <field name="bed_transfers_ids" string="Transferencia de Cama"
+                                        colspan="4">
+                                        <tree editable="bottom">
+                                            <field name="date" string="Fecha"/>
+                                            <field name="bed_from" string="De"/>
+                                            <field name="bed_to" string="A"/>
+                                            <field name="reason" string="Razon"/>
+                                        </tree>
+                                    </field>
+                                </group>
+                        <group string="Plan de Cuidados">
+                            <field name="nursing_plan" string="Plan de Enfermeria"/>
+                            <field name="discharge_plan" string="Plan de Alta"/>
+                        </group>
+                    </sheet>
+                </form>
+
+            </field>
+        </record>
+
+        <record id="medical_inpatient_registration_tree_view" model="ir.ui.view">
+            <field name="name">medical.inpatient.registration.tree.view</field>
+            <field name="model">medical.inpatient.registration</field>
+            <field name="arch" type="xml">
+                <tree
+                    
+                    string="Informacion de Registro"><!--colors="red:admission_type=='emergency';blue:admission_type=='maternity'"-->
+                    <field name="name" string="Nombre"/>
+                    <field name="patient_id" string="Paciente"/>
+                    <field name="hospitalization_date" string="Fecha de Hospitalizacion"/>
+                    <field name="discharge_date" string="Fecha de Alta"/>
+<!--                     <field name="medical_hospital_bed_id" /> -->
+                    <field name="admission_type" string="Tipo Admision"/>
+                    <field name="state" string="Estado"/>
+                </tree>
+
+            </field>
+        </record>
+
+        <record id="action_medical_inpatient_registration" model="ir.actions.act_window">
+            <field name="name">Hospitalizacion</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">medical.inpatient.registration</field>
+            <!--<field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>-->
+        </record>
+
+<!--         <act_window id="bi_action_bed_transfer" name="Bed Transfer" -->
+<!--             src_model="medical.inpatient.registration" res_model="medical.bed.transfer.wizard" -->
+<!--             view_mode="form" target="new" /> -->
+
+        <menuitem id="menu_ss_hospitalization_administration"
+            parent="menu_inpatient_administration" action="action_medical_inpatient_registration"
+            sequence="0" name="Hospitalización"/>
+
+    </data>
+</odoo>

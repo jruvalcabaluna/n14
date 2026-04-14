@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <template id="mx_cfdi_traslado_cp.carta_porte">
+            <t t-call="web.external_layout">
+                <t t-set="doc" t-value="doc.with_context({'lang':doc.partner_id.lang})"/>
+                 <!--<t t-foreach="docs" t-as="doc" >-->
+                    <div class="page" style="font-size: 12px">
+                        <div class="oe_structure"/>
+                        <div>
+                            <h3 class="text-center"><strong>FACTURA CARTA PORTE</strong></h3>
+                        </div>
+                        <br/>
+                        <div id="receptor" class="row" style="font-size: 12px">
+                            <div class="col-6">
+                                <strong>Nombre:</strong>
+                                <p class="m-0" t-field="doc.partner_id.name"/>
+                            </div>
+                            <div class="col-auto mw-100 mb-2">
+                                <strong>RFC:</strong>
+                                <p class="m-0" t-field="doc.partner_id.vat"/>
+                            </div>
+                            <div class="col-auto mw-100 mb-2">
+                                <strong>CP:</strong>
+                                <p class="m-0" t-field="doc.partner_id.zip"/>
+                            </div>
+                        </div>
+                        <div id="informations" class="row" style="font-size: 12px">
+                            <div class="col-2" t-if="doc.invoice_date" name="invoice_date">
+                                <strong>Fecha:</strong>
+                                <p class="m-0" t-field="doc.invoice_date"/>
+                            </div>
+                            <div class="col-2" t-if="doc.invoice_date" name="invoice_date">
+                                <strong>Tipo de comprobante:</strong>
+                                <p class="m-0"> Ingreso </p>
+                            </div>
+                            <div class="col-8">
+                                <strong>Regimen fiscal:</strong>
+                                <p class="m-0" t-field="doc.partner_id.property_account_position_id.name"/>
+                            </div>
+                        </div>
+                        <div class="row" style="font-size: 12px">
+                            <div class="col-2">
+                                <strong>Forma pago:</strong>
+                                <p class="m-0" t-field="doc.mx_cfdi_payment_method_id.name"/>
+                            </div>
+                            <div class="col-2">
+                                <strong>Metodo pago:</strong>
+                                <p class="m-0" t-field="doc.mx_cfdi_payment_policy"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Uso cfdi:</strong>
+                                <p class="m-0" t-field="doc.mx_cfdi_usage"/>
+                            </div>
+                        </div>
+                        
+                        <br/>
+                        <table style="font-size: 12px">
+                            <tr style="border-bottom: 1px solid black; background-color: #F1F1F1">
+                                <th style="width: 48%; padding: 10px 10px">CONCEPTO</th>
+                                <th style="width: 18%; padding: 10px 10px">N° IDENT.</th>
+                                <th style="width: 12%; padding: 10px 10px">CANTIDAD</th>
+                                <th style="width: 10%; padding: 10px 10px">UNIDAD</th>
+                                <th style="width: 20%; padding: 10px 10px">P.UNITARIO</th>
+                                <th style="width: 20%; padding: 10px 10px">IMPORTE</th>
+                                <th style="width: 20%; padding: 10px 10px">MONEDA</th>
+                            </tr>
+                            <t t-foreach="doc.move_ids_without_package" t-as="line">
+                                <tr>
+                                    <td style="width: 48%; padding: 10px 10px"><span t-esc="line.name"/></td>
+                                    <td style="width: 18%; padding: 10px 10px"><span t-esc="line.product_id.default_code"/></td>
+                                    <td style="width: 12%; padding: 10px 10px"><span t-esc="line.quantity_done"/></td>
+                                    <td style="width: 10%; padding: 10px 10px"><span t-esc="line.product_uom.unspsc_code_id.code"/> - <span t-esc="line.product_uom.name"/></td>
+                                    <td style="width: 20%; padding: 10px 10px"><span t-esc="line.price_unit"/></td>
+                                    <td style="width: 20%; padding: 10px 10px"><span t-esc="line.price_unit * line.quantity_done"/></td>
+                                    <td style="width: 20%; padding: 10px 10px"><span t-esc="line.currency_id.name"/></td>
+                                </tr>
+                            </t>
+                        </table>
+                        <br/>
+
+                        <h7><strong>Figura transporte</strong></h7>
+                        <table style="font-size: 12px">
+                            <tr style="border-bottom: 1px solid black; background-color: #F1F1F1">
+                                <th style="width: 48%; padding: 10px 10px">Operador</th>
+                                <th style="width: 10%; padding: 10px 10px">Tipo</th>
+                                <th style="width: 10%; padding: 10px 10px">Parte</th>
+                                <th style="width: 10%; padding: 10px 10px">Licencia</th>
+                                <th style="width: 40%; padding: 10px 10px">Domicilio</th>
+                            </tr>
+                            <tr>
+                                <td style="width: 48%; padding: 10px 10px"><span t-esc="doc.operator_id.vat"/> - <span t-esc="doc.operator_id.name"/></td>
+                                <td style="width: 10%; padding: 10px 10px"><span t-esc="doc.operator_id.tipofigura"/></td>
+                                <td style="width: 10%; padding: 10px 10px"><span t-esc="doc.operator_id.parte"/></td>
+                                <td style="width: 10%; padding: 10px 10px"><span t-esc="doc.operator_id.numlic"/></td>
+                                <td style="width: 40%; padding: 10px 10px"><span t-esc="doc.operator_id.state_id.name"/>, <span t-esc="doc.operator_id.country_id.name"/>, CP <span t-esc="doc.operator_id.zip"/></td>
+                            </tr>
+                        </table>
+                        <br/>
+                        <t t-if="doc.cfdi_traslado">
+                            <h5><strong>COMPLEMENTO CARTA PORTE</strong></h5>
+                            <div class="row">
+                              <div class="col-auto">
+                                <strong>T. Internacional</strong>
+                                <p t-field="doc.transporte_internacional"/>
+                              </div>
+                              <div class="col-auto">
+                                <strong>E/S Mercancía</strong>
+                                <p t-field="doc.in_out_merc"/>
+                              </div>
+                              <div class="col-auto">
+                                <strong>Vía entrada/salida</strong>
+                                <p t-field="doc.tipo_transporte"/>
+                              </div>
+                              <div class="col-auto">
+                                <strong>País origen/destino</strong>
+                                <p t-field="doc.country_id.mx_cfdi_code"/>
+                              </div>
+                            </div>
+                            <br/>
+                            <h7><strong>Ubicaciones</strong></h7>
+                            <table style="font-size: 12px">
+                                <tr style="border-bottom: 1px solid black; background-color: #F1F1F1">
+                                    <th style="width: 65%; padding: 10px 10px">Contacto</th>
+                                    <th style="width: 10%; padding: 10px 10px">Ubicación</th>
+                                    <th style="width: 10%; padding: 10px 10px">Estación</th>
+                                    <th style="width: 50%; padding: 10px 10px">F. llegada/salida</th>
+                                </tr>
+                                <t t-foreach="doc.ubicacion_ids" t-as="ub">
+                                    <tr>
+                                        <td style="width: 65%; padding: 10px 10px"><span t-esc="ub.partner_id.vat"/> - <span t-esc="ub.partner_id.name"/></td>
+                                        <td style="width: 10%; padding: 10px 10px"><span t-esc="ub.tipo_ubicacion"/></td>
+                                        <td style="width: 10%; padding: 10px 10px"><span t-esc="ub.mx_cfdi_traslado_tipo_estacion"/></td>
+                                        <td style="width: 50%; padding: 10px 10px"><span t-esc="ub.departure_str[0:10]"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="width: 65%; padding: 10px 10px">
+                                          <span t-esc="ub.partner_id.street_name"/> <span t-esc="ub.partner_id.street_number"/> <span t-esc="ub.partner_id.street_number2"/>, 
+                                          <span t-esc="ub.partner_id.mx_cfdi_colony.name"/>, <span t-esc="ub.partner_id.city_id.name"/>, <span t-esc="ub.partner_id.state_id.name"/>, 
+                                          <span t-esc="ub.partner_id.country_id.name"/>, CP: <span t-esc="ub.partner_id.zip"/></td>
+                                    </tr>
+                                </t>
+                            </table>
+                            <br/>
+                            <h7><strong>Mercancias</strong></h7>
+                            <div id="mercancias" class="row" style="font-size: 12px">
+                                <div class="col-2">
+                                    <strong>P. bruto</strong>
+                                    <p class="m-0" t-field="doc.pbruto_total"/>
+                                </div>
+                                <div class="col-2">
+                                    <strong>P. Neto</strong>
+                                    <p class="m-0" t-field="doc.peso_total"/>
+                                </div>
+                                <div class="col-4">
+                                    <strong>U. Peso</strong>
+                                    <p><span t-field="doc.unidad_peso.code"/> - <span t-field="doc.unidad_peso.name"/></p>
+                                </div>
+                                <div class="col-3">
+                                    <strong>T. Merc</strong>
+                                    <p class="m-0" t-field="doc.total_merc"/>
+                                </div>
+                            </div>
+                            <br/>
+                            <table style="font-size: 12px">
+                                <tr style="border-bottom: 1px solid black; background-color: #F1F1F1">
+                                    <th style="width: 40%; padding: 10px 10px">Bienes transportados</th>
+                                    <th style="width: 10%; padding: 10px 10px">Cantidad</th>
+                                    <th style="width: 15%; padding: 10px 10px">Unidad</th>
+                                    <th style="width: 10%; padding: 10px 10px">Peso</th>
+                                    <th style="width: 10%; padding: 10px 10px">M.P.</th>
+                                </tr>
+                                <t t-foreach="doc.mercancia_ids" t-as="mer">
+                                    <tr>
+                                        <td style="width: 40%; padding: 10px 10px"><span t-esc="mer.product_id.mx_cfdi_code_sat_id.code"/> - <span t-esc="mer.name"/></td>
+                                        <td style="width: 10%; padding: 10px 10px"><span t-esc="mer.quantity"/></td>
+                                        <td style="width: 15%; padding: 10px 10px"><span t-esc="mer.unidad_peso.name"/> - <span t-esc="mer.unidad_peso.code"/></td>
+                                        <td style="width: 10%; padding: 10px 10px"><span t-esc="mer.pesokg"/></td>
+                                        <td style="width: 10%; padding: 10px 10px"><span t-esc="mer.material_peligroso"/></td>
+                                    </tr>
+                                </t>
+                            </table>
+                            <br/>
+                            <t t-if="doc.tipo_transporte == '01'">
+                                <h7><strong>Autotransporte</strong></h7>
+                                  <div id="autotransporte" class="row" style="font-size: 12px">
+                                    <div class="col-6">
+                                        <strong>Permiso SCT</strong>
+                                        <p class="m-0" t-field="doc.permsct"/>
+                                    </div>
+                                    <div class="col-2">
+                                        <strong>N°</strong>
+                                        <p class="m-0" t-field="doc.numpermsct"/>
+                                    </div>
+                                </div>
+                                <br/>
+                                  <div id="autotransporte1" class="row" style="font-size: 12px">
+                                    <div class="col-6">
+                                        <strong>C. Vehicular</strong>
+                                        <p class="m-0" t-field="doc.cvehicular.name"/>
+                                    </div>
+                                    <div class="col-2">
+                                        <strong>Placa</strong>
+                                        <p class="m-0" t-field="doc.placavm"/>
+                                    </div>
+                                    <div class="col-2">
+                                        <strong>Año</strong>
+                                        <p class="m-0" t-field="doc.amvm"/>
+                                    </div>
+                                </div>
+                                <div id="autotransporte2" class="row" style="font-size: 12px">
+                                    <div class="col-4">
+                                        <strong>Aseguradora</strong>
+                                        <p class="m-0" t-field="doc.aseguradora"/>
+                                    </div>
+                                    <div class="col-2">
+                                        <strong>N° Poliza</strong>
+                                        <p class="m-0" t-field="doc.poliza_seguro"/>
+                                    </div>
+                                </div>
+                            </t>
+                            <br/>
+                        </t>
+                        <br/>
+                        <t t-if="doc.mx_cfdi_traslado_pac_status == 'signed'">
+                            <t t-set="cfdi_vals" t-value="doc._mx_cfdi_decode_cfdi()"/>
+                            <div class="row" id="complement">
+                                <div t-if="cfdi_vals.get('sello')" class="barcode col-3">
+                                    <img alt="Barcode" t-att-src="'/report/barcode/?type=QR&amp;value=%s&amp;width=180&amp;height=180' % quote_plus(                             'https://verificacfdi.facturaelectronica.sat.gob.mx/default.aspx?' + keep_query(                                 re=doc.mx_cfdi_supplier_rfc, rr=doc.mx_cfdi_customer_rfc,                                 tt='%.*f' % (doc.currency_id.decimal_places, doc.mx_cfdi_amount), id=doc.mx_cfdi_traslado_uuid)                                 + '&amp;fe=%s' % quote_plus(                                     cfdi_vals['sello'][-8:], 'utf-8', 'strict', '=/').replace('%2B', '+'))"/>
+                                </div>
+                                <div class="complement-details col-9">
+                                    <div class="digital-stamp">
+                                        <span>Sello digital</span>
+                                    </div>
+                                    <div class="digital-stamp-content">
+                                        <span t-esc="cfdi_vals.get('sello')"/>
+                                    </div>
+                                    <div class="digital-stamp">
+                                        <span>Sello digital SAT</span>
+                                    </div>
+                                    <div class="digital-stamp-content">
+                                        <span t-esc="cfdi_vals.get('sello_sat')"/>
+                                    </div>
+                                    <div class="digital-stamp">
+                                        <span>Cadena original SAT</span>
+                                    </div>
+                                    <div class="digital-stamp-content">
+                                        <span class="nowrap" t-esc="cfdi_vals.get('cadena')"/>
+                                    </div>
+                                    <div class="digital-stamp">
+                                        <span>Extra Info</span>
+                                    </div>
+                                    <div class="digital-stamp-content">
+                                        <span>Emitter certificate:</span> <span t-esc="cfdi_vals.get('certificate_number')"/>
+                                        <span> | SAT Certificate:</span> <span t-esc="cfdi_vals.get('certificate_sat_number')"/>
+                                        <span> | Expedition place:</span> <span t-esc="cfdi_vals.get('expedition')"/>
+                                        <span> | Fiscal Regime:</span><span t-esc="cfdi_vals.get('fiscal_regime')"/>
+                                        <span> | Emission Date:</span> <span t-esc="cfdi_vals.get('emission_date_str')"/>
+                                        <span> | Certification Date:</span> <span t-esc="cfdi_vals.get('stamp_date')"/>
+                                        <span> | Fiscal Folio:</span> <span t-esc="cfdi_vals.get('uuid')"/>
+                                    </div>
+                                    <div class="digital-stamp-content text-center">
+                                        <strong>This document is a printed representation of a CFDI</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <br/>
+                        </t>
+
+                        <div>
+                            <div class="col-12" name="company_address">
+                                <strong style="background-color: #F1F1F1">Observaciones</strong>
+                                <div t-field="doc.traslado_comment"/>
+                            </div>
+                        </div>
+                        <br/>
+                        <div>
+                            <h6 class="text-center">RECIBI DE CONFORMIDAD</h6>
+                        </div>
+                        <br/>
+                        <div>
+                            <h6 class="text-center">_____________________________________</h6>
+                            <h6 class="text-center">Nombre y firma del derechohabiente o persona autorizada</h6>
+                        </div>
+                        <br/>
+                        <div style="border-top: 1px solid black; border-bottom: 1px solid black;">
+                            <h6 class="text-center">Este documento es una representación impresa de un cfdi</h6>
+                        </div>
+                    </div>
+                </t>
+        </template>
+
+        <template id="carta_porte_report">
+                <t t-call="web.html_container">
+                    <t t-foreach="docs" t-as="doc">
+                    <t t-call="mx_cfdi_traslado_cp.carta_porte" t-lang="doc.partner_id.lang"/>
+                    </t>
+                </t>
+        </template>
+
+        <report
+            id="report_print_carta_porte"
+            model="stock.picking"
+            report_type="qweb-pdf"
+            string="Carta porte"
+            name="mx_cfdi_traslado_cp.carta_porte_report"
+            file="mx_cfdi_traslado_cp.carta_porte_report"
+            />
+
+    </data>
+</openerp>

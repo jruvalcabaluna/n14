@@ -1,0 +1,63 @@
+id,name,sub
+speciality1,Anatomía patológica,False
+speciality2,Anestesiología,False
+speciality3,"Audiología, Otoneurología y Foniatría Oftalmología",False
+speciality4,Calidad de la atención clínica,False
+speciality5,Cirugía general,False
+speciality6,Epidemiología,False
+speciality7,Genética,False
+speciality8,Genética médica,False
+speciality9,Geriatría,False
+speciality10,Ginecología y Obstetricia,False
+speciality11,"Imagenología, Diagnóstica y Terapéutica",False
+speciality12,Medicina de la actividad física y deportiva,False
+speciality13,Medicina de rehabilitación,False
+speciality14,Medicina de urgencias,False
+speciality15,Medicina del trabajo y ambiental,False
+speciality16,Medicina familiar,False
+speciality17,Medicina interna,False
+speciality18,Medicina legal,False
+speciality19,Medicina nuclear e Imagenología molecular,False
+speciality20,Medicina preventiva,False
+speciality21,Neumología,False
+speciality22,Otorrinolaringología y Cirugía de cabeza y cuello,False
+speciality23,Patología clínica,False
+speciality24,Pediatría,False
+speciality25,Psiquiatría,False
+speciality26,Radiooncología,False
+speciality27,Traumatología y Ortopedia,False
+speciality28,Otra,False
+speciality29,Alergia e Inmunología ,True
+speciality30,Angiología y cirugía vascular ,True
+speciality31,Biología de la reproducción humana,True
+speciality32,Cardiología,True
+speciality33,Cardiología pediátrica,True
+speciality34,Cirugía cardiotorácica,True
+speciality35,Cirugía oncológica,True
+speciality36,Cirugía pediátrica,True
+speciality37,Cirugía plástica y reconstructiva,True
+speciality38,Coloproctología,True
+speciality39,Dermatología,True
+speciality40,Endocrinología,True
+speciality41,Gastroenterología,True
+speciality42,Ginecología y Obstetricia,True
+speciality43,Hematología,True
+speciality44,Hematología pediátrica,True
+speciality45,Infectología,True
+speciality46,Medicina de rehabilitación,True
+speciality47,Medicina del enfermo en estado crítico,True
+speciality48,Medicina del enfermo pediátrico en estado crítico,True
+speciality49,Medicina maternofetal,True
+speciality50,Nefrología,True
+speciality51,Nefrología pediátrica,True
+speciality52,Neonatología,True
+speciality53,Neumología,True
+speciality54,Neurocirugía,True
+speciality55,Neurofisiología clínica,True
+speciality56,Neurología,True
+speciality57,Neurología pediátrica,True
+speciality58,Oncología médica,True
+speciality59,Pediatría,True
+speciality60,Reumatología,True
+speciality61,Urología,True
+speciality62,Otra,True

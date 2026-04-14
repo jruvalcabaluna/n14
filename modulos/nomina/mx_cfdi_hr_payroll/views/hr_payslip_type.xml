@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_payslip_type_tree" model="ir.ui.view">
+        <field name="name">hr.payslip.type.tree</field>
+        <field name="model">hr.payslip.type</field>
+        <field name="priority" eval="16"/>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="code"/>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="hr_payslip_type_form" model="ir.ui.view">
+        <field name="name">hr.payslip.type.form</field>
+        <field name="model">hr.payslip.type</field>
+        <field name="priority" eval="16"/>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="code" class="oe_inline"/>
+                    <field name="name"/>
+                    <field name="default"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_payslip_type_tree" model="ir.actions.act_window">
+        <field name="name">Payslip Type</field>
+        <field name="res_model">hr.payslip.type</field>
+        <field name="binding_view_types">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_hr_payslip_type" name="Payslip Type"
+        sequence="30" parent="mx_cfdi_payroll_main"
+        action="action_hr_payslip_type_tree"/>
+
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="mx_partner_address_form_inherit_mx_cfdi_extended" model="ir.ui.view">
+            <field name="name">mx_cfdi.res.partner.address.form.inherit.mx_cfdi_extended</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="mx_cfdi.mx_partner_address_form"/>
+            <field name="arch" type="xml">
+                <field name="mx_cfdi_colony_code" position="after">
+                    <field name="mx_cfdi_locality"
+                           attrs="{'invisible': ['|',('mx_cfdi_locality_id', '!=', False),('mx_cfdi_locality', 'in', ['', False ])]}"
+                           placeholder="Locality..."/>
+                    <field name="mx_cfdi_locality_id"
+                           placeholder="Locality..."
+                           domain="[('state_id','=', state_id)]"
+                           options='{"no_create": True}'/>
+                </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

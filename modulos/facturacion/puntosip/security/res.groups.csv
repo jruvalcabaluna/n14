@@ -1,0 +1,21 @@
+id	Controles de acceso/Objeto	Controles de acceso/Nombre	Controles de acceso/Permiso para leer	Controles de acceso/Permiso de escritura	Controles de acceso/Permiso para eliminar	Controles de acceso/Acceso para crear
+base.group_user	Sector Empresarial	partner.sector	1	1	1	1
+	Subsector	partner.subsector	1	1	1	1
+	Actividades Especificas	partner.activities	1	1	1	1
+	Visión Empresarial	partner.vision	1	1	1	1
+	Cultura Corporativa	partner.culture	1	1	1	1
+	Institucionalización	partner.institutionalization	1	1	1	1
+	Saber Hacer	partner.knowledge	1	1	1	1
+	Medición Desempeño	partner.performance	1	1	1	1
+	Gestión Capital Humano	partner.hc	1	1	1	1
+	Areas de Experiencia	partner.experience.area	1	1	1	1
+	Posicion de Experiencia	partner.area.position	1	1	1	1
+	Procesos de Negocio	partner.bp	1	1	1	1
+	Ingenieria de Negocios	partner.be	1	1	1	1
+	Estructura de Soporte	partner.ss	1	1	1	1
+	Actitud	partner.ta	1	1	1	1
+	Conocimiento y Aprendizaje	partner.tc	1	1	1	1
+	Comunicación Efectiva	partner.tk	1	1	1	1
+	Influencia y Persuación	partner.ti	1	1	1	1
+	Intrapersonales	partner.intra	1	1	1	1
+	Interpersonales	partner.inter	1	1	1	1

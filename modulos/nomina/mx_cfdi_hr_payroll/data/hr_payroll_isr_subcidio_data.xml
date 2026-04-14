@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Diario -->
+        <record id="isr_table_subcidio_10" model="isr.subcidio.table">
+            <field name="limite_min">0.01</field>
+            <field name="limite_max">58.19</field>
+            <field name="subcidio">13.39</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_1"/>
+        </record>
+        <record id="isr_table_subcidio_11" model="isr.subcidio.table">
+            <field name="limite_min">58.20</field>
+            <field name="limite_max">87.28</field>
+            <field name="subcidio">13.38</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_1"/>
+        </record>
+        <record id="isr_table_subcidio_12" model="isr.subcidio.table">
+            <field name="limite_min">87.29</field>
+            <field name="limite_max">114.24</field>
+            <field name="subcidio">13.38</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_1"/>
+        </record>
+        <record id="isr_table_subcidio_13" model="isr.subcidio.table">
+            <field name="limite_min">114.25</field>
+            <field name="limite_max">116.38</field>
+            <field name="subcidio">12.92</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_1"/>
+        </record>
+        <record id="isr_table_subcidio_14" model="isr.subcidio.table">
+            <field name="limite_min">116.39</field>
+            <field name="limite_max">146.25</field>
+            <field name="subcidio">12.58</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_1"/>
+        </record>
+        <record id="isr_table_subcidio_15" model="isr.subcidio.table">
+            <field name="limite_min">146.26</field>
+            <field name="limite_max">155.17</field>
+            <field name="subcidio">11.65</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_1"/>
+        </record>
+        <record id="isr_table_subcidio_16" model="isr.subcidio.table">
+            <field name="limite_min">155.18</field>
+            <field name="limite_max">175.51</field>
+            <field name="subcidio">10.69</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_1"/>
+        </record>
+        <record id="isr_table_subcidio_17" model="isr.subcidio.table">
+            <field name="limite_min">175.52</field>
+            <field name="limite_max">204.76</field>
+            <field name="subcidio">9.69</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_1"/>
+        </record>
+        <record id="isr_table_subcidio_18" model="isr.subcidio.table">
+            <field name="limite_min">204.77</field>
+            <field name="limite_max">234.01</field>
+            <field name="subcidio">8.34</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_1"/>
+        </record>
+        <record id="isr_table_subcidio_19" model="isr.subcidio.table">
+            <field name="limite_min">234.02</field>
+            <field name="limite_max">242.84</field>
+            <field name="subcidio">7.16</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_1"/>
+        </record>
+        <record id="isr_table_subcidio_20" model="isr.subcidio.table">
+            <field name="limite_min">242.85</field>
+            <field name="limite_max">0</field>
+            <field name="subcidio">0</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_1"/>
+        </record>
+        <!-- Semanal -->
+        <record id="isr_table_subcidio_21" model="isr.subcidio.table">
+            <field name="limite_min">0.01</field>
+            <field name="limite_max">407.33</field>
+            <field name="subcidio">93.73</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_7"/>
+        </record>
+        <record id="isr_table_subcidio_22" model="isr.subcidio.table">
+            <field name="limite_min">407.34</field>
+            <field name="limite_max">610.96</field>
+            <field name="subcidio">93.66</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_7"/>
+        </record>
+        <record id="isr_table_subcidio_23" model="isr.subcidio.table">
+            <field name="limite_min">610.97</field>
+            <field name="limite_max">799.68</field>
+            <field name="subcidio">93.66</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_7"/>
+        </record>
+        <record id="isr_table_subcidio_24" model="isr.subcidio.table">
+            <field name="limite_min">799.69</field>
+            <field name="limite_max">814.66</field>
+            <field name="subcidio">90.44</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_7"/>
+        </record>
+        <record id="isr_table_subcidio_25" model="isr.subcidio.table">
+            <field name="limite_min">814.67</field>
+            <field name="limite_max">1023.75</field>
+            <field name="subcidio">88.06</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_7"/>
+        </record>
+        <record id="isr_table_subcidio_26" model="isr.subcidio.table">
+            <field name="limite_min">1023.76</field>
+            <field name="limite_max">1086.19</field>
+            <field name="subcidio">81.55</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_7"/>
+        </record>
+        <record id="isr_table_subcidio_27" model="isr.subcidio.table">
+            <field name="limite_min">1086.20</field>
+            <field name="limite_max">1228.57</field>
+            <field name="subcidio">74.83</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_7"/>
+        </record>
+        <record id="isr_table_subcidio_28" model="isr.subcidio.table">
+            <field name="limite_min">1228.58</field>
+            <field name="limite_max">1433.32</field>
+            <field name="subcidio">67.83</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_7"/>
+        </record>
+        <record id="isr_table_subcidio_29" model="isr.subcidio.table">
+            <field name="limite_min">1433.33</field>
+            <field name="limite_max">1638.07</field>
+            <field name="subcidio">58.38</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_7"/>
+        </record>
+        <record id="isr_table_subcidio_30" model="isr.subcidio.table">
+            <field name="limite_min">1638.08</field>
+            <field name="limite_max">1699.88</field>
+            <field name="subcidio">50.12</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_7"/>
+        </record>
+        <record id="isr_table_subcidio_31" model="isr.subcidio.table">
+            <field name="limite_min">1699.89</field>
+            <field name="limite_max">0</field>
+            <field name="subcidio">0</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_7"/>
+        </record>
+        <!-- Catorcenal -->
+        <record id="isr_table_subcidio_32" model="isr.subcidio.table">
+            <field name="limite_min">0.01</field>
+            <field name="limite_max">814.66</field>
+            <field name="subcidio">187.46</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_14"/>
+        </record>
+        <record id="isr_table_subcidio_33" model="isr.subcidio.table">
+            <field name="limite_min">814.68</field>
+            <field name="limite_max">1221.92</field>
+            <field name="subcidio">187.32</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_14"/>
+        </record>
+        <record id="isr_table_subcidio_34" model="isr.subcidio.table">
+            <field name="limite_min">1221.94</field>
+            <field name="limite_max">1599.36</field>
+            <field name="subcidio">187.32</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_14"/>
+        </record>
+        <record id="isr_table_subcidio_35" model="isr.subcidio.table">
+            <field name="limite_min">1599.38</field>
+            <field name="limite_max">1629.32</field>
+            <field name="subcidio">180.88</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_14"/>
+        </record>
+        <record id="isr_table_subcidio_36" model="isr.subcidio.table">
+            <field name="limite_min">1629.34</field>
+            <field name="limite_max">2047.5</field>
+            <field name="subcidio">176.12</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_14"/>
+        </record>
+        <record id="isr_table_subcidio_37" model="isr.subcidio.table">
+            <field name="limite_min">2047.52</field>
+            <field name="limite_max">2172.38</field>
+            <field name="subcidio">163.1</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_14"/>
+        </record>
+        <record id="isr_table_subcidio_38" model="isr.subcidio.table">
+            <field name="limite_min">2172.4</field>
+            <field name="limite_max">2457.14</field>
+            <field name="subcidio">149.66</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_14"/>
+        </record>
+        <record id="isr_table_subcidio_39" model="isr.subcidio.table">
+            <field name="limite_min">2457.16</field>
+            <field name="limite_max">2866.64</field>
+            <field name="subcidio">135.66</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_14"/>
+        </record>
+        <record id="isr_table_subcidio_40" model="isr.subcidio.table">
+            <field name="limite_min">2866.66</field>
+            <field name="limite_max">3276.14</field>
+            <field name="subcidio">116.76</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_14"/>
+        </record>
+        <record id="isr_table_subcidio_41" model="isr.subcidio.table">
+            <field name="limite_min">3276.16</field>
+            <field name="limite_max">3399.76</field>
+            <field name="subcidio">100.24</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_14"/>
+        </record>
+        <record id="isr_table_subcidio_42" model="isr.subcidio.table">
+            <field name="limite_min">3399.78</field>
+            <field name="limite_max">0</field>
+            <field name="subcidio">0</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_14"/>
+        </record>
+        <!-- Quincenal -->
+        <record id="isr_table_subcidio_54" model="isr.subcidio.table">
+            <field name="limite_min">0.01</field>
+            <field name="limite_max">872.85</field>
+            <field name="subcidio">200.85</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_15"/>
+        </record>
+        <record id="isr_table_subcidio_55" model="isr.subcidio.table">
+            <field name="limite_min">872.86</field>
+            <field name="limite_max">1309.20</field>
+            <field name="subcidio">200.70</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_15"/>
+        </record>
+        <record id="isr_table_subcidio_56" model="isr.subcidio.table">
+            <field name="limite_min">1309.21</field>
+            <field name="limite_max">1713.60</field>
+            <field name="subcidio">200.70</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_15"/>
+        </record>
+        <record id="isr_table_subcidio_57" model="isr.subcidio.table">
+            <field name="limite_min">1713.61</field>
+            <field name="limite_max">1745.70</field>
+            <field name="subcidio">193.80</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_15"/>
+        </record>
+        <record id="isr_table_subcidio_58" model="isr.subcidio.table">
+            <field name="limite_min">1745.71</field>
+            <field name="limite_max">2193.75</field>
+            <field name="subcidio">188.70</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_15"/>
+        </record>
+        <record id="isr_table_subcidio_59" model="isr.subcidio.table">
+            <field name="limite_min">2193.76</field>
+            <field name="limite_max">2327.55</field>
+            <field name="subcidio">174.75</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_15"/>
+        </record>
+        <record id="isr_table_subcidio_60" model="isr.subcidio.table">
+            <field name="limite_min">2327.56</field>
+            <field name="limite_max">2632.65</field>
+            <field name="subcidio">160.35</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_15"/>
+        </record>
+        <record id="isr_table_subcidio_61" model="isr.subcidio.table">
+            <field name="limite_min">2632.66</field>
+            <field name="limite_max">3071.40</field>
+            <field name="subcidio">145.35</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_15"/>
+        </record>
+        <record id="isr_table_subcidio_62" model="isr.subcidio.table">
+            <field name="limite_min">3071.41</field>
+            <field name="limite_max">3510.15</field>
+            <field name="subcidio">125.10</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_15"/>
+        </record>
+        <record id="isr_table_subcidio_63" model="isr.subcidio.table">
+            <field name="limite_min">3510.16</field>
+            <field name="limite_max">3642.60</field>
+            <field name="subcidio">107.40</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_15"/>
+        </record>
+        <record id="isr_table_subcidio_64" model="isr.subcidio.table">
+            <field name="limite_min">3642.61</field>
+            <field name="limite_max">0</field>
+            <field name="subcidio">0</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_15"/>
+        </record>
+        <!-- Mensual -->
+        <record id="isr_table_subcidio_65" model="isr.subcidio.table">
+            <field name="limite_min">0.01</field>
+            <field name="limite_max">1768.96</field>
+            <field name="subcidio">407.02</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_30"/>
+        </record>
+        <record id="isr_table_subcidio_66" model="isr.subcidio.table">
+            <field name="limite_min">1768.97</field>
+            <field name="limite_max">2653.38</field>
+            <field name="subcidio">406.83</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_30"/>
+        </record>
+        <record id="isr_table_subcidio_67" model="isr.subcidio.table">
+            <field name="limite_min">2653.39</field>
+            <field name="limite_max">3472.84</field>
+            <field name="subcidio">406.62</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_30"/>
+        </record>
+        <record id="isr_table_subcidio_68" model="isr.subcidio.table">
+            <field name="limite_min">3472.85</field>
+            <field name="limite_max">3537.87</field>
+            <field name="subcidio">392.77</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_30"/>
+        </record>
+        <record id="isr_table_subcidio_69" model="isr.subcidio.table">
+            <field name="limite_min">3537.88</field>
+            <field name="limite_max">4446.15</field>
+            <field name="subcidio">382.46</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_30"/>
+        </record>
+        <record id="isr_table_subcidio_70" model="isr.subcidio.table">
+            <field name="limite_min">4446.16</field>
+            <field name="limite_max">4717.18</field>
+            <field name="subcidio">354.23</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_30"/>
+        </record>
+        <record id="isr_table_subcidio_71" model="isr.subcidio.table">
+            <field name="limite_min">4717.19</field>
+            <field name="limite_max">5335.42</field>
+            <field name="subcidio">324.87</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_30"/>
+        </record>
+        <record id="isr_table_subcidio_72" model="isr.subcidio.table">
+            <field name="limite_min">5335.43</field>
+            <field name="limite_max">6224.67</field>
+            <field name="subcidio">294.63</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_30"/>
+        </record>
+        <record id="isr_table_subcidio_73" model="isr.subcidio.table">
+            <field name="limite_min">6224.68</field>
+            <field name="limite_max">7113.90</field>
+            <field name="subcidio">253.54</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_30"/>
+        </record>
+        <record id="isr_table_subcidio_74" model="isr.subcidio.table">
+            <field name="limite_min">7113.91</field>
+            <field name="limite_max">7382.33</field>
+            <field name="subcidio">217.61</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_30"/>
+        </record>
+        <record id="isr_table_subcidio_75" model="isr.subcidio.table">
+            <field name="limite_min">7382.34</field>
+            <field name="limite_max">0</field>
+            <field name="subcidio">0</field>
+            <field name="type_id" ref="mx_cfdi_hr_payroll.isr_table_type_30"/>
+        </record>
+    </data>
+</odoo>

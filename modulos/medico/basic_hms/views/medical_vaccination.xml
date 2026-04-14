@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="medical_vaccination_tree_view" model="ir.ui.view">
+            <field name="name">medical.vaccination.tree.view</field>
+            <field name="model">medical.vaccination</field>
+            <field name="arch" type="xml">
+                <tree editable="bottom">
+                    <field name="medical_patient_vaccines_id" readonly="1"/>
+                    <field name="patient_stage" invisible="1"/>
+                    <field name="vaccine_product_id" domain="[('is_vaccine','=',True),('vaccine_stage','=',patient_stage)]" context="{'tree_view_ref':'medical_vaccination_product_tree_view'}"/>
+                    <field name="patient_age" string="Edad(años)"/>
+                    <field name="dose" />
+                    <field name="institution_partner_id" />
+                    <field name="date" />
+                    <field name="next_dose_date" />
+                    <field name="vaccine_expiration_date" invisible="1"/>
+                    <field name="vaccine_lot" />
+                    <field name="observations" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="medical_vaccination_form_view" model="ir.ui.view">
+            <field name="name">medical.vaccination.form.view</field>
+            <field name="model">medical.vaccination</field>
+            <field name="arch" type="xml">
+                <form string="Immunizations">
+                    <group colspan="4" col="4">
+                        <field name="medical_patient_vaccines_id" readonly="1"/>
+                        <field name="vaccine_product_id" context="{'default_is_vaccine': True, 'default_sale_ok': False, 'default_purchase_ok': False}" domain="[('is_vaccine','=',True)]"/>
+                        <field name="patient_age"/>
+                        <field name="patient_stage"/>
+                        <field name="dose" />
+                        <field name="institution_partner_id" />
+                        <field name="date" />
+                        <field name="next_dose_date" />
+                        <field name="vaccine_expiration_date" />
+                        <field name="vaccine_lot" />
+                        <field name="observations" />
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_medical_patient_vaccination_tree" model="ir.actions.act_window">
+            <field name="name">Vacunas</field>
+            <field name="res_model">medical.vaccination</field>
+            <!--<field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>-->
+            <field name="view_id" ref="medical_vaccination_tree_view"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+
+
+        <record id="medical_vaccination_product_tree_view" model="ir.ui.view">
+            <field name="name">medical.vaccination.product.tree.view</field>
+            <field name="model">product.template</field>
+            <field name="arch" type="xml">
+                <tree string="Vacunas">
+                    <field name="name" />
+                </tree>
+            </field>
+        </record>
+
+    </data>
+</odoo>

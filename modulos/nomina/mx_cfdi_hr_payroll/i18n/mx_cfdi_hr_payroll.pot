@@ -1,0 +1,1169 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* mx_cfdi_hr_payroll
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 11.0rc6\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2017-02-28 22:37+0000\n"
+"PO-Revision-Date: 2017-02-28 22:37+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.model,name:mx_cfdi_hr_payroll.model_hr_payslip_type
+msgid "\n"
+"    Object used to define payslip type according to SAT specifications for\n"
+"    Payslip CFDI version 1.2\n"
+"    "
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:isr.table.type,active:0
+msgid "Active"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.payroll,actual:0
+msgid "Actual"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:factor.integration.imss,aguinaldo:0
+msgid "Aguinaldo"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: selection:hr.salary.rule,tax_select:0
+msgid "Always"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.employee,infonavit_loan_qty:0
+msgid "Amount"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:hr.employee,infonavit_loan_amount:0
+msgid "Amount per day to deduct when employee have an active credit"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.payslip,antiquity:0
+msgid "Antiquity"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:hr.payslip,antiquity:0
+msgid "Antiquity in weeks"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:hr.payslip:mx_cfdi_hr_payroll.view_hr_payslip_form_inherit
+msgid "Are you sure you want to cancel this payslip?"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:hr.reset.work,year:0
+msgid "Año en que este día esta vigente."
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:factor.integration.imss,yearsworking:0
+msgid "Años Trabajados"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:imss.table,base:0
+msgid "Base Salarial"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.employee,curp:0
+#: field:res.company,curp:0
+msgid "CURP"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: code:addons/mx_cfdi_hr_payroll/models/res_company.py:23
+#, python-format
+msgid "CURP is needed for the fiscal position you selected."
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: code:addons/mx_cfdi_hr_payroll/models/hr_payslip_old_api.py:32
+#, python-format
+msgid "CURP is required when company is a Person."
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:resource.calendar,calendar_type_id:0
+msgid "Calendar type"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:hr.payslip:mx_cfdi_hr_payroll.view_hr_payslip_form_inherit
+msgid "Cancel Payslip"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:hr.holidays.status,name:mx_cfdi_hr_payroll.ausencia_07
+msgid "Castigo"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:employee.incapacity,clave:0
+msgid "Clave"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.contract.type,code:0
+#: field:hr.payslip.type,code:0
+#: field:isr.table.type,code:0
+#: field:overtime.type,code:0
+#: field:regimen.employee,clave:0
+#: field:resource.calendar.type,code:0
+#: field:salary.payment.type,code:0
+#: field:since.risk,clave:0
+msgid "Code"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.model,name:mx_cfdi_hr_payroll.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:hr.salary.rule:mx_cfdi_hr_payroll.hr_salary_rule_form_inherit
+msgid "Company Contribution"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:res.company:mx_cfdi_hr_payroll.view_res_company_form_inh_hr_mx
+msgid "Configuration"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.model,name:mx_cfdi_hr_payroll.model_hr_contract
+msgid "Contract"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.model,name:mx_cfdi_hr_payroll.model_hr_contract_type
+msgid "Contract Type"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:employee.incapacity,create_uid:0
+#: field:factor.integration.imss,create_uid:0
+#: field:hr.payroll,create_uid:0
+#: field:hr.payslip.type,create_uid:0
+#: field:hr.reset.work,create_uid:0
+#: field:hr.vacations,create_uid:0
+#: field:hr.vacations.line,create_uid:0
+#: field:imss.table,create_uid:0
+#: field:isr.subcidio.table,create_uid:0
+#: field:isr.table,create_uid:0
+#: field:isr.table.type,create_uid:0
+#: field:overtime.type,create_uid:0
+#: field:regimen.employee,create_uid:0
+#: field:resource.calendar.type,create_uid:0
+#: field:salary.payment.type,create_uid:0
+#: field:since.risk,create_uid:0
+msgid "Created by"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:employee.incapacity,create_date:0
+#: field:factor.integration.imss,create_date:0
+#: field:hr.payroll,create_date:0
+#: field:hr.payslip.type,create_date:0
+#: field:hr.reset.work,create_date:0
+#: field:hr.vacations,create_date:0
+#: field:hr.vacations.line,create_date:0
+#: field:imss.table,create_date:0
+#: field:isr.subcidio.table,create_date:0
+#: field:isr.table,create_date:0
+#: field:isr.table.type,create_date:0
+#: field:overtime.type,create_date:0
+#: field:regimen.employee,create_date:0
+#: field:resource.calendar.type,create_date:0
+#: field:salary.payment.type,create_date:0
+#: field:since.risk,create_date:0
+msgid "Created on"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:imss.table,c_obrera:0
+msgid "Cuota Obrera"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:imss.table,c_patronal:0
+msgid "Cuota Patronal"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:imss.table,c_total:0
+msgid "Cuota Total"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:isr.table,cuota_fija:0
+msgid "Cuota fija"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:hr.contract,infonavit_loan_amount:0
+msgid "Daily amount to discount employee because of infonavit loan"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.contract,daily_wage:0
+msgid "Daily wage"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.reset.work,name:0
+msgid "Day"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.vacations.line,days:0
+msgid "Days"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.contract,days_on_year:0
+msgid "Days on year"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.model,name:mx_cfdi_hr_payroll.model_hr_reset_work
+msgid "Descanso trabajado, días festivos"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:employee.incapacity,name:0
+msgid "Descripcion"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.payslip.type,name:0
+#: field:imss.table,description:0
+#: field:isr.table.type,name:0
+#: field:overtime.type,name:0
+#: field:regimen.employee,name:0
+#: field:resource.calendar.type,name:0
+#: field:salary.payment.type,name:0
+#: field:since.risk,name:0
+msgid "Description"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.vacations.line,begin:0
+msgid "Desde"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.contract,aguinaldo:0
+msgid "Dias de Aguinaldo"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:factor.integration.imss,holidays:0
+msgid "Dias de vacaciones"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:factor.integration.imss,day_years:0
+msgid "Dias del año"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:employee.incapacity,display_name:0
+#: field:factor.integration.imss,display_name:0
+#: field:hr.payroll,display_name:0
+#: field:hr.payslip.type,display_name:0
+#: field:hr.reset.work,display_name:0
+#: field:hr.vacations,display_name:0
+#: field:hr.vacations.line,display_name:0
+#: field:imss.table,display_name:0
+#: field:isr.subcidio.table,display_name:0
+#: field:isr.table,display_name:0
+#: field:isr.table.type,display_name:0
+#: field:overtime.type,display_name:0
+#: field:regimen.employee,display_name:0
+#: field:resource.calendar.type,display_name:0
+#: field:salary.payment.type,display_name:0
+#: field:since.risk,display_name:0
+msgid "Display Name"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:hr.payslip:mx_cfdi_hr_payroll.view_hr_payslip_form_inherit
+msgid "Draft payroll"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.model,name:mx_cfdi_hr_payroll.model_ir_attachment_facturae_mx
+msgid "Email Thread"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.vacations,employee_id:0
+msgid "Empleado"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:hr.vacations,employee_id:0
+#: help:hr.vacations.line,employee_id:0
+#: help:hr.vacations.line,employee_vacation_id:0
+msgid "Empleado que toma vacaciones."
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.vacations.line,employee_id:0
+#: field:hr.vacations.line,employee_vacation_id:0
+#: model:ir.model,name:mx_cfdi_hr_payroll.model_hr_employee
+msgid "Employee"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.employee,work_number:0
+msgid "Employee Number"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:hr.holidays.status,name:mx_cfdi_hr_payroll.ausencia_05
+msgid "Enfermedad"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:hr.payslip.type,name:mx_cfdi_hr_payroll.extraordinary_payslip
+msgid "Extrarordinary payslip"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.actions.act_window,name:mx_cfdi_hr_payroll.action_factor_integracion_action
+msgid "Factor Integración "
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:factor.integration.imss,factor_integration:0
+#: model:ir.model,name:mx_cfdi_hr_payroll.model_factor_integration_imss
+msgid "Factor de Integracion"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:factor.integration.imss:mx_cfdi_hr_payroll.view_factor_integracion_form
+#: view:factor.integration.imss:mx_cfdi_hr_payroll.view_factor_integracion_tree
+#: model:ir.ui.menu,name:mx_cfdi_hr_payroll.factor_integration
+msgid "Factor de integración"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:factor.integration.imss,factor:0
+msgid "Factor por Aguinaldo"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:factor.integration.imss,factor_vacation:0
+msgid "Factor por Vacaciones"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:hr.holidays.status,name:mx_cfdi_hr_payroll.ausencia_01
+msgid "Falta"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:hr.holidays.status,name:mx_cfdi_hr_payroll.ausencia_02
+msgid "Falta_justificada"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.payroll,date_end:0
+msgid "Fecha de Finalizacion"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.payroll,date_start:0
+msgid "Fecha de Inicio"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.employee,address_fiscal_id:0
+msgid "Fiscal Address"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:hr.salary.rule:mx_cfdi_hr_payroll.hr_salary_rule_form_inherit
+msgid "Fiscal Information"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:hr.payslip:mx_cfdi_hr_payroll.view_hr_payslip_form_inherit
+msgid "Fiscal Number"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: selection:hr.employee,infonavit_loan_type:0
+msgid "Fixed Amount"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.reset.work,message_follower_ids:0
+#: field:hr.vacations,message_follower_ids:0
+#: field:hr.vacations.line,message_follower_ids:0
+msgid "Followers"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:hr.employee,infonavit_loan_qty:0
+msgid "For loan percent the decimal percent amount.\n"
+"For Minimal Wage the qty of Minimal Wage"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:hr.employee:mx_cfdi_hr_payroll.mx_cfdi_employee
+msgid "HR Settings"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.vacations.line,end:0
+msgid "Hasta"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:hr.contract,days_on_year:0
+msgid "Helper field to compute days for current year for usein Christmas box calculations"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:hr.contract,worked_days_on_year:0
+msgid "Helper field to compute days worked on current year for usein Christmas box calculations"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:hr.payslip,total_days:0
+msgid "Helper field to compute the total days included in payslip"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:hr.employee,syndicated:0
+msgid "Helper field to indicate if employee is syndicated or not"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:hr.reset.work,message_summary:0
+#: help:hr.vacations,message_summary:0
+#: help:hr.vacations.line,message_summary:0
+msgid "Holds the Chatter summary (number of messages, ...). This summary is directly in html format in order to be inserted in kanban views."
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:hr.reset.work,name:0
+msgid "Holiday date"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.contract,hourly_wage:0
+msgid "Hourly wage"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:resource.calendar,hours_day:0
+msgid "Hours day"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:res.company:mx_cfdi_hr_payroll.view_res_company_form_inh_hr_mx
+msgid "Human Resources"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:employee.incapacity,id:0
+#: field:factor.integration.imss,id:0
+#: field:hr.payroll,id:0
+#: field:hr.payslip.type,id:0
+#: field:hr.reset.work,id:0
+#: field:hr.vacations,id:0
+#: field:hr.vacations.line,id:0
+#: field:imss.table,id:0
+#: field:isr.subcidio.table,id:0
+#: field:isr.table,id:0
+#: field:isr.table.type,id:0
+#: field:overtime.type,id:0
+#: field:regimen.employee,id:0
+#: field:resource.calendar.type,id:0
+#: field:salary.payment.type,id:0
+#: field:since.risk,id:0
+msgid "ID"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:imss.table:mx_cfdi_hr_payroll.imss_table_tree
+#: model:ir.actions.act_window,name:mx_cfdi_hr_payroll.action_imss_table
+#: model:ir.ui.menu,name:mx_cfdi_hr_payroll.menu_imss_table
+msgid "IMSS Table"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:imss.table:mx_cfdi_hr_payroll.imss_table_form
+msgid "IMSS table"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.actions.act_window,name:mx_cfdi_hr_payroll.action_isr_subcidio_table
+#: model:ir.ui.menu,name:mx_cfdi_hr_payroll.ienu_isr_subcidio_table
+msgid "ISR Subcidio Tables"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.model,name:mx_cfdi_hr_payroll.model_isr_table_type
+msgid "ISR Table Type"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.actions.act_window,name:mx_cfdi_hr_payroll.action_isr_table
+#: model:ir.ui.menu,name:mx_cfdi_hr_payroll.ienu_isr_table
+msgid "ISR Tables"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.actions.act_window,name:mx_cfdi_hr_payroll.action_isr_table_type
+#: model:ir.ui.menu,name:mx_cfdi_hr_payroll.ienu_isr_table_type
+msgid "ISR Tables Types"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:hr.reset.work,message_unread:0
+#: help:hr.vacations,message_unread:0
+#: help:hr.vacations.line,message_unread:0
+msgid "If checked new messages require your attention."
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:isr.table.type,active:0
+msgid "If the active field is set to False, it will allow you to hide the isr type without removing it."
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:hr.employee:mx_cfdi_hr_payroll.mx_cfdi_employee
+msgid "Infonavit"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.contract,infonavit_loan_amount:0
+#: field:hr.employee,infonavit_loan_amount:0
+msgid "Infonavit loan amount"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.employee,infonavit_loan_type:0
+msgid "Infonavit loan type"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.contract,integrated_wage:0
+msgid "Integrated wage"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:isr.table.type,number_of_days:0
+msgid "Internal field used for indicate number of days covered by thispayment period"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: code:addons/mx_cfdi_hr_payroll/models/hr_employee.py:57
+#, python-format
+msgid "Invalid Employee Number"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: code:addons/mx_cfdi_hr_payroll/models/hr_employee.py:69
+#, python-format
+msgid "Invalid Social Security Number"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.reset.work,message_is_follower:0
+#: field:hr.vacations,message_is_follower:0
+#: field:hr.vacations.line,message_is_follower:0
+msgid "Is a Follower"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:employee.incapacity,__last_update:0
+#: field:factor.integration.imss,__last_update:0
+#: field:hr.payroll,__last_update:0
+#: field:hr.payslip.type,__last_update:0
+#: field:hr.reset.work,__last_update:0
+#: field:hr.vacations,__last_update:0
+#: field:hr.vacations.line,__last_update:0
+#: field:imss.table,__last_update:0
+#: field:isr.subcidio.table,__last_update:0
+#: field:isr.table,__last_update:0
+#: field:isr.table.type,__last_update:0
+#: field:overtime.type,__last_update:0
+#: field:regimen.employee,__last_update:0
+#: field:resource.calendar.type,__last_update:0
+#: field:salary.payment.type,__last_update:0
+#: field:since.risk,__last_update:0
+msgid "Last Modified on"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:employee.incapacity,write_uid:0
+#: field:factor.integration.imss,write_uid:0
+#: field:hr.payroll,write_uid:0
+#: field:hr.payslip.type,write_uid:0
+#: field:hr.reset.work,write_uid:0
+#: field:hr.vacations,write_uid:0
+#: field:hr.vacations.line,write_uid:0
+#: field:imss.table,write_uid:0
+#: field:isr.subcidio.table,write_uid:0
+#: field:isr.table,write_uid:0
+#: field:isr.table.type,write_uid:0
+#: field:overtime.type,write_uid:0
+#: field:regimen.employee,write_uid:0
+#: field:resource.calendar.type,write_uid:0
+#: field:salary.payment.type,write_uid:0
+#: field:since.risk,write_uid:0
+msgid "Last Updated by"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:employee.incapacity,write_date:0
+#: field:factor.integration.imss,write_date:0
+#: field:hr.payroll,write_date:0
+#: field:hr.payslip.type,write_date:0
+#: field:hr.reset.work,write_date:0
+#: field:hr.vacations,write_date:0
+#: field:hr.vacations.line,write_date:0
+#: field:imss.table,write_date:0
+#: field:isr.subcidio.table,write_date:0
+#: field:isr.table,write_date:0
+#: field:isr.table.type,write_date:0
+#: field:overtime.type,write_date:0
+#: field:regimen.employee,write_date:0
+#: field:resource.calendar.type,write_date:0
+#: field:salary.payment.type,write_date:0
+#: field:since.risk,write_date:0
+msgid "Last Updated on"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:isr.subcidio.table,limite_max:0
+#: field:isr.table,limite_max:0
+msgid "Limite Maximo"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:isr.subcidio.table,limite_min:0
+#: field:isr.table,limite_min:0
+msgid "Limite Minimo"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.model,name:mx_cfdi_hr_payroll.model_hr_vacations_line
+msgid "Linea, Vacaciones del empleado"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:hr.holidays.status,name:mx_cfdi_hr_payroll.ausencia_06
+msgid "Maternidad"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.reset.work,message_ids:0
+#: field:hr.vacations,message_ids:0
+#: field:hr.vacations.line,message_ids:0
+msgid "Messages"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:hr.reset.work,message_ids:0
+#: help:hr.vacations,message_ids:0
+#: help:hr.vacations.line,message_ids:0
+msgid "Messages and communication history"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.ui.menu,name:mx_cfdi_hr_payroll.mx_cfdi_payroll_main
+msgid "Mexican Payroll"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: selection:hr.employee,infonavit_loan_type:0
+msgid "Minimal Wage Times"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: code:addons/mx_cfdi_hr_payroll/models/hr_payslip_old_api.py:27
+#, python-format
+msgid "Missing bank account for employee."
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: code:addons/mx_cfdi_hr_payroll/models/hr_payslip_old_api.py:31
+#, python-format
+msgid "Missing code for contract type."
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: code:addons/mx_cfdi_hr_payroll/models/hr_payslip_old_api.py:28
+#, python-format
+msgid "Missing employer number."
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: code:addons/mx_cfdi_hr_payroll/models/hr_payslip_old_api.py:30
+#, python-format
+msgid "Missing payslip type on payroll structure."
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: code:addons/mx_cfdi_hr_payroll/models/hr_payslip_old_api.py:29
+#, python-format
+msgid "Missing social security number for employee."
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.vacations,name:0
+#: field:hr.vacations.line,name:0
+#: field:imss.table,name:0
+msgid "Name"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: selection:hr.salary.rule,tax_select:0
+msgid "Never"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: selection:hr.employee,infonavit_loan_type:0
+msgid "None"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:isr.table.type,number_of_days:0
+msgid "Number of days"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:overtime.type:mx_cfdi_hr_payroll.overtime_type_tree
+msgid "OVertime type"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.model,name:mx_cfdi_hr_payroll.model_salary_payment_type
+msgid "Object that holds the payment type catalog used for field\n"
+"    c_TipoOtroPago on SAT specifications\n"
+"    "
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.model,name:mx_cfdi_hr_payroll.model_overtime_type
+msgid "Object used to hold overtime type catalog\n"
+"    "
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.model,name:mx_cfdi_hr_payroll.model_resource_calendar_type
+msgid "Object used to hold the resource calendar type that going to be\n"
+"    mapped into the c_TipoJornada field for payroll 1.2 CFDI\n"
+"    "
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:hr.payslip.type,name:mx_cfdi_hr_payroll.ordinary_payslip
+msgid "Ordinary Payslip"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.contract,overtime_policy_id:0
+msgid "Overtime Policy"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.actions.act_window,name:mx_cfdi_hr_payroll.overtime_type_action
+#: model:ir.ui.menu,name:mx_cfdi_hr_payroll.overtime_type_menu
+msgid "Overtime Type"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.salary.rule,overtime_type_id:0
+msgid "Overtime type"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:res.company,patron_registration:0
+msgid "Patron registration"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.model,name:mx_cfdi_hr_payroll.model_hr_payslip
+msgid "Pay Slip"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.salary.rule,salary_payment_type_id:0
+msgid "Payment type"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:hr.payslip:mx_cfdi_hr_payroll.view_hr_payslip_form_inherit
+msgid "Payroll"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.actions.report.xml,name:mx_cfdi_hr_payroll.payroll_report
+msgid "Payroll report"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.model,name:mx_cfdi_hr_payroll.model_hr_payslip_line
+msgid "Payslip Line"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.payroll.structure,payslip_type_id:0
+#: model:ir.actions.act_window,name:mx_cfdi_hr_payroll.action_hr_payslip_type_tree
+#: model:ir.ui.menu,name:mx_cfdi_hr_payroll.menu_hr_payslip_type
+msgid "Payslip Type"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: selection:hr.employee,infonavit_loan_type:0
+msgid "Percent"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:hr.holidays.status,name:mx_cfdi_hr_payroll.ausencia_03
+msgid "Permiso_con_goce_de_sueldo"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:hr.holidays.status,name:mx_cfdi_hr_payroll.ausencia_04
+msgid "Permiso_sin_goce_de_sueldo"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:factor.integration.imss,porcentaje:0
+msgid "Porcentaje"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:isr.table,excedente:0
+msgid "Porcentaje sobre excedente"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:hr.contract:mx_cfdi_hr_payroll.hr_contract_view_mx_form4
+msgid "Prestaciones de Ley"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:factor.integration.imss,vacation:0
+msgid "Prima Vacacional"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.contract,prima_v:0
+msgid "Prima Vacacional %"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:res.company,risk_company:0
+msgid "Prima de Riesgo"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: selection:hr.salary.rule,tax_select:0
+msgid "Python Expression"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:hr.payslip:mx_cfdi_hr_payroll.view_hr_payslip_form_inherit
+msgid "Refund"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.model,name:mx_cfdi_hr_payroll.model_resource_calendar
+msgid "Resource Calendar"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.actions.act_window,name:mx_cfdi_hr_payroll.action_riesgo_puesto_config_action
+#: model:ir.ui.menu,name:mx_cfdi_hr_payroll.riesgo_puesto
+#: view:since.risk:mx_cfdi_hr_payroll.view_riesgo_puesto_form
+#: view:since.risk:mx_cfdi_hr_payroll.view_riesgo_puesto_tree
+msgid "Riesgo Puesto"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:since.risk,prime:0
+msgid "Risk Pay"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.ui.menu,name:mx_cfdi_hr_payroll.menu_regimen_config
+msgid "Régimen de Contratación"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.actions.act_window,name:mx_cfdi_hr_payroll.action_regimen_config_view
+#: view:regimen.employee:mx_cfdi_hr_payroll.view_regimen_form
+#: view:regimen.employee:mx_cfdi_hr_payroll.view_regimen_tree
+msgid "Régimen de Contratación del trabajador"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.payslip,cfdi_no_certificado:0
+msgid "SAT CFDI Certificado"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:hr.payslip,cfdi_no_certificado:0
+msgid "SAT Certificate used for sign current file"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.payroll,smgvdf:0
+msgid "Salario Minimo"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.actions.act_window,name:mx_cfdi_hr_payroll.action_hr_payroll_view_form
+#: model:ir.ui.menu,name:mx_cfdi_hr_payroll.ienu_hr_payroll
+msgid "Salarios Minimos"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.actions.act_window,name:mx_cfdi_hr_payroll.salary_payment_type_action
+#: model:ir.ui.menu,name:mx_cfdi_hr_payroll.salary_payment_type_menu
+msgid "Salary Payment Type"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.model,name:mx_cfdi_hr_payroll.model_hr_payroll_structure
+msgid "Salary Structure"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:salary.payment.type:mx_cfdi_hr_payroll.salary_payment_type_tree
+msgid "Salary payment type"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.salary.rule,code_sat:0
+msgid "Sat code"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:isr.subcidio.table:mx_cfdi_hr_payroll.isr_subcidio_table_view_search
+#: view:isr.table:mx_cfdi_hr_payroll.isr_table_view_search
+msgid "Search"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:hr.employee,infonavit_loan_type:0
+msgid "Select the Infonavit loan that employee is currently paying.The amount will be deducted from paysilp automatically accordingwith loan type you selected on this field\n"
+"Use none for employees with no active infonavit loan to pay."
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.contract,riesgo_puesto:0
+msgid "Since risk"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.employee,medical_insurance:0
+msgid "Social Security Number"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:isr.subcidio.table,subcidio:0
+msgid "Subcidio"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.reset.work,message_summary:0
+#: field:hr.vacations,message_summary:0
+#: field:hr.vacations.line,message_summary:0
+msgid "Summary"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.employee,syndicated:0
+msgid "Syndicated"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:hr.payroll:mx_cfdi_hr_payroll.hr_payroll_view_form
+#: view:hr.payroll:mx_cfdi_hr_payroll.hr_payroll_view_tree
+#: model:ir.model,name:mx_cfdi_hr_payroll.model_isr_table
+#: view:isr.table:mx_cfdi_hr_payroll.isr_table_view_tree
+#: view:isr.table.type:mx_cfdi_hr_payroll.isr_table_type_view_tree
+msgid "Tabla de ISR"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.model,name:mx_cfdi_hr_payroll.model_isr_subcidio_table
+#: view:isr.subcidio.table:mx_cfdi_hr_payroll.isr_subcidio_table_view_tree
+msgid "Tabla de Subcidios de ISR"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:hr.salary.rule:mx_cfdi_hr_payroll.hr_salary_rule_form_inherit
+msgid "Tax Computation"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.salary.rule,tax_python_compute:0
+msgid "Tax compute code"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:hr.salary.rule,tax_python_compute:0
+msgid "Tax python compute code"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.salary.rule,tax_select:0
+msgid "Taxable Based on"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.payslip.line,taxable_amount:0
+msgid "Taxable amount"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:hr.payslip.type,default:0
+msgid "The record whose being selected here will be used as defaultpayslip type when user create a new salary structure."
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: view:isr.subcidio.table:mx_cfdi_hr_payroll.isr_subcidio_table_view_search
+#: field:isr.subcidio.table,type_id:0
+#: view:isr.table:mx_cfdi_hr_payroll.isr_table_view_search
+#: field:isr.table,type_id:0
+msgid "Tipo"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.contract,isr_table:0
+msgid "Tipo de Pago"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.contract,tipo_regimen:0
+msgid "Tipo de Regimen"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.payslip,total_days:0
+msgid "Total days"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.reset.work,message_unread:0
+#: field:hr.vacations,message_unread:0
+#: field:hr.vacations.line,message_unread:0
+msgid "Unread Messages"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.payslip.type,default:0
+msgid "Use as default?"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:hr.contract,isr_table:0
+msgid "Utilizado para calculo de ISR"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: help:hr.contract,integrated_wage:0
+msgid "Utilizado para calculo de cuotas IMSS"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: model:ir.model,name:mx_cfdi_hr_payroll.model_hr_vacations
+msgid "Vacaciones del empleado"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.contract,vacaciones:0
+msgid "Vacation Days"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.vacations,vacations_ids:0
+msgid "Vacations ids"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.employee,vat:0
+msgid "Vat"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: code:addons/mx_cfdi_hr_payroll/models/hr_payslip_old_api.py:33
+#, python-format
+msgid "When Contract Type code is between 01 and 08, then Employee Regime must be 02, 03 or 04."
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:factor.integration.imss,name:0
+msgid "Worked Years"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.contract,worked_days_on_year:0
+msgid "Worked days on year"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: code:addons/mx_cfdi_hr_payroll/models/hr_salary_rule.py:107
+#, python-format
+msgid "Wrong percentage base or quantity defined for salary rule %s (%s)."
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: code:addons/mx_cfdi_hr_payroll/models/hr_salary_rule.py:159
+#, python-format
+msgid "Wrong python code defined for compute tax amount for salary rule %s (%s): %s"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: code:addons/mx_cfdi_hr_payroll/models/hr_salary_rule.py:120
+#, python-format
+msgid "Wrong python code for salary rule %s (%s): %s"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: code:addons/mx_cfdi_hr_payroll/models/hr_salary_rule.py:73
+#, python-format
+msgid "Wrong python condition defined for salary rule %s (%s): %s"
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: code:addons/mx_cfdi_hr_payroll/models/hr_salary_rule.py:96
+#, python-format
+msgid "Wrong quantity defined for salary rule %s (%s)."
+msgstr ""
+
+#. module: mx_cfdi_hr_payroll
+#: field:hr.reset.work,year:0
+msgid "Year"
+msgstr ""
+

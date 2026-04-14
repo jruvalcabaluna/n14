@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="product_koncepto_form_view">
+            <field name="name">product.koncepto.form.view</field>
+            <field name="model">product.template</field>
+            <field name="priority" eval="20"/>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+
+                <div name="options" position="inside">
+                	<div>
+                        <field name="cuaderno"/>
+                        <label for="cuaderno"/>
+                    </div>
+                </div>
+
+            	<page name="general_information" position="after">
+					<page string="Diseño">
+                        <group>
+                            <group>
+                                <field name="tunion" attrs="{'required': [('cuaderno','=',True)]}"/>
+                                <field name="tipo_rayado" attrs="{'required': [('cuaderno','=',True)]}"/>
+                                <field name="color" attrs="{'required': [('cuaderno','=',True)]}"/>
+                            </group>
+                        	<group>
+                                <field name="formato" attrs="{'required': [('cuaderno','=',True)]}"/>
+                                <field name="numero_hojas" attrs="{'required': [('cuaderno','=',True)]}"/>
+                            </group>
+                        </group>
+                    </page>
+                </page>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

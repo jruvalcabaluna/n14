@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="medical_inpatient_medication_form_view" model="ir.ui.view">
+            <field name="name">medical.inpatient.medication.form.view</field>
+            <field name="model">medical.inpatient.medication</field>
+            <field name="arch" type="xml">
+                <form string="Historial de Medicamentos">
+                    <group>
+                        <group colspan="4" col="4">
+                            <field name="medical_medicament_id" string="Medicamente"/>
+                            <field name="medical_inpatient_medication_physician_id" string="Medico"/>
+                            <field name="is_active" string="Activo"/>
+                            <field name="medical_pathology_id" string="Patologia"/>
+                            <field name="start_treatment" string="Tratamiento Inicial"/>
+                            <field name="end_treatment" string="Tratamiento Final"/>
+                            <field name="course_completed" string="Curso Completado"/>
+                            <field name="discontinued" string="Descontinuado"/>
+                        </group>
+                        <separator colspan="4" string="Administracion" />
+                        <group colspan="4" col="4">
+<!--                             <field name="medical_drug_from_id" /> -->
+<!--                             <field name="medical_drug_route_id" /> -->
+                        </group>
+                        <separator colspan="4" string="Docificacion" />
+                        <group colspan="4" col="4">
+                            <field name="dose" string="Dosis"/>
+                            <field name="qty" string="Cantidad"/>
+                            <field name="medical_dose_unit_id" string="Unidad de Dosis"/>
+                        </group>
+                        <separator colspan="4"
+                            string=" Duracion del Tratamiento " />
+                        <group colspan="4" col="4">
+                            <field name="duration" string="Duracion"/>
+                            <field name="duration_period" string="Periodo"/>
+                        </group>
+                        <separator colspan="4" string="  Docificaicon Comun  " />
+                        <group>
+                            <field name="medical_medication_dosage_id" string="Dosis"/>
+                        </group>
+                        <group colspan="2" col="2">
+                            <field name="inpatient_admin_times_ids" string="Ciclo de Administracion"/>
+                        </group>
+                        <separator colspan="4"
+                            string="  Docificacion Especifica  " />
+                        <group colspan="4" col="4">
+                            <field name="frequency" string="Frecuencia"/>
+                            <field name="frequency_unit" string="Unidad de Frecuencia"/>
+                        </group>
+
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="medical_inpatient_medication_tree_view" model="ir.ui.view">
+            <field name="name">medical.inpatient.medication.tree.view</field>
+            <field name="model">medical.inpatient.medication</field>
+            <field name="arch" type="xml">
+                <tree string="Medicamento">
+                    <field name="medical_medicament_id" string="Medicamento"/>
+                    <field name="medical_inpatient_medication_physician_id" string="Medico"/>
+                    <field name="is_active" string="Activo"/>
+                    <field name="medical_pathology_id" string="Patologia"/>
+                    <field name="start_treatment" string="Tratamiento Inicial"/>
+                    <field name="end_treatment" string="Tratamiento Final"/>
+                    <field name="course_completed" string="Curso Completado"/>
+                    <field name="discontinued" string="Descontinuado"/>
+                </tree>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+
+    	<!-- <menuitem id="menu_fiscal_report" name="Fiscal" web_icon="account,static/description/icon.png" sequence="41"/> --><!--parent="account.menu_finance" 
+        menu_finance_reports-->
+        <!-- Menu Ingresos/Egresos -->
+        <!-- <menuitem id="menu_account_fiscal_income_expense" name="Ingresos/Egresos" parent="menu_fiscal_report" sequence="4"/> -->
+            <!-- <menuitem action="action_account_fiscal_statement_income" id="menu_account_fiscal_income" name="Otros ingresos" parent="menu_account_fiscal_income_expense" sequence="10"/> -->
+            <!-- <menuitem action="action_account_fiscal_statement_expense" id="menu_account_fiscal_expense" name="Otros egresos" parent="menu_account_fiscal_income_expense" sequence="15"/> -->
+        <!-- Perdida/Utilidad -->
+        <!-- <menuitem id="perdida_utilidad_fiscal_menu" name="Perdida/Utilidad" parent="menu_fiscal_report" sequence="10"/> -->
+        	<!-- <menuitem action="action_account_fiscal_utility" id="menu_account_fiscal_utility" parent="perdida_utilidad_fiscal_menu" sequence="10"/> -->
+        	<!-- Menu - Perdida/Utilidad Fiscal -->
+            <!-- <menuitem action="action_wizard_account_fiscal_utility_validate_view" id="menu_account_fiscal_utility_validate" 
+            	groups="account.group_account_user,account.group_account_manager" parent="perdida_utilidad_fiscal_menu" sequence="15"/> -->
+            <!-- Menu - Contabilidad Fiscal/Perdida Utilidad/Gestion de Saldos Fiscales -->
+            <!-- <menuitem action="action_account_fiscal_balance" id="menu_fiscal_accounting_utility_balance" parent="perdida_utilidad_fiscal_menu" sequence="20"/> -->
+        
+        <!-- Utilidad -->
+        <!-- <menuitem id="utilidad_fiscal_menu" name="Utilidad" parent="menu_fiscal_report" sequence="10"/> -->
+            <!-- Menu - Contabilidad Fiscal/Utilidad/Deducciones por flujo -->
+            <!-- <menuitem action="action_account_fiscal_deduction" id="account.menu_fiscal_accounting_utility_deduction" parent="utilidad_fiscal_menu" sequence="40"/> -->
+            <!-- Menu - Contabilidad Fiscal/Utilidad/Ingresos Acumulables -->
+            <!-- <menuitem action="action_account_fiscal_cum_income" id="account.menu_fiscal_accounting_utility_cum_income" parent="utilidad_fiscal_menu" sequence="50"/> -->
+        
+        <!-- Informes -->
+        <menuitem name="Fiscales" id="menu_account_fiscal_reports" parent="account.menu_finance_reports" sequence="100"/><!-- menu_fiscal_report -->
+            <!-- Impuestos ISR -->
+            <!-- <menuitem name="Impuestos ISR" id="menu_account_fiscal_reports_isr" parent="menu_account_fiscal_reports" sequence="10"/> -->
+            <!-- Menu - Contabilidad Fiscal/Informes/Impuestos ISR/Calculadora Fiscal (ISR) -->
+            <!-- <menuitem name="Calculadora Fiscal (ISR)" id="menu_fiscal_accounting_report_code_chart" parent="menu_account_fiscal_reports_isr" sequence="10"/> -->
+                <menuitem action="action_account_fiscal_table_view" name="Calculadora fiscal" id="menu_fiscal_table" 
+                    parent="menu_account_fiscal_reports" sequence="10" />
+                <!-- <menuitem action="action_account_fiscal_code_chart_month" name="Pago provisional mensual" id="menu_fiscal_month_payment"
+                    parent="menu_account_fiscal_reports" sequence="20"/>
+                <menuitem action="action_account_fiscal_code_chart_annual" name="Pago provisional anual" id="menu_fiscal_annual_payment"
+                    parent="menu_account_fiscal_reports" sequence="30"/> -->
+            <!-- Menu - Contabilidad Fiscal/Informes/Impuestos ISR/Historico de Calculadora fiscal -->
+            <!--<menuitem action="action_account_fiscal_code_chart_history" name="Historico de Calculadora fiscal" id="menu_fiscal_accounting_report_code_history" parent="menu_account_fiscal_reports_isr" sequence="20"/> -->
+            <!-- Impuestos IVA y Retenciones -->
+            <!--<menuitem name="IVA y Retenciones" id="menu_account_fiscal_reports_ir" parent="menu_account_fiscal_reports" sequence="20"/>-->
+
+
+        <!-- Configuracion -->
+        <menuitem name="Configuracion Fiscal" id="menu_fiscal_configuration" parent="account.menu_finance_configuration" sequence="900"/><!--menu_fiscal_report-->
+            <menuitem action="action_account_fiscal_code_form" name="Calculadora Fiscal" id="menu_account_fiscal_code" parent="menu_fiscal_configuration" sequence="100"/>
+            <menuitem action="action_wizard_account_fiscal_code_child_form_view" name="Conceptos CF" id="menu_account_fiscal_code_child" parent="menu_fiscal_configuration" sequence="150"/>
+            <menuitem action="action_account_fiscal_tag_view" name="Etiquetas fiscales" id="menu_account_fiscal_tag" parent="menu_fiscal_configuration" sequence="190"/>
+            <!--<menuitem action="action_wizard_account_fiscal_code_child_form_view" name="Codigos Fiscales" id="menu_account_fiscal_code_child" parent="menu_fiscal_configuration" sequence="110"/>-->
+            <menuitem action="action_account_fiscal_rate_form" name="Indices Fiscales" id="menu_account_fiscal_rate" parent="menu_fiscal_configuration" sequence="200"/>
+            <menuitem action="action_account_fiscal_category_form" name="Rubros Fiscales" id="menu_account_fiscal_category" parent="menu_fiscal_configuration" sequence="300"/>
+            <menuitem action="action_account_fiscal_isr_form" name="Tabla ISR (PF)" id="menu_account_fiscal_isr" parent="menu_fiscal_configuration" sequence="400"/>
+            <menuitem action="action_account_fiscal_inpc_form" name="INPC" id="menu_account_fiscal_inpc" parent="menu_fiscal_configuration" sequence="500"/>
+            <menuitem action="action_account_fiscal_inpc_report_view" id="menu_account_fiscal_inpc_report_view" parent="menu_fiscal_configuration" sequence="525"/>
+            <!--<menuitem id="menu_account_fiscal_statement" name="Ingresos/Egresos" parent="menu_fiscal_configuration" sequence="530"/>
+                <menuitem action="action_account_fiscal_statement_type" id="menu_account_fiscal_statement_type" parent="menu_account_fiscal_statement" sequence="10"/>
+    
+            <menuitem id="menu_fiscal_account_period_config" name="Configuracion de cierre periodo" parent="menu_fiscal_configuration" action="action_account_period_configuration" sequence="600"/>
+            <menuitem id="menu_account_fiscal_config" name="Configuracion" parent="menu_fiscal_configuration" action="action_account_fiscal_configuration" sequence="610"/>-->
+
+    </data>
+</odoo>

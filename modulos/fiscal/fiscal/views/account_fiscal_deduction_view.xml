@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        
+<!--
+        Deducciones por flujo
+-->
+
+        <!-- View Search -->
+        <!--<record id="view_account_fiscal_deduction_filter" model="ir.ui.view">
+            <field name="name">account.fiscal.deduction.select</field>
+            <field name="model">account.fiscal.deduction</field>
+            <field name="arch" type="xml">
+                <search string="Buscar">
+                    <field name="name"/>
+                    <field name="period_id"/>
+                    <field name="category_id"/>
+                    <field name="invoice_id"/>
+                    <field name="voucher_id"/>
+                    <field name="type"/>
+                    <separator/>
+                    <group expand="0" string="Group By...">
+                        <filter string="Periodo" context="{'group_by': 'period_id'}"/>
+                        <filter string="Rubro Fiscal" context="{'group_by': 'category_id'}"/>
+                        <filter string="Factura" context="{'group_by': 'invoice_id'}"/>
+                        <filter string="Tipo" context="{'group_by': 'type'}"/>
+                    </group>
+               </search>
+            </field>
+        </record>-->
+
+        <!-- View Form -->
+        <record id="view_account_fiscal_deduction_form" model="ir.ui.view">
+            <field name="name">account.fiscal.deduction.form</field>
+            <field name="model">account.fiscal.deduction</field>
+            <field name="arch" type="xml">
+                <form string="Deducciones por flujo" version="7.0">
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="amount"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="type"/>
+                            <field name="period_id"/>
+                            <field name="category_id"/>
+                            <field name="invoice_id"/>
+                            <field name="payment_id"/>
+                        </group>
+                    </group>
+                    <field name="description"/>
+                </form>
+            </field>
+        </record>
+
+        <!-- View Tree -->
+        <record id="view_account_fiscal_deduction_tree" model="ir.ui.view">
+            <field name="name">account.fiscal.deduction.tree</field>
+            <field name="model">account.fiscal.deduction</field>
+            <field name="arch" type="xml">
+                <tree string="Deducciones por flujo">
+                    <field name="name"/>
+                    <field name="amount"/>
+                    <field name="period_id"/>
+                    <field name="category_id"/>
+                    <field name="invoice_id"/>
+                    <field name="payment_id" invisible="1"/>
+                    <field name="type"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Action Deducciones -->
+        <record id="action_account_fiscal_deduction" model="ir.actions.act_window">
+            <field name="name">Deducciones por flujo</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">account.fiscal.deduction</field>
+            <!--<field name="view_type">form</field>-->
+            <field name="view_mode">tree,form</field>
+            <field name="context">{}</field>
+            <field name="domain">[('type','=','purchase')]</field>
+            <field name="view_id" ref="view_account_fiscal_deduction_tree"/>
+            <!--<field name="search_view_id" ref="view_account_fiscal_deduction_filter"/>-->
+        </record>
+        
+        <!-- Action -->
+        <record id="action_account_fiscal_cum_income" model="ir.actions.act_window">
+            <field name="name">Ingresos Acumulables por flujo</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">account.fiscal.deduction</field>
+            <!--<field name="view_type">form</field>-->
+            <field name="view_mode">tree,form</field>
+            <field name="context">{}</field>
+            <field name="domain">[('type','=','sale')]</field>
+            <field name="view_id" ref="view_account_fiscal_deduction_tree"/>
+            <!--<field name="search_view_id" ref="view_account_fiscal_deduction_filter"/>-->
+        </record>
+
+    </data>
+</odoo>

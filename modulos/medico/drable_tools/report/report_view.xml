@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!-- QWeb Reports -->
+
+        <!--<report
+            id="report_print_prescription"
+            model="medical.prescription.order"
+            report_type="qweb-pdf"
+            string="Prescription"
+            name="drable_tools.prescription_demo_report"
+            file="drable_tools.prescription_demo_report"
+            />-->
+
+        <report
+            id="report_print_appointment"
+            model="medical.appointment"
+            report_type="qweb-pdf"
+            string="Consulta"
+            name="drable_tools.appointment_recipts_report"
+            file="drable_tools.appointment_recipts_report"
+            />
+
+
+        <report
+            id="report_print_patient_card"
+            model="medical.patient"
+            report_type="qweb-pdf"
+            string="Patient Card"
+            name="drable_tools.report_patient_card"
+            file="drable_tools.report_patient_card"
+            />
+
+<!--         <report -->
+<!--             id="report_print_newborn_card" -->
+<!--             model="medical.newborn" -->
+<!--             report_type="qweb-pdf" -->
+<!--             string="Newborn Card" -->
+<!--             name="drable_tools.report_newborn_card" -->
+<!--             file="drable_tools.report_newborn_card" -->
+<!--             /> -->
+
+        <report
+            id="report_print_patient_medications_document"
+            model="medical.patient"
+            report_type="qweb-pdf"
+            string="Medication History New"
+            name="drable_tools.patient_medications_document"
+            file="drable_tools.patient_medications_document"
+            />
+        <report
+            id="report_print_patient_vaccinations_document"
+            model="medical.patient"
+            report_type="qweb-pdf"
+            string="Vaccinations History New"
+            name="drable_tools.patient_vaccinations"
+            file="drable_tools.patient_vaccinations"
+            />
+        <report
+            id="report_print_patient_diseases_document"
+            model="medical.patient"
+            report_type="qweb-pdf"
+            string="Diseases Report New"
+            name="drable_tools.patient_diseases_document"
+            file="drable_tools.patient_diseases_document"
+            />
+        <report
+            id="report_print_lab_result_demo"
+            model="medical.lab"
+            report_type="qweb-pdf"
+            string="Lab Record"
+            name="drable_tools.lab_result_demo"
+            file="drable_tools.lab_result_demo"
+            />
+        <!-- <report
+            id="report_print_lab_test_demo"
+            model="medical.patient"
+            report_type="qweb-pdf"
+            string="Lab Test"
+            name="drable_tools.lab_test_demo"
+            file="drable_tools.lab_test_demo"
+            /> -->
+    </data>
+</openerp>
