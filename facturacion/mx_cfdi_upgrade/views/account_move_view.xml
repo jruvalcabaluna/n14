@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+
+        <!--Account Invoice CFDI v3.3-->
+        <!-- Modificacion de la vista formulario del Diario -->
+        <record model="ir.ui.view" id="view_account_move_mx_upgrade_form">
+            <field name="name">account.move.mx.upgrade.form</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="mx_cfdi.view_mx_cfdi_invoice_form_inherit" />
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <field name="mx_cfdi_origin" position="before">
+                    <field name="uuid_ext"/>
+                    <field name="mx_cfdi_uuid" attrs="{'invisible':[('uuid_ext','=',False)]}"/>
+                    <field name="uuid_compute" invisible="1"/>
+                </field>
+                <!--<field name="number" position="before">
+                  <div attrs="{'invisible':[('state','!=','cancel')]}">
+                    <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                        <field name="active" widget="boolean_button" options="{&quot;terminology&quot;: &quot;archive&quot;}" />
+                    </button>
+                  </div>
+                </field>
+                <field name="date_invoice" position="after">
+                    <field name="invoice_time"/>
+                </field>-->
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,3289 @@
+tipo_transporte,code,name,country_id:id,iata,linea_ferrea
+02,PM001 ,Rosarito,base.mx,,
+02,PM002,La Misión,base.mx,,
+02,PM003,El Sauzal,base.mx,,
+02,PM004,Marina Coral,base.mx,,
+02,PM005,Ensenada,base.mx,,
+02,PM006,Punta China,base.mx,,
+02,PM007,San Quintín,base.mx,,
+02,PM008,Isla Cedros,base.mx,,
+02,PM009,Venustiano Carranza,base.mx,,
+02,PM010,Bahía de los Ángeles,base.mx,,
+02,PM011,Puertecitos,base.mx,,
+02,PM012,San Felipe,base.mx,,
+02,PM013,Costa Azul,base.mx,,
+02,PM014,Bahía Colonet,base.mx,,
+02,PM015,La Paz,base.mx,,
+02,PM016,Pichilingue,base.mx,,
+02,PM017,Puerto de Loreto,base.mx,,
+02,PM018,Puerto de Santa Rosalía,base.mx,,
+02,PM019,Puerto Escondido,base.mx,,
+02,PM020,San Carlos,base.mx,,
+02,PM021,Cabo San Lucas,base.mx,,
+02,PM022,Guerrero Negro,base.mx,,
+02,PM023,Santa María,base.mx,,
+02,PM024,Isla San Marcos,base.mx,,
+02,PM025,Adolfo López Mateos,base.mx,,
+02,PM026,San Juan de la Costa,base.mx,,
+02,PM027,Punta prieta,base.mx,,
+02,PM028,San José del Cabo,base.mx,,
+02,PM029,Los Barriles,base.mx,,
+02,PM030,Mulege,base.mx,,
+02,PM031,Isla del Carmen,base.mx,,
+02,PM032,Campeche,base.mx,,
+02,PM033,Cayo Arcas,base.mx,,
+02,PM034,Seybaplaya,base.mx,,
+02,PM035,Isla Arena,base.mx,,
+02,PM036,San Francisco,base.mx,,
+02,PM037,Lerma,base.mx,,
+02,PM038,Champotón,base.mx,,
+02,PM039,Sabancuy,base.mx,,
+02,PM040,Isla Aguada,base.mx,,
+02,PM041,Emiliano Zapata,base.mx,,
+02,PM042,Nuevo Campechito,base.mx,,
+02,PM043,Takuntah,base.mx,,
+02,PM044,Yúum K'ak Naab,base.mx,,
+02,PM045,Puerto Chiapas,base.mx,,
+02,PM046,Manzanillo,base.mx,,
+02,PM047,San Pedrito,base.mx,,
+02,PM048,Laguna de Cuyutlán,base.mx,,
+02,PM049,Acapulco,base.mx,,
+02,PM050,Zihuatanejo,base.mx,,
+02,PM051,Butaba,base.mx,,
+02,PM052,Vicente Guerrero,base.mx,,
+02,PM053,Puerto Marqués,base.mx,,
+02,PM054,Puerto Vallarta,base.mx,,
+02,PM055,Barra de Navidad,base.mx,,
+02,PM056,Lázaro Cárdenas,base.mx,,
+02,PM057,San Blas,base.mx,,
+02,PM058,Nuevo Vallarta,base.mx,,
+02,PM059,Cruz de Huanacaxtle,base.mx,,
+02,PM060,Chacala,base.mx,,
+02,PM061,Salina Cruz,base.mx,,
+02,PM062,Bahías de Huatulco,base.mx,,
+02,PM063,Puerto Escondido,base.mx,,
+02,PM064,Puerto Angel,base.mx,,
+02,PM065,Puerto Juárez,base.mx,,
+02,PM066,Isla Mujeres,base.mx,,
+02,PM067,Cancún,base.mx,,
+02,PM068,Puerto Morelos,base.mx,,
+02,PM069,Playa del Carmen,base.mx,,
+02,PM070,Punta Venado,base.mx,,
+02,PM071,Puerta Aventuras,base.mx,,
+02,PM072,Punta Allen,base.mx,,
+02,PM073,Majahual,base.mx,,
+02,PM074,La Aguada,base.mx,,
+02,PM075,Xcalac,base.mx,,
+02,PM076,Chetumal,base.mx,,
+02,PM077,Holbox,base.mx,,
+02,PM078,Mazatlán,base.mx,,
+02,PM079,Topolobampo,base.mx,,
+02,PM080,Altata,base.mx,,
+02,PM081,El Sábalo,base.mx,,
+02,PM082,Escuinapa,base.mx,,
+02,PM083,Teacapan,base.mx,,
+02,PM084,Guaymas,base.mx,,
+02,PM085,Puerto Peñasco,base.mx,,
+02,PM086,Golfo de Santa Clara,base.mx,,
+02,PM087,Bahía Kino,base.mx,,
+02,PM088,Yavaros,base.mx,,
+02,PM089,Puerto Libertad,base.mx,,
+02,PM090,General Rodolfo Sánchez Toboada,base.mx,,
+02,PM091,San Carlos,base.mx,,
+02,PM092,Dos Bocas,base.mx,,
+02,PM093,Frontera,base.mx,,
+02,PM094,Chiltepec,base.mx,,
+02,PM095,Sanchez Magallanes,base.mx,,
+02,PM096,Puerto Altamira,base.mx,,
+02,PM097,Puerto Tampico,base.mx,,
+02,PM098,Puerto Matamoros,base.mx,,
+02,PM099,La Pesca,base.mx,,
+02,PM100,Puerto de Veracruz,base.mx,,
+02,PM101,Tuxpan,base.mx,,
+02,PM102,Coatzacoalcos,base.mx,,
+02,PM103,Pajaritos,base.mx,,
+02,PM104,Alvarado,base.mx,,
+02,PM105,Tlacotalpan,base.mx,,
+02,PM106,Nautla,base.mx,,
+02,PM107,Tecolutla,base.mx,,
+02,PM108,Puerto Progreso,base.mx,,
+02,PM109,Celestún,base.mx,,
+02,PM110,Sisal,base.mx,,
+02,PM111,Chuburná,base.mx,,
+02,PM112,Yucalpetén,base.mx,,
+02,PM113,Telchac,base.mx,,
+02,PM114,Chabihau,base.mx,,
+02,PM115,Dzilam de Bravo,base.mx,,
+02,PM116,San Felipe,base.mx,,
+02,PM117,Río Lagartos,base.mx,,
+02,PM118,Las Coloradas,base.mx,,
+02,PM119,El Cuyo,base.mx,,
+02,PM120,Extranjera,base.et,,
+03,EA001,Konrad Adenauer,base.de,CGN,
+03,EA002,Rhein-Ruhr,base.de,DUS,
+03,EA003,Münster/Osnabrück,base.de,FMO,
+03,EA004,Rhein-Main,base.de,FRA,
+03,EA005,Hannover,base.de,HAJ,
+03,EA006,Fuhlsbüttel,base.de,HAM,
+03,EA007,Frankfurt-Hahn,base.de,HHN,
+03,EA008,Franz Josef Strauss,base.de,MUC,
+03,EA009,Nürnberg,base.de,NUE,
+03,EA010,Prince Mohammad Bin Abdulaziz,base.sa,MED,
+03,EA011,Ingeniero Aeronáutico Ambrosio L.V. Taravella,base.ar,COR,
+03,EA012,Ministro Pistarini,base.ar,EZE,
+03,EA013,Astor Piazzolla,base.ar,MDQ,
+03,EA014,Gobernador Francisco Gabrielli,base.ar,MDZ,
+03,EA015,Teniente General Benjamin Matienzo,base.ar,TUC,
+03,EA016,Vienna,base.at,VIE,
+03,EA017,Grand Bahamas,base.bs,FPO,
+03,EA018,Lynden Pindling,base.bs,NAS,
+03,EA019,San Salvador,base.bs,ZSA,
+03,EA020,Grantley Adams,base.bb,BGI,
+03,EA021,Brussels,base.be,BRU,
+03,EA022,Liege,base.be,LGG,
+03,EA023,Ostend-Brugge,base.be,OST,
+03,EA024,Philip S.W. Goldson,base.be,BZE,
+03,EA025,Jorge Wilsterman,base.bo,CBB,
+03,EA026,El Trompillo,base.bo,SRZ,
+03,EA027,Viru Viru,base.bo,VVI,
+03,EA028,Presidente Juscelino Kubitschek,base.br,BSB,
+03,EA029,Adalberto Mendes Da Silva,base.br,CAC,
+03,EA030,Carutapera,base.br,CTP,
+03,EA031,Afonso Pena,base.br,CWB,
+03,EA032,Pinto Martins,base.br,FOR,
+03,EA033,Antonio Carlos Jobim,base.br,GIG,
+03,EA034,Governador Andre Franco Montoro,base.br,GRU,
+03,EA035,Manaus,base.br,MAO,
+03,EA036,Santos Dumont,base.br,PNG,
+03,EA037,Salgado Filho,base.br,POA,
+03,EA038,Guararapes,base.br,REC,
+03,EA039,Santos Dumont,base.br,SDU,
+03,EA040,Professor Urbano Ernesto Stumpf,base.br,SJK,
+03,EA041,Deputado Luis Eduardo Magalhaes,base.br,SSA,
+03,EA042,Viracopos-Campinas,base.br,VCP,
+03,EA043,Gladman Point,base.ca,CYUR,
+03,EA044,Sault Ste. Marie,base.ca,YAM,
+03,EA045,Canadian Forces Base Shearwater,base.ca,YAW,
+03,EA046,Canadian Forces Base Bagotville,base.ca,YBG,
+03,EA047,Brandon Municipal,base.ca,YBR,
+03,EA048,Edmonton,base.ca,YEG,
+03,EA049,Fredericton,base.ca,YFC,
+03,EA050,John C. Munro,base.ca,YHM,
+03,EA051,Robert L. Stanfield,base.ca,YHZ,
+03,EA052,Region Of Waterloo,base.ca,YKF,
+03,EA053,Kelowna,base.ca,YLW,
+03,EA054,Mary's Harbour,base.ca,YMH,
+03,EA055,Fort Mcmurray,base.ca,YMM,
+03,EA056,Montreal-Mirabel,base.ca,YMX,
+03,EA057,Macdonald-Cartier,base.ca,YOW,
+03,EA058,Jean Lesage,base.ca,YQB,
+03,EA059,Windsor,base.ca,YQG,
+03,EA060,Lethbridge County,base.ca,YQL,
+03,EA061,Greater Moncton,base.ca,YQM,
+03,EA062,Canadian Forces Base Comox,base.ca,YQQ,
+03,EA063,Regina,base.ca,YQR,
+03,EA064,Thunder Bay,base.ca,YQT,
+03,EA065,Gander,base.ca,YQX,
+03,EA066,Sudbury,base.ca,YSB,
+03,EA067,Saint John,base.ca,YSJ,
+03,EA068,Billy Bishop,base.ca,YTZ,
+03,EA069,Pierre Elliott Trudeau,base.ca,YUL,
+03,EA070,Rouyn-Noranda,base.ca,YUY,
+03,EA071,Vancouver,base.ca,YVR,
+03,EA072,James Armstrong Richardson,base.ca,YWG,
+03,EA073,John G. Diefenbaker,base.ca,YXE,
+03,EA074,Prince George,base.ca,YXS,
+03,EA075,London,base.ca,YXU,
+03,EA076,Abbotsford,base.ca,YXX,
+03,EA077,Calgary,base.ca,YYC,
+03,EA078,Victoria,base.ca,YYJ,
+03,EA079,Canadian Forces Base Goose Bay,base.ca,YYR,
+03,EA080,St. John's,base.ca,YYT,
+03,EA081,Lester B. Pearson,base.ca,YYZ,
+03,EA082,Andres Sabella,base.cl,ANF,
+03,EA083,Carriel Sur,base.cl,CCP,
+03,EA084,Diego Aracena,base.cl,IQQ,
+03,EA085,Arturo Merino Benítez,base.cl,SCL,
+03,EA086,Baiyun,base.cn,CAN,
+03,EA087,Changle,base.cn,FOC,
+03,EA088,Xiaoshan,base.cn,HGH,
+03,EA089,Lishe,base.cn,NGB,
+03,EA090,Nanjing Lukou,base.cn,NKG,
+03,EA091,Capital,base.cn,PEK,
+03,EA092,Pudong,base.cn,PVG,
+03,EA093,Gaoqi,base.cn,XMN,
+03,EA094,Gustavo Rojas Pinilla,base.co,ADZ,
+03,EA095,Ernesto Cortissoz,base.co,BAQ,
+03,EA096,El Nuevo Dorado,base.co,BOG,
+03,EA097,Alfonso Bonilla Aragón,base.co,CLO,
+03,EA098,Rafael Nuñez,base.co,CTG,
+03,EA099,Jose Maria Córdova,base.co,MDE,
+03,EA100,Montelibano,base.co,MTB,
+03,EA101,Daniel Oduber Quiros,base.cr,LIR,
+03,EA102,Juan Santamaría,base.cr,SJO,
+03,EA103,Jardines Del Rey,base.cu,CCC,
+03,EA104,Ignacio Agramonte,base.cu,CMW,
+03,EA105,Vilo Acuña,base.cu,CYO,
+03,EA106,Jose Martí,base.cu,HAV,
+03,EA107,Frank País,base.cu,HOG,
+03,EA108,Antonio Maceo,base.cu,SCU,
+03,EA109,Abel Santamaría,base.cu,SNU,
+03,EA110,Juan Gualberto Gomez,base.cu,VRA,
+03,EA111,Aalborg,base.dk,AAL,
+03,EA112,Billund,base.dk,BLL,
+03,EA113,København,base.dk,CPH,
+03,EA114,Mariscal Lamar,base.ec,CUE,
+03,EA115,Jose Joaquín De Olmdeo,base.ec,GYE,
+03,EA116,Eloy Alfaro,base.ec,MEC,
+03,EA117,General Ulpiano Páez,base.ec,SNC,
+03,EA118,Mitad Del Mundo,base.ec,UIO,
+03,EA119,Monseñor Oscar Arnulfo Romero,base.sv,SAL,
+03,EA120,Al Maktoum,base.ae,DWC,
+03,EA121,El Prat,base.es,BCN,
+03,EA122,Adolfo Suarez Madrid–Barajas,base.es,MAD,
+03,EA123,Son Sant Joan,base.es,PMI,
+03,EA124,Manises,base.es,VLC,
+03,EA125,Zaragoza,base.es,ZAZ,
+03,EA126,Albuquerque International,base.us,ABQ,
+03,EA127,Atlantic City International,base.us,ACY,
+03,EA128,Addison,base.us,ADS,
+03,EA129,Joint Base Andrews,base.us,ADW,
+03,EA130,Alexandria International,base.us,AEX,
+03,EA131,Fort Worth Alliance,base.us,AFW,
+03,EA132,Albany International,base.us,ALB,
+03,EA133,Waterloo Regional,base.us,ALO,
+03,EA134,Rick Husband Amarillo International,base.us,AMA,
+03,EA135,Anniston Regional,base.us,ANB,
+03,EA136,Ted Stevens,base.us,ANC,
+03,EA137,Talladega Municipal,base.us,ASN,
+03,EA138,Hartsfield - Jackson Atlanta International,base.us,ATL,
+03,EA139,Appleton International,base.us,ATW,
+03,EA140,Augusta State,base.us,AUG,
+03,EA141,Austin-Bergstrom International,base.us,AUS,
+03,EA142,Asheville Regional,base.us,AVL,
+03,EA143,Phoenix-Mesa Gateway,base.us,AZA,
+03,EA144,Kalamazoo/Battle Creek International,base.us,AZO,
+03,EA145,Bradley International,base.us,BDL,
+03,EA146,Laurence G Hanscom,base.us,BED,
+03,EA147,Boeing Field/King County International,base.us,BFI,
+03,EA148,Meadows Field,base.us,BFL,
+03,EA149,Bangor International,base.us,BGR,
+03,EA150,Birmingham-Shuttlesworth,base.us,BHM,
+03,EA151,Biggs,base.us,BIF,
+03,EA152,West Michigan Regional,base.us,BIV,
+03,EA153,Central Il Regional Airport,base.us,BMI,
+03,EA154,Nashville International,base.us,BNA,
+03,EA155,General Edward Lawrence Logan International,base.us,BOS,
+03,EA156,Rafael Hernandez,base.us,BQN,
+03,EA157,Brownsville/South Padre Island International,base.us,BRO,
+03,EA158,W K Kellogg,base.us,BTL,
+03,EA159,Bert Mooney,base.us,BTM,
+03,EA160,Buffalo Niagara International,base.us,BUF,
+03,EA161,Warren County Regional,base.us,BWG,
+03,EA162,Baltimore/Washington International Thurgood Marshall,base.us,BWI,
+03,EA163,Columbia Metropolitan,base.us,CAE,
+03,EA164,Akron-Canton Regional,base.us,CAK,
+03,EA165,Lovell,base.us,CHA,
+03,EA166,Charleston International,base.us,CHS,
+03,EA167,The Eastern Iowa,base.us,CID,
+03,EA168,Cleveland-Hopkins International,base.us,CLE,
+03,EA169,Easterwood,base.us,CLL,
+03,EA170,Charlotte/Douglas International,base.us,CLT,
+03,EA171,John Glenn Columbus International,base.us,CMH,
+03,EA172,University Of Illinois,base.us,CMI,
+03,EA173,Aeropuerto de Columbia,base.us,COA,
+03,EA174,Columbia Regional,base.us,COU,
+03,EA175,Corpus Christi International,base.us,CRP,
+03,EA176,Columbus,base.us,CSG,
+03,EA177,Cincinnati/Northern Kentucky International,base.us,CVG,
+03,EA178,Dallas Love,base.us,DAL,
+03,EA179,James M Cox Dayton International,base.us,DAY,
+03,EA180,Ronald Reagan,base.us,DCA,
+03,EA181,Denver International,base.us,DEN,
+03,EA182,Dallas-Fort Worth International,base.us,DFW,
+03,EA183,De Kalb Taylor Municipal,base.us,DKB,
+03,EA184,Duluth International,base.us,DLH,
+03,EA185,Dupage,base.us,DPA,
+03,EA186,Del Rio International,base.us,DRT,
+03,EA187,Des Moines International,base.us,DSM,
+03,EA188,Denton Enterprise,base.us,DTO,
+03,EA189,Detroit Metropolitan,base.us,DTW,
+03,EA190,Eagle County Regional,base.us,EGE,
+03,EA191,South Arkansas Regional,base.us,ELD,
+03,EA192,El Paso International,base.us,ELP,
+03,EA193,Evansville Regional,base.us,EVV,
+03,EA194,Newark Liberty International,base.us,EWR,
+03,EA195,Héctor International,base.us,FAR,
+03,EA196,Fresno Yosemite International,base.us,FAT,
+03,EA197,Frederick Regional,base.us,FDR,
+03,EA198,Fort Lauderdale,base.us,FLL,
+03,EA199,Bishop International,base.us,FNT,
+03,EA200,Topeka Regional,base.us,FOE,
+03,EA201,Joe Foss,base.us,FSD,
+03,EA202,Fort Wayne International,base.us,FWA,
+03,EA203,Greeneville-Greene County Municipal,base.us,GCY,
+03,EA204,Grand Forks International,base.us,GFK,
+03,EA205,Grand Junction Regional,base.us,GJT,
+03,EA206,Arlington Municipal,base.us,GKY,
+03,EA207,Greenville Mid-Delta,base.us,GLH,
+03,EA208,Central Nebraska Regional,base.us,GRI,
+03,EA209,Gordon Municipal,base.us,GRN,
+03,EA210,Gerald R Ford International,base.us,GRR,
+03,EA211,Piedmont Triad International,base.us,GSO,
+03,EA212,Greenville Spartanburg International,base.us,GSP,
+03,EA213,Donaldson,base.us,GYH,
+03,EA214,Gary/Chicago International,base.us,GYY,
+03,EA215,Hagerstown Regional,base.us,HGR,
+03,EA216,Hawkins,base.us,HKS,
+03,EA217,Hickory Regional,base.us,HKY,
+03,EA218,Helena Regional,base.us,HLN,
+03,EA219,Daniel K Inouye International,base.us,HNL,
+03,EA220,William P Hobby,base.us,HOU,
+03,EA221,Valley International,base.us,HRL,
+03,EA222,Boone County,base.us,HRO,
+03,EA223,Carl T Jones Field,base.us,HSV,
+03,EA224,Tri-State/Milton J Ferguson,base.us,HTS,
+03,EA225,Terre Haute Regional,base.us,HUF,
+03,EA226,Washington Dulles,base.us,IAD,
+03,EA227,Niagara Falls International,base.us,IAG,
+03,EA228,George Bush Intercontinental,base.us,IAH,
+03,EA229,Dwight D Eisenhower National,base.us,ICT,
+03,EA230,Ankeny Regional,base.us,IKV,
+03,EA231,Wilmington International,base.us,ILM,
+03,EA232,Wilmington Air Park,base.us,ILN,
+03,EA233,Immokalee Regional,base.us,IMM,
+03,EA234,Indianapolis International,base.us,IND,
+03,EA235,Jackson Hole,base.us,JAC,
+03,EA236,Jackson-Evers International,base.us,JAN,
+03,EA237,Jacksonville International,base.us,JAX,
+03,EA238,Jefferson City Memorial,base.us,JEF,
+03,EA239,John F Kennedy International,base.us,JFK,
+03,EA240,Capital Region International,base.us,LAN,
+03,EA241,Mccarran International,base.us,LAS,
+03,EA242,Los Angeles International,base.us,LAX,
+03,EA243,Lubbock Preston Smith International,base.us,LBB,
+03,EA244,Rickenbacker International,base.us,LCK,
+03,EA245,Blue Grass,base.us,LEX,
+03,EA246,Lafayette Regional,base.us,LFT,
+03,EA247,Laguardia,base.us,LGA,
+03,EA248,Long Beach,base.us,LGB,
+03,EA249,Lagrange-Callaway,base.us,LGC,
+03,EA250,Bill And Hillary Clinton National,base.us,LIT,
+03,EA251,Facility,base.us,LJC,
+03,EA252,Louisville Winston County,base.us,LMS,
+03,EA253,Bowman,base.us,LOU,
+03,EA254,Laredo International,base.us,LRD,
+03,EA255,La Crosse Regional,base.us,LSE,
+03,EA256,Cincinnati Municipal,base.us,LUK,
+03,EA257,Lawrenceville-Vincennes International,base.us,LWV,
+03,EA258,Gwinnett County,base.us,LZU,
+03,EA259,Mbs International,base.us,MBS,
+03,EA260,Kansas City International,base.us,MCI,
+03,EA261,Orlando International,base.us,MCO,
+03,EA262,Chicago Midway International,base.us,MDW,
+03,EA263,Key,base.us,MEI,
+03,EA264,Memphis International,base.us,MEM,
+03,EA265,Mansfield Lahm Regional,base.us,MFD,
+03,EA266,Mcallen Miller International,base.us,MFE,
+03,EA267,Michigan City Municipal,base.us,MGC,
+03,EA268,Montgomery Regional,base.us,MGM,
+03,EA269,Miami International,base.us,MIA,
+03,EA270,Charles B Wheeler Downtown,base.us,MKC,
+03,EA271,General Mitchell International,base.us,MKE,
+03,EA272,Quad City International,base.us,MLI,
+03,EA273,Mobile Regional,base.us,MOB,
+03,EA274,Smyrna,base.us,MQY,
+03,EA275,Maury County,base.us,MRC,
+03,EA276,Dane County Regional,base.us,MSN,
+03,EA277,Minneapolis-St. Paul International,base.us,MSP,
+03,EA278,Louis Armstrong New Orleans International,base.us,MSY,
+03,EA279,Montrose Regional,base.us,MTJ,
+03,EA280,Myrtle Beach International,base.us,MYR,
+03,EA281,Metropolitan Oakland International,base.us,OAK,
+03,EA282,Ogden-Hinckley,base.us,OGD,
+03,EA283,Will Rogers,base.us,OKC,
+03,EA284,Kokomo Municipal,base.us,OKK,
+03,EA285,Nogales,base.us,OLS,
+03,EA286,Eppley,base.us,OMA,
+03,EA287,Ontario International,base.us,ONT,
+03,EA288,Miami-Opa Locka Executive,base.us,OPF,
+03,EA289,Chicago O'hare International,base.us,ORD,
+03,EA290,Norfolk International,base.us,ORF,
+03,EA291,Orlando Executive,base.us,ORL,
+03,EA292,Oscoda-Wurtsmith,base.us,OSC,
+03,EA293,Ottumwa Regional,base.us,OTM,
+03,EA294,Palm Beach International,base.us,PBI,
+03,EA295,Portage Creek,base.us,PCA,
+03,EA296,Portland International,base.us,PDX,
+03,EA297,Newport News/Williamsburg International,base.us,PHF,
+03,EA298,Philadelphia International,base.us,PHL,
+03,EA299,Phoenix Sky Harbor,base.us,PHX,
+03,EA300,General Downing - Peoria International,base.us,PIA,
+03,EA301,Pittsburgh International,base.us,PIT,
+03,EA302,Mid-Ohio Valley Regional,base.us,PKB,
+03,EA303,Pease International,base.us,PSM,
+03,EA304,Palm Springs International,base.us,PSP,
+03,EA305,Oakland County International,base.us,PTK,
+03,EA306,Theodore Francis Green,base.us,PVD,
+03,EA307,Portland International,base.us,PWM,
+03,EA308,Vail Van Service,base.us,QBF,
+03,EA309,Ellsworth Air Force Base,base.us,RCA,
+03,EA310,Raleigh-Durham International,base.us,RDU,
+03,EA311,Chicago/Rockford International,base.us,RFD,
+03,EA312,Richmond International,base.us,RIC,
+03,EA313,Reno/Tahoe International,base.us,RNO,
+03,EA314,Greater Rochester International,base.us,ROC,
+03,EA315,Rochester International,base.us,RST,
+03,EA316,Southwest Florida International,base.us,RSW,
+03,EA317,Rocky Mount-Wilson Regional,base.us,RWI,
+03,EA318,Santa Fe Municipal,base.us,SAF,
+03,EA319,San Diego International,base.us,SAN,
+03,EA320,San Antonio International,base.us,SAT,
+03,EA321,San Bernardino International,base.us,SBD,
+03,EA322,South Bend International,base.us,SBN,
+03,EA323,Louisville International,base.us,SDF,
+03,EA324,Brown Field Municipal,base.us,SDM,
+03,EA325,Seattle-Tacoma International,base.us,SEA,
+03,EA326,Orlando Sanford International,base.us,SFB,
+03,EA327,San Francisco International,base.us,SFO,
+03,EA328,Sugar Land Regional,base.us,SGR,
+03,EA329,Stuttgart Municipal,base.us,SGT,
+03,EA330,Shreveport Regional,base.us,SHV,
+03,EA331,San José International,base.us,SJC,
+03,EA332,Luis Muñoz Marin,base.us,SJU,
+03,EA333,Kelly,base.us,SKF,
+03,EA334,Griffing Sandusky,base.us,SKY,
+03,EA335,Salt Lake City International,base.us,SLC,
+03,EA336,Sacramento International,base.us,SMF,
+03,EA337,Santa Monica Municipal,base.us,SMO,
+03,EA338,John Wayne Airport,base.us,SNA,
+03,EA339,St. Louis Lambert International,base.us,STL,
+03,EA340,Spirit Of St. Louis,base.us,SUS,
+03,EA341,Statesville Regional,base.us,SVH,
+03,EA342,Stewart International,base.us,SWF,
+03,EA343,Catalina Island,base.us,SXC,
+03,EA344,Syracuse Hancock International,base.us,SYR,
+03,EA345,Tuscaloosa Regional,base.us,TCL,
+03,EA346,Person County,base.us,TDF,
+03,EA347,Teterboro,base.us,TEB,
+03,EA348,Tullahoma Regional,base.us,THA,
+03,EA349,Toledo Express,base.us,TOL,
+03,EA350,Tampa International,base.us,TPA,
+03,EA351,Raleigh Exec Jetport,base.us,TTA,
+03,EA352,Tulsa International,base.us,TUL,
+03,EA353,Tupelo Regional,base.us,TUP,
+03,EA354,Tucson International,base.us,TUS,
+03,EA355,Texarkana Regional,base.us,TXK,
+03,EA356,Mcghee Tyson,base.us,TYS,
+03,EA357,Quincy Regional,base.us,UIN,
+03,EA358,University-Oxford,base.us,UOX,
+03,EA359,Van Nuys,base.us,VNY,
+03,EA360,Mcguire,base.us,WRI,
+03,EA361,Willow Run,base.us,YIP,
+03,EA362,Youngstown-Warren Regional,base.us,YNG,
+03,EA363,Yuma International,base.us,YUM,
+03,EA364,Vantaa,base.fi,HEL,
+03,EA365,Euroairport Basel Mulhouse Freiburg,base.fr,BSL,
+03,EA366,Felix Eboue,base.fr,CAY,
+03,EA367,Charles De Gaulle,base.fr,CDG,
+03,EA368,Euroairport Basel Mulhouse Freiburg,base.fr,EAP,
+03,EA369,Martinique Aime Cesaire,base.fr,FDF,
+03,EA370,Lyon St-Exupery,base.fr,LYS,
+03,EA371,Euroairport Basel Mulhouse Freiburg,base.fr,MLH,
+03,EA372,Marseille Provence,base.fr,MRS,
+03,EA373,Côte D'azur,base.fr,NCE,
+03,EA374,Atlantique,base.fr,NTE,
+03,EA375,Orly,base.fr,ORY,
+03,EA376,Le Raizet,base.fr,PTP,
+03,EA377,Toulouse Blagnac,base.fr,TLS,
+03,EA378,Mundo Maya,base.gt,FRS,
+03,EA379,La Aurora,base.gt,GUA,
+03,EA380,Antoine-Simon,base.gw,CYA,
+03,EA381,Toussaint Louverture,base.ht,PAP,
+03,EA382,Goloson,base.hn,LCE,
+03,EA383,Juan Manuel Gálvez,base.hn,RTB,
+03,EA384,Ramón Villeda Morales,base.hn,SAP,
+03,EA385,Toncontin,base.hn,TGU,
+03,EA386,Chek Lap Kok,base.hk,HKG,
+03,EA387,Budapest,base.hu,BUD,
+03,EA388,Vadodara,base.in,BDQ,
+03,EA389,Dublín,base.ie,DUB,
+03,EA390,Shannon,base.ie,SNN,
+03,EA391,Keflavik,base.is,KEF,
+03,EA392,Owen Roberts,base.ky,GCM,
+03,EA393,Ben Gurion,base.il,TLV,
+03,EA394,Bologna,base.it,BLQ,
+03,EA395,Cagliari-Elmas,base.it,CAG,
+03,EA396,Ciampino-Giovan Battista Pastine,base.it,CIA,
+03,EA397,Leonardo Da Vinci,base.it,FCO,
+03,EA398,Genoa Cristoforo Colombo,base.it,GOA,
+03,EA399,Malpensa,base.it,MXP,
+03,EA400,Caselle,base.it,TRN,
+03,EA401,Marco Polo,base.it,VCE,
+03,EA402,Villafranca,base.it,VRN,
+03,EA403,Norman Manley,base.jm,KIN,
+03,EA404,Sangster,base.jm,MBJ,
+03,EA405,New Sapporo,base.jp,CTS,
+03,EA406,Hachijojima,base.jp,HAC,
+03,EA407,Kansai,base.jp,KIX,
+03,EA408,Narita,base.jp,NRT,
+03,EA409,Sendai,base.jp,SDJ,
+03,EA410,Luxembourg,base.lu,LUX,
+03,EA411,Licenciado Jesus Teran Peredo,base.mx,AGU,
+03,EA412,General Alberto L. Salinas C.,base.mx,ESE,
+03,EA413,General Rodolfo Sanchez Taboada,base.mx,MXL,
+03,EA414,General Abelardo L. Rodriguez,base.mx,TIJ,
+03,EA415,Cabo San Lucas,base.mx,CSL,
+03,EA416,General Manuel Marquez De Leon,base.mx,LAP,
+03,EA417,Loreto,base.mx,LTO,
+03,EA418,Los Cabos,base.mx,SJD,
+03,EA419,Ciudad Del Carmen,base.mx,CME,
+03,EA420,Ingeniero Alberto Acuña Ongay,base.mx,CPE,
+03,EA421,Palenque,base.mx,PQM,
+03,EA422,Tapachula,base.mx,TAP,
+03,EA423,Angel Albino Corzo,base.mx,TGZ,
+03,EA424,Abraham González,base.mx,CJS,
+03,EA425,General Roberto Fierro Villalobos,base.mx,CUU,
+03,EA426,Benito Juárez,base.mx,MEX,
+03,EA427,Ciudad Acuña,base.mx,ACN,
+03,EA428,Venustiano Carranza,base.mx,LOV,
+03,EA429,Piedras Negras,base.mx,PDS,
+03,EA430,Plan De Guadalupe,base.mx,SLW,
+03,EA431,Francisco Sarabia,base.mx,TRC,
+03,EA432,Licenciado Miguel De La Madrid,base.mx,CLQ,
+03,EA433,Playa De Oro,base.mx,ZLO,
+03,EA434,General Guadalupe Victoria,base.mx,DGO,
+03,EA435,Base Aérea Militar No.1 Santa Lucia,base.mx,NLU,
+03,EA436,Licenciado Adolfo Lopez Mateos,base.mx,TLC,
+03,EA437,Guanajuato,base.mx,BJX,
+03,EA438,General Juan N. Alvarez,base.mx,ACA,
+03,EA439,Ixtapa Zihuatanejo,base.mx,ZIH,
+03,EA440,Don Miguel Hidalgo Y Costilla,base.mx,GDL,
+03,EA441,Francisco Primo De Verdad,base.mx,LOM,
+03,EA442,Licenciado Gustavo Díaz Ordaz,base.mx,PVR,
+03,EA443,Lázaro Cárdenas,base.mx,LZC,
+03,EA444,General Francisco J. Mujica,base.mx,MLM,
+03,EA445,Licenciado Y General Ignacio Lopez Rayón,base.mx,UPN,
+03,EA446,General Mariano Matamoros,base.mx,CVJ,
+03,EA447,Amado Nervo,base.mx,TPQ,
+03,EA448,General Mariano Escobedo,base.mx,MTY,
+03,EA449,Aeropuerto Del Norte,base.mx,NTR,
+03,EA450,Bahías De Huatulco,base.mx,HUX,
+03,EA451,Ixtepec,base.mx,IZT,
+03,EA452,Xoxocotlan,base.mx,OAX,
+03,EA453,Puerto Escondido,base.mx,PXM,
+03,EA454,Estación Aeronaval De Salina Cruz,base.mx,SCX,
+03,EA455,Hermanos Serdán,base.mx,PBC,
+03,EA456,Ingeniero Fernando Espinoza Gutiérrez,base.mx,QRO,
+03,EA457,Chetumal,base.mx,CTM,
+03,EA458,Cancún,base.mx,CUN,
+03,EA459,Cozumel,base.mx,CZM,
+03,EA460,Ponciano Arriaga,base.mx,SLP,
+03,EA461,Tamuin,base.mx,TSL,
+03,EA462,Federal De Bachigualato,base.mx,CUL,
+03,EA463,Federal Del Valle Del Fuerte,base.mx,LMM,
+03,EA464,General Rafael Buelna,base.mx,MZT,
+03,EA465,Ciudad Obregón,base.mx,CEN,
+03,EA466,General Jose Maria Yáñez,base.mx,GYM,
+03,EA467,General Ignacio Pesqueira Garcia,base.mx,HMO,
+03,EA468,Nogales,base.mx,NOG,
+03,EA469,Punta Peñasco,base.mx,PPE,
+03,EA470,C.P.A. Carlos Rovirosa Perez,base.mx,VSA,
+03,EA471,General Pedro J. Méndez,base.mx,CVM,
+03,EA472,General Servando Canales,base.mx,MAM,
+03,EA473,Quetzalcóatl,base.mx,NLD,
+03,EA474,General Lucio Blanco,base.mx,REX,
+03,EA475,General Francisco Javier Mina,base.mx,TAM,
+03,EA476,El Lencero,base.mx,JAL,
+03,EA477,Minatitlán,base.mx,MTT,
+03,EA478,El Tajín,base.mx,PAZ,
+03,EA479,General Heriberto Jara Corona,base.mx,VER,
+03,EA480,Chichen Itzá,base.mx,CZA,
+03,EA481,Licenciado Manuel Crescencio Rejón,base.mx,MID,
+03,EA482,General Leobardo C. Ruiz,base.mx,ZCL,
+03,EA483,Augusto Cesar Sandino,base.ni,MGA,
+03,EA484,Flesland,base.no,BGO,
+03,EA485,Oslo,base.no,OSL,
+03,EA486,Sola,base.no,SVG,
+03,EA487,Vaernes,base.no,TRD,
+03,EA488,Woodbourne,base.nz,BHE,
+03,EA489,Schiphol,base.om,AMS,
+03,EA490,Reina Beatrix,base.om,AUA,
+03,EA491,Hato,base.om,CUR,
+03,EA492,Princess Juliana,base.om,SXM,
+03,EA493,Panamá Pacifico,base.pa,BLB,
+03,EA494,Enrique Malek,base.pa,DAV,
+03,EA495,Tocumen,base.pa,PTY,
+03,EA496,Salamo,base.pg,SAM,
+03,EA497,Guaraní,base.py,AGT,
+03,EA498,Carlos Miguel Jimenez,base.py,PIL,
+03,EA499,Capitán Fap Jose A. Quiñones González,base.pe,CIX,
+03,EA500,Jorge Chávez,base.pe,LIM,
+03,EA501,Capitán Fap Renán Elías Olivera,base.pe,PIO,
+03,EA502,Frederic Chopin,base.pl,WAW,
+03,EA503,Humberto Delgado,base.pt,LIS,
+03,EA504,Francisco Sa Carneiro,base.pt,OPO,
+03,EA505,Santa Maria,base.pt,SMA,
+03,EA506,Aeroporto Das Lajes,base.pt,TER,
+03,EA507,Hamad,base.qa,DOH,
+03,EA508,L.F. Wade,base.uk,BDA,
+03,EA509,Belfast,base.uk,BFS,
+03,EA510,George Best,base.uk,BHD,
+03,EA511,Birmingham,base.uk,BHX,
+03,EA512,Bournemouth,base.uk,BOH,
+03,EA513,Bristol,base.uk,BRS,
+03,EA514,Cardiff,base.uk,CWL,
+03,EA515,Doncaster Sheffield,base.uk,DSA,
+03,EA516,Edinburgh,base.uk,EDI,
+03,EA517,East Midlands,base.uk,EMA,
+03,EA518,Exeter,base.uk,EXT,
+03,EA519,Abbotsinch,base.uk,GLA,
+03,EA520,Leeds Bradford,base.uk,LBA,
+03,EA521,London City,base.uk,LCY,
+03,EA522,Gatwick,base.uk,LGW,
+03,EA523,Heathrow,base.uk,LHR,
+03,EA524,Raf Lakenheath,base.uk,LKZ,
+03,EA525,Ringway,base.uk,MAN,
+03,EA526,Newcastle,base.uk,NCL,
+03,EA527,Providenciales,base.uk,PLS,
+03,EA528,Stansted,base.uk,STN,
+03,EA529,Vaclav Havel,base.cf,PRG,
+03,EA530,Incheon,base.cz,ICN,
+03,EA531,Samana El Catey,base.cd,AZS,
+03,EA532,Casa De Campo,base.cd,LRM,
+03,EA533,Gregorio Luperón,base.cd,POP,
+03,EA534,Punta Cana,base.cd,PUJ,
+03,EA535,Las Américas,base.cd,SDQ,
+03,EA536,Domodedovo,base.ro,DME,
+03,EA537,Pulkovo,base.ro,LED,
+03,EA538,Sheremetyevo,base.ro,SVO,
+03,EA539,Vnukovo,base.ro,VKO,
+03,EA540,O.R. Tambo,base.za,JNB,
+03,EA541,Arlanda,base.se,ARN,
+03,EA542,Landvetter,base.se,GOT,
+03,EA543,Kalmar,base.se,KLR,
+03,EA544,Kallax,base.se,LLA,
+03,EA545,Kungsängen,base.se,NRK,
+03,EA546,Umeå,base.se,UME,
+03,EA547,Zürich-Kloten,base.ch,ZRH,
+03,EA548,Tainan,base.tw,TNN,
+03,EA549,Piarco International,base.tt,POS,
+03,EA550,Carrasco/General Cesareo L. Berisso,base.uy,MVD,
+03,EA551,General Jose Antonio Anzoátegui,base.ve,BLA,
+03,EA552,Jacinto Lara,base.ve,BRM,
+03,EA553,Simón Bolívar,base.ve,CCS,
+03,EA554,Josefa Camejo,base.ve,LSP,
+03,EA555,La Chinita,base.ve,MAR,
+03,EA556,Santiago Mariño,base.ve,PMV,
+03,EA557,General Manuel Carlos Piar,base.ve,PZO,
+03,EA558,Las Flecheras,base.ve,SFD,
+03,EA559,Juan Pablo Perez Alfonso,base.ve,VIG,
+03,EA560,Arturo Michelena International,base.ve,VLN,
+03,EA561,Extranjera,base.et,1Y,
+04,EF001,Pantaco,base.mx,,A
+04,EF002,Valle de México,base.mx,,A
+04,EF003,Tlalnepantla,base.mx,,A
+04,EF004,Lechería,base.mx,,A
+04,EF005,Cuautitlán,base.mx,,A
+04,EF006,Teoloyucan,base.mx,,A
+04,EF007,Huehuetoca,base.mx,,A
+04,EF008,El Salto,base.mx,,A
+04,EF009,Dorantes,base.mx,,A
+04,EF010,Cruz Azul,base.mx,,A
+04,EF011,Tolteca,base.mx,,A
+04,EF012,Tula,base.mx,,A
+04,EF013,San Juan del Rio,base.mx,,A
+04,EF014,Coachiti,base.mx,,A
+04,EF015,El Tunal,base.mx,,A
+04,EF016,Apaseo,base.mx,,A
+04,EF017,Celaya,base.mx,,A
+04,EF018,Crespo,base.mx,,A
+04,EF019,Cortázar,base.mx,,A
+04,EF020,Villagrán,base.mx,,A
+04,EF021,Molino Sarabia,base.mx,,A
+04,EF022,Univex,base.mx,,A
+04,EF023,Salamanca,base.mx,,A
+04,EF024,Chico,base.mx,,A
+04,EF025,Irapuato,base.mx,,A
+04,EF026,Arandas,base.mx,,A
+04,EF027,Copalillo,base.mx,,A
+04,EF028,Vieyra,base.mx,,A
+04,EF029,Villalobos,base.mx,,A
+04,EF030,Pico de Oro,base.mx,,A
+04,EF031,El Cerrito,base.mx,,A
+04,EF032,Silao,base.mx,,A
+04,EF033,Nápoles,base.mx,,A
+04,EF034,Trinidad,base.mx,,A
+04,EF035,León,base.mx,,A
+04,EF036,La Mora,base.mx,,A
+04,EF037,El Potrerito,base.mx,,A
+04,EF038,San Francisco del Rincón,base.mx,,A
+04,EF039,Guanajal,base.mx,,A
+04,EF040,San Bartolo,base.mx,,A
+04,EF041,Pedrito,base.mx,,A
+04,EF042,Carolina,base.mx,,A
+04,EF043,Corral Blanco,base.mx,,A
+04,EF044,Loma,base.mx,,A
+04,EF045,Lagos de Moreno,base.mx,,A
+04,EF046,Mira,base.mx,,A
+04,EF047,Los Salas,base.mx,,A
+04,EF048,Placa KM. A-503,base.mx,,A
+04,EF049,Castro,base.mx,,A
+04,EF050,Doble,base.mx,,A
+04,EF051,Santa Maria de Enmedio,base.mx,,A
+04,EF052,San Juan de los Lagos,base.mx,,A
+04,EF053,Placa KM. A-529,base.mx,,A
+04,EF054,Encarnación,base.mx,,A
+04,EF055,El Tigre,base.mx,,A
+04,EF056,Peruelas,base.mx,,A
+04,EF057,Arellano,base.mx,,A
+04,EF058,Aguascalientes,base.mx,,A
+04,EF059,Placa KM. A-592,base.mx,,A
+04,EF060,Chicalote,base.mx,,A
+04,EF061,Garabato,base.mx,,A
+04,EF062,Pabellón,base.mx,,A
+04,EF063,Rincón de Romos,base.mx,,A
+04,EF064,Punta,base.mx,,A
+04,EF065,Adames,base.mx,,A
+04,EF066,Berriozábal,base.mx,,A
+04,EF067,Tlacotes,base.mx,,A
+04,EF068,Palmira,base.mx,,A
+04,EF069,Trancoso,base.mx,,A
+04,EF070,San Gerónimo,base.mx,,A
+04,EF071,Rafael S. Martinez,base.mx,,A
+04,EF072,Zacatecas,base.mx,,A
+04,EF073,El Brillo,base.mx,,A
+04,EF074,Pimienta,base.mx,,A
+04,EF075,Morelos,base.mx,,A
+04,EF076,Victor Rosales,base.mx,,A
+04,EF077,Ojuelos,base.mx,,A
+04,EF078,Fresnillo,base.mx,,A
+04,EF079,Mendoza,base.mx,,A
+04,EF080,Gutiérrez,base.mx,,A
+04,EF081,Mezquite,base.mx,,A
+04,EF082,El Saucillo,base.mx,,A
+04,EF083,Felipe Pescador,base.mx,,A
+04,EF084,Cedro,base.mx,,A
+04,EF085,Edmundo,base.mx,,A
+04,EF086,La Colorada,base.mx,,A
+04,EF087,Urbieta,base.mx,,A
+04,EF088,Pacheco,base.mx,,A
+04,EF089,Alamillo,base.mx,,A
+04,EF090,La Sección,base.mx,,A
+04,EF091,Dpal,base.mx,,A
+04,EF092,Carlos,base.mx,,A
+04,EF093,Camacho,base.mx,,A
+04,EF094,Fuertes,base.mx,,A
+04,EF095,San Isidro,base.mx,,A
+04,EF096,Symon,base.mx,,A
+04,EF097,Ryvas,base.mx,,A
+04,EF098,Acacio,base.mx,,A
+04,EF099,La Mancha,base.mx,,A
+04,EF100,Darías,base.mx,,A
+04,EF101,Calvo,base.mx,,A
+04,EF102,El Centinela,base.mx,,A
+04,EF103,Peralta,base.mx,,A
+04,EF104,Otto,base.mx,,A
+04,EF105,La Flor,base.mx,,A
+04,EF106,Jimulco,base.mx,,A
+04,EF107,Los Trizar,base.mx,,A
+04,EF108,Jalisco,base.mx,,A
+04,EF109,Amador,base.mx,,A
+04,EF110,Picardías,base.mx,,A
+04,EF111,Nazareno,base.mx,,A
+04,EF112,Mieleras,base.mx,,A
+04,EF113,La Perla,base.mx,,A
+04,EF114,Torreón,base.mx,,A
+04,EF115,Torreón,base.mx,,A
+04,EF116,AI. IANZA,base.mx,,A
+04,EF117,Gomez Palacio,base.mx,,A
+04,EF118,El Vergel,base.mx,,A
+04,EF119,NOE,base.mx,,A
+04,EF120,Cadena,base.mx,,A
+04,EF121,Maravasco,base.mx,,A
+04,EF122,Bermejillo,base.mx,,A
+04,EF123,Sierrita,base.mx,,A
+04,EF124,Peronal,base.mx,,A
+04,EF125,Banderas,base.mx,,A
+04,EF126,Conejos,base.mx,,A
+04,EF127,El Bolsón,base.mx,,A
+04,EF128,Yermo,base.mx,,A
+04,EF129,Ceballos,base.mx,,A
+04,EF130,Zavalza,base.mx,,A
+04,EF131,Escalón,base.mx,,A
+04,EF132,Asunsolo,base.mx,,A
+04,EF133,Rellano,base.mx,,A
+04,EF134,Mugoz,base.mx,,A
+04,EF135,Corralitos,base.mx,,A
+04,EF136,Lolita,base.mx,,A
+04,EF137,Jimenez,base.mx,,A
+04,EF138,La Reforma,base.mx,,A
+04,EF139,Díaz,base.mx,,A
+04,EF140,La Enramada,base.mx,,A
+04,EF141,Florido,base.mx,,A
+04,EF142,Santa Rosalía Camargo,base.mx,,A
+04,EF143,La Sección,base.mx,,A
+04,EF144,La Cruz,base.mx,,A
+04,EF145,Aurelio,base.mx,,A
+04,EF146,Concho,base.mx,,A
+04,EF147,Saucillo,base.mx,,A
+04,EF148,Armendáriz,base.mx,,A
+04,EF149,Rosetilla,base.mx,,A
+04,EF150,Las Delicias,base.mx,,A
+04,EF151,Meoqui,base.mx,,A
+04,EF152,Consuelo,base.mx,,A
+04,EF153,Hondonada,base.mx,,A
+04,EF154,Bachimba,base.mx,,A
+04,EF155,Abraham González,base.mx,,A
+04,EF156,Francisco Villa,base.mx,,A
+04,EF157,Horcasitas,base.mx,,A
+04,EF158,Los Martinez,base.mx,,A
+04,EF159,Mapula,base.mx,,A
+04,EF160,Alberto,base.mx,,A
+04,EF161,Morse,base.mx,,A
+04,EF162,Tabalaopa,base.mx,,A
+04,EF163,Chihuahua,base.mx,,A
+04,EF164,Cuilty,base.mx,,A
+04,EF165,Corral,base.mx,,A
+04,EF166,Molinar,base.mx,,A
+04,EF167,Terrazas,base.mx,,A
+04,EF168,Sauz,base.mx,,A
+04,EF169,Pirale,base.mx,,A
+04,EF170,Encinillas,base.mx,,A
+04,EF171,Parrita,base.mx,,A
+04,EF172,Ojo Laguna,base.mx,,A
+04,EF173,Arados,base.mx,,A
+04,EF174,Mocho,base.mx,,A
+04,EF175,Loaeza,base.mx,,A
+04,EF176,Gallego,base.mx,,A
+04,EF177,El Sueco,base.mx,,A
+04,EF178,Chavatito,base.mx,,A
+04,EF179,Moctezuma,base.mx,,A
+04,EF180,Las Minas,base.mx,,A
+04,EF181,Vado,base.mx,,A
+04,EF182,Carrizal,base.mx,,A
+04,EF183,Ahumada,base.mx,,A
+04,EF184,Juan Jose,base.mx,,A
+04,EF185,Lucero,base.mx,,A
+04,EF186,Ranchería,base.mx,,A
+04,EF187,Candelaria,base.mx,,A
+04,EF188,Los Médanos,base.mx,,A
+04,EF189,Samalayuca,base.mx,,A
+04,EF190,Desierto,base.mx,,A
+04,EF191,Meseta,base.mx,,A
+04,EF192,Ciudad Juárez,base.mx,,A
+04,EF193,Iturbe,base.mx,,AB
+04,EF194,Embarcadero Central,base.mx,,AB
+04,EF195,Tlaxcoapan,base.mx,,AB
+04,EF196,Tetepango,base.mx,,AB
+04,EF197,Valentín,base.mx,,AB
+04,EF198,El Gorrión,base.mx,,AB
+04,EF199,Rosal,base.mx,,AB
+04,EF200,General Zaragoza,base.mx,,AB
+04,EF201,Benito Juárez,base.mx,,AB
+04,EF202,Tlaxiaca,base.mx,,AB
+04,EF203,Tecamatl,base.mx,,AB
+04,EF204,Concepción,base.mx,,AB
+04,EF205,Los Lobos,base.mx,,AC
+04,EF206,Garma,base.mx,,AC
+04,EF207,Valle de Santiago,base.mx,,AC
+04,EF208,Covadonga,base.mx,,AC
+04,EF209,Brande,base.mx,,AC
+04,EF210,La Bolsa,base.mx,,AC
+04,EF211,Jaral del Progreso,base.mx,,AC
+04,EF212,Cuarta Parte,base.mx,,AE
+04,EF213,La Cuesta,base.mx,,AE
+04,EF214,Teresa,base.mx,,AE
+04,EF215,Noche Buena,base.mx,,AE
+04,EF216,Marfol,base.mx,,AE
+04,EF217,Guanajuato,base.mx,,AE
+04,EF218,AEDO,base.mx,,AK
+04,EF219,Dinamita,base.mx,,AK
+04,EF220,Buenavista,base.mx,,Juárez
+04,EF221,Huehuetoca,base.mx,,Juárez
+04,EF222,Tlaltepoxco,base.mx,,Juárez
+04,EF223,Tula,base.mx,,Juárez
+04,EF224,Daxthi,base.mx,,Juárez
+04,EF225,Aragón,base.mx,,Juárez
+04,EF226,Dazu,base.mx,,Juárez
+04,EF227,Pachuquilla,base.mx,,Juárez
+04,EF228,Polotitlan,base.mx,,Juárez
+04,EF229,Palmillas,base.mx,,Juárez
+04,EF230,San Juan del Rio,base.mx,,Juárez
+04,EF231,Ahorcado,base.mx,,Juárez
+04,EF232,La Griega,base.mx,,Juárez
+04,EF233,Querétaro,base.mx,,Juárez
+04,EF234,Valle de México,base.mx,,B
+04,EF235,Lechería,base.mx,,B
+04,EF236,Cuautitlán,base.mx,,B
+04,EF237,Teoloyucan,base.mx,,B
+04,EF238,Huehuetoca,base.mx,,B
+04,EF239,San Sebastián,base.mx,,B
+04,EF240,Apaxco,base.mx,,B
+04,EF241,Vito,base.mx,,B
+04,EF242,Calera,base.mx,,B
+04,EF243,Bojay,base.mx,,B
+04,EF244,Teocalco,base.mx,,B
+04,EF245,Carrasco,base.mx,,B
+04,EF246,Endo,base.mx,,B
+04,EF247,Magua,base.mx,,B
+04,EF248,Sayula,base.mx,,B
+04,EF249,Rancho Nuevo,base.mx,,B
+04,EF250,Escandón,base.mx,,B
+04,EF251,Aragón,base.mx,,B
+04,EF252,Nopala,base.mx,,B
+04,EF253,Mejia,base.mx,,B
+04,EF254,Huichapan,base.mx,,B
+04,EF255,San Jose de Atlan,base.mx,,B
+04,EF256,Atlan,base.mx,,B
+04,EF257,El Zapote,base.mx,,B
+04,EF258,Rayón,base.mx,,B
+04,EF259,Cambalache,base.mx,,B
+04,EF260,Mercader,base.mx,,B
+04,EF261,Bernal,base.mx,,B
+04,EF262,San Nicolás,base.mx,,B
+04,EF263,La Llave,base.mx,,B
+04,EF264,La Fuente,base.mx,,B
+04,EF265,Noria,base.mx,,B
+04,EF266,Viborillas,base.mx,,B
+04,EF267,Fertimex,base.mx,,B
+04,EF268,Las Adjuntas,base.mx,,B
+04,EF269,Mariscala,base.mx,,B
+04,EF270,Cosio,base.mx,,B
+04,EF271,Jocoqui,base.mx,,B
+04,EF272,Escobedo,base.mx,,B
+04,EF273,Comonfort,base.mx,,B
+04,EF274,Rinconcillo,base.mx,,B
+04,EF275,Dolores Hidalgo,base.mx,,B
+04,EF276,Rio Laja,base.mx,,B
+04,EF277,Villa de Reyes,base.mx,,B
+04,EF278,Jesus Maria,base.mx,,B
+04,EF279,La Pila,base.mx,,B
+04,EF280,Esparita,base.mx,,B
+04,EF281,San Luis Potosí,base.mx,,B
+04,EF282,Perasco,base.mx,,B
+04,EF283,Pinto,base.mx,,B
+04,EF284,Arriola,base.mx,,B
+04,EF285,Bocas,base.mx,,B
+04,EF286,Enramada,base.mx,,B
+04,EF287,Moctezuma,base.mx,,B
+04,EF288,Venado,base.mx,,B
+04,EF289,Laborcilla,base.mx,,B
+04,EF290,Charcas,base.mx,,B
+04,EF291,Laguna Seca,base.mx,,B
+04,EF292,El Cubo,base.mx,,B
+04,EF293,Berrendo,base.mx,,B
+04,EF294,La Maroma,base.mx,,B
+04,EF295,Coronados,base.mx,,B
+04,EF296,Madley,base.mx,,B
+04,EF297,Catorce,base.mx,,B
+04,EF298,Poblazon,base.mx,,B
+04,EF299,Collado,base.mx,,B
+04,EF300,Venegas,base.mx,,B
+04,EF301,La Trueba,base.mx,,B
+04,EF302,San Vicente,base.mx,,B
+04,EF303,El Salado,base.mx,,B
+04,EF304,San Salvador,base.mx,,B
+04,EF305,La Ventura,base.mx,,B
+04,EF306,Huron,base.mx,,B
+04,EF307,Santa Elena,base.mx,,B
+04,EF308,Ledezma,base.mx,,B
+04,EF309,La Zacatera,base.mx,,B
+04,EF310,Gomez Farías,base.mx,,B
+04,EF311,San Miguel,base.mx,,B
+04,EF312,Guillermo,base.mx,,B
+04,EF313,El Cobre,base.mx,,B
+04,EF314,Benjamin Méndez,base.mx,,B
+04,EF315,Agua Nueva,base.mx,,B
+04,EF316,Encantada,base.mx,,B
+04,EF317,Angostura,base.mx,,B
+04,EF318,Saltillo,base.mx,,B
+04,EF319,Almacenes,base.mx,,B
+04,EF320,ZINCAMEX,base.mx,,B
+04,EF321,Rojas,base.mx,,B
+04,EF322,Ramiro E. Martinez,base.mx,,B
+04,EF323,Ramos Arizpe,base.mx,,B
+04,EF324,Santa Maria,base.mx,,B
+04,EF325,Ojo Caliente,base.mx,,B
+04,EF326,Higueras,base.mx,,B
+04,EF327,La Mariposa,base.mx,,B
+04,EF328,Rinconada,base.mx,,B
+04,EF329,Los Fierros,base.mx,,B
+04,EF330,Soledad,base.mx,,B
+04,EF331,Garcia,base.mx,,B
+04,EF332,Alcali,base.mx,,B
+04,EF333,Durazno,base.mx,,B
+04,EF334,Santa Catarina,base.mx,,B
+04,EF335,Leona,base.mx,,B
+04,EF336,Monterrey,base.mx,,B
+04,EF337,Cortavia 9,base.mx,,B
+04,EF338,Ramón Travieso,base.mx,,B
+04,EF339,Topo,base.mx,,B
+04,EF340,Leal,base.mx,,B
+04,EF341,Salinas Victoria,base.mx,,B
+04,EF342,Morales,base.mx,,B
+04,EF343,El Puerto,base.mx,,B
+04,EF344,Álamo,base.mx,,B
+04,EF345,Villaldama,base.mx,,B
+04,EF346,Bustamante,base.mx,,B
+04,EF347,Golondrinas,base.mx,,B
+04,EF348,Candela,base.mx,,B
+04,EF349,Brasil,base.mx,,B
+04,EF350,Lampazos,base.mx,,B
+04,EF351,Naranjo,base.mx,,B
+04,EF352,Rodriguez,base.mx,,B
+04,EF353,Anáhuac,base.mx,,B
+04,EF354,Huizachito,base.mx,,B
+04,EF355,Jarita,base.mx,,B
+04,EF356,Sanchez,base.mx,,B
+04,EF357,Sección Sanchez,base.mx,,B
+04,EF358,Nuevo Laredo,base.mx,,B
+04,EF359,Montelongo,base.mx,,BA
+04,EF360,Delgadillo,base.mx,,BA
+04,EF361,Siete Reales,base.mx,,BA
+04,EF362,Lourdes,base.mx,,BA
+04,EF363,San Luis de la Paz,base.mx,,BA
+04,EF364,Pozos,base.mx,,BA
+04,EF365,Vanegas de Abajo,base.mx,,BB
+04,EF366,Tepiche,base.mx,,BB
+04,EF367,San Isidro,base.mx,,BB
+04,EF368,Cedral,base.mx,,BB
+04,EF369,Las Tuzas,base.mx,,BB
+04,EF370,La Cabra,base.mx,,BB
+04,EF371,San Jose de las Trojes,base.mx,,BB
+04,EF372,Matehuala,base.mx,,BB
+04,EF373,Chichimequillas,base.mx,,BC
+04,EF374,Puerto Carrozas,base.mx,,BC
+04,EF375,San José Iturbide,base.mx,,BC
+04,EF376,Presa de la Cebada,base.mx,,BC
+04,EF377,Ing. Buchaman Lopez,base.mx,,BC
+04,EF378,Piedra de Lumbre,base.mx,,BC
+04,EF379,Parritas,base.mx,,BC
+04,EF380,Melchor,base.mx,,BC
+04,EF381,San Felipe,base.mx,,BC
+04,EF382,Pronapade,base.mx,,BC
+04,EF383,San Miguel Allende,base.mx,,BD
+04,EF384,Josefa O. de Domínguez,base.mx,,BD
+04,EF385,Los Garcia,base.mx,,BF
+04,EF386,Escobedo,base.mx,,BF
+04,EF387,Salitre,base.mx,,BG
+04,EF388,Melville,base.mx,,BG
+04,EF389,Las Cotuchas,base.mx,,BG
+04,EF390,Jazminal,base.mx,,BG
+04,EF391,San Carlos,base.mx,,BG
+04,EF392,San Miguel,base.mx,,BG
+04,EF393,Avalos,base.mx,,BG
+04,EF394,Margarita,base.mx,,BG
+04,EF395,Nuevo Laredo,base.mx,,BJ
+04,EF396,San Luis Potosí,base.mx,,BL
+04,EF397,Buenavista,base.mx,,Morelos
+04,EF398,Huehuetoca,base.mx,,Morelos
+04,EF399,Tlaltepoxco,base.mx,,Morelos
+04,EF400,Tula,base.mx,,Morelos
+04,EF401,BAXTHI,base.mx,,Morelos
+04,EF402,Aragón,base.mx,,Morelos
+04,EF403,Dañu,base.mx,,Morelos
+04,EF404,Pachuquilla,base.mx,,Morelos
+04,EF405,Polotitlan,base.mx,,Morelos
+04,EF406,Palmillas,base.mx,,Morelos
+04,EF407,San Juan del Rio,base.mx,,Morelos
+04,EF408,Ahorcado,base.mx,,Morelos
+04,EF409,La Griega,base.mx,,Morelos
+04,EF410,Querétaro,base.mx,,Morelos
+04,EF411,Julia,base.mx,,C
+04,EF412,Los Morales,base.mx,,C
+04,EF413,San Pedro de los Pinos,base.mx,,C
+04,EF414,Olivar,base.mx,,C
+04,EF415,Contreras,base.mx,,C
+04,EF416,Eslava,base.mx,,C
+04,EF417,Ajusco,base.mx,,C
+04,EF418,Parres,base.mx,,C
+04,EF419,Cima,base.mx,,C
+04,EF420,Toro,base.mx,,C
+04,EF421,Tezoyo,base.mx,,C
+04,EF422,Tres Cumbres,base.mx,,C
+04,EF423,El Parque,base.mx,,C
+04,EF424,Alarcón,base.mx,,C
+04,EF425,Ramón,base.mx,,C
+04,EF426,Cuernavaca,base.mx,,C
+04,EF427,Plama KM. C-126,base.mx,,C
+04,EF428,Mango,base.mx,,C
+04,EF429,Emiliano Zapata,base.mx,,C
+04,EF430,Tezoyuca,base.mx,,C
+04,EF431,Tetecalita,base.mx,,C
+04,EF432,San Miguel Treinta,base.mx,,C
+04,EF433,Treinta,base.mx,,C
+04,EF434,Juan Pagaza,base.mx,,C
+04,EF435,Hermosa,base.mx,,C
+04,EF436,Vidal,base.mx,,C
+04,EF437,Puente de Ixtla,base.mx,,C
+04,EF438,Cacahuamilpa,base.mx,,C
+04,EF439,Cajones,base.mx,,C
+04,EF440,El Sureño,base.mx,,C
+04,EF441,Casahuatlan,base.mx,,C
+04,EF442,Santa Fe,base.mx,,C
+04,EF443,Samano,base.mx,,C
+04,EF444,Vista,base.mx,,C
+04,EF445,Pimentel,base.mx,,C
+04,EF446,Los Amantes,base.mx,,C
+04,EF447,Naranjo,base.mx,,C
+04,EF448,Iguala,base.mx,,C
+04,EF449,Metlapa,base.mx,,C
+04,EF450,Mextitlan,base.mx,,C
+04,EF451,Xonacatla,base.mx,,C
+04,EF452,Cocula,base.mx,,C
+04,EF453,El Puente,base.mx,,C
+04,EF454,Apipilulco,base.mx,,C
+04,EF455,Tlanipantlan,base.mx,,C
+04,EF456,Olea,base.mx,,C
+04,EF457,Durango,base.mx,,DA
+04,EF458,Labor,base.mx,,DA
+04,EF459,Málaga,base.mx,,DA
+04,EF460,El Salvador,base.mx,,DA
+04,EF461,Chorro,base.mx,,DA
+04,EF462,Francisco I. Madero,base.mx,,DA
+04,EF463,Guadalupe Victoria,base.mx,,DA
+04,EF464,Calixto Contreras,base.mx,,DA
+04,EF465,Ignacio Allende,base.mx,,DA
+04,EF466,Luis Moya,base.mx,,DA
+04,EF467,Progreso,base.mx,,DA
+04,EF468,Colonia Independencia,base.mx,,DA
+04,EF469,Placa KM. DA-114,base.mx,,DA
+04,EF470,Yerbanis,base.mx,,DA
+04,EF471,Chupaderos,base.mx,,DA
+04,EF472,Pasaje,base.mx,,DA
+04,EF473,El Centro,base.mx,,DA
+04,EF474,Agua Vieja,base.mx,,DA
+04,EF475,Las Mercedes,base.mx,,DA
+04,EF476,Pedricera,base.mx,,DA
+04,EF477,Huarichi,base.mx,,DA
+04,EF478,Diego,base.mx,,DA
+04,EF479,Chocolate,base.mx,,DA
+04,EF480,Placa KM. DA-219,base.mx,,DA
+04,EF481,La Goma,base.mx,,DA
+04,EF482,Ejido Monterrey,base.mx,,DA
+04,EF483,Villa Juárez,base.mx,,DA
+04,EF484,Rio Nazas,base.mx,,DA
+04,EF485,Alianza,base.mx,,DA
+04,EF486,Pedrera KM. DB-10,base.mx,,DB
+04,EF487,Casa Blanca,base.mx,,DB
+04,EF488,Morcillo,base.mx,,DB
+04,EF489,Ranchoya,base.mx,,DB
+04,EF490,Carpintero,base.mx,,DB
+04,EF491,El Sábalo,base.mx,,DB
+04,EF492,Nicolás Bravo,base.mx,,DB
+04,EF493,Lucia,base.mx,,DB
+04,EF494,La Granja,base.mx,,DB
+04,EF495,Canatlan,base.mx,,DB
+04,EF496,Pozole,base.mx,,DB
+04,EF497,Los Pinos,base.mx,,DB
+04,EF498,Don Hilario,base.mx,,DB
+04,EF499,Las Olas,base.mx,,DB
+04,EF500,La Soledad,base.mx,,DB
+04,EF501,Guatimape,base.mx,,DB
+04,EF502,Esfuerzos Unidos,base.mx,,DB
+04,EF503,Alisos,base.mx,,DB
+04,EF504,Nuevo Ideal,base.mx,,DB
+04,EF505,Angelita,base.mx,,DB
+04,EF506,Las Flores,base.mx,,DB
+04,EF507,Chinacates,base.mx,,DB
+04,EF508,El Jaguey,base.mx,,DB
+04,EF509,Francisco Javier Leyva,base.mx,,DB
+04,EF510,Huizache,base.mx,,DB
+04,EF511,Placa KM. DB-157,base.mx,,DB
+04,EF512,Santiago Papasquiaro,base.mx,,DB
+04,EF513,Tambor,base.mx,,DB
+04,EF514,Barrazas,base.mx,,DB
+04,EF515,El Barrial,base.mx,,DB
+04,EF516,Hervideros,base.mx,,DB
+04,EF517,Los Herreras,base.mx,,DB
+04,EF518,Pedrera KM. DB-187,base.mx,,DB
+04,EF519,Pascuales,base.mx,,DB
+04,EF520,Manqueros,base.mx,,DB
+04,EF521,Los Corrales,base.mx,,DB
+04,EF522,Sandias,base.mx,,DB
+04,EF523,La Candela,base.mx,,DB
+04,EF524,El Presidio,base.mx,,DB
+04,EF525,Escape Presidio,base.mx,,DB
+04,EF526,Carreras,base.mx,,DB
+04,EF527,Tepehuanes,base.mx,,DB
+04,EF528,Central Camionera,base.mx,,DC
+04,EF529,Dalila,base.mx,,DC
+04,EF530,Centauro,base.mx,,DC
+04,EF531,Guadiana,base.mx,,DC
+04,EF532,Tuitan,base.mx,,DC
+04,EF533,Brena,base.mx,,DC
+04,EF534,Poanas,base.mx,,DC
+04,EF535,Parrilla,base.mx,,DC
+04,EF536,Vicente Guerrero,base.mx,,DC
+04,EF537,San Jose del Molino,base.mx,,DC
+04,EF538,El Súchil,base.mx,,DC
+04,EF539,Bualterio,base.mx,,DC
+04,EF540,Canutillo,base.mx,,DC
+04,EF541,El Cerrito,base.mx,,DC
+04,EF542,Vergelitos,base.mx,,DC
+04,EF543,San Pascual,base.mx,,DC
+04,EF544,Lodemena,base.mx,,DC
+04,EF545,La Parada,base.mx,,DC
+04,EF546,Abrego,base.mx,,DC
+04,EF547,Frio,base.mx,,DC
+04,EF548,Felipe Carrillo Puerto,base.mx,,DC
+04,EF549,El Arenal,base.mx,,DC
+04,EF550,Cantuna,base.mx,,DC
+04,EF551,El Fresno,base.mx,,DC
+04,EF552,El Mirasol,base.mx,,DC
+04,EF553,Sain Alto,base.mx,,DC
+04,EF554,Santa Mónica,base.mx,,DC
+04,EF555,Virata,base.mx,,DC
+04,EF556,Pastelera,base.mx,,DC
+04,EF557,Felipe,base.mx,,DC
+04,EF558,Rio Grande,base.mx,,DC
+04,EF559,Indios,base.mx,,DC
+04,EF560,Tetillas,base.mx,,DC
+04,EF561,Picotello,base.mx,,DC
+04,EF562,Las Cuatro Ciénegas,base.mx,,DC
+04,EF563,La Vieja,base.mx,,DC
+04,EF564,Baravito,base.mx,,DE
+04,EF565,Placa KM. DE-17,base.mx,,DE
+04,EF566,Cieneguita,base.mx,,DE
+04,EF567,Nevería,base.mx,,DE
+04,EF568,Palos Colorados,base.mx,,DE
+04,EF569,Rio Chico,base.mx,,DE
+04,EF570,Otinapa,base.mx,,DE
+04,EF571,Jarocho,base.mx,,DE
+04,EF572,El Fuerte,base.mx,,DE
+04,EF573,Cocona,base.mx,,DE
+04,EF574,El Chicle,base.mx,,DE
+04,EF575,Purísima,base.mx,,DE
+04,EF576,Placa KM. DE-90,base.mx,,DE
+04,EF577,Los Artículos,base.mx,,DE
+04,EF578,El Toro,base.mx,,DE
+04,EF579,Borcelano,base.mx,,DE
+04,EF580,Llano Piocode,base.mx,,DE
+04,EF581,Cruz de Piedra,base.mx,,DE
+04,EF582,Coyotes,base.mx,,DE
+04,EF583,Bajío Atascoso,base.mx,,DE
+04,EF584,Los Negros,base.mx,,DE
+04,EF585,Aserraderos,base.mx,,DE
+04,EF586,Ramón Barajas,base.mx,,DF
+04,EF587,Sombrerete,base.mx,,DF
+04,EF588,Asarco,base.mx,,DM
+04,EF589,Velardera,base.mx,,DM
+04,EF590,Navíos Viejos,base.mx,,DN
+04,EF591,El Tanque,base.mx,,DN
+04,EF592,Tecuan,base.mx,,DN
+04,EF593,Los Bancos,base.mx,,DN
+04,EF594,La Venada,base.mx,,DN
+04,EF595,Ciénega de los Caballos,base.mx,,DN
+04,EF596,Ardillon,base.mx,,DN
+04,EF597,Encinal,base.mx,,DN
+04,EF598,La Cruz,base.mx,,DN
+04,EF599,Rebocijo,base.mx,,DN
+04,EF600,Santa Rosa,base.mx,,E
+04,EF601,Tres Jagueyes,base.mx,,E
+04,EF602,Cartago,base.mx,,E
+04,EF603,Tepeaca,base.mx,,E
+04,EF604,Ajajalpan,base.mx,,E
+04,EF605,Buenaventura,base.mx,,E
+04,EF606,San Simón,base.mx,,E
+04,EF607,Zoyaoetlayoca,base.mx,,E
+04,EF608,Perro Rubín,base.mx,,E
+04,EF609,Rosendo Marquez,base.mx,,E
+04,EF610,Huixcolotla,base.mx,,E
+04,EF611,Tecamachalco,base.mx,,E
+04,EF612,Alseseca,base.mx,,E
+04,EF613,Las Animas,base.mx,,E
+04,EF614,Rancho Chico,base.mx,,E
+04,EF615,Tlacotepec,base.mx,,E
+04,EF616,Tlacoyalco,base.mx,,E
+04,EF617,Libertad,base.mx,,E
+04,EF618,Pozoltepec,base.mx,,E
+04,EF619,Temalacayuca,base.mx,,E
+04,EF620,Tepanco,base.mx,,E
+04,EF621,Cuayucatepec,base.mx,,E
+04,EF622,Patio Nuevo Carnero,base.mx,,E
+04,EF623,Carnero,base.mx,,E
+04,EF624,Tehuacán,base.mx,,E
+04,EF625,La Huerta,base.mx,,E
+04,EF626,Sanchez,base.mx,,E
+04,EF627,Altepexi,base.mx,,E
+04,EF628,San Sebastián,base.mx,,E
+04,EF629,Nopala,base.mx,,E
+04,EF630,Venta Salada,base.mx,,E
+04,EF631,Aldama,base.mx,,E
+04,EF632,San Antonio,base.mx,,E
+04,EF633,Ignacio Mejia,base.mx,,E
+04,EF634,Mejia Viejo,base.mx,,E
+04,EF635,Los Cues,base.mx,,E
+04,EF636,Tecomavaca,base.mx,,E
+04,EF637,Quiotepec,base.mx,,E
+04,EF638,Tanque KM. E-237,base.mx,,E
+04,EF639,Los Obos,base.mx,,E
+04,EF640,La Venta,base.mx,,E
+04,EF641,Cuicatlan,base.mx,,E
+04,EF642,San Pedrito,base.mx,,E
+04,EF643,Tomellin,base.mx,,E
+04,EF644,Organal,base.mx,,E
+04,EF645,Almoloyas,base.mx,,E
+04,EF646,Venado,base.mx,,E
+04,EF647,Santa Catarina,base.mx,,E
+04,EF648,Anona,base.mx,,E
+04,EF649,Parían,base.mx,,E
+04,EF650,Escondida,base.mx,,E
+04,EF651,Placa KM. E-318,base.mx,,E
+04,EF652,Las Bedas,base.mx,,E
+04,EF653,Telixtlahuaca,base.mx,,E
+04,EF654,Huitzo,base.mx,,E
+04,EF655,Sulchiquitongo,base.mx,,E
+04,EF656,Mixteca,base.mx,,E
+04,EF657,Lachixolana,base.mx,,E
+04,EF658,Don Benito,base.mx,,E
+04,EF659,Magdalena,base.mx,,E
+04,EF660,Etla,base.mx,,E
+04,EF661,Magote,base.mx,,E
+04,EF662,Hacienda Blanca,base.mx,,E
+04,EF663,Oaxaca,base.mx,,E
+04,EF664,Negritos,base.mx,,E
+04,EF665,El Tule,base.mx,,E
+04,EF666,Guendulain,base.mx,,E
+04,EF667,Guelece,base.mx,,E
+04,EF668,Abasolo,base.mx,,E
+04,EF669,Guelavia,base.mx,,E
+04,EF670,Tlacolula,base.mx,,E
+04,EF671,Miahuatlan,base.mx,,EA
+04,EF672,Carmen,base.mx,,EA
+04,EF673,Cabras,base.mx,,EA
+04,EF674,Llano Grande de Linares,base.mx,,EA
+04,EF675,La Defensa,base.mx,,EA
+04,EF676,Cañada,base.mx,,EA
+04,EF677,San Antonio Soledad,base.mx,,EA
+04,EF678,Garcias,base.mx,,EA
+04,EF679,El Salado,base.mx,,EA
+04,EF680,Amozoquillo,base.mx,,EA
+04,EF681,Esperanza,base.mx,,EA
+04,EF682,XOXO,base.mx,,EB
+04,EF683,San Isidro,base.mx,,EB
+04,EF684,Jalpan,base.mx,,EB
+04,EF685,Zaachila,base.mx,,EB
+04,EF686,Trinidad,base.mx,,EB
+04,EF687,Cienega de los Caballos,base.mx,,EB
+04,EF688,Zimatlan,base.mx,,EB
+04,EF689,San Nicolás,base.mx,,EB
+04,EF690,San Pablo,base.mx,,EB
+04,EF691,Santa Inés Yatzechi,base.mx,,EB
+04,EF692,Santiago,base.mx,,EB
+04,EF693,Ocotlán,base.mx,,EB
+04,EF694,Guebesche,base.mx,,EB
+04,EF695,La Cima,base.mx,,EB
+04,EF696,Taviche,base.mx,,EB
+04,EF697,Las Puentes,base.mx,,F
+04,EF698,San Nicolás,base.mx,,F
+04,EF699,LaGrange,base.mx,,F
+04,EF700,Apodaca,base.mx,,F
+04,EF701,Palma,base.mx,,F
+04,EF702,Pesquería,base.mx,,F
+04,EF703,Francisco Villa Pesquería,base.mx,,F
+04,EF704,Lobos,base.mx,,F
+04,EF705,San Juan,base.mx,,F
+04,EF706,Milpa,base.mx,,F
+04,EF707,Ayancual,base.mx,,F
+04,EF708,AltaVista,base.mx,,F
+04,EF709,Ramones,base.mx,,F
+04,EF710,Loma,base.mx,,F
+04,EF711,Barretosa,base.mx,,F
+04,EF712,Herreras,base.mx,,F
+04,EF713,La Laja,base.mx,,F
+04,EF714,La Palmita,base.mx,,F
+04,EF715,Aldamas,base.mx,,F
+04,EF716,Doctos Coss,base.mx,,F
+04,EF717,Zacate,base.mx,,F
+04,EF718,Arroyo Lobo,base.mx,,F
+04,EF719,Ochoa,base.mx,,F
+04,EF720,Camargo,base.mx,,F
+04,EF721,Nuevo Cadillo,base.mx,,F
+04,EF722,Valadeces,base.mx,,F
+04,EF723,Los Villarreas,base.mx,,F
+04,EF724,Gustavo Díaz Ordaz,base.mx,,F
+04,EF725,Venecia,base.mx,,F
+04,EF726,Los Altos,base.mx,,F
+04,EF727,Anguelles,base.mx,,F
+04,EF728,Sinaí,base.mx,,F
+04,EF729,Anzalduas,base.mx,,F
+04,EF730,Barita,base.mx,,F
+04,EF731,Reynosa,base.mx,,F
+04,EF732,Reynosa,base.mx,,F
+04,EF733,Corrales,base.mx,,F
+04,EF734,Alacranes,base.mx,,F
+04,EF735,Rio Bravo,base.mx,,F
+04,EF736,Celulosa,base.mx,,F
+04,EF737,Tenacitas,base.mx,,F
+04,EF738,Charco Azul,base.mx,,F
+04,EF739,Canales,base.mx,,F
+04,EF740,Ebanito Nuevo,base.mx,,F
+04,EF741,Los Olmos,base.mx,,F
+04,EF742,Control,base.mx,,F
+04,EF743,Ramirez,base.mx,,F
+04,EF744,Capote,base.mx,,F
+04,EF745,Timones,base.mx,,F
+04,EF746,Sandoval,base.mx,,F
+04,EF747,La Gloria,base.mx,,F
+04,EF748,Rosita,base.mx,,F
+04,EF749,Matamoros,base.mx,,F
+04,EF750,Coatzacoalcos,base.mx,,FA
+04,EF751,Ing. A. Lira Arciniega,base.mx,,FA
+04,EF752,Cangrejera,base.mx,,FA
+04,EF753,El Chapo,base.mx,,FA
+04,EF754,Cuichapa,base.mx,,FA
+04,EF755,Acalapa,base.mx,,FA
+04,EF756,Pueblo Viejo,base.mx,,FA
+04,EF757,Cárdenas,base.mx,,FA
+04,EF758,Tancochapa,base.mx,,FA
+04,EF759,Rueda,base.mx,,FA
+04,EF760,El Guanal,base.mx,,FA
+04,EF761,Héroe de Macozari,base.mx,,FA
+04,EF762,Gaytán,base.mx,,FA
+04,EF763,Mosquitero,base.mx,,FA
+04,EF764,Zanapa,base.mx,,FA
+04,EF765,Ing. Roberto Ayala,base.mx,,FA
+04,EF766,Mezcalapa,base.mx,,FA
+04,EF767,San Manuel,base.mx,,FA
+04,EF768,El Porvenir,base.mx,,FA
+04,EF769,La Crimea,base.mx,,FA
+04,EF770,Camoapa,base.mx,,FA
+04,EF771,Cardona,base.mx,,FA
+04,EF772,Juárez,base.mx,,FA
+04,EF773,Joaquín Gutiérrez,base.mx,,FA
+04,EF774,Pichucalco,base.mx,,FA
+04,EF775,Teapa,base.mx,,FA
+04,EF776,Tacotalpa,base.mx,,FA
+04,EF777,Poana,base.mx,,FA
+04,EF778,Lomas Tristes,base.mx,,FA
+04,EF779,Chango Santo,base.mx,,FA
+04,EF780,González,base.mx,,FA
+04,EF781,Macuspana,base.mx,,FA
+04,EF782,Agua Blanca,base.mx,,FA
+04,EF783,Pino Suarez,base.mx,,FA
+04,EF784,El Zopo,base.mx,,FA
+04,EF785,El Ceibo,base.mx,,FA
+04,EF786,Salto de Agua,base.mx,,FA
+04,EF787,Dos Arroyos,base.mx,,FA
+04,EF788,La Gloria,base.mx,,FA
+04,EF789,Los Llanos,base.mx,,FA
+04,EF790,La Unión,base.mx,,FA
+04,EF791,Palenque,base.mx,,FA
+04,EF792,San Marcos,base.mx,,FA
+04,EF793,Lacandón,base.mx,,FA
+04,EF794,San Agustín,base.mx,,FA
+04,EF795,Placa KM. FA-363,base.mx,,FA
+04,EF796,Chacamax,base.mx,,FA
+04,EF797,Zapata,base.mx,,FA
+04,EF798,Boca del Cerro,base.mx,,FA
+04,EF799,Tenosique,base.mx,,FA
+04,EF800,Esperanza,base.mx,,FA
+04,EF801,Mactun,base.mx,,FA
+04,EF802,El Águila,base.mx,,FA
+04,EF803,Barita,base.mx,,FA
+04,EF804,El Pozo,base.mx,,FA
+04,EF805,San Pedro,base.mx,,FA
+04,EF806,El Triunfo,base.mx,,FA
+04,EF807,La Micotea,base.mx,,FA
+04,EF808,El Naranjo,base.mx,,FA
+04,EF809,Paraíso,base.mx,,FA
+04,EF810,Pajaral,base.mx,,FA
+04,EF811,Candelaria,base.mx,,FA
+04,EF812,Peje Lagarto,base.mx,,FA
+04,EF813,Miguel Alemán,base.mx,,FA
+04,EF814,Luna,base.mx,,FA
+04,EF815,Don Samuel,base.mx,,FA
+04,EF816,Hard,base.mx,,FA
+04,EF817,División Norte,base.mx,,FA
+04,EF818,Escarcega,base.mx,,FA
+04,EF819,Colorado,base.mx,,FA
+04,EF820,5 de Febrero,base.mx,,FA
+04,EF821,Pixoyal,base.mx,,FA
+04,EF822,Carrillo Puerto,base.mx,,FA
+04,EF823,Pustunich,base.mx,,FA
+04,EF824,San Dimas,base.mx,,FA
+04,EF825,San Juan Carpizo,base.mx,,FA
+04,EF826,Arellano,base.mx,,FA
+04,EF827,Placa KM. FA-656,base.mx,,FA
+04,EF828,Santa Cruz,base.mx,,FA
+04,EF829,Hool,base.mx,,FA
+04,EF830,Yixmucuy,base.mx,,FA
+04,EF831,Uayamon,base.mx,,FA
+04,EF832,Mucuychacan,base.mx,,FA
+04,EF833,Placa KM. FA-712,base.mx,,FA
+04,EF834,China,base.mx,,FA
+04,EF835,Campeche,base.mx,,FA
+04,EF836,Koben,base.mx,,FA
+04,EF837,Hampoldi,base.mx,,FA
+04,EF838,Managua,base.mx,,FA
+04,EF839,Tenabo,base.mx,,FA
+04,EF840,Pomuch,base.mx,,FA
+04,EF841,Hecelchakan,base.mx,,FA
+04,EF842,Pocboc,base.mx,,FA
+04,EF843,Dzitbalche,base.mx,,FA
+04,EF844,Calkini,base.mx,,FA
+04,EF845,Tepakam,base.mx,,FA
+04,EF846,Becal,base.mx,,FA
+04,EF847,Halacho,base.mx,,FA
+04,EF848,Maxcanu,base.mx,,FA
+04,EF849,San Bernardo,base.mx,,FA
+04,EF850,Kopoma,base.mx,,FA
+04,EF851,Chochola,base.mx,,FA
+04,EF852,Umán,base.mx,,FA
+04,EF853,Ciudad Industrial,base.mx,,FA
+04,EF854,Mérida,base.mx,,FA
+04,EF855,Tixpeual,base.mx,,FD
+04,EF856,Tixkokob,base.mx,,FD
+04,EF857,Euan,base.mx,,FD
+04,EF858,Cacalchen,base.mx,,FD
+04,EF859,Bokoba,base.mx,,FD
+04,EF860,Tekanto,base.mx,,FD
+04,EF861,Izamal,base.mx,,FD
+04,EF862,Sitilpech,base.mx,,FD
+04,EF863,Ualactun,base.mx,,FD
+04,EF864,Kankabchen,base.mx,,FD
+04,EF865,Tunkas,base.mx,,FD
+04,EF866,Cámara,base.mx,,FD
+04,EF867,Quintana Roo,base.mx,,FD
+04,EF868,Dzitas,base.mx,,FD
+04,EF869,Santa Rosa,base.mx,,FD
+04,EF870,Xuilub,base.mx,,FD
+04,EF871,Espita,base.mx,,FD
+04,EF872,Calothul,base.mx,,FD
+04,EF873,Tizimin Nuevo,base.mx,,FD
+04,EF874,Tizimin,base.mx,,FD
+04,EF875,Chuburna,base.mx,,FN
+04,EF876,Cordemex,base.mx,,FN
+04,EF877,Xcanatun,base.mx,,FN
+04,EF878,Yaxche,base.mx,,FN
+04,EF879,San Ignacio,base.mx,,FN
+04,EF880,Progreso,base.mx,,FN
+04,EF881,Kanasin,base.mx,,FP
+04,EF882,Acanceh,base.mx,,FP
+04,EF883,Tecoh,base.mx,,FP
+04,EF884,Lepan,base.mx,,FP
+04,EF885,Xcanchakan,base.mx,,FP
+04,EF886,Hunaschen,base.mx,,FP
+04,EF887,Ticul,base.mx,,FP
+04,EF888,Pustunich,base.mx,,FP
+04,EF889,Yhotolin,base.mx,,FP
+04,EF890,Oxkutzcab,base.mx,,FP
+04,EF891,Akil,base.mx,,FP
+04,EF892,Tekak,base.mx,,FP
+04,EF893,Ticum,base.mx,,FP
+04,EF894,Kaxaytuc,base.mx,,FP
+04,EF895,Tzucacab,base.mx,,FP
+04,EF896,Xoy,base.mx,,FP
+04,EF897,Peto,base.mx,,FP
+04,EF898,Seye,base.mx,,FS
+04,EF899,Xucu,base.mx,,FS
+04,EF900,Hocaba,base.mx,,FS
+04,EF901,Sanahcat,base.mx,,FS
+04,EF902,Huhi,base.mx,,FS
+04,EF903,Xletra,base.mx,,FS
+04,EF904,Sotuta,base.mx,,FS
+04,EF905,Balatun,base.mx,,FX
+04,EF906,Tinun,base.mx,,FX
+04,EF907,Uayma,base.mx,,FX
+04,EF908,Valladolid,base.mx,,FX
+04,EF909,Córdoba,base.mx,,G
+04,EF910,San Miguelito,base.mx,,G
+04,EF911,Amatlan,base.mx,,G
+04,EF912,La Patrona,base.mx,,G
+04,EF913,Los Ángeles,base.mx,,G
+04,EF914,Cerro Blanco,base.mx,,G
+04,EF915,Cuichapa,base.mx,,G
+04,EF916,Xuchiles,base.mx,,G
+04,EF917,Omealca,base.mx,,G
+04,EF918,La Zafra,base.mx,,G
+04,EF919,Pocitos,base.mx,,G
+04,EF920,Presidio,base.mx,,G
+04,EF921,El Paraíso,base.mx,,G
+04,EF922,Motzorongo,base.mx,,G
+04,EF923,Tezonapa,base.mx,,G
+04,EF924,Refugio,base.mx,,G
+04,EF925,Rancho Tablas,base.mx,,G
+04,EF926,La Estrella,base.mx,,G
+04,EF927,Guadalupe de Reyes,base.mx,,G
+04,EF928,Acatlán,base.mx,,G
+04,EF929,Martinica,base.mx,,G
+04,EF930,La Margarita,base.mx,,G
+04,EF931,Vicente,base.mx,,G
+04,EF932,Camalote,base.mx,,G
+04,EF933,El Cañaveral,base.mx,,G
+04,EF934,Tétela,base.mx,,G
+04,EF935,Las Prietas,base.mx,,G
+04,EF936,Chicalon,base.mx,,G
+04,EF937,Tierra Blanca,base.mx,,G
+04,EF938,Tierra Blanca,base.mx,,G
+04,EF939,El Cien,base.mx,,G
+04,EF940,Amapá,base.mx,,G
+04,EF941,La Granja,base.mx,,G
+04,EF942,Las Yaguas,base.mx,,G
+04,EF943,Tres Valles,base.mx,,G
+04,EF944,Ciudad General Alemán,base.mx,,G
+04,EF945,Papaloapan,base.mx,,G
+04,EF946,Escape El Hule,base.mx,,G
+04,EF947,Las Piñas,base.mx,,G
+04,EF948,Benemérito Juárez,base.mx,,G
+04,EF949,Guadavictor,base.mx,,G
+04,EF950,Obispo,base.mx,,G
+04,EF951,Loma Bonita,base.mx,,G
+04,EF952,Arroyo Claro,base.mx,,G
+04,EF953,Dobladero,base.mx,,G
+04,EF954,Azueta,base.mx,,G
+04,EF955,Masoco,base.mx,,G
+04,EF956,Garza Blanca,base.mx,,G
+04,EF957,Isla,base.mx,,G
+04,EF958,Rodriguez Clara,base.mx,,G
+04,EF959,Jimba,base.mx,,G
+04,EF960,Los Tigres,base.mx,,G
+04,EF961,Angostura,base.mx,,G
+04,EF962,La Ceiba,base.mx,,G
+04,EF963,Juanita,base.mx,,G
+04,EF964,Bellaco,base.mx,,G
+04,EF965,Achotal,base.mx,,G
+04,EF966,Campo Nuevo,base.mx,,G
+04,EF967,Espartal,base.mx,,GA
+04,EF968,El Tejar,base.mx,,GA
+04,EF969,Paso del Toro,base.mx,,GA
+04,EF970,Los Robles,base.mx,,GA
+04,EF971,Guayabo,base.mx,,GA
+04,EF972,El Rodeo,base.mx,,GA
+04,EF973,Tlalixcoyan,base.mx,,GA
+04,EF974,Piedras Negras,base.mx,,GA
+04,EF975,Madereros,base.mx,,GA
+04,EF976,Cospalapam,base.mx,,GA
+04,EF977,Otapa,base.mx,,GA
+04,EF978,Joachin,base.mx,,GA
+04,EF979,Moreno Norte,base.mx,,GA
+04,EF980,Moreno Sur,base.mx,,GA
+04,EF981,Jícaro,base.mx,,GA
+04,EF982,Estanzuela,base.mx,,GA
+04,EF983,Fulgencio D. Vázquez,base.mx,,GA
+04,EF984,Carolina,base.mx,,GB
+04,EF985,Coyol,base.mx,,GB
+04,EF986,Nopaltepec,base.mx,,GB
+04,EF987,Alfredo,base.mx,,GB
+04,EF988,El Roble,base.mx,,GB
+04,EF989,Cocuite,base.mx,,GB
+04,EF990,Nuevo Cocuite,base.mx,,GB
+04,EF991,Chacal Tianguis,base.mx,,GB
+04,EF992,Casomaldapan,base.mx,,GB
+04,EF993,San Gabriel,base.mx,,GB
+04,EF994,San Cristóbal,base.mx,,GB
+04,EF995,Banano,base.mx,,GF
+04,EF996,Toro Bravo,base.mx,,GF
+04,EF997,Bela,base.mx,,GF
+04,EF998,Bartolome,base.mx,,GF
+04,EF999,Silverio,base.mx,,GF
+04,EF1000,Tuxtepec,base.mx,,GF
+04,EF1001,Adolfo Lopez Mateos,base.mx,,GF
+04,EF1002,Presidente Juárez,base.mx,,GF
+04,EF1003,Cartagena,base.mx,,H
+04,EF1004,Tultepec,base.mx,,H
+04,EF1005,Cajiba,base.mx,,H
+04,EF1006,Jaltocan,base.mx,,H
+04,EF1007,Xolox,base.mx,,H
+04,EF1008,Paula,base.mx,,H
+04,EF1009,Maquixco,base.mx,,H
+04,EF1010,Temascalapa,base.mx,,H
+04,EF1011,Empalme El Rey,base.mx,,H
+04,EF1012,Ocotitlan,base.mx,,H
+04,EF1013,Tezontepec,base.mx,,H
+04,EF1014,Relinas,base.mx,,H
+04,EF1015,San Agustín,base.mx,,H
+04,EF1016,Tepa,base.mx,,H
+04,EF1017,San Antonio Oztoyuca,base.mx,,H
+04,EF1018,Pueblilla,base.mx,,H
+04,EF1019,Tecajete,base.mx,,H
+04,EF1020,Animas,base.mx,,H
+04,EF1021,San Vicente,base.mx,,H
+04,EF1022,Somorriel,base.mx,,H
+04,EF1023,San Joaquín,base.mx,,H
+04,EF1024,Las Lajas,base.mx,,H
+04,EF1025,Los Romeros,base.mx,,H
+04,EF1026,Otlimulco,base.mx,,H
+04,EF1027,Fabrica,base.mx,,H
+04,EF1028,Santiago,base.mx,,H
+04,EF1029,Tulancingo,base.mx,,H
+04,EF1030,Huapalcalco,base.mx,,H
+04,EF1031,Sototlan,base.mx,,H
+04,EF1032,Laguna del Cerrito,base.mx,,H
+04,EF1033,Anita,base.mx,,H
+04,EF1034,Pánfilo,base.mx,,H
+04,EF1035,Canales,base.mx,,H
+04,EF1036,Tonalixco,base.mx,,H
+04,EF1037,Pejay,base.mx,,H
+04,EF1038,Amapolas,base.mx,,H
+04,EF1039,Honey,base.mx,,H
+04,EF1040,19 de Marzo,base.mx,,HA
+04,EF1041,Téllez,base.mx,,HA
+04,EF1042,Venta de Cruz,base.mx,,HB
+04,EF1043,Santa Inés,base.mx,,HB
+04,EF1044,Tlanalapa,base.mx,,HB
+04,EF1045,Ciudad Sahagún,base.mx,,HB
+04,EF1046,Irolo,base.mx,,HB
+04,EF1047,La Trinidad,base.mx,,HC
+04,EF1048,Xochihuacan,base.mx,,HC
+04,EF1049,La Soledad,base.mx,,HC
+04,EF1050,Las Colonias,base.mx,,HC
+04,EF1051,Cadena,base.mx,,HC
+04,EF1052,Pachuca,base.mx,,HC
+04,EF1053,Ventoquipa,base.mx,,HD
+04,EF1054,Cuautepec,base.mx,,HD
+04,EF1055,Hueyapan,base.mx,,HD
+04,EF1056,Xocopa,base.mx,,HD
+04,EF1057,Cima de Togo,base.mx,,HD
+04,EF1058,Ahuazotepec,base.mx,,HD
+04,EF1059,Beristaín,base.mx,,HD
+04,EF1060,Sototlan,base.mx,,HE
+04,EF1061,Santa Rosa,base.mx,,HE
+04,EF1062,Acocul,base.mx,,HE
+04,EF1063,Tortugas,base.mx,,HE
+04,EF1064,Apulco,base.mx,,HE
+04,EF1065,Covarrubias,base.mx,,I
+04,EF1066,Rivera,base.mx,,I
+04,EF1067,Joaquín,base.mx,,I
+04,EF1068,Abasolo,base.mx,,I
+04,EF1069,Corralejo,base.mx,,I
+04,EF1070,Pénjamo,base.mx,,I
+04,EF1071,Oliva,base.mx,,I
+04,EF1072,La Maraña,base.mx,,I
+04,EF1073,Cortes,base.mx,,I
+04,EF1074,La Piedad,base.mx,,I
+04,EF1075,La Mula,base.mx,,I
+04,EF1076,Patti,base.mx,,I
+04,EF1077,Mirandillas,base.mx,,I
+04,EF1078,Monte león,base.mx,,I
+04,EF1079,Yurecuaro,base.mx,,I
+04,EF1080,Villanueva,base.mx,,I
+04,EF1081,Los Pilares,base.mx,,I
+04,EF1082,El Alvareso,base.mx,,I
+04,EF1083,Negrete,base.mx,,I
+04,EF1084,Salamea,base.mx,,I
+04,EF1085,La Barca,base.mx,,I
+04,EF1086,Feliciano,base.mx,,I
+04,EF1087,Limón,base.mx,,I
+04,EF1088,Santa Inesia,base.mx,,I
+04,EF1089,El Pedregal,base.mx,,I
+04,EF1090,Ocotlán,base.mx,,I
+04,EF1091,Camcel,base.mx,,I
+04,EF1092,El Grande,base.mx,,I
+04,EF1093,Pocitlan,base.mx,,I
+04,EF1094,Constancia,base.mx,,I
+04,EF1095,San Jacinto,base.mx,,I
+04,EF1096,Corona,base.mx,,I
+04,EF1097,Atequiza,base.mx,,I
+04,EF1098,La Capilla,base.mx,,I
+04,EF1099,El Castillo,base.mx,,I
+04,EF1100,Ladrillera,base.mx,,I
+04,EF1101,La Junta,base.mx,,I
+04,EF1102,Guadalajara,base.mx,,I
+04,EF1103,Guadalajara,base.mx,,I
+04,EF1104,Mojonera,base.mx,,I
+04,EF1105,Incalpa,base.mx,,I
+04,EF1106,Orozco,base.mx,,I
+04,EF1107,Lomas de Tejeda,base.mx,,I
+04,EF1108,Tlajomulco,base.mx,,I
+04,EF1109,Flores,base.mx,,I
+04,EF1110,Tepetates,base.mx,,I
+04,EF1111,Cruz Vieja,base.mx,,I
+04,EF1112,Mazatepec,base.mx,,I
+04,EF1113,Los Baños,base.mx,,I
+04,EF1114,Valencia,base.mx,,I
+04,EF1115,Balastre,base.mx,,I
+04,EF1116,Mascota,base.mx,,I
+04,EF1117,Santa Ana,base.mx,,I
+04,EF1118,Catarina,base.mx,,I
+04,EF1119,Zacoalco,base.mx,,I
+04,EF1120,Verdia,base.mx,,I
+04,EF1121,San Miguel del Zapote,base.mx,,I
+04,EF1122,Techaluta,base.mx,,I
+04,EF1123,Atoyac,base.mx,,I
+04,EF1124,Carmelita,base.mx,,I
+04,EF1125,Sayula,base.mx,,I
+04,EF1126,Nicolás Bravo,base.mx,,I
+04,EF1127,Manzano,base.mx,,I
+04,EF1128,Providencia,base.mx,,I
+04,EF1129,Ciudad Guzman,base.mx,,I
+04,EF1130,Ciudad Guzman,base.mx,,I
+04,EF1131,Huescalapa,base.mx,,I
+04,EF1132,Zapotiltic,base.mx,,I
+04,EF1133,Tuxpan,base.mx,,I
+04,EF1134,Quito,base.mx,,I
+04,EF1135,Atenquique,base.mx,,I
+04,EF1136,Platanar,base.mx,,I
+04,EF1137,Platanarillo,base.mx,,I
+04,EF1138,Higuera,base.mx,,I
+04,EF1139,Villegas,base.mx,,I
+04,EF1140,Tonilita,base.mx,,I
+04,EF1141,Fernández,base.mx,,I
+04,EF1142,Alzada,base.mx,,I
+04,EF1143,Salvador,base.mx,,I
+04,EF1144,Estancia,base.mx,,I
+04,EF1145,Colima,base.mx,,I
+04,EF1146,Balcón,base.mx,,I
+04,EF1147,Conquinatlan Pueblo,base.mx,,I
+04,EF1148,Conquinatlan,base.mx,,I
+04,EF1149,Jala,base.mx,,I
+04,EF1150,Madrid,base.mx,,I
+04,EF1151,El Rosario,base.mx,,I
+04,EF1152,Caleras,base.mx,,I
+04,EF1153,Tecomán,base.mx,,I
+04,EF1154,La Bascula,base.mx,,I
+04,EF1155,Periquillo,base.mx,,I
+04,EF1156,Armería,base.mx,,I
+04,EF1157,Cuyutlan,base.mx,,I
+04,EF1158,Tepalcates,base.mx,,I
+04,EF1159,Campos,base.mx,,I
+04,EF1160,Manzanillo,base.mx,,I
+04,EF1161,Dionisia,base.mx,,IB
+04,EF1162,Verduzco,base.mx,,IB
+04,EF1163,Cieneguitas,base.mx,,IB
+04,EF1164,Las Fuentes,base.mx,,IB
+04,EF1165,Falconi,base.mx,,IB
+04,EF1166,Torcazas,base.mx,,IB
+04,EF1167,Lopez,base.mx,,IB
+04,EF1168,Zamora,base.mx,,IB
+04,EF1169,Ario,base.mx,,IB
+04,EF1170,Dávalos,base.mx,,IB
+04,EF1171,Chavinda,base.mx,,IB
+04,EF1172,Moreno,base.mx,,IB
+04,EF1173,El Guayabo,base.mx,,IB
+04,EF1174,Guaracha,base.mx,,IB
+04,EF1175,La Soledad,base.mx,,IB
+04,EF1176,Cotija,base.mx,,IB
+04,EF1177,Angel,base.mx,,IB
+04,EF1178,Barrio Alto,base.mx,,IB
+04,EF1179,Yarecuato,base.mx,,IB
+04,EF1180,Guascaro,base.mx,,IB
+04,EF1181,Mercado,base.mx,,IB
+04,EF1182,Chucandiran,base.mx,,IB
+04,EF1183,Tinguindin,base.mx,,IB
+04,EF1184,Plaka KM. IB-125,base.mx,,IB
+04,EF1185,Santa Clara,base.mx,,IB
+04,EF1186,Salitre,base.mx,,IB
+04,EF1187,Los Reyes,base.mx,,IB
+04,EF1188,Zula,base.mx,,IC
+04,EF1189,La Labor Vieja,base.mx,,IC
+04,EF1190,Margaro,base.mx,,IC
+04,EF1191,Rancho Viejo,base.mx,,IC
+04,EF1192,Alcalde,base.mx,,IC
+04,EF1193,El Zorrillo,base.mx,,IC
+04,EF1194,Gaspar,base.mx,,IC
+04,EF1195,La Esperanza,base.mx,,IC
+04,EF1196,Navarro,base.mx,,IC
+04,EF1197,Atotonilco,base.mx,,IC
+04,EF1198,Barajas,base.mx,,IB
+04,EF1199,Atarjea,base.mx,,IB
+04,EF1200,La Calle,base.mx,,IB
+04,EF1201,Tres Mezquites,base.mx,,IB
+04,EF1202,Los Ángeles,base.mx,,IB
+04,EF1203,Villachuato,base.mx,,IB
+04,EF1204,Tunillas,base.mx,,IB
+04,EF1205,El Sabino,base.mx,,IB
+04,EF1206,Curimeo,base.mx,,IB
+04,EF1207,Magdacuaro,base.mx,,IB
+04,EF1208,Panindicuaro,base.mx,,IB
+04,EF1209,San Elias,base.mx,,IB
+04,EF1210,Zipimeo,base.mx,,IB
+04,EF1211,Villa Jimenez,base.mx,,IB
+04,EF1212,Tariacuri,base.mx,,IB
+04,EF1213,Jauja,base.mx,,IB
+04,EF1214,Viscosa,base.mx,,IB
+04,EF1215,Zacapu,base.mx,,IB
+04,EF1216,Ortega,base.mx,,IB
+04,EF1217,El Cortijo,base.mx,,IB
+04,EF1218,Comanja,base.mx,,IB
+04,EF1219,Escobillas,base.mx,,IB
+04,EF1220,Zirondaro,base.mx,,IB
+04,EF1221,Oponquio,base.mx,,IB
+04,EF1222,Puacuaro,base.mx,,IB
+04,EF1223,Erongaricuaro,base.mx,,IB
+04,EF1224,Lomitas,base.mx,,IB
+04,EF1225,San Julián,base.mx,,J
+04,EF1226,Aguanaval,base.mx,,J
+04,EF1227,Espuela Arenera,base.mx,,J
+04,EF1228,El Fresno,base.mx,,J
+04,EF1229,Gilita,base.mx,,J
+04,EF1230,La Fe,base.mx,,J
+04,EF1231,Claudio,base.mx,,J
+04,EF1232,Ojo de Agua,base.mx,,J
+04,EF1233,Hornos,base.mx,,J
+04,EF1234,Viesca,base.mx,,J
+04,EF1235,Ixtaltepec,base.mx,,K
+04,EF1236,La Planta,base.mx,,K
+04,EF1237,Juchitán,base.mx,,K
+04,EF1238,General Charis,base.mx,,K
+04,EF1239,Salineras,base.mx,,K
+04,EF1240,Unión Hidalgo,base.mx,,K
+04,EF1241,Yolanda,base.mx,,K
+04,EF1242,San Dionicio,base.mx,,K
+04,EF1243,La Riqueza,base.mx,,K
+04,EF1244,Sidar,base.mx,,K
+04,EF1245,Las Palmas,base.mx,,K
+04,EF1246,Reforma,base.mx,,K
+04,EF1247,Cabestrada,base.mx,,K
+04,EF1248,Las Anonas,base.mx,,K
+04,EF1249,Chahuites,base.mx,,K
+04,EF1250,Elías Castro Ortega,base.mx,,K
+04,EF1251,San Ramón,base.mx,,K
+04,EF1252,Aurora,base.mx,,K
+04,EF1253,Arriaga,base.mx,,K
+04,EF1254,San Antolín,base.mx,,K
+04,EF1255,Tonalá,base.mx,,K
+04,EF1256,Esmeralda,base.mx,,K
+04,EF1257,La Polka,base.mx,,K
+04,EF1258,Cabaña,base.mx,,K
+04,EF1259,Amates,base.mx,,K
+04,EF1260,Mojarras,base.mx,,K
+04,EF1261,Andrés,base.mx,,K
+04,EF1262,Tres Picos,base.mx,,K
+04,EF1263,Indalecio,base.mx,,K
+04,EF1264,Ricardo Flores Magón,base.mx,,K
+04,EF1265,Los Patos,base.mx,,K
+04,EF1266,Joaquín Amaron,base.mx,,K
+04,EF1267,San Isidro,base.mx,,K
+04,EF1268,Colonia Central,base.mx,,K
+04,EF1269,Nancinapa,base.mx,,K
+04,EF1270,Urbina,base.mx,,K
+04,EF1271,Pijijiapan,base.mx,,K
+04,EF1272,Echegaray,base.mx,,K
+04,EF1273,El Progreso,base.mx,,K
+04,EF1274,El Carmen,base.mx,,K
+04,EF1275,Margaritas,base.mx,,K
+04,EF1276,Polmorada,base.mx,,K
+04,EF1277,Jericó,base.mx,,K
+04,EF1278,Leon Brindis,base.mx,,K
+04,EF1279,Valdivia,base.mx,,K
+04,EF1280,Mapastepec,base.mx,,K
+04,EF1281,Barrancón,base.mx,,K
+04,EF1282,La Playa,base.mx,,K
+04,EF1283,Sesecapa,base.mx,,K
+04,EF1284,Ulapa,base.mx,,K
+04,EF1285,El Pataste,base.mx,,K
+04,EF1286,La Bonanza,base.mx,,K
+04,EF1287,Socomusco,base.mx,,K
+04,EF1288,Acapetahua,base.mx,,K
+04,EF1289,Zorrillo,base.mx,,K
+04,EF1290,La Acacia,base.mx,,K
+04,EF1291,Zacualpan,base.mx,,K
+04,EF1292,Villa de Comaltitlan,base.mx,,K
+04,EF1293,Despoblado,base.mx,,K
+04,EF1294,Saltillo,base.mx,,K
+04,EF1295,Montecristo,base.mx,,K
+04,EF1296,Huixtla,base.mx,,K
+04,EF1297,Tuzantan,base.mx,,K
+04,EF1298,Islamapa,base.mx,,K
+04,EF1299,Chamulapa,base.mx,,K
+04,EF1300,Cuyamiapa,base.mx,,K
+04,EF1301,Huehuetan,base.mx,,K
+04,EF1302,22 de Mayo,base.mx,,K
+04,EF1303,Tapachula,base.mx,,K
+04,EF1304,Los Toros,base.mx,,K
+04,EF1305,Congregación Reforma,base.mx,,K
+04,EF1306,El Manzano,base.mx,,K
+04,EF1307,La Soledad,base.mx,,K
+04,EF1308,Cahuacan,base.mx,,K
+04,EF1309,Ejido 20 de Noviembre,base.mx,,K
+04,EF1310,Tres Hermanos,base.mx,,K
+04,EF1311,El Silencio,base.mx,,K
+04,EF1312,La Gloria,base.mx,,K
+04,EF1313,El Dorado,base.mx,,K
+04,EF1314,Los Fideles,base.mx,,K
+04,EF1315,EL Campito,base.mx,,K
+04,EF1316,La Platanera,base.mx,,K
+04,EF1317,Ciudad Hidalgo,base.mx,,K
+04,EF1318,Puerto Madero,base.mx,,KA
+04,EF1319,Canadá,base.mx,,L
+04,EF1320,Jaltomate,base.mx,,L
+04,EF1321,Amapola del Rio,base.mx,,L
+04,EF1322,Gallardo,base.mx,,L
+04,EF1323,El Tule,base.mx,,L
+04,EF1324,Villa Juárez,base.mx,,L
+04,EF1325,San Juan del Rio,base.mx,,L
+04,EF1326,San Gil,base.mx,,L
+04,EF1327,Bimbaletes,base.mx,,L
+04,EF1328,Loreto,base.mx,,L
+04,EF1329,Genaro,base.mx,,L
+04,EF1330,Tauro,base.mx,,L
+04,EF1331,La Honda,base.mx,,L
+04,EF1332,La Olma,base.mx,,L
+04,EF1333,Perón Blanco,base.mx,,L
+04,EF1334,Salinas,base.mx,,L
+04,EF1335,Sotol,base.mx,,L
+04,EF1336,El Jaibito,base.mx,,L
+04,EF1337,Espíritu Santo,base.mx,,L
+04,EF1338,Tolosa,base.mx,,L
+04,EF1339,Ipiña,base.mx,,L
+04,EF1340,Arenal,base.mx,,L
+04,EF1341,El Viejo,base.mx,,L
+04,EF1342,El Corte,base.mx,,L
+04,EF1343,Julián Carrillo,base.mx,,L
+04,EF1344,Palmar Primero,base.mx,,L
+04,EF1345,Ojo Zarco,base.mx,,L
+04,EF1346,Estanzuela,base.mx,,L
+04,EF1347,Alonso,base.mx,,L
+04,EF1348,Techa,base.mx,,L
+04,EF1349,Ventura,base.mx,,L
+04,EF1350,Corcovada,base.mx,,L
+04,EF1351,Pozo,base.mx,,L
+04,EF1352,Los Venaditos,base.mx,,L
+04,EF1353,Peotillos,base.mx,,L
+04,EF1354,San Ignacio,base.mx,,L
+04,EF1355,Silos,base.mx,,L
+04,EF1356,Villar,base.mx,,L
+04,EF1357,La Joya,base.mx,,L
+04,EF1358,Montaña,base.mx,,L
+04,EF1359,Cerritos,base.mx,,L
+04,EF1360,El Gato,base.mx,,L
+04,EF1361,La Borreguita,base.mx,,L
+04,EF1362,El Tejocote,base.mx,,L
+04,EF1363,San Bartolo,base.mx,,L
+04,EF1364,EL Viejo,base.mx,,L
+04,EF1365,Las Tablas,base.mx,,L
+04,EF1366,Los Anteojos,base.mx,,L
+04,EF1367,El Divisadero,base.mx,,L
+04,EF1368,El Duro,base.mx,,L
+04,EF1369,La Cinta,base.mx,,L
+04,EF1370,Cárdenas,base.mx,,L
+04,EF1371,La Presa,base.mx,,L
+04,EF1372,La Bomba,base.mx,,L
+04,EF1373,Escontria,base.mx,,L
+04,EF1374,La Labor,base.mx,,L
+04,EF1375,Las Candas,base.mx,,L
+04,EF1376,Espinazo de Diablo,base.mx,,L
+04,EF1377,Venastequi,base.mx,,L
+04,EF1378,El Balcón,base.mx,,L
+04,EF1379,Zacate,base.mx,,L
+04,EF1380,Cafetal,base.mx,,L
+04,EF1381,Tamasopo,base.mx,,L
+04,EF1382,La Changa,base.mx,,L
+04,EF1383,Abacatan,base.mx,,L
+04,EF1384,Tambaca,base.mx,,L
+04,EF1385,Rascón,base.mx,,L
+04,EF1386,San Dieguito,base.mx,,L
+04,EF1387,Las Crucitas,base.mx,,L
+04,EF1388,Quinientos,base.mx,,L
+04,EF1389,Micos,base.mx,,L
+04,EF1390,Pago Pago,base.mx,,L
+04,EF1391,San Mateo,base.mx,,L
+04,EF1392,Valles,base.mx,,L
+04,EF1393,El Abra,base.mx,,L
+04,EF1394,Tanimul,base.mx,,L
+04,EF1395,Las Palmas,base.mx,,L
+04,EF1396,Tamuin,base.mx,,L
+04,EF1397,El Coco,base.mx,,L
+04,EF1398,Celis,base.mx,,L
+04,EF1399,Velasco,base.mx,,L
+04,EF1400,Auza,base.mx,,L
+04,EF1401,Ébano,base.mx,,L
+04,EF1402,Ferronales,base.mx,,L
+04,EF1403,Chi Jol,base.mx,,L
+04,EF1404,Méndez,base.mx,,L
+04,EF1405,Lázaro Cárdenas,base.mx,,L
+04,EF1406,Chila,base.mx,,L
+04,EF1407,El Claron,base.mx,,L
+04,EF1408,Ochoa,base.mx,,L
+04,EF1409,Ferroautlan,base.mx,,L
+04,EF1410,Tamos,base.mx,,L
+04,EF1411,Tampico,base.mx,,L
+04,EF1412,Árbol Grande,base.mx,,L
+04,EF1413,Dora Cecilia,base.mx,,L
+04,EF1414,La Angostura,base.mx,,LA
+04,EF1415,Pastora,base.mx,,LA
+04,EF1416,Cirio,base.mx,,LA
+04,EF1417,Zuciga,base.mx,,LA
+04,EF1418,Naranjal,base.mx,,LA
+04,EF1419,Rio verde,base.mx,,LA
+04,EF1420,Ciudad Madero,base.mx,,M
+04,EF1421,Germinal,base.mx,,M
+04,EF1422,Miramar,base.mx,,M
+04,EF1423,Altamira,base.mx,,M
+04,EF1424,Colonia,base.mx,,M
+04,EF1425,Cervantes,base.mx,,M
+04,EF1426,San Carlitos,base.mx,,M
+04,EF1427,El Esfuerzo,base.mx,,M
+04,EF1428,Los Enteros,base.mx,,M
+04,EF1429,Cuauhtémoc,base.mx,,M
+04,EF1430,Los Plátanos,base.mx,,M
+04,EF1431,Chocoy,base.mx,,M
+04,EF1432,Manuel,base.mx,,M
+04,EF1433,González,base.mx,,M
+04,EF1434,El Bernal,base.mx,,M
+04,EF1435,Rosillo,base.mx,,M
+04,EF1436,Pretil,base.mx,,M
+04,EF1437,Calles,base.mx,,M
+04,EF1438,Escandón,base.mx,,M
+04,EF1439,Ignacio Zaragoza,base.mx,,M
+04,EF1440,Forlón,base.mx,,M
+04,EF1441,San Francisco,base.mx,,M
+04,EF1442,Lavín,base.mx,,M
+04,EF1443,Zorrilla,base.mx,,M
+04,EF1444,Rosa,base.mx,,M
+04,EF1445,Ciudad Victoria,base.mx,,M
+04,EF1446,La Misión,base.mx,,M
+04,EF1447,Caballeros,base.mx,,M
+04,EF1448,Cerámica,base.mx,,M
+04,EF1449,Carbonero,base.mx,,M
+04,EF1450,Otilio Montaño,base.mx,,M
+04,EF1451,Martinez,base.mx,,M
+04,EF1452,Santa Enoracia,base.mx,,M
+04,EF1453,Adeleida,base.mx,,M
+04,EF1454,Cruz,base.mx,,M
+04,EF1455,Tinajas,base.mx,,M
+04,EF1456,Puerto del Aire,base.mx,,M
+04,EF1457,Carrizos,base.mx,,M
+04,EF1458,Grande,base.mx,,M
+04,EF1459,Campoamor,base.mx,,M
+04,EF1460,Garza Valdez,base.mx,,M
+04,EF1461,Cima,base.mx,,M
+04,EF1462,Benítez,base.mx,,M
+04,EF1463,Maguiras,base.mx,,M
+04,EF1464,Linares,base.mx,,M
+04,EF1465,Alta,base.mx,,M
+04,EF1466,Huertas,base.mx,,M
+04,EF1467,Paras,base.mx,,M
+04,EF1468,Montemorelos,base.mx,,M
+04,EF1469,Terán,base.mx,,M
+04,EF1470,Vaqueros,base.mx,,M
+04,EF1471,Emilio Carranza,base.mx,,M
+04,EF1472,Caña,base.mx,,M
+04,EF1473,San Juan,base.mx,,M
+04,EF1474,Pedro C. Morales,base.mx,,M
+04,EF1475,Cadereyta,base.mx,,M
+04,EF1476,Bellavista,base.mx,,M
+04,EF1477,Cerrito la Silla,base.mx,,M
+04,EF1478,San Miguel,base.mx,,M
+04,EF1479,Lindavista,base.mx,,M
+04,EF1480,Monterrey,base.mx,,M
+04,EF1481,General Escobedo,base.mx,,M
+04,EF1482,Chimpinque,base.mx,,M
+04,EF1483,Abasolito,base.mx,,M
+04,EF1484,Hidalgo,base.mx,,M
+04,EF1485,Villa Mina,base.mx,,M
+04,EF1486,Arista,base.mx,,M
+04,EF1487,Ixtle,base.mx,,M
+04,EF1488,El Milagro,base.mx,,M
+04,EF1489,Ramos,base.mx,,M
+04,EF1490,Paredón,base.mx,,M
+04,EF1491,Amargos,base.mx,,M
+04,EF1492,Las Moras,base.mx,,M
+04,EF1493,Fraustro,base.mx,,M
+04,EF1494,Placa KM. M-636,base.mx,,M
+04,EF1495,Josefa,base.mx,,M
+04,EF1496,Sauceda,base.mx,,M
+04,EF1497,Mimo,base.mx,,M
+04,EF1498,Hipólito,base.mx,,M
+04,EF1499,Letona,base.mx,,M
+04,EF1500,Brisa,base.mx,,M
+04,EF1501,Marte,base.mx,,M
+04,EF1502,Venus,base.mx,,M
+04,EF1503,Tizoc,base.mx,,M
+04,EF1504,Cacama,base.mx,,M
+04,EF1505,Madero,base.mx,,M
+04,EF1506,Pomona,base.mx,,M
+04,EF1507,Talía,base.mx,,M
+04,EF1508,Ceres,base.mx,,M
+04,EF1509,La Sección,base.mx,,M
+04,EF1510,Minerva,base.mx,,M
+04,EF1511,Benavides,base.mx,,M
+04,EF1512,Nazas,base.mx,,M
+04,EF1513,San Pedro,base.mx,,M
+04,EF1514,Gurza,base.mx,,M
+04,EF1515,Concordia,base.mx,,M
+04,EF1516,La Dalia,base.mx,,M
+04,EF1517,Santa Teresa,base.mx,,M
+04,EF1518,Santo Niño,base.mx,,M
+04,EF1519,Abelardo Rodriguez,base.mx,,M
+04,EF1520,Porvenir,base.mx,,M
+04,EF1521,Gregorio Garcia,base.mx,,M
+04,EF1522,Lujan,base.mx,,M
+04,EF1523,El Compas,base.mx,,M
+04,EF1524,Viredo,base.mx,,M
+04,EF1525,Ferroaleaciones,base.mx,,M
+04,EF1526,General Banda,base.mx,,M
+04,EF1527,El Conejo,base.mx,,MA
+04,EF1528,El Conejito,base.mx,,MA
+04,EF1529,La Concha,base.mx,,MA
+04,EF1530,Xicontencatl,base.mx,,MA
+04,EF1531,Guayalejo,base.mx,,MA
+04,EF1532,El Ejido,base.mx,,MA
+04,EF1533,Las Ovejas,base.mx,,MA
+04,EF1534,Las Águilas,base.mx,,MA
+04,EF1535,El Limón,base.mx,,MA
+04,EF1536,Álvaro Obregón,base.mx,,MA
+04,EF1537,General Villa,base.mx,,MA
+04,EF1538,El Mante,base.mx,,MA
+04,EF1539,Quintero,base.mx,,MA
+04,EF1540,La Gavia,base.mx,,MA
+04,EF1541,La Bonita,base.mx,,MA
+04,EF1542,Atascador,base.mx,,MA
+04,EF1543,Clavo de Oro,base.mx,,MA
+04,EF1544,Palmito,base.mx,,MA
+04,EF1545,Ceiba,base.mx,,MA
+04,EF1546,Puerto Indust. Altamira,base.mx,,MB
+04,EF1547,Tlatilco,base.mx,,N
+04,EF1548,El Rosario,base.mx,,N
+04,EF1549,Tacuba,base.mx,,N
+04,EF1550,Naucalpan,base.mx,,N
+04,EF1551,Molinito,base.mx,,N
+04,EF1552,Rio Hondo,base.mx,,N
+04,EF1553,Monte,base.mx,,N
+04,EF1554,San Bartolito,base.mx,,N
+04,EF1555,Dos Ríos,base.mx,,N
+04,EF1556,Nava,base.mx,,N
+04,EF1557,Laurel,base.mx,,N
+04,EF1558,San Martin,base.mx,,N
+04,EF1559,La Cima,base.mx,,N
+04,EF1560,Salazar,base.mx,,N
+04,EF1561,Carretera,base.mx,,N
+04,EF1562,Fresno,base.mx,,N
+04,EF1563,Jajalpa,base.mx,,N
+04,EF1564,Ocoyoacac,base.mx,,N
+04,EF1565,Maclovio Herrera,base.mx,,N
+04,EF1566,Lerma,base.mx,,N
+04,EF1567,Doña Rosa,base.mx,,N
+04,EF1568,Toluca,base.mx,,N
+04,EF1569,Palmillas,base.mx,,N
+04,EF1570,Mina México,base.mx,,N
+04,EF1571,Santa Juana,base.mx,,N
+04,EF1572,Del Rio,base.mx,,N
+04,EF1573,Toxico,base.mx,,N
+04,EF1574,Ixtlahuaca,base.mx,,N
+04,EF1575,Vaquería,base.mx,,N
+04,EF1576,Tepatitlán,base.mx,,N
+04,EF1577,Flor de Maria,base.mx,,N
+04,EF1578,Atlacomulco,base.mx,,N
+04,EF1579,Manto,base.mx,,N
+04,EF1580,Tepeolilco,base.mx,,N
+04,EF1581,Bassoco,base.mx,,N
+04,EF1582,Venta del Aire,base.mx,,N
+04,EF1583,Tultenango,base.mx,,N
+04,EF1584,Puerto de Medina,base.mx,,N
+04,EF1585,Alberto Garduro,base.mx,,N
+04,EF1586,Contepec,base.mx,,N
+04,EF1587,Agua Buena,base.mx,,N
+04,EF1588,Colorado,base.mx,,N
+04,EF1589,Los Lirios,base.mx,,N
+04,EF1590,Pateo,base.mx,,N
+04,EF1591,Pomoca,base.mx,,N
+04,EF1592,Apeo,base.mx,,N
+04,EF1593,Tumgadero,base.mx,,N
+04,EF1594,El Jejero,base.mx,,N
+04,EF1595,Maravito,base.mx,,N
+04,EF1596,Nicolasito,base.mx,,N
+04,EF1597,San Antonio,base.mx,,N
+04,EF1598,Gigantes,base.mx,,N
+04,EF1599,Zirizicuaro,base.mx,,N
+04,EF1600,Arena Blanca,base.mx,,N
+04,EF1601,Tarandacuao,base.mx,,N
+04,EF1602,Arroyo de la Luna,base.mx,,N
+04,EF1603,Juan J. Franco,base.mx,,N
+04,EF1604,Miguel G. Navarro,base.mx,,N
+04,EF1605,Acambaro,base.mx,,N
+04,EF1606,General Felipe Ángeles,base.mx,,N
+04,EF1607,Costura,base.mx,,N
+04,EF1608,Alvarez,base.mx,,N
+04,EF1609,Andocutin,base.mx,,N
+04,EF1610,Huingo,base.mx,,N
+04,EF1611,Coro,base.mx,,N
+04,EF1612,Querendaro,base.mx,,N
+04,EF1613,Zinzimeo,base.mx,,N
+04,EF1614,El Plan,base.mx,,N
+04,EF1615,Quirio,base.mx,,N
+04,EF1616,Charo,base.mx,,N
+04,EF1617,La Goleta,base.mx,,N
+04,EF1618,Atapaneo,base.mx,,N
+04,EF1619,El Pilila,base.mx,,N
+04,EF1620,Morelia,base.mx,,N
+04,EF1621,La Huerta,base.mx,,N
+04,EF1622,Coinztzio,base.mx,,N
+04,EF1623,Jacuaro,base.mx,,N
+04,EF1624,Noriega,base.mx,,N
+04,EF1625,Tiripetio,base.mx,,N
+04,EF1626,San Jose Coapa,base.mx,,N
+04,EF1627,Lagunillas,base.mx,,N
+04,EF1628,La Caja,base.mx,,N
+04,EF1629,Fontezuela,base.mx,,N
+04,EF1630,Chapultepec,base.mx,,N
+04,EF1631,Pátzcuaro,base.mx,,N
+04,EF1632,Parco,base.mx,,N
+04,EF1633,Bonilla,base.mx,,N
+04,EF1634,San Pablo,base.mx,,N
+04,EF1635,Ajuno,base.mx,,N
+04,EF1636,Lago Zirahuen,base.mx,,N
+04,EF1637,Copandaro,base.mx,,N
+04,EF1638,Ajambaran,base.mx,,N
+04,EF1639,Jujucato,base.mx,,N
+04,EF1640,Tarascón,base.mx,,N
+04,EF1641,Paranguitiro,base.mx,,N
+04,EF1642,Las Palomas,base.mx,,N
+04,EF1643,Zurumucapio,base.mx,,N
+04,EF1644,Conuy,base.mx,,N
+04,EF1645,Aristeo,base.mx,,N
+04,EF1646,Caltzontzin,base.mx,,N
+04,EF1647,Cienfuegos,base.mx,,N
+04,EF1648,Canacha,base.mx,,N
+04,EF1649,Ziracuaretiro,base.mx,,N
+04,EF1650,Patuam,base.mx,,N
+04,EF1651,Taretan,base.mx,,N
+04,EF1652,Plan Sexenal,base.mx,,N
+04,EF1653,La Purísima,base.mx,,N
+04,EF1654,Chupangujo,base.mx,,N
+04,EF1655,Alberto Arenal Banuet,base.mx,,N
+04,EF1656,Hoyo del Aire,base.mx,,N
+04,EF1657,Tomendan,base.mx,,N
+04,EF1658,Tipitaro,base.mx,,N
+04,EF1659,Las Pilas,base.mx,,N
+04,EF1660,El Jabalí,base.mx,,N
+04,EF1661,Mirador,base.mx,,N
+04,EF1662,Nuevo Urechp,base.mx,,N
+04,EF1663,Huarenitzio,base.mx,,N
+04,EF1664,Casilda,base.mx,,N
+04,EF1665,Lombardia,base.mx,,N
+04,EF1666,Maguizabal,base.mx,,N
+04,EF1667,El Marques,base.mx,,N
+04,EF1668,Nueva Italia,base.mx,,N
+04,EF1669,Cussi,base.mx,,N
+04,EF1670,Corondiro,base.mx,,N
+04,EF1671,El Ceridor,base.mx,,N
+04,EF1672,Antúnez,base.mx,,N
+04,EF1673,Paracuaro,base.mx,,N
+04,EF1674,El Junco,base.mx,,N
+04,EF1675,Apatzingán,base.mx,,N
+04,EF1676,Tlalnepantla,base.mx,,NA
+04,EF1677,Betti,base.mx,,NB
+04,EF1678,Monte Prieto,base.mx,,NB
+04,EF1679,Manzana,base.mx,,NB
+04,EF1680,San Cristóbal,base.mx,,NB
+04,EF1681,Chamacuaro,base.mx,,NB
+04,EF1682,San Agustín,base.mx,,NB
+04,EF1683,Guzman,base.mx,,NB
+04,EF1684,La Rancherita,base.mx,,NB
+04,EF1685,Salvatierra,base.mx,,NB
+04,EF1686,Corral,base.mx,,NB
+04,EF1687,LA Moncada,base.mx,,NB
+04,EF1688,Panales,base.mx,,NB
+04,EF1689,Cacalote,base.mx,,NB
+04,EF1690,Ojo Seco,base.mx,,NB
+04,EF1691,Tamayo,base.mx,,NB
+04,EF1692,Bajío,base.mx,,NB
+04,EF1693,Milpa Vieja,base.mx,,NB
+04,EF1694,Boulevard Celaya,base.mx,,NB
+04,EF1695,Santa Rita,base.mx,,NB
+04,EF1696,Mendoza,base.mx,,NB
+04,EF1697,San Juan de la Vega,base.mx,,NB
+04,EF1698,Uruapan,base.mx,,NC
+04,EF1699,El Oro,base.mx,,ND
+04,EF1700,Gambara,base.mx,,NE
+04,EF1701,Capirio,base.mx,,NE
+04,EF1702,Limoncito,base.mx,,NE
+04,EF1703,Los Ranchos,base.mx,,NE
+04,EF1704,La Vinata,base.mx,,NE
+04,EF1705,Las Caras,base.mx,,NE
+04,EF1706,Los Chivos,base.mx,,NE
+04,EF1707,Las Cruces,base.mx,,NE
+04,EF1708,Infiernillo,base.mx,,NE
+04,EF1709,Ing. J. M. Aguirre,base.mx,,NE
+04,EF1710,El Salvador,base.mx,,NE
+04,EF1711,El Panamá,base.mx,,NE
+04,EF1712,Las Minas,base.mx,,NE
+04,EF1713,Lázaro Cárdenas,base.mx,,NE
+04,EF1714,Chamuco,base.mx,,O
+04,EF1715,Campo Hermoso,base.mx,,O
+04,EF1716,Caredo,base.mx,,O
+04,EF1717,Seguio,base.mx,,O
+04,EF1718,Tarimoro,base.mx,,O
+04,EF1719,Irimbo,base.mx,,O
+04,EF1720,Aporo,base.mx,,O
+04,EF1721,Alvarado,base.mx,,O
+04,EF1722,Arguello,base.mx,,O
+04,EF1723,Oyamel,base.mx,,O
+04,EF1724,El Sanudo,base.mx,,O
+04,EF1725,La Junta,base.mx,,O
+04,EF1726,Ocampo,base.mx,,O
+04,EF1727,Hernandez,base.mx,,O
+04,EF1728,Tuxpan,base.mx,,O
+04,EF1729,Sirahuato,base.mx,,O
+04,EF1730,Purua,base.mx,,O
+04,EF1731,Curungueo,base.mx,,O
+04,EF1732,Zitácuaro,base.mx,,O
+04,EF1733,Anguangeo,base.mx,,OA
+04,EF1734,La Cuadrilla,base.mx,,P
+04,EF1735,Troya,base.mx,,P
+04,EF1736,Baca,base.mx,,P
+04,EF1737,Marportin,base.mx,,P
+04,EF1738,Dorado,base.mx,,P
+04,EF1739,La Mansa,base.mx,,P
+04,EF1740,Morita,base.mx,,P
+04,EF1741,Adela,base.mx,,P
+04,EF1742,El Cobero,base.mx,,P
+04,EF1743,Ejido Querita,base.mx,,P
+04,EF1744,Bomera,base.mx,,P
+04,EF1745,General Ángeles,base.mx,,P
+04,EF1746,Mayurana,base.mx,,P
+04,EF1747,Parral,base.mx,,P
+04,EF1748,Fluorita,base.mx,,P
+04,EF1749,Zenzontle,base.mx,,P
+04,EF1750,La Vencedora,base.mx,,P
+04,EF1751,Borjas,base.mx,,P
+04,EF1752,Roncesvalles,base.mx,,P
+04,EF1753,Peinado,base.mx,,P
+04,EF1754,Cuevas,base.mx,,P
+04,EF1755,Catarinas,base.mx,,P
+04,EF1756,Piloncillos,base.mx,,P
+04,EF1757,Paloma,base.mx,,P
+04,EF1758,Rosario,base.mx,,P
+04,EF1759,Santa Bárbara,base.mx,,PA
+04,EF1760,San Francisco del Oro,base.mx,,PB
+04,EF1761,Ojinaga,base.mx,,Q
+04,EF1762,San Uriel,base.mx,,Q
+04,EF1763,Chapo,base.mx,,Q
+04,EF1764,La Hula,base.mx,,Q
+04,EF1765,Lagunitas,base.mx,,Q
+04,EF1766,Volcanes,base.mx,,Q
+04,EF1767,Chilicote,base.mx,,Q
+04,EF1768,Pulpito,base.mx,,Q
+04,EF1769,Falomia,base.mx,,Q
+04,EF1770,Picachos,base.mx,,Q
+04,EF1771,San Sostenes,base.mx,,Q
+04,EF1772,Colonias,base.mx,,Q
+04,EF1773,Encantada,base.mx,,Q
+04,EF1774,Morreon,base.mx,,Q
+04,EF1775,Trancas,base.mx,,Q
+04,EF1776,Aldama,base.mx,,Q
+04,EF1777,Muller,base.mx,,Q
+04,EF1778,Tabalaopa,base.mx,,Q
+04,EF1779,Chihuahua,base.mx,,Q
+04,EF1780,Fresno,base.mx,,Q
+04,EF1781,Salas,base.mx,,Q
+04,EF1782,Palomas,base.mx,,Q
+04,EF1783,Araiza,base.mx,,Q
+04,EF1784,Santa Isabel,base.mx,,Q
+04,EF1785,Baeza,base.mx,,Q
+04,EF1786,Nopalera,base.mx,,Q
+04,EF1787,Chavarria,base.mx,,Q
+04,EF1788,San Andrés,base.mx,,Q
+04,EF1789,Aldana,base.mx,,Q
+04,EF1790,Mesa,base.mx,,Q
+04,EF1791,Bustillos,base.mx,,Q
+04,EF1792,Anáhuac,base.mx,,Q
+04,EF1793,Colonia Anáhuac,base.mx,,Q
+04,EF1794,Cuauhtémoc,base.mx,,Q
+04,EF1795,Casa Colorada,base.mx,,Q
+04,EF1796,Cima,base.mx,,Q
+04,EF1797,Pedernales,base.mx,,Q
+04,EF1798,Rosario,base.mx,,Q
+04,EF1799,La Junta,base.mx,,Q
+04,EF1800,Miraca,base.mx,,Q
+04,EF1801,La Unión,base.mx,,Q
+04,EF1802,González,base.mx,,Q
+04,EF1803,Terrero,base.mx,,Q
+04,EF1804,Vergel,base.mx,,Q
+04,EF1805,Pichachic,base.mx,,Q
+04,EF1806,Ataros,base.mx,,Q
+04,EF1807,Treviño,base.mx,,Q
+04,EF1808,Pinera,base.mx,,Q
+04,EF1809,San Juanito,base.mx,,Q
+04,EF1810,Cuesta Prieta,base.mx,,Q
+04,EF1811,Poblado Bocoyna,base.mx,,Q
+04,EF1812,Bocoyna,base.mx,,Q
+04,EF1813,Creel,base.mx,,Q
+04,EF1814,Sanchez,base.mx,,Q
+04,EF1815,Federico Lopez,base.mx,,Q
+04,EF1816,Pitorreal,base.mx,,Q
+04,EF1817,Nacaibo,base.mx,,Q
+04,EF1818,Divisadero,base.mx,,Q
+04,EF1819,Ing. Francisco M. Tosno,base.mx,,Q
+04,EF1820,Posada Barrancas,base.mx,,Q
+04,EF1821,San Rafael,base.mx,,Q
+04,EF1822,Chihuahuicame,base.mx,,Q
+04,EF1823,Cuiteco,base.mx,,Q
+04,EF1824,Bahuichivo,base.mx,,Q
+04,EF1825,Irigoyen,base.mx,,Q
+04,EF1826,Parajes,base.mx,,Q
+04,EF1827,Soledad,base.mx,,Q
+04,EF1828,Temoris,base.mx,,Q
+04,EF1829,Julio Ornelas,base.mx,,Q
+04,EF1830,Tacuina,base.mx,,Q
+04,EF1831,Santo Niño,base.mx,,Q
+04,EF1832,Jesus Cruz,base.mx,,Q
+04,EF1833,Descango,base.mx,,Q
+04,EF1834,Ing. Luis Covarrubias,base.mx,,Q
+04,EF1835,Los Pozos,base.mx,,Q
+04,EF1836,Aguacaliente,base.mx,,Q
+04,EF1837,Loreto,base.mx,,Q
+04,EF1838,La Laguna,base.mx,,Q
+04,EF1839,Ing. Heriberto Valdez,base.mx,,Q
+04,EF1840,El Fuerte,base.mx,,Q
+04,EF1841,Norotes,base.mx,,Q
+04,EF1842,Vega,base.mx,,Q
+04,EF1843,Sufragio,base.mx,,Q
+04,EF1844,Charay,base.mx,,Q
+04,EF1845,Constancia,base.mx,,Q
+04,EF1846,Cerrillos,base.mx,,Q
+04,EF1847,Santa Rosa,base.mx,,Q
+04,EF1848,Jiquilpan,base.mx,,Q
+04,EF1849,Los Mochis,base.mx,,Q
+04,EF1850,Topolobampo,base.mx,,Q
+04,EF1851,Basuchil,base.mx,,QA
+04,EF1852,San Isidro,base.mx,,QA
+04,EF1853,Girasol,base.mx,,QA
+04,EF1854,Santo Tomas,base.mx,,QA
+04,EF1855,Placa KM. DA-48,base.mx,,QA
+04,EF1856,Tejolocachic,base.mx,,QA
+04,EF1857,Matachic,base.mx,,QA
+04,EF1858,Loma,base.mx,,QA
+04,EF1859,Maulas,base.mx,,QA
+04,EF1860,Temosachic,base.mx,,QA
+04,EF1861,Yepomera,base.mx,,QA
+04,EF1862,Rincon,base.mx,,QA
+04,EF1863,Las Varas,base.mx,,QA
+04,EF1864,El Preson,base.mx,,QA
+04,EF1865,Madera,base.mx,,QA
+04,EF1866,El Rastro,base.mx,,QA
+04,EF1867,Cebadilla,base.mx,,QA
+04,EF1868,La Herradura,base.mx,,QA
+04,EF1869,"Colonia ""Año de Hidalgo""",base.mx,,QA
+04,EF1870,Babicora,base.mx,,QA
+04,EF1871,Ojo,base.mx,,QA
+04,EF1872,Drake,base.mx,,QA
+04,EF1873,Chico,base.mx,,QA
+04,EF1874,Aguilar,base.mx,,QA
+04,EF1875,Cumbre,base.mx,,QA
+04,EF1876,Caballo,base.mx,,QA
+04,EF1877,Bellavista,base.mx,,QA
+04,EF1878,Aguaje,base.mx,,QA
+04,EF1879,Riba,base.mx,,QA
+04,EF1880,Cuevitas,base.mx,,QA
+04,EF1881,Rucio,base.mx,,QA
+04,EF1882,Santa Rosa,base.mx,,QA
+04,EF1883,Maya Ortiz,base.mx,,QA
+04,EF1884,San Diego,base.mx,,QA
+04,EF1885,Achondo,base.mx,,QA
+04,EF1886,Colonia Madero,base.mx,,QA
+04,EF1887,Nuevo Casas Grandes,base.mx,,QA
+04,EF1888,Guzman,base.mx,,QA
+04,EF1889,San Blas,base.mx,,QA
+04,EF1890,Barreal,base.mx,,QA
+04,EF1891,Placa KM. QA-490,base.mx,,QA
+04,EF1892,Médanos,base.mx,,QA
+04,EF1893,Mezquite,base.mx,,QA
+04,EF1894,Sapello,base.mx,,QA
+04,EF1895,Méndez,base.mx,,QA
+04,EF1896,Ciudad Juárez,base.mx,,QA
+04,EF1897,Piedras Negras,base.mx,,R
+04,EF1898,Fuente,base.mx,,R
+04,EF1899,Cantú,base.mx,,R
+04,EF1900,Rio Escondido,base.mx,,R
+04,EF1901,Placa KM. R-29,base.mx,,R
+04,EF1902,Navas,base.mx,,R
+04,EF1903,Allende,base.mx,,R
+04,EF1904,Los Rosales,base.mx,,R
+04,EF1905,Calatrava,base.mx,,R
+04,EF1906,Las Blancas,base.mx,,R
+04,EF1907,Peyotes,base.mx,,R
+04,EF1908,Silencio,base.mx,,R
+04,EF1909,Puente Negro,base.mx,,R
+04,EF1910,Blanco,base.mx,,R
+04,EF1911,Sabinas,base.mx,,R
+04,EF1912,Mezquital,base.mx,,R
+04,EF1913,San Fernando,base.mx,,R
+04,EF1914,Barroteran,base.mx,,R
+04,EF1915,Aura,base.mx,,R
+04,EF1916,Lechuguilla,base.mx,,R
+04,EF1917,Obayos,base.mx,,R
+04,EF1918,Manuel M. Rodriguez,base.mx,,R
+04,EF1919,Hermanas,base.mx,,R
+04,EF1920,Tapado,base.mx,,R
+04,EF1921,Adjuntas,base.mx,,R
+04,EF1922,Agustín Espinoza,base.mx,,R
+04,EF1923,Ciudad Frontera,base.mx,,R
+04,EF1924,Fierro,base.mx,,R
+04,EF1925,Dolomita,base.mx,,R
+04,EF1926,Castaño,base.mx,,R
+04,EF1927,Bocatoche,base.mx,,R
+04,EF1928,Gloria,base.mx,,R
+04,EF1929,Dezago,base.mx,,R
+04,EF1930,Bajan,base.mx,,R
+04,EF1931,Joya,base.mx,,R
+04,EF1932,Sierra Azul,base.mx,,R
+04,EF1933,Espinazo,base.mx,,R
+04,EF1934,La Popa,base.mx,,R
+04,EF1935,General Coss,base.mx,,R
+04,EF1936,Carlos Pereyra,base.mx,,R
+04,EF1937,Anhelo,base.mx,,R
+04,EF1938,Bravo,base.mx,,R
+04,EF1939,Mesillas,base.mx,,R
+04,EF1940,Roca,base.mx,,R
+04,EF1941,Los Ixtles,base.mx,,R
+04,EF1942,Higo,base.mx,,R
+04,EF1943,Zertuche,base.mx,,R
+04,EF1944,Rio,base.mx,,R
+04,EF1945,Morelos,base.mx,,RA
+04,EF1946,Zaragoza,base.mx,,RA
+04,EF1947,Dávila,base.mx,,RA
+04,EF1948,Nogalera,base.mx,,RA
+04,EF1949,Teresita,base.mx,,RA
+04,EF1950,Borrados,base.mx,,RA
+04,EF1951,Trasquilla,base.mx,,RA
+04,EF1952,San Carlos,base.mx,,RA
+04,EF1953,Nueva Palestina,base.mx,,RA
+04,EF1954,El Pilar,base.mx,,RA
+04,EF1955,Cuevitas,base.mx,,RA
+04,EF1956,Ciudad Acura,base.mx,,RA
+04,EF1957,Rosita,base.mx,,RB
+04,EF1958,Las Esperanzas,base.mx,,RC
+04,EF1959,Mota,base.mx,,RC
+04,EF1960,Ranchería,base.mx,,RC
+04,EF1961,El Cedro,base.mx,,RC
+04,EF1962,Palau,base.mx,,RC
+04,EF1963,Zamora,base.mx,,RC
+04,EF1964,Muzquiz,base.mx,,RC
+04,EF1965,Pozuelos,base.mx,,RD
+04,EF1966,Manuel Aguirre,base.mx,,RD
+04,EF1967,Nadadores,base.mx,,RD
+04,EF1968,Águila,base.mx,,RD
+04,EF1969,Celemania,base.mx,,RD
+04,EF1970,Polka,base.mx,,RD
+04,EF1971,Lamadrid,base.mx,,RD
+04,EF1972,Boquillas,base.mx,,RD
+04,EF1973,Placa KM. AD-59,base.mx,,RD
+04,EF1974,Cuatro Ciénegas,base.mx,,RD
+04,EF1975,Placa KM. RD-76,base.mx,,RD
+04,EF1976,Divisadero,base.mx,,RD
+04,EF1977,Doblones,base.mx,,RD
+04,EF1978,Socorro,base.mx,,RD
+04,EF1979,Los Belloc,base.mx,,RD
+04,EF1980,Juncal,base.mx,,RD
+04,EF1981,Zacatosa,base.mx,,RD
+04,EF1982,Arocha,base.mx,,RD
+04,EF1983,Las Monjas,base.mx,,RD
+04,EF1984,Magueyal,base.mx,,RD
+04,EF1985,La Curva,base.mx,,RD
+04,EF1986,La Víbora,base.mx,,RD
+04,EF1987,Pedro Ortegón,base.mx,,RD
+04,EF1988,Patrimonio,base.mx,,RD
+04,EF1989,Americanos,base.mx,,RD
+04,EF1990,El Rey,base.mx,,RD
+04,EF1991,Avante Ahmsa,base.mx,,RD
+04,EF1992,Presa,base.mx,,RD
+04,EF1993,El Oro,base.mx,,RD
+04,EF1994,Rincón,base.mx,,RD
+04,EF1995,Estanque,base.mx,,RD
+04,EF1996,Quimbalete,base.mx,,RD
+04,EF1997,Escape Carrillo,base.mx,,RD
+04,EF1998,Carrillo,base.mx,,RD
+04,EF1999,La Morita,base.mx,,RD
+04,EF2000,Mercurio,base.mx,,RD
+04,EF2001,Lorenzo,base.mx,,RD
+04,EF2002,La India,base.mx,,RD
+04,EF2003,Agujita,base.mx,,RF
+04,EF2004,Cloete,base.mx,,RG
+04,EF2005,Palau,base.mx,,RH
+04,EF2006,La Puerta,base.mx,,RK
+04,EF2007,Sierra Mojada,base.mx,,RK
+04,EF2008,Martin G. Rodriguez,base.mx,,RL
+04,EF2009,Química El Rey,base.mx,,RL
+04,EF2010,Tenayuca,base.mx,,S
+04,EF2011,Espuela La Villa,base.mx,,S
+04,EF2012,Xalostoc,base.mx,,S
+04,EF2013,Ecatepec,base.mx,,S
+04,EF2014,Tepexpan,base.mx,,S
+04,EF2015,Xometla,base.mx,,S
+04,EF2016,Teotihuacán,base.mx,,S
+04,EF2017,Otumba Mexicano,base.mx,,S
+04,EF2018,La Palma,base.mx,,S
+04,EF2019,Ometusco,base.mx,,S
+04,EF2020,Xala,base.mx,,S
+04,EF2021,Irolo Mexicano,base.mx,,S
+04,EF2022,Acopinalco,base.mx,,S
+04,EF2023,Apan,base.mx,,S
+04,EF2024,Tetlepayac,base.mx,,S
+04,EF2025,Soltepec,base.mx,,S
+04,EF2026,Cobrito,base.mx,,S
+04,EF2027,Calderon Norte,base.mx,,S
+04,EF2028,Calderon Sur,base.mx,,S
+04,EF2029,Guadalupe,base.mx,,S
+04,EF2030,Muroz,base.mx,,S
+04,EF2031,Apizaco,base.mx,,S
+04,EF2032,Tocha,base.mx,,S
+04,EF2033,Acocotla,base.mx,,S
+04,EF2034,Huamatlan,base.mx,,S
+04,EF2035,Tamariz,base.mx,,S
+04,EF2036,San Marcos,base.mx,,S
+04,EF2037,Moctezuma,base.mx,,S
+04,EF2038,Rinconada,base.mx,,S
+04,EF2039,Aljibes,base.mx,,S
+04,EF2040,San Juan Atenco,base.mx,,S
+04,EF2041,San Andrés,base.mx,,S
+04,EF2042,San Pedro,base.mx,,S
+04,EF2043,Santa Maria Techicalco,base.mx,,S
+04,EF2044,Jesus de Nazareno,base.mx,,S
+04,EF2045,Los Reyes,base.mx,,S
+04,EF2046,Esperanza,base.mx,,S
+04,EF2047,Boca del Monte,base.mx,,S
+04,EF2048,Galera,base.mx,,S
+04,EF2049,Alta Luz,base.mx,,S
+04,EF2050,Bota,base.mx,,S
+04,EF2051,Maltrata,base.mx,,S
+04,EF2052,Balastrera,base.mx,,S
+04,EF2053,Encinar,base.mx,,S
+04,EF2054,Santa Rosa,base.mx,,S
+04,EF2055,Nogales,base.mx,,S
+04,EF2056,Rio Blanco,base.mx,,S
+04,EF2057,Orizaba,base.mx,,S
+04,EF2058,Molino,base.mx,,S
+04,EF2059,Sumidero,base.mx,,S
+04,EF2060,Metlac,base.mx,,S
+04,EF2061,Fortín,base.mx,,S
+04,EF2062,Córdoba,base.mx,,S
+04,EF2063,Peruela,base.mx,,S
+04,EF2064,Paraje Nuevo,base.mx,,S
+04,EF2065,Potrero,base.mx,,S
+04,EF2066,Atoyac,base.mx,,S
+04,EF2067,San Alejo,base.mx,,S
+04,EF2068,Las Palomas,base.mx,,S
+04,EF2069,Paso del Macho,base.mx,,S
+04,EF2070,Camarón,base.mx,,S
+04,EF2071,Mata de Agua,base.mx,,S
+04,EF2072,Soledad,base.mx,,S
+04,EF2073,Manlio Favio Altamirano,base.mx,,S
+04,EF2074,Mata Loma,base.mx,,S
+04,EF2075,Santa Rita,base.mx,,S
+04,EF2076,Tejería,base.mx,,S
+04,EF2077,El Laurelal,base.mx,,S
+04,EF2078,Santa Cruz,base.mx,,SA
+04,EF2079,Santa Ana,base.mx,,SA
+04,EF2080,Teolocholco,base.mx,,SA
+04,EF2081,Zacatelco,base.mx,,SA
+04,EF2082,Panzacola,base.mx,,SA
+04,EF2083,San Antonio Soledad,base.mx,,SC
+04,EF2084,La Cañada Morelos,base.mx,,SC
+04,EF2085,Puente Colorado,base.mx,,SC
+04,EF2086,Vaquería I,base.mx,,SC
+04,EF2087,Huaxtitla,base.mx,,SC
+04,EF2088,Acultzingo,base.mx,,SC
+04,EF2089,Mezquite,base.mx,,SC
+04,EF2090,Tecamalucan,base.mx,,SC
+04,EF2091,Encinar,base.mx,,SC
+04,EF2092,Tecámac,base.mx,,SH
+04,EF2093,Nogales,base.mx,,T
+04,EF2094,Encina,base.mx,,T
+04,EF2095,Agua Zarca,base.mx,,T
+04,EF2096,Casita,base.mx,,T
+04,EF2097,Cumeral,base.mx,,T
+04,EF2098,Imuris,base.mx,,T
+04,EF2099,Pierson,base.mx,,T
+04,EF2100,Magdalena,base.mx,,T
+04,EF2101,Santa Ana,base.mx,,T
+04,EF2102,Llano,base.mx,,T
+04,EF2103,Noria,base.mx,,T
+04,EF2104,Benjamin Hill,base.mx,,T
+04,EF2105,Querosabi,base.mx,,T
+04,EF2106,Camou,base.mx,,T
+04,EF2107,Poza,base.mx,,T
+04,EF2108,Carbo,base.mx,,T
+04,EF2109,Selva,base.mx,,T
+04,EF2110,Pesquería,base.mx,,T
+04,EF2111,Zamora,base.mx,,T
+04,EF2112,Hermosillo,base.mx,,T
+04,EF2113,Ciudad Industrial,base.mx,,T
+04,EF2114,Calera,base.mx,,T
+04,EF2115,Willard,base.mx,,T
+04,EF2116,Vega,base.mx,,T
+04,EF2117,Torres,base.mx,,T
+04,EF2118,Lujan,base.mx,,T
+04,EF2119,Moreno,base.mx,,T
+04,EF2120,Tapia,base.mx,,T
+04,EF2121,Ortiz,base.mx,,T
+04,EF2122,Santa Rosa,base.mx,,T
+04,EF2123,Maytorena,base.mx,,T
+04,EF2124,Empalme,base.mx,,T
+04,EF2125,Piedra,base.mx,,T
+04,EF2126,Guasimas,base.mx,,T
+04,EF2127,Napoli,base.mx,,T
+04,EF2128,Oroz,base.mx,,T
+04,EF2129,Vicam,base.mx,,T
+04,EF2130,Bacum,base.mx,,T
+04,EF2131,Corral,base.mx,,T
+04,EF2132,Esperanza,base.mx,,T
+04,EF2133,Ciudad Obregón,base.mx,,T
+04,EF2134,Velderrain,base.mx,,T
+04,EF2135,Fundición,base.mx,,T
+04,EF2136,Santini,base.mx,,T
+04,EF2137,Margarita,base.mx,,T
+04,EF2138,Navojoa,base.mx,,T
+04,EF2139,Bacabachi,base.mx,,T
+04,EF2140,Masiaca,base.mx,,T
+04,EF2141,Luis,base.mx,,T
+04,EF2142,Don,base.mx,,T
+04,EF2143,Francisco,base.mx,,T
+04,EF2144,Cañedo,base.mx,,T
+04,EF2145,Fenochio,base.mx,,T
+04,EF2146,San Blas,base.mx,,T
+04,EF2147,Sufragio,base.mx,,T
+04,EF2148,Algodón,base.mx,,T
+04,EF2149,Zeferino Paredes,base.mx,,T
+04,EF2150,Naranjo,base.mx,,T
+04,EF2151,Zopilote,base.mx,,T
+04,EF2152,Leon Fonseca,base.mx,,T
+04,EF2153,Bamda,base.mx,,T
+04,EF2154,Capomas,base.mx,,T
+04,EF2155,Guamúchil,base.mx,,T
+04,EF2156,Acatita,base.mx,,T
+04,EF2157,Palón Blancos,base.mx,,T
+04,EF2158,Techa,base.mx,,T
+04,EF2159,Reyes,base.mx,,T
+04,EF2160,Caimanero,base.mx,,T
+04,EF2161,Vitaruto,base.mx,,T
+04,EF2162,Rosales,base.mx,,T
+04,EF2163,Colorada,base.mx,,T
+04,EF2164,Culiacán,base.mx,,T
+04,EF2165,San Rafael,base.mx,,T
+04,EF2166,Costa Rica,base.mx,,T
+04,EF2167,Alhuate,base.mx,,T
+04,EF2168,Quila,base.mx,,T
+04,EF2169,Oso,base.mx,,T
+04,EF2170,Obispo,base.mx,,T
+04,EF2171,Abuya,base.mx,,T
+04,EF2172,Tanques,base.mx,,T
+04,EF2173,La Cruz,base.mx,,T
+04,EF2174,Olaje,base.mx,,T
+04,EF2175,Dimas,base.mx,,T
+04,EF2176,Pozole,base.mx,,T
+04,EF2177,Mármol,base.mx,,T
+04,EF2178,Redo,base.mx,,T
+04,EF2179,Mazatlán,base.mx,,T
+04,EF2180,Presidio,base.mx,,T
+04,EF2181,Labrados,base.mx,,T
+04,EF2182,Matadero,base.mx,,T
+04,EF2183,Rosario,base.mx,,T
+04,EF2184,Astengo,base.mx,,T
+04,EF2185,Escuinapa,base.mx,,T
+04,EF2186,Bacho,base.mx,,T
+04,EF2187,Palmar,base.mx,,T
+04,EF2188,Copales,base.mx,,T
+04,EF2189,Concha,base.mx,,T
+04,EF2190,Acaponeta,base.mx,,T
+04,EF2191,Montaje,base.mx,,T
+04,EF2192,Bonita,base.mx,,T
+04,EF2193,Morada,base.mx,,T
+04,EF2194,Ruiz,base.mx,,T
+04,EF2195,Yago,base.mx,,T
+04,EF2196,Nanchi,base.mx,,T
+04,EF2197,Pani,base.mx,,T
+04,EF2198,Roseta,base.mx,,T
+04,EF2199,Corte,base.mx,,T
+04,EF2200,Mango,base.mx,,T
+04,EF2201,Ignacio Borrego,base.mx,,T
+04,EF2202,Aguirre,base.mx,,T
+04,EF2203,Mora,base.mx,,T
+04,EF2204,Tepic,base.mx,,T
+04,EF2205,Pantanal,base.mx,,T
+04,EF2206,Costilla,base.mx,,T
+04,EF2207,Compostela,base.mx,,T
+04,EF2208,Borbollón,base.mx,,T
+04,EF2209,Cerro Pelón,base.mx,,T
+04,EF2210,Conde,base.mx,,T
+04,EF2211,Valle Verde,base.mx,,T
+04,EF2212,Marquesado,base.mx,,T
+04,EF2213,Ahuacatlan,base.mx,,T
+04,EF2214,Ixtlán,base.mx,,T
+04,EF2215,Gracia,base.mx,,T
+04,EF2216,Barrancas,base.mx,,T
+04,EF2217,Agua Fría,base.mx,,T
+04,EF2218,La Quemada,base.mx,,T
+04,EF2219,Magdalena,base.mx,,T
+04,EF2220,Cuervo,base.mx,,T
+04,EF2221,Tequila,base.mx,,T
+04,EF2222,Amatitan,base.mx,,T
+04,EF2223,Arenal,base.mx,,T
+04,EF2224,La Venta,base.mx,,T
+04,EF2225,Jocotan,base.mx,,T
+04,EF2226,Guadalajara,base.mx,,T
+04,EF2227,Portezuelo,base.mx,,TA
+04,EF2228,Mascarera,base.mx,,TA
+04,EF2229,Santa Bárbara,base.mx,,TA
+04,EF2230,Martinez,base.mx,,TA
+04,EF2231,San Lázaro,base.mx,,TA
+04,EF2232,Domínguez,base.mx,,TA
+04,EF2233,Santa Cruz,base.mx,,TA
+04,EF2234,Zorrilla,base.mx,,TA
+04,EF2235,La Bota,base.mx,,TA
+04,EF2236,Álamo Gordo,base.mx,,TA
+04,EF2237,Molina,base.mx,,TA
+04,EF2238,Sauceda,base.mx,,TA
+04,EF2239,Del Rio,base.mx,,TA
+04,EF2240,Villa Verde,base.mx,,TA
+04,EF2241,Mina Oro,base.mx,,TA
+04,EF2242,Naco,base.mx,,TA
+04,EF2243,La Calera,base.mx,,TA
+04,EF2244,Cabullona,base.mx,,TA
+04,EF2245,Cima,base.mx,,TA
+04,EF2246,Elías Calles,base.mx,,TA
+04,EF2247,Fronteras,base.mx,,TA
+04,EF2248,Cochuta,base.mx,,TA
+04,EF2249,Esqueda,base.mx,,TA
+04,EF2250,Turicachi,base.mx,,TA
+04,EF2251,Vigía,base.mx,,TA
+04,EF2252,Calabazas,base.mx,,TA
+04,EF2253,El Tajo,base.mx,,TA
+04,EF2254,San Nicolás,base.mx,,TA
+04,EF2255,Purica,base.mx,,TA
+04,EF2256,Hidalgo,base.mx,,TA
+04,EF2257,Nacozari,base.mx,,TA
+04,EF2258,Cananea,base.mx,,TB
+04,EF2259,Agua Prieta,base.mx,,TC
+04,EF2260,La Campana,base.mx,,TE
+04,EF2261,Guaymas,base.mx,,TF
+04,EF2262,Bacobambo,base.mx,,TG
+04,EF2263,Etchojoa,base.mx,,TG
+04,EF2264,Huatabampo,base.mx,,TG
+04,EF2265,Guasave,base.mx,,TH
+04,EF2266,Navolato,base.mx,,TI
+04,EF2267,El Dorado,base.mx,,TJ
+04,EF2268,Orendain,base.mx,,TL
+04,EF2269,Tala,base.mx,,TL
+04,EF2270,Refugio,base.mx,,TL
+04,EF2271,Cuicillos,base.mx,,TL
+04,EF2272,La Vega,base.mx,,TL
+04,EF2273,Matute,base.mx,,TL
+04,EF2274,Ameca,base.mx,,TL
+04,EF2275,Amarillo,base.mx,,TM
+04,EF2276,Carmen,base.mx,,TM
+04,EF2277,Portes Gil,base.mx,,TM
+04,EF2278,Ahualulco,base.mx,,TM
+04,EF2279,La Calabaza,base.mx,,TM
+04,EF2280,Etzatlan,base.mx,,TM
+04,EF2281,Pascualitos,base.mx,,U
+04,EF2282,Cerro Prieto,base.mx,,U
+04,EF2283,Delta,base.mx,,U
+04,EF2284,Victoria,base.mx,,U
+04,EF2285,Rio Colorado,base.mx,,U
+04,EF2286,Coahuila,base.mx,,U
+04,EF2287,Riito,base.mx,,U
+04,EF2288,El Doctor,base.mx,,U
+04,EF2289,Los Pioneros,base.mx,,U
+04,EF2290,Sanchez Islas,base.mx,,U
+04,EF2291,Torres Burciga,base.mx,,U
+04,EF2292,Lopez Collada,base.mx,,U
+04,EF2293,Gustavo Sotelo,base.mx,,U
+04,EF2294,Puerto Perasco,base.mx,,U
+04,EF2295,Irigoyen,base.mx,,U
+04,EF2296,Almejas,base.mx,,U
+04,EF2297,El Sahuaro,base.mx,,U
+04,EF2298,Las Enchilayas,base.mx,,U
+04,EF2299,El Coyote,base.mx,,U
+04,EF2300,Los Sapos,base.mx,,U
+04,EF2301,Caborca,base.mx,,U
+04,EF2302,Pitiquito,base.mx,,U
+04,EF2303,La Ventana,base.mx,,U
+04,EF2304,La Verbena,base.mx,,U
+04,EF2305,La Pera,base.mx,,U
+04,EF2306,Trincheras,base.mx,,U
+04,EF2307,Ruiz Díaz,base.mx,,U
+04,EF2308,Benjamin Hill,base.mx,,U
+04,EF2309,Mexicali,base.mx,,UA
+04,EF2310,Tijuana,base.mx,,UB
+04,EF2311,Agua Caliente,base.mx,,UB
+04,EF2312,Garcia,base.mx,,UB
+04,EF2313,Matanuco,base.mx,,UB
+04,EF2314,Redondo,base.mx,,UB
+04,EF2315,Tecate,base.mx,,UB
+04,EF2316,San Vicente,base.mx,,V
+04,EF2317,Cuautlalpan,base.mx,,V
+04,EF2318,General Gomez,base.mx,,V
+04,EF2319,Chapingo,base.mx,,V
+04,EF2320,Texcoco,base.mx,,V
+04,EF2321,San Andrés,base.mx,,V
+04,EF2322,Robles,base.mx,,V
+04,EF2323,Azteca,base.mx,,V
+04,EF2324,Chipiltepec,base.mx,,V
+04,EF2325,Xometla,base.mx,,V
+04,EF2326,Antonio,base.mx,,V
+04,EF2327,Pirámides,base.mx,,V
+04,EF2328,Metepec,base.mx,,V
+04,EF2329,Oxtotipac,base.mx,,V
+04,EF2330,Otumba,base.mx,,V
+04,EF2331,El Magueyal,base.mx,,V
+04,EF2332,Aguatepec,base.mx,,V
+04,EF2333,Campero,base.mx,,V
+04,EF2334,Jaltepec,base.mx,,V
+04,EF2335,Santa Clara,base.mx,,V
+04,EF2336,Mal País,base.mx,,V
+04,EF2337,San Lorenzo,base.mx,,V
+04,EF2338,Veloz,base.mx,,V
+04,EF2339,Iturbe,base.mx,,V
+04,EF2340,La Luz,base.mx,,V
+04,EF2341,Sanz,base.mx,,V
+04,EF2342,La Trasquila,base.mx,,V
+04,EF2343,Mena,base.mx,,V
+04,EF2344,Xicoténcatl,base.mx,,V
+04,EF2345,Velasco,base.mx,,V
+04,EF2346,Kiumicho,base.mx,,V
+04,EF2347,Tecoac,base.mx,,V
+04,EF2348,Santo Domingo,base.mx,,V
+04,EF2349,Cerón,base.mx,,V
+04,EF2350,Mazarraza,base.mx,,V
+04,EF2351,Vega,base.mx,,V
+04,EF2352,Oriental,base.mx,,V
+04,EF2353,Varela,base.mx,,V
+04,EF2354,Titipanapa,base.mx,,V
+04,EF2355,Tepeyahualco,base.mx,,V
+04,EF2356,Pizarro,base.mx,,V
+04,EF2357,Artesiano,base.mx,,V
+04,EF2358,Totalco,base.mx,,V
+04,EF2359,Perote,base.mx,,V
+04,EF2360,Rubín,base.mx,,V
+04,EF2361,Cruz Blanca,base.mx,,V
+04,EF2362,Las Vigas,base.mx,,V
+04,EF2363,David. S Alonso,base.mx,,V
+04,EF2364,Loma de Tablas,base.mx,,V
+04,EF2365,Negro,base.mx,,V
+04,EF2366,Cruz Verde,base.mx,,V
+04,EF2367,Jilotepec,base.mx,,V
+04,EF2368,San Miguel,base.mx,,V
+04,EF2369,Demesa,base.mx,,V
+04,EF2370,Banderilla,base.mx,,V
+04,EF2371,Jalapa,base.mx,,V
+04,EF2372,Los Berros,base.mx,,V
+04,EF2373,Pacho,base.mx,,V
+04,EF2374,Roma,base.mx,,V
+04,EF2375,Alborada,base.mx,,V
+04,EF2376,El Chico,base.mx,,V
+04,EF2377,Chavarrillo,base.mx,,V
+04,EF2378,Palman,base.mx,,V
+04,EF2379,Souter,base.mx,,V
+04,EF2380,Apazapam,base.mx,,V
+04,EF2381,Tigrillos,base.mx,,V
+04,EF2382,El Carrizal,base.mx,,V
+04,EF2383,Los Ídolos,base.mx,,V
+04,EF2384,Tamarindo,base.mx,,V
+04,EF2385,Chichicaxtle,base.mx,,V
+04,EF2386,Guayabal,base.mx,,V
+04,EF2387,Paso de Varas,base.mx,,V
+04,EF2388,Cardel,base.mx,,V
+04,EF2389,Salmoral,base.mx,,V
+04,EF2390,La Posta,base.mx,,V
+04,EF2391,Antigua,base.mx,,V
+04,EF2392,Pureza,base.mx,,V
+04,EF2393,Matillo,base.mx,,V
+04,EF2394,Loma de Iguana,base.mx,,V
+04,EF2395,Vargas,base.mx,,V
+04,EF2396,Santa Fe,base.mx,,V
+04,EF2397,Tamsa,base.mx,,V
+04,EF2398,Veracruz,base.mx,,V
+04,EF2399,Veracruz,base.mx,,V
+04,EF2400,Calpulalpan,base.mx,,VB
+04,EF2401,Mazapa,base.mx,,VB
+04,EF2402,Tepuente,base.mx,,VB
+04,EF2403,Nanacamilpa,base.mx,,VB
+04,EF2404,Arroyo,base.mx,,VB
+04,EF2405,Contadero,base.mx,,VB
+04,EF2406,Lagunitas,base.mx,,VB
+04,EF2407,Dolores,base.mx,,VB
+04,EF2408,Tláloc,base.mx,,VB
+04,EF2409,San Martin,base.mx,,VB
+04,EF2410,Baltazar,base.mx,,VB
+04,EF2411,Moyotzingo,base.mx,,VB
+04,EF2412,La Posta,base.mx,,VB
+04,EF2413,Analco,base.mx,,VB
+04,EF2414,Xoxtla,base.mx,,VB
+04,EF2415,Zoquiapan,base.mx,,VB
+04,EF2416,Coronango,base.mx,,VB
+04,EF2417,Santa Clara,base.mx,,VB
+04,EF2418,Los Arcos,base.mx,,VB
+04,EF2419,La Unión,base.mx,,VB
+04,EF2420,Puebla,base.mx,,VB
+04,EF2421,Amalucan,base.mx,,VB
+04,EF2422,Signoret,base.mx,,VB
+04,EF2423,Amozoc,base.mx,,VB
+04,EF2424,Tepatlaxco,base.mx,,VB
+04,EF2425,Acajete,base.mx,,VB
+04,EF2426,Los Pinales,base.mx,,VB
+04,EF2427,Citlaltepec,base.mx,,VB
+04,EF2428,Ixtenco,base.mx,,VB
+04,EF2429,Jara,base.mx,,VB
+04,EF2430,Grajales,base.mx,,VB
+04,EF2431,Chiapa,base.mx,,VB
+04,EF2432,Sebma,base.mx,,VB
+04,EF2433,Manantiales,base.mx,,VB
+04,EF2434,Vicencio,base.mx,,VB
+04,EF2435,Carmela,base.mx,,VB
+04,EF2436,Carcara,base.mx,,VC
+04,EF2437,Cholula,base.mx,,VC
+04,EF2438,Tehuiloyoca,base.mx,,VC
+04,EF2439,Maria,base.mx,,VC
+04,EF2440,Tecuanipan,base.mx,,VC
+04,EF2441,Frailes,base.mx,,VC
+04,EF2442,San Martin Tlamapa,base.mx,,VC
+04,EF2443,Tlamapa,base.mx,,VC
+04,EF2444,Molinos,base.mx,,VC
+04,EF2445,Portezuelo,base.mx,,VC
+04,EF2446,Totometla de Juárez,base.mx,,VC
+04,EF2447,San Agustín Huixaxtla,base.mx,,VC
+04,EF2448,San Félix,base.mx,,VC
+04,EF2449,Tejaluca,base.mx,,VC
+04,EF2450,Atlixco,base.mx,,VC
+04,EF2451,Gavana,base.mx,,VC
+04,EF2452,Tronconal,base.mx,,VC
+04,EF2453,Champusco,base.mx,,VC
+04,EF2454,Teyuca,base.mx,,VC
+04,EF2455,Teruel,base.mx,,VC
+04,EF2456,Tepeojura,base.mx,,VC
+04,EF2457,La Balarza,base.mx,,VC
+04,EF2458,Carales,base.mx,,VC
+04,EF2459,Matamores,base.mx,,VC
+04,EF2460,Mier,base.mx,,VC
+04,EF2461,Zoloquiapa,base.mx,,VC
+04,EF2462,Colon,base.mx,,VC
+04,EF2463,Chietla,base.mx,,VC
+04,EF2464,Atencingo,base.mx,,VC
+04,EF2465,Ahuehuetzingo,base.mx,,VC
+04,EF2466,Lagunillas,base.mx,,VC
+04,EF2467,órgano,base.mx,,VC
+04,EF2468,Axochiapan,base.mx,,VC
+04,EF2469,San Cosme,base.mx,,VC
+04,EF2470,Coayuca,base.mx,,VC
+04,EF2471,Atlacahualoya,base.mx,,VC
+04,EF2472,Loyola,base.mx,,VC
+04,EF2473,Garcia,base.mx,,VC
+04,EF2474,Atotonilco,base.mx,,VC
+04,EF2475,Productora Nacional,base.mx,,VC
+04,EF2476,Xalostoc,base.mx,,VK
+04,EF2477,San Juan de Aragón,base.mx,,VK
+04,EF2478,Xochiaca,base.mx,,VK
+04,EF2479,Los Reyes,base.mx,,VK
+04,EF2480,Huitzilzingo,base.mx,,VK
+04,EF2481,Tenango,base.mx,,VK
+04,EF2482,Ayapango,base.mx,,VK
+04,EF2483,Amecameca,base.mx,,VK
+04,EF2484,Tepetlixpa,base.mx,,VK
+04,EF2485,Nepopualco,base.mx,,VK
+04,EF2486,San Sebastián,base.mx,,VK
+04,EF2487,La Carada,base.mx,,VK
+04,EF2488,San Juan Texcalpan,base.mx,,VK
+04,EF2489,Atlatlahuacan,base.mx,,VK
+04,EF2490,Cuautla,base.mx,,VK
+04,EF2491,Espuela Marinera,base.mx,,VL
+04,EF2492,San Rafael,base.mx,,VL
+04,EF2493,Rio Panuco,base.mx,,XX
+04,EF2494,Pebernales,base.mx,,XX
+04,EF2495,Topila,base.mx,,XX
+04,EF2496,Agrarios,base.mx,,XX
+04,EF2497,Palacho,base.mx,,XX
+04,EF2498,Carbono,base.mx,,XX
+04,EF2499,Quebrache,base.mx,,XX
+04,EF2500,Lagartero,base.mx,,XX
+04,EF2501,Chapancal,base.mx,,XX
+04,EF2502,Cebadilla,base.mx,,XX
+04,EF2503,San Carlos,base.mx,,XX
+04,EF2504,La Puente,base.mx,,XX
+04,EF2505,Los Manantiales,base.mx,,XX
+04,EF2506,Tanceme,base.mx,,XX
+04,EF2507,Coronel Mascareñas,base.mx,,XX
+04,EF2508,Ozuluama,base.mx,,XX
+04,EF2509,Placetas,base.mx,,XX
+04,EF2510,Mincuini,base.mx,,XX
+04,EF2511,Magosal,base.mx,,XX
+04,EF2512,Berta,base.mx,,Z
+04,EF2513,Bernal Díaz,base.mx,,Z
+04,EF2514,Calzadas,base.mx,,Z
+04,EF2515,Horacio P. Sanchez,base.mx,,Z
+04,EF2516,Guazuntlan,base.mx,,Z
+04,EF2517,Higueras,base.mx,,Z
+04,EF2518,Chinameca,base.mx,,Z
+04,EF2519,Jaltipan,base.mx,,Z
+04,EF2520,Azufrera,base.mx,,Z
+04,EF2521,Texistepec,base.mx,,Z
+04,EF2522,Mina Mana,base.mx,,Z
+04,EF2523,Ojapa,base.mx,,Z
+04,EF2524,Correa,base.mx,,Z
+04,EF2525,Ololica,base.mx,,Z
+04,EF2526,Almagres,base.mx,,Z
+04,EF2527,El Azufre,base.mx,,Z
+04,EF2528,General Miguel Alemán,base.mx,,Z
+04,EF2529,Juile,base.mx,,Z
+04,EF2530,Medias Aguas,base.mx,,Z
+04,EF2531,Adolfo Ruiz Cortines,base.mx,,Z
+04,EF2532,Macaya,base.mx,,Z
+04,EF2533,Las Tres Gardenias,base.mx,,Z
+04,EF2534,Suchil,base.mx,,Z
+04,EF2535,Jesus Carranza,base.mx,,Z
+04,EF2536,Suchilapa,base.mx,,Z
+04,EF2537,Ubero,base.mx,,Z
+04,EF2538,Donaji,base.mx,,Z
+04,EF2539,Tolosita,base.mx,,Z
+04,EF2540,Paso de Buques,base.mx,,Z
+04,EF2541,Palomares,base.mx,,Z
+04,EF2542,Sarabia,base.mx,,Z
+04,EF2543,Bixidu,base.mx,,Z
+04,EF2544,Mogore,base.mx,,Z
+04,EF2545,Ives,base.mx,,Z
+04,EF2546,Matías Romero,base.mx,,Z
+04,EF2547,Niza Conejo,base.mx,,Z
+04,EF2548,Lagunas,base.mx,,Z
+04,EF2549,Almoloya,base.mx,,Z
+04,EF2550,Chivela,base.mx,,Z
+04,EF2551,Placa KM. Z-232,base.mx,,Z
+04,EF2552,Nizanda,base.mx,,Z
+04,EF2553,La Mata,base.mx,,Z
+04,EF2554,Ixtepec,base.mx,,Z
+04,EF2555,Comitancillo,base.mx,,Z
+04,EF2556,Guichibe,base.mx,,Z
+04,EF2557,Jordán,base.mx,,Z
+04,EF2558,Tehuantepec,base.mx,,Z
+04,EF2559,Reoloteca,base.mx,,Z
+04,EF2560,La Cantera,base.mx,,Z
+04,EF2561,Pearson,base.mx,,Z
+04,EF2562,Salina Cruz,base.mx,,Z
+04,EF2563,Guanomex,base.mx,,ZA
+04,EF2564,Minatitlán,base.mx,,ZA
+04,EF2565,Aguaruto,base.mx,,TI
+04,EF2566,Booster,base.mx,,RD
+04,EF2567,Cerro Jardín,base.mx,,B
+04,EF2568,Cerro La Cruz,base.mx,,TS
+04,EF2569,Derramadero,base.mx,,B
+04,EF2570,El Cayacal,base.mx,,NE
+04,EF2571,Empalme De Orendain,base.mx,,T
+04,EF2572,Escape KM Q 406,base.mx,,Q
+04,EF2573,Ferroservicios,base.mx,,Juárez
+04,EF2574,Hercules,base.mx,,RI
+04,EF2575,Hidalgo Tilh,base.mx,,Juárez
+04,EF2576,Ing. Antonio Gutierrez,base.mx,,B
+04,EF2577,Interpuerto,base.mx,,B
+04,EF2578,KM T 585,base.mx,,T
+04,EF2579,KM B170,base.mx,,B
+04,EF2580,Las Flores,base.mx,,TI
+04,EF2581,Lition,base.mx,,Juárez
+04,EF2582,Logistik,base.mx,,B
+04,EF2583,Melchor Ocampo,base.mx,,A
+04,EF2584,Montana,base.mx,,L
+04,EF2585,Nuevo Carnero,base.mx,,E
+04,EF2586,Penuelas,base.mx,,A
+04,EF2587,Placa Km 730,base.mx,,ND
+04,EF2588,Poxila,base.mx,,FA
+04,EF2589,Prieto,base.mx,,L
+04,EF2590,San Francisco De Los Romo,base.mx,,A
+04,EF2591,Texcoco,base.mx,,RH
+04,EF2592,Tlacote,base.mx,,Juárez
+04,EF2593,Topo Grande,base.mx,,M
+04,EF2594,Vanegas,base.mx,,B
+04,EF2595,Viscosa,base.mx,,I
+04,EF2596,Yevavito,base.mx,,TI
+04,EF2597,Bachigualato,base.mx,,TI
+04,EF2598,Barrientos,base.mx,,A
+04,EF2599,Empacadora,base.mx,,UB
+04,EF2600,Gasera Km 8,base.mx,,UB
+04,EF2601,Hormigas,base.mx,,RH
+04,EF2602,Kimberly Ramos,base.mx,,B
+04,EF2603,LC Logistica GPS,base.mx,,NE
+04,EF2604,Valladolid,base.mx,,FD
+04,EF2605,Valle Redondo,base.mx,,UB
+04,EF2606,Zacapu,base.mx,,IN
+04,EF2607,Extranjera,base.et,,

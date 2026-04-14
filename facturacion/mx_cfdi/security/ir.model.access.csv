@@ -1,0 +1,3 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_mx_cfdi_certificate,access_mx_cfdi_certificate,model_mx_cfdi_certificate,base.group_system,1,1,1,1
+access_mx_cfdi_mx_payment_method,access_mx_cfdi_mx_payment_method,model_mx_cfdi_payment_method,,1,0,0,0

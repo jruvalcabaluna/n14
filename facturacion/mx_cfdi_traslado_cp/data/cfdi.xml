@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="cfdiv33cp">
+            <cfdi:Comprobante
+                xsi:schemaLocation="http://www.sat.gob.mx/cfd/3 http://www.sat.gob.mx/sitio_internet/cfd/3/cfdv33.xsd http://www.sat.gob.mx/CartaPorte20 http://www.sat.gob.mx/sitio_internet/cfd/CartaPorte/CartaPorte20.xsd"
+                xmlns:cfdi="http://www.sat.gob.mx/cfd/3"
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xmlns:cartaporte20="http://www.sat.gob.mx/CartaPorte20"
+                Version="3.3"
+                t-att-Fecha="date"
+                t-att-Folio="folio"
+                t-att-Serie="serie"
+                Sello=""
+                t-att-NoCertificado="certificate_number"
+                t-att-Certificado="certificate_key"
+                SubTotal="0"
+                Moneda="XXX"
+                Total="0"
+                t-att-TipoDeComprobante="record.comprobante"
+                t-att-LugarExpedicion="record.company_id.partner_id.zip"
+                t-att-Confirmacion="confirmation"><!--"issued_address.zip or supplier.zip"-->
+                <!--<t t-set="related" t-value="record.get_cfdi_related()"/>-->
+                <!--<t t-if="record.mx_cfdi_traslado_tipo_estacion == '02'">
+                    <cfdi:CfdiRelacionados
+                        TipoRelacion="05">
+                        <cfdi:CfdiRelacionado t-att-UUID="record.mx_cfdi_cfdi_uuid"/>
+                    </cfdi:CfdiRelacionados>
+                </t>-->
+                <cfdi:Emisor
+                    t-att-Rfc="supplier.vat"
+                    t-att-Nombre="format_string(supplier.name, 254)"
+                    t-att-RegimenFiscal="record.company_id.mx_cfdi_fiscal_regime"/>
+                <cfdi:Receptor
+                    t-att-Rfc="customer_rfc"
+                    t-att-Nombre="format_string(customer.name, 254)"
+                    t-att-ResidenciaFiscal="customer_fiscal_residence"
+                    t-att-UsoCFDI="record.mx_cfdi_usage"/><!--record.mx_cfdi_uso_traslado"/>-->
+                <!--<cfdi:Emisor
+                    t-att-Rfc="supplier.vat"
+                    t-att-Nombre="record._get_string_cfdi(supplier.name, 254)"
+                    t-att-RegimenFiscal="fiscal_position.mx_cfdi_code"/>
+                <cfdi:Receptor
+                    t-att-Rfc="customer.mx_cfdi_get_customer_rfc()"
+                    t-att-Nombre="record._get_string_cfdi(customer.commercial_partner_id.name, 254)"
+                    t-att-ResidenciaFiscal="customer.country_id.mx_cfdi_code if customer.country_id.mx_cfdi_code != 'MEX' and customer.mx_cfdi_get_customer_rfc() not in ['XEXX010101000', 'XAXX010101000'] else False"
+                    t-att-NumRegIdTrib="receiver_reg_trib"
+                    t-att-UsoCFDI="use_cfdi"/>-->
+                <cfdi:Conceptos>
+                    <t t-foreach="record.move_ids_without_package" t-as="line">
+                        <cfdi:Concepto
+                            t-att-ClaveProdServ="line.product_id.unspsc_code_id.code"
+                            t-att-NoIdentificacion="format_string(line.product_id.default_code or '')"
+                            t-att-Cantidad="line.quantity_done"
+                            t-att-ClaveUnidad="line.product_uom.unspsc_code_id.code"
+                            t-att-Unidad="format_string(line.product_uom.name, 20)"
+                            t-att-Descripcion="format_string(line.product_id.name, 1000)"
+                            t-att-ValorUnitario="line.price_unit"
+                            t-att-Importe="line.price_unit * line.quantity_done"
+                            t-att-Descuento="0.00">
+                            
+                        </cfdi:Concepto>
+                    </t>
+                </cfdi:Conceptos>
+                <t t-if="record.cfdi_traslado">
+                    <cfdi:Complemento>
+                        <cartaporte20:CartaPorte  
+                            Version="2.0"
+                            t-att-TranspInternac="record.transporte_internacional" 
+                            t-att-EntradaSalidaMerc="record.in_out_merc if record.tipo_transporte in ['01','02','04'] and record.transporte_internacional == 'Si' else None"
+                            t-att-PaisOrigenDestino="record.country_id.mx_cfdi_code if record.country_id else None"
+                            t-att-ViaEntradaSalida="record.tipo_transporte if record.tipo_transporte in ['01','02','04'] and record.transporte_internacional == 'Si' else None"
+                            t-att-TotalDistRec="record.totaldist_rec if record.tipo_transporte in ['01','02'] else None">
+                            <cartaporte20:Ubicaciones>
+                                <t t-foreach="record.ubicacion_ids" t-as="ubicacion">
+                                    <cartaporte20:Ubicacion
+                                        t-att-TipoUbicacion="ubicacion.tipo_ubicacion if ubicacion.tipo_ubicacion else None"
+                                        t-att-IDUbicacion="'OR123456' if ubicacion.tipo_ubicacion == 'Origen' else 'DE123456'"
+                                        t-att-RFCRemitenteDestinatario="ubicacion.partner_id.vat if ubicacion.partner_id.vat else None"
+                                        t-att-NombreRemitenteDestinatario="ubicacion.partner_id.name if ubicacion.partner_id.name else None"
+                                        t-att-NumRegIdTrib="ubicacion.partner_id.mx_cfdi_curp if ubicacion.partner_id.mx_cfdi_curp else None"
+                                        t-att-ResidenciaFiscal="ubicacion.partner_id.country_id.mx_cfdi_code if ubicacion.partner_id.country_id.mx_cfdi_code != 'MEX' else None"
+                                        t-att-NumEstacion="ubicacion.num_estacion.code if ubicacion.num_estacion else None"
+                                        t-att-NombreEstacion="ubicacion.nom_estacion if ubicacion.nom_estacion else None" 
+                                        t-att-NavegacionTrafico="ubicacion.navegacion_trafico if ubicacion.navegacion_trafico else None"
+                                        t-att-FechaHoraSalidaLlegada="ubicacion.departure_str if ubicacion.departure_date else None"
+                                        t-att-DistanciaRecorrida="ubicacion.dist_rec"><!--
+                                        t-att-TipoEstacion="ubicacion.mx_cfdi_traslado_tipo_estacion" -->
+                                        <cartaporte20:Domicilio 
+                                                t-att-Calle="ubicacion.partner_id.street_name" 
+                                                t-att-NumeroExterior="ubicacion.partner_id.street_number" 
+                                                t-att-NumeroInterior="ubicacion.partner_id.street_number2" 
+                                                t-att-Colonia="ubicacion.partner_id.mx_cfdi_colony.code"
+                                                t-att-Localidad="ubicacion.partner_id.mx_cfdi_locality_id.code" 
+                                                t-att-Referencia="ubicacion.reference"
+                                                t-att-Municipio="ubicacion.partner_id.city_id.mx_cfdi_code"  
+                                                t-att-Estado="ubicacion.partner_id.state_id.code"  
+                                                t-att-Pais="ubicacion.partner_id.country_id.mx_cfdi_code"
+                                                t-att-CodigoPostal="ubicacion.partner_id.zip"/>
+                                        <!--<t t-if="ubicacion.tipo_ubicacion == 'Origen'">
+                                            <cartaporte20:Origen 
+                                                t-att-FechaHoraSalida="ubicacion.departure_str" 
+                                                t-att-NombreRemitente="ubicacion.partner_id.name" 
+                                                t-att-RFCRemitente="ubicacion.partner_id.vat"/>
+                                            <cartaporte20:Domicilio 
+                                                t-att-Calle="ubicacion.partner_id.street_name" 
+                                                t-att-CodigoPostal="ubicacion.partner_id.zip" 
+                                                t-att-Colonia="ubicacion.partner_id.mx_cfdi_colony.code" 
+                                                t-att-Estado="ubicacion.partner_id.state_id.code" 
+                                                t-att-Localidad="ubicacion.partner_id.mx_cfdi_locality_id.code" t-att-Municipio="ubicacion.partner_id.city_id.mx_cfdi_code" t-att-NumeroExterior="ubicacion.partner_id.street_number" 
+                                                t-att-Pais="ubicacion.partner_id.country_id.mx_cfdi_code"/>
+                                        </t>
+                                        <t t-if="ubicacion.tipo_ubicacion == 'Destino'">
+                                            <cartaporte20:Destino 
+                                                t-att-FechaHoraProgLlegada="ubicacion.landing_str" 
+                                                t-att-NumRegIdTrib="ubicacion.partner_id.vat" 
+                                                t-att-ResidenciaFiscal="ubicacion.partner_id.country_id.mx_cfdi_code"/>
+                                            
+                                        </t>-->
+                                    </cartaporte20:Ubicacion>
+                                </t>
+                            </cartaporte20:Ubicaciones>
+                            <cartaporte20:Mercancias  
+                                t-att-PesoBrutoTotal="record.peso_total if record.peso_total > 0 else None"
+                                t-att-UnidadPeso="record.unidad_peso.code if record.unidad_peso else None" t-att-NumTotalMercancias="record.total_merc if record.total_merc > 0 else None">
+                                <!--
+                                t-att-PesoNetoTotal="record.peso_total if record.peso_total > 0 else None"  
+                                t-att-CargoPorTasacion="record.cargo_tasacion if record.cargo_tasacion > 0 else None"-->
+                                <t t-foreach="record.move_ids_without_package" t-as="mercancia">
+                                    <cartaporte20:Mercancia 
+                                        t-att-BienesTransp="mercancia.product_id.unspsc_code_id.code if mercancia.product_id.unspsc_code_id.code else None" 
+                                        t-att-ClaveSTCC="mercancia.product_id.default_code if mercancia.product_id.default_code else None"
+                                        t-att-Descripcion="mercancia.name if mercancia.name else None" 
+                                        t-att-Cantidad="mercancia.quantity_done if mercancia.quantity_done else None" 
+                                        t-att-ClaveUnidad="mercancia.product_uom.unspsc_code_id.code if mercancia.product_uom.unspsc_code_id.code else None" 
+                                        t-att-Unidad="mercancia.product_uom.name if mercancia.product_uom.name else None"
+                                        t-att-Dimensiones="mercancia.dimensiones if mercancia.dimensiones else None"
+                                        t-att-MaterialPeligroso="mercancia.material_peligroso if mercancia.material_peligroso else None"
+                                        t-att-CveMaterialPeligroso="mercancia.material_id.code if material_peligroso else None"
+                                        t-att-Embalaje="mercancia.embalaje if mercancia.embalaje == 'si' else None"
+                                        t-att-DescripEmbalaje="mercancia.descemb if mercancia.embalaje == 'si' else None"
+                                        t-att-PesoEnKg="mercancia.pesokg if mercancia.pesokg else None" 
+                                        t-att-ValorMercancia="mercancia.price_unit if mercancia.price_unit else None"
+                                        t-att-Moneda="mercancia.currency_id.name if mercancia.currency_id.name else None" 
+                                        t-att-FraccionArancelaria="mercancia.product_id.mx_cfdi_tariff_fraction_id.code if mercancia.product_id.mx_cfdi_tariff_fraction_id.code else None"
+                                        t-att-UUIDComercioExt="mercancia.uuid_comext if mercancia.uuid_comext else None">
+                                        <!--<t t-foreach="mercancia.pedimento_ids" t-as="pedimento">
+                                            <cartaporte20:Pedimentos
+                                                t-att-Pedimento="pedimento.name if pedimento.name else None"/>
+                                        </t>
+                                        <t t-foreach="mercancia.guia_ids" t-as="guia">
+                                            <cartaporte20:GuiasIdentificacion
+                                                t-att-NumeroGuiaIdentificacion="guia.name if guia.name else None"
+                                                t-att-DescripGuiaIdentificacion="guia.desc_guia if guia.desc_guia else None"
+                                                t-att-PesoGuiaIdentificacion="guia.peso_guia if guia.peso_guia else None"/>
+                                        </t>-->
+                                        <cartaporte20:CantidadTransporta
+                                                t-att-Cantidad="mercancia.quantity_done"
+                                                IDOrigen="OR123456"
+                                                IDDestino="DE123456"/>
+                                                <!--t-att-IDOrigen="mercancia.origen"
+                                                t-att-IDDestino="mercancia.destino"/>
+                                                t-att-CvesTransporte="mercancia.tipo_transporte"-->
+                                        <!--<t t-foreach="mercancia.cantidad_ids" t-as="cantidad">-->
+                                        <!--<cartaporte20:CantidadTransporta
+                                                t-att-Cantidad="cantidad.qty if cantidad.qty else None"
+                                                t-att-IDOrigen="cantidad.origen if cantidad.origen else None"
+                                                t-att-IDDestino="cantidad.destino if cantidad.destino else None"
+                                                t-att-CvesTransporte="cantidad.tipo_transporte if cantidad.tipo_transporte else None"/>-->
+                                        <!--</t>    -->
+
+                                        <t t-if="record.tipo_transporte == '02'">
+                                            <cartaporte20:DetalleMercancia
+                                                t-att-UnidadPesoMerc="mercancia.unidad_peso.code if mercancia.unidad_peso.code else None"
+                                                t-att-PesoBruto="mercancia.peso_bruto if mercancia.peso_bruto else None"
+                                                t-att-PesoNeto="mercancia.peso_neto if mercancia.peso_neto else None"
+                                                t-att-PesoTara="mercancia.peso_tara if mercancia.peso_tara else None"
+                                                t-att-NumPiezas="mercancia.quantity if mercancia.quantity else None"/>
+                                        </t>
+                                    </cartaporte20:Mercancia>
+                                </t>
+                                    <t t-if="record.tipo_transporte == '01'">
+                                        <cartaporte20:Autotransporte 
+                                            t-att-PermSCT="record.permsct.code if record.tipo_transporte == '01' else None"
+                                            t-att-NumPermisoSCT="record.numpermsct if record.tipo_transporte == '01' else None">
+                                            <cartaporte20:IdentificacionVehicular  
+                                                t-att-ConfigVehicular="record.cvehicular.code if record.tipo_transporte == '01' else None" 
+                                                t-att-PlacaVM="record.placavm if record.tipo_transporte == '01' else None"
+                                                t-att-AnioModeloVM="record.amvm if record.tipo_transporte == '01' else None"/>
+                                            <cartaporte20:Seguros
+                                                t-att-AseguraRespCivil="record.aseguradora if record.tipo_transporte == '01' else None"
+                                                t-att-PolizaRespCivil="record.poliza_seguro if record.tipo_transporte == '01' else None"
+                                                t-att-AseguraMedAmbiente="record.aseguradora_ma if record.aseguradora_ma else None"
+                                                t-att-PolizaMedAmbiente="record.poliza_ma if record.poliza_ma else None"
+                                                t-att-AseguraCarga="record.aseguradora_carga if record.aseguradora_carga else None"
+                                                t-att-PolizaCarga="record.poliza_carga if record.poliza_carga else None"
+                                                t-att-PrimaSeguro="record.prima_seguro if record.prima_seguro else None"/>
+                                            <cartaporte20:Remolques>
+                                                <t t-foreach="record.remolque_ids" t-as="remolque">
+                                                    <cartaporte20:Remolque
+                                                        t-att-SubTipoRem="remolque.subtipo_id.code if remolque.subtipo_id.code else None"
+                                                        t-att-Placa="remolque.name if remolque.name else None"/>
+                                                </t>
+                                            </cartaporte20:Remolques>
+                                        </cartaporte20:Autotransporte>
+                                    </t>
+                                    <t t-if="record.tipo_transporte == '02'">
+                                        <cartaporte20:TransporteMaritimo
+                                            t-att-PermSCT="record.permsct.code if record.tipo_transporte == '02' else None"
+                                            t-att-NumPermisoSCT="record.numpermsct if record.tipo_transporte == '02' else None"
+                                            t-att-NombreAseg="record.aseguradora if record.aseguradora else None"
+                                            t-att-NumPolizaSeguro="record.poliza_seguro if record.poliza_seguro else None"
+                                            t-att-TipoEmbarcacion="record.tipoemb if record.tipoemb else None"
+                                            t-att-Matricula="record.matricula if record.matricula else None"
+                                            t-att-NumeroOMI="record.omi if record.omi else None"
+                                            t-att-AnioEmbarcacion="record.embyear if record.embyear else None"
+                                            t-att-NombreEmbarc="record.nomemb if record.nomemb else None"
+                                            t-att-NacionalidadEmbarc="record.nacemb.mx_cfdi_code if record.nacemb else None"
+                                            t-att-UnidadesDeArqBruto="record.arqueo if record.arqueo else None"
+                                            t-att-TipoCarga="record.tipocarga if record.tipocarga else None"
+                                            t-att-NumCertITC="record.itc if record.itc else None"
+                                            t-att-Eslora="record.eslora if record.eslora else None"
+                                            t-att-Manga="record.manga if record.manga else None"
+                                            t-att-Calado="record.calado if record.calado else None"
+                                            t-att-LineaNaviera="record.linanav if record.linanav else None"
+                                            t-att-NombreAgenteNaviero="record.an_name if record.an_name else None"
+                                            t-att-NumAutorizacionNaviero="record.numautnav.name if record.numautnav else None"
+                                            t-att-Numviaje="record.numviaje if record.numviaje else None"
+                                            t-att-NumConocEmbar="record.numconemb if record.numconemb else None">
+                                            <t t-foreach="record.contenedor_ids" t-as="contenedor">
+                                                <cartaporte20:Contenedor
+                                                    t-att-MatriculaContenedor="contenedor.name if contenedor.name else None"
+                                                    t-att-TipoContenedor="contenedor.tipo if contenedor.tipo else None"
+                                                    t-att-NumPrecinto="contenedor.precinto if contenedor.precinto else None"/>
+                                            </t>
+                                        </cartaporte20:TransporteMaritimo>
+                                    </t>
+                                    <t t-if="record.tipo_transporte == '03'">
+                                        <cartaporte20:TransporteAereo
+                                            t-att-PermSCT="record.permsct.code if record.tipo_transporte == '03' else None"
+                                            t-att-NumPermisoSCT="record.numpermsct if record.tipo_transporte == '03' else None"
+                                            t-att-MatriculaAeronave="record.matricula if record.matricula else None"
+                                            t-att-NombreAseg="record.aseguradora if record.aseguradora else None"
+                                            t-att-NumPolizaSeguro="record.poliza_seguro if record.poliza_seguro else None"
+                                            t-att-NumeroGuia="record.numguia if record.numguia else None"
+                                            t-att-LugarContrato="record.lcontrato if record.lcontrato else None"
+                                            t-att-CodigoTransportista="record.codetrans.code if record.codetrans else None"
+                                            t-att-RFCEmbarcador="record.embarcador_id.vat if record.embarcador_id else None"
+                                            t-att-NumRegIdTribEmbarc="record.embarcador_id.ref if record.embarcador_id.ref else None"
+                                            t-att-ResidenciaFiscalEmbarc="record.embarcador_id.country_id.mx_cfdi_code if record.embarcador_id else None"
+                                            t-att-NombreEmbarcador="record.embarcador_id.name if record.embarcador_id else None"/>
+                                    </t>
+                                    <t t-if="record.tipo_transporte == '04'">
+                                        <cartaporte20:TransporteFerroviario
+                                            t-att-TipoDeServicio="record.tiposervicio if record.tiposervicio else None"
+                                            t-att-TipoDeTrafico="record.tipotrafico if record.tipotrafico else None"
+                                            t-att-NombreAseg="record.aseguradora if record.aseguradora else None"
+                                            t-att-NumPolizaSeguro="record.poliza_seguro if record.poliza_seguro else None">
+                                                <t t-foreach="record.derecho_ids" t-as="derecho">
+                                                    <cartaporte20:DerechosDePaso
+                                                        t-att-TipoDerechoDePaso="derecho.tipoderecho.code if derecho.tipoderecho else None"
+                                                        t-att-KilometrajePagado="derecho.kilometrajef if derecho.kilometrajef else None"
+                                                        />
+                                                </t>
+                                                <t t-foreach="record.carro_ids" t-as="carro">
+                                                    <cartaporte20:Carro
+                                                        t-att-TipoCarro="carro.tipocarro if carro.tipocarro else None"
+                                                        t-att-MatriculaCarro="carro.matcarro if carro.matcarro else None"
+                                                        t-att-GuiaCarro="carro.guiacarro if carro.guiacarro else None"
+                                                        t-att-ToneladasNetasCarro="carro.tncarro if carro.tncarro else None">
+                                                    <t t-foreach="carro.contenedor_ids" t-as="contenedor">
+                                                        <cartaporte20:Contenedor
+                                                            t-att-TipoContenedor="contenedor.tipo2 if contenedor.tipo2 else None"
+                                                            t-att-PesoContenedorVacio="contenedor.pesoc if contenedor.pesoc else None"
+                                                            t-att-PesoNetoMercancia="contenedor.pesomerc if contenedor.pesomerc else None"/>
+                                                    </t>
+                                                    </cartaporte20:Carro>
+                                                </t>
+                                            </cartaporte20:TransporteFerroviario>
+                                    </t>
+                                
+                            </cartaporte20:Mercancias>
+
+                            <cartaporte20:record.operator_idTransporte>
+                                <!--<t t-foreach="record.tf_ids" t-as="record.operator_id">-->
+                                    <cartaporte20:Tiposrecord.operator_id
+                                        t-att-Tiporecord.operator_id="record.operator_id.tiporecord.operator_id if record.operator_id.tiporecord.operator_id else None"
+                                        t-att-RFCrecord.operator_id="record.operator_id.operator_id.vat if record.operator_id.operator_id else None"
+                                        t-att-NumLicencia="record.operator_id.numlic if record.operator_id.numlic else None"
+                                        t-att-Nombrerecord.operator_id="record.operator_id.operator_id.name if record.operator_id.operator_id else None"
+                                        t-att-NumRegIdTribrecord.operator_id="record.operator_id.operator_id.vat if record.operator_id.operator_id.country_id.mx_cfdi_code != 'MEX' else None"
+                                        t-att-ResidenciaFiscalrecord.operator_id="record.operator_id.operator_id.country_id.mx_cfdi_code if record.operator_id.operator_id.country_id.mx_cfdi_code != 'MEX' else None">
+                                        <!--<cartaporte20:PartesTransporte
+                                            t-att-ParteTransporte="record.operator_id.parte if record.operator_id.parte else None">
+                                            <cartaporte20:Domicilio
+                                                t-att-Calle="record.operator_id.operator_id.street_name if record.operator_id.operator_id.street_name else None"
+                                                t-att-NumeroExterior="record.operator_id.operator_id.street_number if record.operator_id.operator_id.street_number else None"
+                                                t-att-NumeroInterior="record.operator_id.operator_id.street_number2 if record.operator_id.operator_id.street_number2 else None"
+                                                t-att-Colonia="record.operator_id.operator_id.mx_cfdi_colony.code if record.operator_id.operator_id.mx_cfdi_colony.code else None"
+                                                t-att-Localidad="record.operator_id.operator_id.mx_cfdi_locality_id.code if record.operator_id.operator_id.mx_cfdi_locality_id.code else None"
+                                                t-att-Referencia="record.operator_id.operator_id.ref if record.operator_id.operator_id.ref else None"
+                                                t-att-Municipio="record.operator_id.operator_id.city_id.name if record.operator_id.operator_id.city_id.name else None"
+                                                t-att-Estado="record.operator_id.operator_id.state_id.name if record.operator_id.operator_id.state_id.name else None"
+                                                t-att-Pais="record.operator_id.operator_id.country_id.mx_cfdi_code if record.operator_id.operator_id.country_id.mx_cfdi_code else None"
+                                                t-att-CodigoPostal="record.operator_id.operator_id.zip if record.operator_id.operator_id.zip else None"/>
+                                        </cartaporte20:PartesTransporte>-->
+                                    </cartaporte20:Tiposrecord.operator_id>
+                                <!--</t>-->
+                            </cartaporte20:record.operator_idTransporte>
+                        </cartaporte20:CartaPorte>
+                    </cfdi:Complemento>
+                </t>
+            </cfdi:Comprobante>
+        </template>
+    </data>
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_l10n_mx_esignature_certificate,access_l10n_mx_esignature_certificate,model_l10n_mx_esignature_certificate,base.group_system,1,1,1,1
+access_l10n_mx_esignature_certificate,access_l10n_mx_esignature_certificate,model_l10n_mx_esignature_certificate,base.group_user,1,1,1,1
+access_cfdi_invoice_attachment,access_cfdi_invoice_attachment,model_cfdi_invoice_attachment,base.group_user,1,1,1,1

@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+
+        <record id="mx_cfdi_tariff_fraction_tree_view" model="ir.ui.view">
+            <field name="name">mx_cfdi.tariff.fraction.tree.view</field>
+            <field name="model">mx_cfdi.tariff.fraction</field>
+            <field name="arch" type="xml">
+                <tree string="Tariff Fraction">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="uom_code"/>
+                </tree>
+            </field>
+        </record>
+
+    </data>
+</odoo>

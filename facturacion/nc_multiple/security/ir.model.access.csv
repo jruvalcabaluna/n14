@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_move_distribution_line,move_distribution_line,nc_multiple.model_move_distribution_line,base.group_user,1,1,1,1

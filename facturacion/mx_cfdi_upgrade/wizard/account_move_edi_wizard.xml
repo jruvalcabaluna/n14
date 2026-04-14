@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="account_move_edi_wizard_form_view" model="ir.ui.view">
+            <field name="name">account.move.edi.wizard.form.view</field>
+            <field name="model">account.move.edi.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Actualizar status con el PAC">
+                	<footer>
+                        <button name="action_process_edi_web_services" string="Actualizar status" type="object" class="oe_highlight"/> 
+                        <button name="action_cancel_edi_web_services" string="Cancelacion masiva" type="object" class="oe_highlight"/> 
+                        <button name="action_set_draft" string="Actualizar a borrador" type="object" class="oe_highlight"/> 
+                        <button string="Cancelar" class="oe_highlight" special="cancel" />
+                    </footer>
+               </form>
+            </field>
+        </record>
+
+
+        <act_window id="action_update_edi_invoice" 
+            name="Actualiza estado del PAC" 
+            res_model="account.move.edi.wizard" 
+            binding_model="account.move" 
+            view_mode="form" 
+            target="new" 
+            binding_views="list,form" />
+
+        <record id="account_move_cancel_edi_wizard_form_view" model="ir.ui.view">
+            <field name="name">account.move.cancel.edi.wizard.form.view</field>
+            <field name="model">account.move.edi.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Generar cancelacion con el PAC">
+                    <footer>
+                        <button name="action_process_edi_web_services" string="Actualizar status" type="object" class="oe_highlight"/> 
+                        <button name="action_cancel_edi_web_services" string="Cancelacion masiva" type="object" class="oe_highlight"/> 
+                        <button name="action_set_draft" string="Actualizar a borrador" type="object" class="oe_highlight"/> 
+                        <button string="Cancelar" class="oe_highlight" special="cancel" />
+                    </footer>
+               </form>
+            </field>
+        </record>
+
+
+        <act_window id="action_cancel_edi_invoice" 
+            name="Cancelar factura con el PAC" 
+            res_model="account.move.edi.wizard" 
+            binding_model="account.move" 
+            view_mode="form" 
+            target="new" 
+            binding_views="list,form" />
+
+    </data>
+</odoo>

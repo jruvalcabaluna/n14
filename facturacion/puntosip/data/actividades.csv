@@ -1,0 +1,211 @@
+id,name,subsector
+actividad1,Agricultura,"Agricultura, animales, forestal, pesca, caza"
+actividad2,Cría y explotación de animales,"Agricultura, animales, forestal, pesca, caza"
+actividad3,Acuicultura,"Agricultura, animales, forestal, pesca, caza"
+actividad4,Aprovechamiento forestal,"Agricultura, animales, forestal, pesca, caza"
+actividad5,Pesca,"Agricultura, animales, forestal, pesca, caza"
+actividad6,Caza y captura,"Agricultura, animales, forestal, pesca, caza"
+actividad7,Serv. rel. act. agropecuarias y forestales,"Agricultura, animales, forestal, pesca, caza"
+actividad8,Agroindustria,"Agricultura, animales, forestal, pesca, caza"
+actividad9,Comerc. de productos perecederos y enlatados,"Agricultura, animales, forestal, pesca, caza"
+actividad10,Otro,"Agricultura, animales, forestal, pesca, caza"
+actividad11,Extracción de petróleo y gas,Minería
+actividad12,Minería de carbón mineral ,Minería
+actividad13,Minería de minerales metálicos,Minería
+actividad14,Minería de minerales no metálicos,Minería
+actividad15,Min. Metálicos/no metálicos sin especificar,Minería
+actividad16,Servicios relacionados con la Minería,Minería
+actividad17,Perforación de pozos petroleros y de gas,Minería
+actividad18,Otro,Minería
+actividad19,Generar transmitir y distribuir energía eléc,"Energía eléctrica, suministro agua y gas "
+actividad20,"Captación, tratamiento y suministro de agua","Energía eléctrica, suministro agua y gas "
+actividad21,Suministro gas por ductos a consumidor final,"Energía eléctrica, suministro agua y gas "
+actividad22,Otro,"Energía eléctrica, suministro agua y gas "
+actividad23,Edificación residencial,Construcción
+actividad24,AutoConstrucción residencial,Construcción
+actividad25,Edificación no residencial,Construcción
+actividad26,Construcción de obras de ingeniería civil,Construcción
+actividad27,Trabajos especializados para la Construcción,Construcción
+actividad28,Albañilería hidrosanitaria/eléc./exterior,Construcción
+actividad29,Otro,Construcción
+actividad30,Industria alimentaria,Industrias manufactureras
+actividad31,Industria de las bebidas y del tabaco,Industrias manufactureras
+actividad32,Fabricación de insumos y acabados textiles,Industrias manufactureras
+actividad33,Fabric. prod. textiles (no prendas vestir),Industrias manufactureras
+actividad34,Fabricación de prendas de vestir,Industrias manufactureras
+actividad35,"Curtido, acabado cuero y piel y Fabricación ",Industrias manufactureras
+actividad36,Industria de la madera,Industrias manufactureras
+actividad37,Impresión e industrias conexas,Industrias manufactureras
+actividad38,Fabric. productos derivados petróleo/carbón,Industrias manufactureras
+actividad39,Industria del plástico y del hule,Industrias manufactureras
+actividad40,Fabric. prod. base minerales no metálicos,Industrias manufactureras
+actividad41,Industrias metálicas básicas,Industrias manufactureras
+actividad42,Fabricación de productos metálicos,Industrias manufactureras
+actividad43,Fabricación de maquinaria y equipo,Industrias manufactureras
+actividad44,Fabric. equipo computo/comunic./medición/acc,Industrias manufactureras
+actividad45,Fabric. accesorios y aparatos eléctricos ,Industrias manufactureras
+actividad46,Fabricación equipo de transporte y partes ,Industrias manufactureras
+actividad47,"Fabricación muebles, colchones y persianas",Industrias manufactureras
+actividad48,Otras industrias manufactureras,Industrias manufactureras
+actividad49,Otro,Industrias manufactureras
+actividad50,"Abarrotes, alimentos, bebidas, hielo, tabaco",Comercio al por mayor
+actividad51,Productos textiles y calzado,Comercio al por mayor
+actividad52,Farmacéutico/perfume/electrodom/línea blanca,Comercio al por mayor
+actividad53,Materia prima agropec. p/ind. y mat. desecho,Comercio al por mayor
+actividad54,"Maquinaria, equipo y mobiliario ",Comercio al por mayor
+actividad55,Camiones y partes auto/camioneta/camiones,Comercio al por mayor
+actividad56,Comercializadora al mayoreo,Comercio al por mayor
+actividad57,Otro,Comercio al por mayor
+actividad58,"Abarrotes, alimentos, bebidas, hielo, tabaco",Comercio al por menor
+actividad59,Tiendas de autoservicio y departamentales,Comercio al por menor
+actividad60,"Prod. textil/bisutería, acc. vestir/calzado",Comercio al por menor
+actividad61,Artículos para el cuidado de la salud,Comercio al por menor
+actividad62,Art. papelería/esparcimiento/otros personal,Comercio al por menor
+actividad63,Enseres dom./computadoras/art.decoración ,Comercio al por menor
+actividad64,"Artículos ferreterpia, tlapalería y vidrios",Comercio al por menor
+actividad65,Vehículos motor/refac./comb. y lubricante,Comercio al por menor
+actividad66,"A través de internet, catálogos  y similares",Comercio al por menor
+actividad67,Comercializadora al menudeo,Comercio al por menor
+actividad68,Otro,Comercio al por menor
+actividad69,Transporte aéreo,"Transportes, correos y almacenamiento"
+actividad70,Transporte por ferrocarril,"Transportes, correos y almacenamiento"
+actividad71,Transporte por agua,"Transportes, correos y almacenamiento"
+actividad72,Autotransporte de carga,"Transportes, correos y almacenamiento"
+actividad73,"Transporte terr. pasajeros, ex. ferrocarril","Transportes, correos y almacenamiento"
+actividad74,Transporte por ductos,"Transportes, correos y almacenamiento"
+actividad75,Transporte turístico,"Transportes, correos y almacenamiento"
+actividad76,Servicios relacionados con el transporte,"Transportes, correos y almacenamiento"
+actividad77,Reparación/limpieza externa avión/barco/tren,"Transportes, correos y almacenamiento"
+actividad78,Servicios postales,"Transportes, correos y almacenamiento"
+actividad79,Servicios de mensajería y paquetería,"Transportes, correos y almacenamiento"
+actividad80,Servicios de almacenamiento físico,"Transportes, correos y almacenamiento"
+actividad81,Servicios de entrega de comida a domicilio,"Transportes, correos y almacenamiento"
+actividad82,Otro,"Transportes, correos y almacenamiento"
+actividad83,Edición  periódicos/rev./libros/software  ,Información en medios masivos
+actividad84,"Industria fílmica y video, e ind. del sonido",Información en medios masivos
+actividad85,Radio y televisión,Información en medios masivos
+actividad86,Otras telecomunicaciones,Información en medios masivos
+actividad87,Procesamiento electrónico de InFormación,Información en medios masivos
+actividad88,Otros servicios de InFormación,Información en medios masivos
+actividad89,Otro,Información en medios masivos
+actividad90,Banca múltiple nacional,Servicios financieros y de seguros
+actividad91,Banca múltiple regional,Servicios financieros y de seguros
+actividad92,Banca múltiple internacional,Servicios financieros y de seguros
+actividad93,Banca múltiple de nicho,Servicios financieros y de seguros
+actividad94,Sociedad financiera popular,Servicios financieros y de seguros
+actividad95,Sociedades cooperativas de ahorro y préstamo,Servicios financieros y de seguros
+actividad96,Arrenadmiento y factoraje financiero,Servicios financieros y de seguros
+actividad97,Unión de crédito,Servicios financieros y de seguros
+actividad98,Fintech,Servicios financieros y de seguros
+actividad99,"Sociedad objeto múltiple, ER",Servicios financieros y de seguros
+actividad100,"Sociedad objeto múltiple, ENR",Servicios financieros y de seguros
+actividad101,Sociedad de objeto limitado,Servicios financieros y de seguros
+actividad102,Arrenadmiento y factoraje financiero,Servicios financieros y de seguros
+actividad103,Unión de crédito,Servicios financieros y de seguros
+actividad104,"Intermediación bursátil, casas de bolsa",Servicios financieros y de seguros
+actividad105,Intermediación cambiaria,Servicios financieros y de seguros
+actividad106,"Intermediación futuros, derivados y opciones",Servicios financieros y de seguros
+actividad107,"Compañías de fianzas, seguros y pensiones",Servicios financieros y de seguros
+actividad108,"Banca de inversión, fusiones y adquisiciones",Servicios financieros y de seguros
+actividad109,Asesor patrimonial de inversión,Servicios financieros y de seguros
+actividad110,Broker de fianzas y seguros,Servicios financieros y de seguros
+actividad111,Broker créditos personales y empresariales,Servicios financieros y de seguros
+actividad112,Casa de empeño,Servicios financieros y de seguros
+actividad113,Otro,Servicios financieros y de seguros
+actividad114,Servicios inmobiliarios,Inmobiliarios/alquiler b.muebles/intangibles
+actividad115,Serv. alquiler auto/camión/otro terrestre,Inmobiliarios/alquiler b.muebles/intangibles
+actividad116,Serv. alquiler bienes muebles ,Inmobiliarios/alquiler b.muebles/intangibles
+actividad117,Serv. alquiler marcas/patentes/franquicias,Inmobiliarios/alquiler b.muebles/intangibles
+actividad118,Otro,Inmobiliarios/alquiler b.muebles/intangibles
+actividad119,"Serv. profesionales, científicos y técnicos","Profesionales, científicos y técnicos"
+actividad120,Serv. investigación científica y desarrollo,"Profesionales, científicos y técnicos"
+actividad121,Servicios veterinarios,"Profesionales, científicos y técnicos"
+actividad122,Servicios de fotografía,"Profesionales, científicos y técnicos"
+actividad123,"Terapia psicológica, emocional, de vida","Profesionales, científicos y técnicos"
+actividad124,Otro,"Profesionales, científicos y técnicos"
+actividad125,Corporativos,Servicios corporativos
+actividad126,Asesoría y consultoría empresarial,Servicios corporativos
+actividad127,Servicios contables y fiscales,Servicios corporativos
+actividad128,Servicios de recutamiento de personal,Servicios corporativos
+actividad129,Servicios administración y pago de nómina,Servicios corporativos
+actividad130,Formación y capacitación,Servicios corporativos
+actividad131,Desarrollo ejecutivos (mentoring y coaching),Servicios corporativos
+actividad132,Servicios legales,Servicios corporativos
+actividad133,Servicios notariales,Servicios corporativos
+actividad134,Servicios de correduría pública,Servicios corporativos
+actividad135,Serv. desarrollo tecnología y aplicaciones,Servicios corporativos
+actividad136,Agencia marketing y publicidad tradicional,Servicios corporativos
+actividad137,Agencia de marketing y publicidad digital,Servicios corporativos
+actividad138,Serv. vales de despensa/gasolina/comida/otro,Servicios corporativos
+actividad139,Otro,Servicios corporativos
+actividad140,Serv. apoyo a negocios con ofic. amuebladas,Apoyo negocios/ manejo desechos/ remediación
+actividad141,"Limpieza interior aviones, barcos y trenes",Apoyo negocios/ manejo desechos/ remediación
+actividad142,Serv. limpieza/instalación/mtto. área verde,Apoyo negocios/ manejo desechos/ remediación
+actividad143,Serv. investigación/protección/seguridad,Apoyo negocios/ manejo desechos/ remediación
+actividad144,Agencia viajes y servicios de reservaciones,Apoyo negocios/ manejo desechos/ remediación
+actividad145,Servicio monitoreo CCTV y central de alarmas,Apoyo negocios/ manejo desechos/ remediación
+actividad146,Manejo desechos y servicios de remediación,Apoyo negocios/ manejo desechos/ remediación
+actividad147,Agencia de modelos y edecanes,Apoyo negocios/ manejo desechos/ remediación
+actividad148,Otro,Apoyo negocios/ manejo desechos/ remediación
+actividad149,"Escuela educación básica, media y especial",Servicios educativos
+actividad150,Escuela educación postbachillerato no univ.,Servicios educativos
+actividad151,Escuelas de educación superior,Servicios educativos
+actividad152,Serv. apoyo a educación (centros de apoyo),Servicios educativos
+actividad153,Servicios apoyo a la educación a domicilio,Servicios educativos
+actividad154,Otro,Servicios educativos
+actividad155,Servicios médicos de consulta clínica,Servicios de salud y de asistencia social
+actividad156,Serv. médicos consulta clínica y quirúrgica,Servicios de salud y de asistencia social
+actividad157,Serv. médicos especialidad/alta especialidad,Servicios de salud y de asistencia social
+actividad158,Hospitales,Servicios de salud y de asistencia social
+actividad159,Hospital de estancia ambulatoria,Servicios de salud y de asistencia social
+actividad160,clínica y sanatorio,Servicios de salud y de asistencia social
+actividad161,Residencias asist. social y cuidado de salud,Servicios de salud y de asistencia social
+actividad162,Otros servicios de asistencia social,Servicios de salud y de asistencia social
+actividad163,Guarderías,Servicios de salud y de asistencia social
+actividad164,Otro,Servicios de salud y de asistencia social
+actividad165,Compañías y grupos espectéculos artísticos,Esparcimiento cultural/dep. /otro recreativo
+actividad166,Deportistas /eq. deportivo prof. y semiprof.,Esparcimiento cultural/dep. /otro recreativo
+actividad167,"Promotores, agentes y rep. Espectáculos ",Esparcimiento cultural/dep. /otro recreativo
+actividad168,Artistas/escritores/técnicos independientes,Esparcimiento cultural/dep. /otro recreativo
+actividad169,Trabajadores ambulantes en espectáculos ,Esparcimiento cultural/dep. /otro recreativo
+actividad170,Centro deportivo y gimnasio multiactividades,Esparcimiento cultural/dep. /otro recreativo
+actividad171,Gimnasio individual no en franquicia,Esparcimiento cultural/dep. /otro recreativo
+actividad172,Clases deportivas a domicilio,Esparcimiento cultural/dep. /otro recreativo
+actividad173,Entrenador y coach deportivo,Esparcimiento cultural/dep. /otro recreativo
+actividad174,"Museos, sitios históricos, zoológicos",Esparcimiento cultural/dep. /otro recreativo
+actividad175,Parques c/inst.recreativas/casas juegos elec,Esparcimiento cultural/dep. /otro recreativo
+actividad176,Venta de billetes de lotería nacional,Esparcimiento cultural/dep. /otro recreativo
+actividad177,Venta ambulante billetes de lotería nacional,Esparcimiento cultural/dep. /otro recreativo
+actividad178,Centros nocturnos,Esparcimiento cultural/dep. /otro recreativo
+actividad179,Bar,Esparcimiento cultural/dep. /otro recreativo
+actividad180,Centro de casas de apuesta,Esparcimiento cultural/dep. /otro recreativo
+actividad181,Centro de apuestas on-line,Esparcimiento cultural/dep. /otro recreativo
+actividad182,Otro,Esparcimiento cultural/dep. /otro recreativo
+actividad183,Servicios de alojamiento temporal,Alojamiento temporal y esparcimiento
+actividad184,Hotel gran turismo,Alojamiento temporal y esparcimiento
+actividad185,Hotel 5 estrellas,Alojamiento temporal y esparcimiento
+actividad186,Hotel 4 estrellas,Alojamiento temporal y esparcimiento
+actividad187,Hotel 3 y menos estrellas,Alojamiento temporal y esparcimiento
+actividad188,Servicio de alojamiento vía ABB,Alojamiento temporal y esparcimiento
+actividad189,Otro,Alojamiento temporal y esparcimiento
+actividad190,Cadena de restaurantes en franquicia,Preparación de alimentos y bebidas
+actividad191,Cadena de restaurantes de alta gama,Preparación de alimentos y bebidas
+actividad192,Restaurante individual con/sin sucursales ,Preparación de alimentos y bebidas
+actividad193,Restaurante individual cómida rápida,Preparación de alimentos y bebidas
+actividad194,Franquicia cafetería y bebidas no alcholicas,Preparación de alimentos y bebidas
+actividad195,Cafetería y beb. no alcholicas s/franquicia,Preparación de alimentos y bebidas
+actividad196,Serv. Preparación alimentos para empresas,Preparación de alimentos y bebidas
+actividad197,Serv. Preparación alimento banquetes/eventos,Preparación de alimentos y bebidas
+actividad198,Otro,Preparación de alimentos y bebidas
+actividad199,Serv. Reparación/mtto. Automóviles/camiones,Otros servicios
+actividad200,Serv. Reparación/mtto art. hogar/personales,Otros servicios
+actividad201,Servicio de blindaje de automóviles,Otros servicios
+actividad202,Servicio de blindaje para inmuebles,Otros servicios
+actividad203,Serv. de asistencia en el hogar y personales,Otros servicios
+actividad204,Estacionamientos y pensiones para vehículos,Otros servicios
+actividad205,Serv. cuidado y de lavado de automóviles.,Otros servicios
+actividad206,Serv. revelado e Impresión de fotografías,Otros servicios
+actividad207,Servicios de administración de cementerios,Otros servicios
+actividad208,Asociaciones y org. sin fines de lucro,Otros servicios
+actividad209,Asociaciones religiosas e iglesias,Otros servicios
+actividad210,Otro,Otros servicios

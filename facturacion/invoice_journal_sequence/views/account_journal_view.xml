@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+
+        <!--Account Invoice CFDI v3.3-->
+        <!-- Modificacion de la vista formulario del Diario -->
+        <record model="ir.ui.view" id="view_account_journal_sequence_form">
+            <field name="name">account.journal.sequence.form</field>
+            <field name="model">account.journal</field>
+            <field name="inherit_id" ref="account.view_account_journal_form" />
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <field name="code" position="after">
+                    <field name="own_sequence"/>
+                    <field name="prefix" attrs="{'invisible':[('own_sequence','=',False)]}"/>
+                    <!--<field name="sequence_number" attrs="{'invisible':[('own_sequence','=',False)]}"/>-->
+                </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

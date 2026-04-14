@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+
+        <!--Account Invoice CFDI v3.3-->
+        <!-- Modificacion de la vista formulario del Diario -->
+        <record model="ir.ui.view" id="view_partner_edi_upgrade_v2_form">
+            <field name="name">res.partner.edi.upgrade.v2.form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="account.view_partner_property_form" />
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <field name="property_payment_term_id" position="after">
+                    <field name="mx_cfdi_payment_method_id" />
+                    <field name="mx_cfdi_usage" />
+                </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

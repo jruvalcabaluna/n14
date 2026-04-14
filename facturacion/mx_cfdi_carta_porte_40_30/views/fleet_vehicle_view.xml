@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mx_cfdi_carta_porte_fleet_vehicle_form_view_" model="ir.ui.view">
+        <field name="name">mx.cfdi.carta.porte.vehicle.fleet.form.view</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+        <field name="arch" type="xml">
+        	<field name="location" position="after">
+                <p>Carta porte</p>
+                <p>Tipo Figura</p>
+                <field name="tipofigura"/>
+                <field name="parte"/>
+                <p>Configuración vehicular</p>
+                <field name="permsct"/>
+                <field name="numpermsct"/>
+                <field name="cvehicular"/>
+                <p>Seguro</p>
+                <field name="aseguradora"/>
+                <field name="poliza_seguro"/>
+        	</field>
+            <xpath expr="//form/sheet/group[1]/group[6]" position="after">
+                <notebook>
+                    <page string="Remolques">
+                        <field name="remolque_ids"/>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+</odoo>

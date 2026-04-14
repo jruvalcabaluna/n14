@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_move_distribution_upgrade_form_view" model="ir.ui.view">
+        <field name="name">account.move.distribution.upgrade.form.view</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="nc_multiple.account_move_distribution_form_view"/>
+        <field name="arch" type="xml">
+            <field name="mx_cfdi_usage" position="after">
+                <field name="residual_amount" attrs="{'invisible': [('move_type','not in',['out_refund','in_refund'])]}"/>
+            </field>
+            <xpath expr="//form/sheet/notebook/page[3]/field[@name='distribution_move_ids']/tree/field[@name='date_invoice']" position="after">
+                <field name="due_date_invoice" string="Vencimiento" force_save="1"/>
+                <field name="ref" string="Referencia" force_save="1"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

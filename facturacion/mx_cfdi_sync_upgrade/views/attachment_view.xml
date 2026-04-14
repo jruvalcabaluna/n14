@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="mx_cfdi_sync_upgrade_attachment_form_view" model="ir.ui.view">
+            <field name="name">mx.cfdi.sync.upgrade.attachment.form.view</field>
+            <field name="model">ir.attachment</field>
+            <field name="inherit_id" ref="base.view_attachment_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form" position="inside">
+                    <header>
+                        <button name="mx_cfdi_update_sat_status" string="Actualizar status SAT" type="object" class="oe_highlight"/>
+                    </header>
+                </xpath>
+
+                <field name="mimetype" position="after">
+                    <field name="mx_cfdi_sat_status"/>
+                </field>
+            </field>
+        </record>
+
+
+        <record id="mx_cfdi_sync_upgrade_attachment_tree_view" model="ir.ui.view">
+            <field name="name">mx.cfdi.sync.upgrade.attachment.form.view</field>
+            <field name="model">ir.attachment</field>
+            <field name="inherit_id" ref="mx_cfdi_sat_sync.view_attachment_tree_cfdi_sat_invoices_files"/>
+            <field name="arch" type="xml">
+                <field name="cfdi_total" position="after">
+                    <field name="mx_cfdi_sat_status"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="ir_attachment_sat_form_view" model="ir.ui.view">
+            <field name="name">ir.attachment.sat.form.view</field>
+            <field name="model">ir.attachment.sat</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <p>
+                            ¿Desea actualizar el estado de los registros seleccionados?
+                        </p>
+                    </sheet>
+                    <footer>
+                        <button name="mx_cfdi_update_sat_status" string="Actualizar status SAT" type="object" class="oe_highlight"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <act_window name="Actualizar estado del SAT"
+            res_model="ir.attachment.sat"
+            src_model="ir.attachment"
+            view_mode="form"
+            multi="True"
+            target="new"
+            key2="client_action_multi"
+            id="mx_cfdi_update_sat_status"
+            context="{'create_so_po':True}"
+            />
+
+</odoo>

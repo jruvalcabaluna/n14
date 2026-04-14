@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="mx_cfdi_4_account_move_form_inherit" model="ir.ui.view">
+            <field name="name">mx.cfdi.4.account.move.form.inherit</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="mx_cfdi.view_mx_cfdi_invoice_form_inherit" />
+            <field name="arch" type="xml">
+                <field name="mx_cfdi_usage" position="before">
+                    <field name="exportacion"/>
+                    <field name="confirmacion_pac" invisible="1"/>
+                    <field name="factura_global"/>
+                </field>
+                <!--<xpath expr="//form/sheet/notebook/page[@id='invoice_tab']" position="after" attrs="{'invisible': [('factura_global','=',False)]}">
+                    <page id="fglobal" string="Factura global">
+                        <group>
+                            <group>
+                                <field name="periodo_global"/>
+                                <field name="mes_global"/>
+                            </group>
+                            <group>
+                                <field name="anio_global"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>-->
+
+                <field name="narration" position="before">
+                    <group string="Información factura global" attrs="{'invisible': [('factura_global','=',False)]}">
+                        <group>
+                            <field name="periodo_global" attrs="{'required': [('factura_global','=',True)]}"/>
+                            <field name="mes_global" attrs="{'required': [('factura_global','=',True)]}"/>
+                        </group>
+                        <group>
+                            <field name="anio_global" attrs="{'required': [('factura_global','=',True)]}"/>
+                        </group>
+                    </group>
+                </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

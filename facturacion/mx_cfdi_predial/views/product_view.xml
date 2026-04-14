@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="predial_product_form_view" model="ir.ui.view">
+            <field name="name">predial.product.form.view</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product_unspsc.product_template_unspsc"/>
+            <field name="arch" type="xml">
+                <field name="unspsc_code_id" position="before">
+                    <field name="predial"/>
+                    <field name="numero_predial" attrs="{'invisible': [('predial','=',False)], 'required': [('predial','=',True)]}"/>
+                </field>
+            </field>
+        </record>
+        
+	</data>
+</odoo>

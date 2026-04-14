@@ -1,0 +1,402 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+
+        <!-- ################################################### Mercancia Line ############################################ -->        
+
+        <!--<record model="ir.ui.view" id="mercancia_line_form_view">
+            <field name="name">mercancia.line.form.view</field>
+            <field name="model">mercancia.line</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="mercancia_line_tree_view">
+            <field name="name">mercancia.line.tree.view</field>
+            <field name="model">mercancia.line</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>-->
+
+        <!-- ################################################################################################################### -->
+        <!-- ################################################# Regimen Aduanero ################################################ -->
+
+        <record model="ir.ui.view" id="regimen_aduanero_form_view">
+            <field name="name">regimen.aduanero.form.view</field>
+            <field name="model">regimen.aduanero</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="impoexp"/>
+                        </group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="regimen_aduanero_tree_view">
+            <field name="name">regimen.aduanero.tree.view</field>
+            <field name="model">regimen.aduanero</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="impoexp"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_regimen_aduanero" model="ir.actions.act_window">
+            <field name="name">Regimen Aduanero</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">regimen.aduanero</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Regimen Aduanero
+              </p>
+            </field>
+        </record>
+
+        <record id="action_regimen_aduanero_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="regimen_aduanero_tree_view"/>
+            <field name="act_window_id" ref="action_regimen_aduanero"/>
+        </record>
+
+        <record id="action_regimen_aduanero_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="regimen_aduanero_form_view"/>
+            <field name="act_window_id" ref="action_regimen_aduanero"/>
+        </record>
+
+        <menuitem id="menu_action_regimen_aduanero" action="action_regimen_aduanero" sequence="10" parent="mx_cfdi_carta_porte.menu_carta_porte_catalogos"/>
+
+        <!-- ################################################################################################################### -->
+        <!-- ################################################### Registro Istmo ################################################ -->
+
+        <record model="ir.ui.view" id="registro_istmo_form_view">
+            <field name="name">registro.istmo.form.view</field>
+            <field name="model">registro.istmo</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                        </group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="registro_istmo_tree_view">
+            <field name="name">registro.istmo.tree.view</field>
+            <field name="model">registro.istmo</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="code"/>
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_registro_istmo" model="ir.actions.act_window">
+            <field name="name">Registro Istmo</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">registro.istmo</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Registro Istmo
+              </p>
+            </field>
+        </record>
+
+        <record id="action_registro_istmo_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="registro_istmo_tree_view"/>
+            <field name="act_window_id" ref="action_registro_istmo"/>
+        </record>
+
+        <record id="action_registro_istmo_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="registro_istmo_form_view"/>
+            <field name="act_window_id" ref="action_registro_istmo"/>
+        </record>
+
+        <menuitem id="menu_action_registro_istmo" action="action_registro_istmo" sequence="10" parent="mx_cfdi_carta_porte.menu_carta_porte_catalogos"/>
+
+        <!-- ################################################################################################################### -->
+        <!-- ################################################### Registro Istmo ################################################ -->
+
+        <record model="ir.ui.view" id="sector_cofepris_form_view">
+            <field name="name">sector.cofepris.form.view</field>
+            <field name="model">sector.cofepris</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                        </group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="sector_cofepris_tree_view">
+            <field name="name">sector.cofepris.tree.view</field>
+            <field name="model">sector.cofepris</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="code"/>
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_sector_cofepris" model="ir.actions.act_window">
+            <field name="name">Sector Cofepris</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sector.cofepris</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Sector Cofepris
+              </p>
+            </field>
+        </record>
+
+        <record id="action_sector_cofepris_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="sector_cofepris_tree_view"/>
+            <field name="act_window_id" ref="action_sector_cofepris"/>
+        </record>
+
+        <record id="action_sector_cofepris_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="sector_cofepris_form_view"/>
+            <field name="act_window_id" ref="action_sector_cofepris"/>
+        </record>
+
+        <menuitem id="menu_action_sector_cofepris" action="action_sector_cofepris" sequence="10" parent="mx_cfdi_carta_porte.menu_carta_porte_catalogos"/>
+
+        <!-- ################################################################################################################### -->
+        <!-- ################################################# Forma Farmaceutica ############################################## -->
+
+        <record model="ir.ui.view" id="forma_farmaceutica_form_view">
+            <field name="name">forma.farmaceutica.form.view</field>
+            <field name="model">forma.farmaceutica</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                        </group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="forma_farmaceutica_tree_view">
+            <field name="name">forma.farmaceutica.tree.view</field>
+            <field name="model">forma.farmaceutica</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="code"/>
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_forma_farmaceutica" model="ir.actions.act_window">
+            <field name="name">Forma farmaceutica</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">forma.farmaceutica</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Forma farmaceutica
+              </p>
+            </field>
+        </record>
+
+        <record id="action_forma_farmaceutica_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="forma_farmaceutica_tree_view"/>
+            <field name="act_window_id" ref="action_forma_farmaceutica"/>
+        </record>
+
+        <record id="action_forma_farmaceutica_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="forma_farmaceutica_form_view"/>
+            <field name="act_window_id" ref="action_forma_farmaceutica"/>
+        </record>
+
+        <menuitem id="menu_action_forma_farmaceutica" action="action_forma_farmaceutica" sequence="10" parent="mx_cfdi_carta_porte.menu_carta_porte_catalogos"/>
+
+        <!-- ################################################################################################################### -->
+        <!-- ############################################### Condicioens Especiales ############################################ -->
+
+        <record model="ir.ui.view" id="condiciones_especiales_form_view">
+            <field name="name">condiciones.especiales.form.view</field>
+            <field name="model">condiciones.especiales</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                        </group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="condiciones_especiales_tree_view">
+            <field name="name">condiciones.especiales.tree.view</field>
+            <field name="model">condiciones.especiales</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="code"/>
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_condiciones_especiales" model="ir.actions.act_window">
+            <field name="name">Condiciones especiales</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">condiciones.especiales</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Condiciones especiales
+              </p>
+            </field>
+        </record>
+
+        <record id="action_condiciones_especiales_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="condiciones_especiales_tree_view"/>
+            <field name="act_window_id" ref="action_condiciones_especiales"/>
+        </record>
+
+        <record id="action_condiciones_especiales_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="condiciones_especiales_form_view"/>
+            <field name="act_window_id" ref="action_condiciones_especiales"/>
+        </record>
+
+        <menuitem id="menu_action_condiciones_especiales" action="action_condiciones_especiales" sequence="10" parent="mx_cfdi_carta_porte.menu_carta_porte_catalogos"/>
+
+        <!-- ################################################################################################################### -->
+        <!-- ############################################### Documentacion aduanera ############################################ -->
+
+        <record model="ir.ui.view" id="documentacion_aduanera_form_view">
+            <field name="name">documentacion.aduanera.form.view</field>
+            <field name="model">documentacion.aduanera</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                        </group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="documentacion_aduanera_tree_view">
+            <field name="name">documentacion.aduanera.tree.view</field>
+            <field name="model">documentacion.aduanera</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="code"/>
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_documentacion_aduanera" model="ir.actions.act_window">
+            <field name="name">Documentación aduenera</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">documentacion.aduanera</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Documentación aduanera
+              </p>
+            </field>
+        </record>
+
+        <record id="action_documentacion_aduanera_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="documentacion_aduanera_tree_view"/>
+            <field name="act_window_id" ref="action_documentacion_aduanera"/>
+        </record>
+
+        <record id="action_documentacion_aduanera_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="documentacion_aduanera_form_view"/>
+            <field name="act_window_id" ref="action_documentacion_aduanera"/>
+        </record>
+
+        <menuitem id="menu_action_documentacion_aduanera" action="action_documentacion_aduanera" sequence="10" parent="mx_cfdi_carta_porte.menu_carta_porte_catalogos"/>
+
+    </data>
+</odoo>

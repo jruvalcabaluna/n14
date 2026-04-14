@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Account Financial Report Assets -->
+        <template id="account_reports_backend_extended" inherit_id="account_reports.account_reports_backend" active="True">
+            <xpath expr="." position="inside">
+                <script type="text/javascript" src="/aged_receivable_extended/static/src/js/account_reports.js"></script>
+            </xpath>
+        </template>
+
+        <template id="qunit_suite_extended" name="account_reports_asset_tests_extended" inherit_id="account_reports.qunit_suite">
+            <xpath expr="." position="inside">
+                <script type="text/javascript" src="/aged_receivable_extended/static/tests/action_manager_account_report_dl_tests.js"></script>
+            </xpath>
+        </template>
+
+    </data>
+</odoo>

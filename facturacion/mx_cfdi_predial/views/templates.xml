@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <template id="cfdiv40predial" inherit_id="mx_cfdi_4.cfdiv4">
+
+            <xpath expr="//*[name()='cfdi:Concepto']" position="inside">
+                <t t-if="line.product_id.predial">
+                    <cfdi:CuentaPredial
+                            xmlns:cfdi="http://www.sat.gob.mx/cfd/4" 
+                            t-att-Numero="line.product_id.numero_predial"/>
+                </t>
+            </xpath>
+
+        </template>
+    
+    </data>
+</odoo>

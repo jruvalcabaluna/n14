@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_move_distribution_form_view" model="ir.ui.view">
+        <field name="name">account.move.distribution.form.view</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet/notebook/page[2]" position="after">
+                <page string="Dispersión de facturas" attrs="{'invisible': [('move_type','not in',['out_refund','in_refund'])]}">
+                    <field name="distribution_move_ids">
+                        <tree string="Facturas" editable="bottom" create="false">
+                            <field name="partner_id" string="Cliente" invisible="1" force_save="1"/>
+                            <field name="invoice_id" string="Factura" force_save="1" invisible="1"/>
+                            <field name="invoice_num"/>
+                            <field name="date_invoice" string="Fecha" force_save="1"/>
+                            <field name="invoice_total" string="Total" orce_save="1"/>
+                            <field name="residual" string="Saldo" force_save="1"/>
+                            <field name="currency_id" string="Moneda" force_save="1"/>
+                            <field name="concilie"/>
+                            <field name="amount_to_pay" string="Monto a Pagar" sum="Monto"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

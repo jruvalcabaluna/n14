@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+
+        <!--<record model="ir.ui.view" id="product_product_third_form_view">
+            <field name="name">product.product.third.form.view</field>
+            <field name="model">product.product</field>
+            <field name="inherit_id" ref="product.product_normal_form_view"/>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+
+                <field name="barcode" position="after">
+                    <field name="use_in_xml"/>
+                    <field name="third_account"/>
+                </field>
+
+            </field>
+        </record>-->
+
+        <record model="ir.ui.view" id="product_template_third_form_view">
+            <field name="name">product.template.third.form.view</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+
+                <field name="categ_id" position="after">
+                    <field name="use_in_xml"/>
+                    <field name="third_account"/>
+                </field>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

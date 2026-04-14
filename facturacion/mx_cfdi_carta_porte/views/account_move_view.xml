@@ -1,0 +1,1043 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+
+        <!--Account Invoice CFDI v3.3-->
+        <!-- Modificacion de la vista formulario del Diario -->
+        <record model="ir.ui.view" id="account_move_invoice_traslado_form_view">
+            <field name="name">account.move.traslado.form.view</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='mx_cfdi_usage']" position="after">
+                    <field name="use_cp"/>
+                    <field name="tipo_transporte" attrs="{'invisible': [('use_cp','=',False)]}"/>
+                </xpath>
+                <xpath expr="//page[@name='other_info']" position="before">
+                    <page string="Mercancias" attrs="{'invisible': [('use_cp','=',False)]}">
+                                <group attrs="{'invisible': [('use_cp','=',False)]}">
+                                    <group>
+                                        <field name="pbruto_total" attrs="{'required': [('use_cp','=',True)]}" invisible="0"/>
+                                        <field name="unidad_peso" attrs="{'required': [('use_cp','=',True)]}"
+                                            domain="[('code','in',['Tu', 'X1A', 'X1B', 'X1D', 'X1F', 'X1G', 'X1w', 'X2C', 'X3A', 'X3H', 'X43', 'X44', 'X4A', 'X4B', 'X4C', 'X4D', 'X4F', 'X4G', 'X4H', 'X5H', 'X5L', 'X5M', 'X6H', 'X6P', 'X7A', 'X7B', 'X8A', 'X8B', 'X8C', 'XAA', 'XAB', 'XAC', 'XAD', 'XAE', 'XAF', 'XAG', 'XAH', 'XAI', 'XAJ', 'XAL', 'XAM', 'XAP', 'XAT', 'XAV', 'XB4', 'XBA', 'XBB', 'XBC', 'XBD', 'XBE', 'XBF', 'XBG', 'XBH', 'XBI', 'XBJ', 'XBK', 'XBL', 'XBM', 'XBN', 'XBO', 'XBP', 'XBQ', 'XBR', 'XBS', 'XBT', 'XBU', 'XBV', 'XBW', 'XBX', 'XBY', 'XBZ', 'XCA', 'XCB', 'XCC', 'XCD', 'XCE', 'XCF', 'XCG', 'XCH', 'XCI', 'XCJ', 'XCK', 'XCL', 'XCM', 'XCN', 'XCO', 'XCP', 'XCQ', 'XCR', 'XCS', 'XCT', 'XCU', 'XCV', 'XCW', 'XCX', 'XCY', 'XCZ', 'XDA', 'XDB', 'XDC', 'XDG', 'XDH', 'XDI', 'XDJ', 'XDK', 'XDL', 'XDM', 'XDN', 'XDP', 'XDR', 'XDS', 'XDT', 'XDU', 'XDV', 'XDW', 'XDX', 'XDY', 'XEC', 'XED', 'XEE', 'XEF', 'XEG', 'XEH', 'XEI', 'XEN', 'XFB', 'XFC', 'XFD', 'XFE', 'XFI', 'XFL', 'XFO', 'XFP', 'XFR', 'XFT', 'XFW', 'XFX', 'XGB', 'XGI', 'XGL', 'XGR', 'XGU', 'XGY', 'XGZ', 'XHA', 'XHB', 'XHC', 'XHG', 'XHN', 'XHR', 'XIA', 'XIB', 'XIC', 'XID', 'XIE', 'XIF', 'XIG', 'XIH', 'XIK', 'XIL', 'XIN', 'XIZ', 'XJB', 'XJC', 'XJG', 'XJR', 'XJT', 'XJY', 'XKG', 'XKI', 'XLE', 'XLG', 'XLT', 'XLU', 'XLV', 'XLZ', 'XMA', 'XMB', 'XMC', 'XME', 'XMR', 'XMS', 'XMT', 'XMW', 'XMX', 'XNA', 'XNE', 'XNF', 'XNG', 'XNS', 'XNT', 'XNU', 'XNV', 'XOA', 'XOB', 'XOC', 'XOD', 'XOE', 'XOF', 'XOK', 'XOT', 'XP2', 'XPA', 'XPB', 'XPC', 'XPD', 'XPE', 'XPF', 'XPG', 'XPH', 'XPI', 'XPJ', 'XPK', 'XPL', 'XPN', 'XPO', 'XPR', 'XPT', 'XPU', 'XPV', 'XPX', 'XPY', 'XPZ', 'XQA', 'XQB', 'XQC', 'XQD', 'XQF', 'XQG', 'XQH', 'XQJ', 'XQK', 'XQL', 'XQM', 'XQN', 'XQP', 'XQQ', 'XQR', 'XQS', 'XRD', 'XRG', 'XRJ', 'XRK', 'XRL', 'XRO', 'XRT', 'XRZ', 'XSA', 'XSB', 'XSC', 'XSD', 'XSE', 'XSH', 'XSI', 'XSK', 'XSL', 'XSM', 'XSO', 'XSP', 'XSS', 'XSU', 'XSV', 'XSW', 'XSY', 'XSZ', 'XT1', 'XTB', 'XTC', 'XTD', 'XTG', 'XTI', 'XTK', 'XTL', 'XTN', 'XTO', 'XTR', 'XTS', 'XTT', 'XTU', 'XTV', 'XTW', 'XTY', 'XTZ', 'XUC', 'XUN', 'XVA', 'XVG', 'XVI', 'XVK', 'XVL', 'XVN', 'XVO', 'XVP', 'XVQ', 'XVR', 'XVS', 'XVY', 'XWA', 'XWB', 'XWC', 'XWD', 'XWF', 'XWG', 'XWH', 'XWJ', 'XWK', 'XWL', 'XWM', 'XWN', 'XWP', 'XWQ', 'XWR', 'XWS', 'XWT', 'XWU', 'XWV', 'XWW', 'XWX', 'XWY', 'XWZ', 'XXA', 'XXB', 'XXC', 'XXD', 'XXF', 'XXG', 'XXH', 'XXJ', 'XXK', 'XYA', 'XYB', 'XYC', 'XYD', 'XYF', 'XYG', 'XYH', 'XYJ', 'XYK', 'XYL', 'XYM', 'XYN', 'XYP', 'XYQ', 'XYR', 'XYS', 'XYT', 'Xyv', 'XYW', 'XYX', 'XYY', 'XYZ', 'XZA', 'XZB', 'XZC', 'XZD', 'XZF', 'XZG', 'XZH', 'XZJ', 'XZK', 'XZL', 'XZM', 'XZN', 'XZP', 'XZQ', 'XZR', 'XZS', 'XZT', 'XZU', 'XZV', 'XZW', 'XZX', 'XZY', 'KGM', 'MC', 'DJ', 'DG', 'GRM', 'CGM', 'TNE', 'DTN', 'MGM', 'HGM', 'KTN', '2U', 'LBR', 'GRN', 'ONZ', 'CWI', 'CWA', 'LTN', 'STI', 'STN', 'APZ', 'F13', 'K64', 'L69', 'L87', 'M85', 'M86', 'J33', 'L32', 'NA', 'M29', 'M91', 'Q29', 'MTQ', 'MAL', 'LTR', 'MMQ', 'CMQ', 'DMQ', 'MLT', 'HLT', 'CLT', 'DMA', 'H19', 'H20', 'M71', 'DLT', '4G', 'K6', 'A44', 'G94', 'G95', 'G96', 'G97', '5I', 'INQ', 'FTQ', 'YDQ', 'GLI', 'GLL', 'PT', 'PTI', 'QTI', 'PTL', 'QTL', 'PTD', 'OZI', 'QT', 'J57', 'K21', 'K23', 'L43', 'L61', 'L62', 'L84', 'L86', 'M11', 'M14', 'OZA', 'BUI', 'BUA', 'BLL', 'BLD', 'GLD', 'QTD', 'G26', 'G21', 'G24', 'G25', 'G23', 'M67', 'M68', 'M69', 'M70', 'Q32', 'Q33', 'Q34', 'NM3', 'SM3'])]"/>
+                                        <field name="total_merc" attrs="{'required': [('use_cp','=',True)]}" invisible="0"/>
+                                    </group>
+                                    <group>
+                                        <field name="peso_total" invisible="0"/>
+                                        <field name="cargo_tasacion" invisible="1"/>
+                                    </group>
+                                </group>
+                                <field name="mercancia_ids" nolabel="1" attrs="{'readonly': [('unidad_peso','=',False)]}" widget="section_and_note_one2many" mode="tree,kanban" context="{'default_invoice_id': id, 'default_unidad_peso': unidad_peso, 'default_tipo_transporte': tipo_transporte, 'default_use_cp': use_cp}">
+                                        <tree string="Mercancias">
+                                            <control>
+                                                <create string="Agregar mercancia"/>
+                                            </control>
+
+                                            <field name="use_cp" invisible="1"/>
+                                            <field name="product_id" domain="[('sale_ok','=',True)]"/>
+                                            <field name="name" widget="section_and_note_text"/>
+                                            <field name="company_id" invisible="1"/>
+                                            <field name="quantity"/>
+                                            <field name="uom_id" groups="uom.group_uom"/>
+                                            <field name="dimensiones" invisible="1"/>
+                                            <field name="material_peligroso" invisible="1"/>
+                                            <field name="material_id" invisible="1"/>
+                                            <field name="embalaje" invisible="1"/>
+                                            <field name="descemb" invisible="1"/>
+                                            <field name="pesokg" invisible="1"/>
+                                            <field name="currency_id" invisible="1"/>
+                                            <field name="uuid_comext" invisible="1"/>
+                                        
+                                        </tree>
+                                        <form>
+                                            <sheet>
+                                                <group>
+                                                    <group>
+                                                        <field name="use_cp" invisible="1"/>
+                                                        <field name="product_id" string="Mercancia" required="1" domain="[('type','in',['consu','product'])]"/>
+                                                        <field name="quantity" string="Cantidad" required="1"/>
+                                                        <field name="pesokg" attrs="{'invisible':  [('use_cp','=',False)],'required': [('use_cp','=',True)]}"/>
+                                                        <field name="peso_bruto" attrs="{'invisible':  [('use_cp','=',False)]}" invisible="1"/>
+                                                        <field name="peso_neto" attrs="{'invisible':  [('use_cp','=',False)]}" invisible="1"/>
+                                                        <field name="price_unit" string="Precio"/>
+                                                        <field name="material_peligroso" attrs="{'invisible':  [('use_cp','=',False)], 'required': [('sat_code_digit','in',['0','1','0,1'])]}"/>
+                                                        <field name="embalaje" attrs="{'invisible':  [('use_cp','=',False)]}"/>
+                                                        <field name="uuid_comext" attrs="{'invisible':  [('use_cp','=',False)]}"/>
+                                                        <field name="tipo_transporte" attrs="{'invisible':  [('use_cp','=',False)]}" invisible="1"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="name" string="Descripción" required="1"/>
+                                                        <field name="uom_id" string="Unidad" required="1"/>
+                                                        <field name="peso_tara" attrs="{'invisible':  [('use_cp','=',False)]}" invisible="1"/>
+                                                        <field name="unidad_peso" attrs="{'invisible':  [('use_cp','=',False)],'required': [('use_cp','=',True)]}"
+                                                            domain="[('code','in',['Tu', 'X1A', 'X1B', 'X1D', 'X1F', 'X1G', 'X1w', 'X2C', 'X3A', 'X3H', 'X43', 'X44', 'X4A', 'X4B', 'X4C', 'X4D', 'X4F', 'X4G', 'X4H', 'X5H', 'X5L', 'X5M', 'X6H', 'X6P', 'X7A', 'X7B', 'X8A', 'X8B', 'X8C', 'XAA', 'XAB', 'XAC', 'XAD', 'XAE', 'XAF', 'XAG', 'XAH', 'XAI', 'XAJ', 'XAL', 'XAM', 'XAP', 'XAT', 'XAV', 'XB4', 'XBA', 'XBB', 'XBC', 'XBD', 'XBE', 'XBF', 'XBG', 'XBH', 'XBI', 'XBJ', 'XBK', 'XBL', 'XBM', 'XBN', 'XBO', 'XBP', 'XBQ', 'XBR', 'XBS', 'XBT', 'XBU', 'XBV', 'XBW', 'XBX', 'XBY', 'XBZ', 'XCA', 'XCB', 'XCC', 'XCD', 'XCE', 'XCF', 'XCG', 'XCH', 'XCI', 'XCJ', 'XCK', 'XCL', 'XCM', 'XCN', 'XCO', 'XCP', 'XCQ', 'XCR', 'XCS', 'XCT', 'XCU', 'XCV', 'XCW', 'XCX', 'XCY', 'XCZ', 'XDA', 'XDB', 'XDC', 'XDG', 'XDH', 'XDI', 'XDJ', 'XDK', 'XDL', 'XDM', 'XDN', 'XDP', 'XDR', 'XDS', 'XDT', 'XDU', 'XDV', 'XDW', 'XDX', 'XDY', 'XEC', 'XED', 'XEE', 'XEF', 'XEG', 'XEH', 'XEI', 'XEN', 'XFB', 'XFC', 'XFD', 'XFE', 'XFI', 'XFL', 'XFO', 'XFP', 'XFR', 'XFT', 'XFW', 'XFX', 'XGB', 'XGI', 'XGL', 'XGR', 'XGU', 'XGY', 'XGZ', 'XHA', 'XHB', 'XHC', 'XHG', 'XHN', 'XHR', 'XIA', 'XIB', 'XIC', 'XID', 'XIE', 'XIF', 'XIG', 'XIH', 'XIK', 'XIL', 'XIN', 'XIZ', 'XJB', 'XJC', 'XJG', 'XJR', 'XJT', 'XJY', 'XKG', 'XKI', 'XLE', 'XLG', 'XLT', 'XLU', 'XLV', 'XLZ', 'XMA', 'XMB', 'XMC', 'XME', 'XMR', 'XMS', 'XMT', 'XMW', 'XMX', 'XNA', 'XNE', 'XNF', 'XNG', 'XNS', 'XNT', 'XNU', 'XNV', 'XOA', 'XOB', 'XOC', 'XOD', 'XOE', 'XOF', 'XOK', 'XOT', 'XP2', 'XPA', 'XPB', 'XPC', 'XPD', 'XPE', 'XPF', 'XPG', 'XPH', 'XPI', 'XPJ', 'XPK', 'XPL', 'XPN', 'XPO', 'XPR', 'XPT', 'XPU', 'XPV', 'XPX', 'XPY', 'XPZ', 'XQA', 'XQB', 'XQC', 'XQD', 'XQF', 'XQG', 'XQH', 'XQJ', 'XQK', 'XQL', 'XQM', 'XQN', 'XQP', 'XQQ', 'XQR', 'XQS', 'XRD', 'XRG', 'XRJ', 'XRK', 'XRL', 'XRO', 'XRT', 'XRZ', 'XSA', 'XSB', 'XSC', 'XSD', 'XSE', 'XSH', 'XSI', 'XSK', 'XSL', 'XSM', 'XSO', 'XSP', 'XSS', 'XSU', 'XSV', 'XSW', 'XSY', 'XSZ', 'XT1', 'XTB', 'XTC', 'XTD', 'XTG', 'XTI', 'XTK', 'XTL', 'XTN', 'XTO', 'XTR', 'XTS', 'XTT', 'XTU', 'XTV', 'XTW', 'XTY', 'XTZ', 'XUC', 'XUN', 'XVA', 'XVG', 'XVI', 'XVK', 'XVL', 'XVN', 'XVO', 'XVP', 'XVQ', 'XVR', 'XVS', 'XVY', 'XWA', 'XWB', 'XWC', 'XWD', 'XWF', 'XWG', 'XWH', 'XWJ', 'XWK', 'XWL', 'XWM', 'XWN', 'XWP', 'XWQ', 'XWR', 'XWS', 'XWT', 'XWU', 'XWV', 'XWW', 'XWX', 'XWY', 'XWZ', 'XXA', 'XXB', 'XXC', 'XXD', 'XXF', 'XXG', 'XXH', 'XXJ', 'XXK', 'XYA', 'XYB', 'XYC', 'XYD', 'XYF', 'XYG', 'XYH', 'XYJ', 'XYK', 'XYL', 'XYM', 'XYN', 'XYP', 'XYQ', 'XYR', 'XYS', 'XYT', 'Xyv', 'XYW', 'XYX', 'XYY', 'XYZ', 'XZA', 'XZB', 'XZC', 'XZD', 'XZF', 'XZG', 'XZH', 'XZJ', 'XZK', 'XZL', 'XZM', 'XZN', 'XZP', 'XZQ', 'XZR', 'XZS', 'XZT', 'XZU', 'XZV', 'XZW', 'XZX', 'XZY', 'KGM', 'MC', 'DJ', 'DG', 'GRM', 'CGM', 'TNE', 'DTN', 'MGM', 'HGM', 'KTN', '2U', 'LBR', 'GRN', 'ONZ', 'CWI', 'CWA', 'LTN', 'STI', 'STN', 'APZ', 'F13', 'K64', 'L69', 'L87', 'M85', 'M86', 'J33', 'L32', 'NA', 'M29', 'M91', 'Q29', 'MTQ', 'MAL', 'LTR', 'MMQ', 'CMQ', 'DMQ', 'MLT', 'HLT', 'CLT', 'DMA', 'H19', 'H20', 'M71', 'DLT', '4G', 'K6', 'A44', 'G94', 'G95', 'G96', 'G97', '5I', 'INQ', 'FTQ', 'YDQ', 'GLI', 'GLL', 'PT', 'PTI', 'QTI', 'PTL', 'QTL', 'PTD', 'OZI', 'QT', 'J57', 'K21', 'K23', 'L43', 'L61', 'L62', 'L84', 'L86', 'M11', 'M14', 'OZA', 'BUI', 'BUA', 'BLL', 'BLD', 'GLD', 'QTD', 'G26', 'G21', 'G24', 'G25', 'G23', 'M67', 'M68', 'M69', 'M70', 'Q32', 'Q33', 'Q34', 'NM3', 'SM3'])]"/>
+                                                        <field name="dimensiones" attrs="{'invisible':  [('use_cp','=',False)]}"/>
+                                                        <field name="material_id" attrs="{'invisible': [('material_peligroso','!=','Sí')], 'required': [('material_peligroso','=','Sí')]}"/>
+                                                        <field name="descemb" attrs="{'invisible': [('embalaje','!=','si')], 'required': [('embalaje','=','si')]}"/>
+                                                        <field name="company_id" invisible="1"/>
+                                                        <field name="currency_id" string="Moneda" attrs="{'invisible':  [('use_cp','=',False)]}"/>
+                                                        <field name="pedimento_ids" widget="many2many_tags" attrs="{'invisible':  [('use_cp','=',False)]}"/>
+                                                        <field name="sat_code_digit" groups="base.group_system"/>
+                                                    </group>
+                                                </group>
+                                                <notebook colspan="4">
+                                                    <page string="Guias" attrs="{'invisible':  [('use_cp','=',False)]}" context="{'default_peso_guia': peso_neto}">
+                                                        <field name="guia_ids" widget="one2many_list">
+                                                            <tree editable="bottom">
+                                                                <control>
+                                                                    <create string="Agregar"/>
+                                                                </control>
+                                                                <field name="name"/>
+                                                                <field name="desc_guia"/>
+                                                                <field name="peso_guia"/>
+                                                                <field name="line_id" invisible="1"/>
+                                                            </tree>
+                                                        </field>
+                                                    </page>
+                                                </notebook>
+                                            </sheet>
+                                        </form>
+                                </field>        
+                            </page>
+                    <page string="Ubicaciones" attrs="{'invisible': [('use_cp','=',False)]}">
+                        <group>
+                            <group>
+                                <field name="transporte_internacional" attrs="{'invisible': [('use_cp','=',False)]}"/>
+                                <field name="in_out_merc" attrs="{'invisible': [('transporte_internacional','!=','si')]}"/>
+                            </group>
+                            <group>
+                                <field name="totaldist_rec" invisible="1"/>
+                                <field name="country_id" attrs="{'invisible': [('transporte_internacional','!=','si')]}"/>
+                            </group>
+                        </group>
+                                <field name="ubicacion_ids" context="{'default_tipo_transporte': tipo_transporte}">
+                                    <tree>
+                                        <control>
+                                            <create string="Agregar ubicación"/>
+                                        </control>
+                                        <field name="move_id" invisible="1"/>
+                                        <field name="tipo_transporte" invisible="1"/>
+                                        <field name="tipo_ubicacion" required="1"/>
+                                        <field name="mx_cfdi_traslado_tipo_estacion" required="1"/>
+                                        <field name="departure_date" required="1"/>
+                                        <field name="partner_id" required="1"/>
+                                        <field name="num_estacion" required="1" attrs="{'invisible': [('tipo_transporte','==','01')]}"/>
+                                        <field name="nom_estacion" required="1" attrs="{'invisible': [('tipo_transporte','==','01')]}"/>
+                                        <field name="nacional" required="1"/>
+                                        <field name="dist_rec" attrs="{'invisible': [('tipo_ubicacion','!=','Destino')], 'required': [('tipo_ubicacion','=','Destino')]}"/>
+                                        <field name="reference" required="1" attrs="{'invisible': [('tipo_transporte','==','01')]}"/>
+                                    </tree>
+                                    <form>
+                                        <group>
+                                            <group>
+                                                <field name="move_id" invisible="1"/>
+                                                <field name="tipo_transporte" invisible="1"/>
+                                                <field name="tipo_ubicacion" required="1"/>
+                                                <field name="partner_id" required="1"/>
+                                                <field name="num_estacion" attrs="{'invisible': [('tipo_transporte','not in',['02','03','04'])], 'required': [('tipo_transporte','in',['02','03','04'])]}"/>
+                                                <field name="departure_date" required="1"/>
+                                                <!--<field name="landing_date" attrs="{'invisible': [('tipo_ubicacion','!=','Destino')], 'required': [('tipo_ubicacion','=','Destino')]}"/>-->
+                                                <field name="navegacion_trafico" attrs="{'invisible': [('tipo_transporte','!=','02')], 'required': [('tipo_transporte','=','02')]}"/>
+                                                <field name="dist_rec" attrs="{'invisible': [('tipo_ubicacion','!=','Destino')], 'required': [('tipo_ubicacion','=','Destino')]}"/>
+                                            </group>
+                                            <group>
+                                                <field name="nacional" required="1"/>
+                                                <field name="mx_cfdi_traslado_tipo_estacion" required="1"/> 
+                                                <field name="nom_estacion" attrs="{'invisible': [('tipo_transporte','not in',['02','03','04'])], 'required': [('tipo_transporte','in',['02','03','04'])]}"/>
+                                                <field name="departure_str" groups="base.group_system"/>
+                                                <!--<field name="landing_str" groups="base.group_system"/>-->
+                                                <field name="reference" attrs="{'invisible': [('tipo_ubicacion','!=','Destino')]}"/><!--, 'required': [('tipo_ubicacion','=','Destino')]-->
+                                            </group>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                            
+                            <page string="Autotransporte" attrs="{'invisible': ['|',('use_cp','=',False),('tipo_transporte','!=','01'),]}">
+                                <group>
+                                    <group>
+                                        <field name="permsct" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','01')]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="numpermsct" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','01')]}"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page string="Identificación vehicular">
+                                        <group>
+                                            <group>
+                                                <field name="cvehicular" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','01')]}"/>
+                                                <field name="amvm" placeholder="2022" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','01')]}"/>
+                                            </group>
+                                            <group>
+                                                <field name="placavm" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','01')]}"/>
+                                            </group>
+                                        </group>
+                                    </page>
+                                    <page string="Seguro">
+                                        <group>
+                                            <group>
+                                                <field name="aseguradora" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','01')]}"/>
+                                                <field name="aseguradora_ma"/>
+                                                <field name="aseguradora_carga"/>
+                                                <field name="prima_seguro"/>
+                                            </group>
+                                            <group>
+                                                <field name="poliza_seguro" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','01')]}"/>
+                                                <field name="poliza_ma"/>
+                                                <field name="poliza_carga"/>
+                                            </group>
+                                        </group>
+                                    </page>
+                                    <page string="Remolques">
+                                        <field name="remolque_ids">
+                                            <tree editable="bottom">
+                                                <control>
+                                                    <create string="Agregar"/>
+                                                </control>
+                                                <field name="subtipo_id"/>
+                                                <field name="name"/>
+                                                <field name="move_id" invisible="1"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page string="Maritimo" attrs="{'invisible': ['|',('use_cp','=',False),('tipo_transporte','!=','02')]}">
+                                <group>
+                                    <group>
+                                        <field name="permsct" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="tipoemb" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="omi" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="arqueo" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="an_name" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="itc" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="nomemb"/>
+                                        <field name="manga"/>
+                                        <field name="linanav"/>
+                                        <field name="numconemb"/>
+                                    </group>
+                                    <group>
+                                        <field name="numpermsct" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="matricula" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="nacemb" attrs="{'required': [('tipo_transporte','=','02')]}"/>
+                                        <field name="tipocarga" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="numautnav" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','02')]}"/>
+                                        <field name="embyear"/>
+                                        <field name="eslora"/>
+                                        <field name="calado"/>
+                                        <field name="numviaje"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page string="Seguro">
+                                        <group>
+                                            <group>
+                                                <field name="aseguradora" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','02')]}"/>
+                                                <field name="aseguradora_ma"/>
+                                                <field name="aseguradora_carga"/>
+                                                <field name="prima_seguro"/>
+                                            </group>
+                                            <group>
+                                                <field name="poliza_seguro" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','02')]}"/>
+                                                <field name="poliza_ma"/>
+                                                <field name="poliza_carga"/>
+                                            </group>
+                                        </group>
+                                    </page>
+                                    <page string="Contenedores">
+                                        <field name="contenedor_ids">
+                                            <tree editable="bottom">
+                                                <control>
+                                                    <create string="Agregar"/>
+                                                </control>
+                                                <field name="name" required="1"/>
+                                                <field name="tipo" required="1"/>
+                                                <field name="precinto"/>
+                                                <field name="move_id" invisible="1"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page string="Aereo" attrs="{'invisible': ['|',('use_cp','=',False),('tipo_transporte','!=','03')]}">
+                                <group>
+                                    <group>
+                                        <field name="permsct" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','03')]}"/>
+                                        <field name="numguia" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','03')]}"/>
+                                        <field name="matricula" string="Matricula aeronave"/>
+                                        <field name="embarcador_id"/>
+                                    </group>
+                                    <group>
+                                        <field name="numpermsct" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','03')]}"/>
+                                        <field name="codetrans" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','03')]}"/>
+                                        <field name="lcontrato"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page string="Seguro">
+                                        <group>
+                                            <group>
+                                                <field name="aseguradora" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','03')]}"/>
+                                                <field name="aseguradora_ma"/>
+                                                <field name="aseguradora_carga"/>
+                                                <field name="prima_seguro"/>
+                                            </group>
+                                            <group>
+                                                <field name="poliza_seguro" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','03')]}"/>
+                                                <field name="poliza_ma"/>
+                                                <field name="poliza_carga"/>
+                                            </group>
+                                        </group>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page string="Ferroviario" attrs="{'invisible': ['|',('use_cp','=',False),('tipo_transporte','!=','04')]}">
+                                <group>
+                                    <group>
+                                        <field name="tiposervicio" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','04')]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="tipotrafico" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','04')]}"/>
+                                    </group>
+                                </group>
+                                <notebook>
+                                    <page string="Derecho de paso">
+                                        <field name="derecho_ids">
+                                            <tree editable="bottom">
+                                                <control>
+                                                    <create string="Agregar"/>
+                                                </control>
+                                                <field name="tipoderecho" required="1"/>
+                                                <field name="kilometrajef" required="1"/>
+                                                <field name="move_id" invisible="1"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                    <page string="Carro">
+                                        <field name="carro_ids">
+                                            <tree>
+                                                <control>
+                                                    <create string="Agregar"/>
+                                                </control>
+                                                <field name="tipocarro"/>
+                                                <field name="matcarro"/>
+                                                <field name="guiacarro"/>
+                                                <field name="tncarro"/>
+                                                <field name="move_id" invisible="1"/>
+                                            </tree>
+                                            <form>
+                                                <group>
+                                                    <group>
+                                                        <field name="tipocarro" required="1"/>
+                                                        <field name="guiacarro" required="1"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="matcarro" required="1"/>
+                                                        <field name="tncarro" required="1"/>
+                                                        <field name="move_id" invisible="1"/>
+                                                    </group>
+                                                </group>
+                                                <notebook>
+                                                    <page string="Contenedor">
+                                                        <field name="contenedor_ids">
+                                                            <tree editable="bottom">
+                                                                <control>
+                                                                    <create string="Agregar"/>
+                                                                </control>
+                                                                <field name="tipo2" required="1"/>
+                                                                <field name="pesoc" required="1"/>
+                                                                <field name="pesomerc" required="1"/>
+                                                                <field name="carro_id" invisible="1"/>
+                                                            </tree>
+                                                        </field>
+                                                    </page>
+                                                </notebook>
+                                            </form>
+                                        </field>
+                                    </page>
+                                    <page string="Seguro">
+                                        <group>
+                                            <group>
+                                                <field name="aseguradora" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','01')]}"/>
+                                                <field name="aseguradora_ma"/>
+                                                <field name="aseguradora_carga"/>
+                                                <field name="prima_seguro"/>
+                                            </group>
+                                            <group>
+                                                <field name="poliza_seguro" attrs="{'required': [('use_cp','=',True),('tipo_transporte','=','01')]}"/>
+                                                <field name="poliza_ma"/>
+                                                <field name="poliza_carga"/>
+                                            </group>
+                                        </group>
+                                    </page>
+                                </notebook>
+                            </page>
+                            <page string="Figura transporte" attrs="{'invisible': [('use_cp','=',False)]}">
+                                <group>
+                                    <group>
+                                        <field name="tipofigura" attrs="{'required': [('use_cp','=',True)]}"/>
+                                        <field name="parte" attrs="{'required': [('use_cp','=',True)]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="operator_id" context="{'form_view_ref': 'mx_cfdi_traslado_cp.figura_transporte_form_view', 'default_operador': True}" domain="[('operador','=',True)]" attrs="{'required': [('use_cp','=',True)]}"/>
+                                        <field name="numlic" attrs="{'required': [('use_cp','=',True)]}"/>
+                                    </group>
+                                </group>
+                                <!--<field name="tf_ids">
+                                    <tree editable="bottom">
+                                        <control>
+                                            <create string="Agregar"/>
+                                        </control>
+                                        <field name="tipofigura" required="1"/>
+                                        <field name="operator_id" required="1"/>
+                                        <field name="numlic" required="1"/>
+                                        <field name="parte"/>
+                                        <field name="move_id" invisible="1"/>
+                                    </tree>
+                                    <form>
+                                        <group>
+                                            <group>
+                                                <field name="operator_id" required="1"/>
+                                                <field name="tipofigura" required="1"/>
+                                                <field name="country_id" invisible="1"/>
+                                                <field name="country_code" invisible="1"/>
+                                            </group>
+                                            <group>
+                                                <field name="parte" required="1"/>
+                                                <field name="numlic"/>
+                                                <field name="vatf" attrs="{'invisible': [('country_code','=','MX')]}"/>
+                                            </group>
+                                        </group>
+                                    </form>
+                                </field>-->
+                            </page>
+                </xpath>
+            </field>
+        </record>
+
+        <menuitem id="menu_carta_porte_traslado" name="Carta porte" sequence="10" parent="account.menu_finance_configuration"/>
+
+        <menuitem id="menu_carta_porte_catalogos" name="Catalogos 2.0" sequence="4" parent="menu_carta_porte_traslado"/>
+
+        <!--<record id="sequence_traslado" model="ir.sequence">
+            <field name="name">Traslado</field>
+            <field name="code">TLD</field>
+            <field name="prefix">T</field>
+            <field name="padding">1</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id"></field>
+            <field name="use_date_range">False</field>
+        </record>-->
+
+        <record model="ir.ui.view" id="translado_ubicaciones_form_view">
+            <field name="name">translado.ubicaciones.form.view</field>
+            <field name="model">translado.ubicaciones</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="move_id" invisible="1"/>
+                            <field name="tipo_transporte" invisible="1"/>
+                            <field name="tipo_ubicacion" required="1"/>
+                            <field name="partner_id" required="1"/>
+                            <field name="num_estacion" attrs="{'invisible': [('tipo_transporte','not in',['02','03','04'])], 'required': [('tipo_transporte','in',['02','03','04'])]}"/>
+                            <field name="departure_date" required="1"/>
+                            <!--<field name="landing_date" attrs="{'invisible': [('tipo_ubicacion','!=','Destino')], 'required': [('tipo_ubicacion','=','Destino')]}"/>-->
+                            <field name="navegacion_trafico" attrs="{'invisible': [('tipo_transporte','!=','02')], 'required': [('tipo_transporte','=','02')]}"/>
+                            <field name="dist_rec" attrs="{'invisible': [('tipo_ubicacion','!=','Destino')], 'required': [('tipo_ubicacion','=','Destino')]}"/>
+                        </group>
+                        <group>
+                            <field name="nacional" required="1"/>
+                            <field name="mx_cfdi_traslado_tipo_estacion" required="1"/> 
+                            <field name="nom_estacion" attrs="{'invisible': [('tipo_transporte','not in',['02','03','04'])], 'required': [('tipo_transporte','in',['02','03','04'])]}"/>
+                            <field name="departure_str" groups="base.group_system"/>
+                            <!--<field name="landing_str" groups="base.group_system"/>-->
+                            <field name="reference" attrs="{'invisible': [('tipo_ubicacion','!=','Destino')]}"/><!--, 'required': [('tipo_ubicacion','=','Destino')]-->
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="catalogo_estaciones_form_view">
+            <field name="name">catalogo.estaciones.form.view</field>
+            <field name="model">catalogo.estaciones</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="tipo_transporte"/>
+                            <field name="linea_ferrea" attrs="{'invisible': [('tipo_transporte','=','04')]}"/>
+                        </group>
+                        <group>
+                            <field name="code"/>
+                            <field name="country_id"/>
+                            <field name="iata"/> 
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="catalogo_estaciones_tree_view">
+            <field name="name">catalogo.estaciones.tree.view</field>
+            <field name="model">catalogo.estaciones</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="tipo_transporte"/>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="country_id"/>
+                    <field name="iata"/>
+                    <field name="linea_ferrea" attrs="{'invisible': [('tipo_transporte','=','04')]}"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_catalogo_estaciones" model="ir.actions.act_window">
+            <field name="name">Estaciones</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">catalogo.estaciones</field>
+            <field name="view_mode">tree,form,graph,pivot,kanban,activity</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Estaciones
+              </p>
+            </field>
+        </record>
+
+        <record id="action_catalogo_estaciones_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="catalogo_estaciones_tree_view"/>
+            <field name="act_window_id" ref="action_catalogo_estaciones"/>
+        </record>
+
+        <record id="action_catalogo_estaciones_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="catalogo_estaciones_form_view"/>
+            <field name="act_window_id" ref="action_catalogo_estaciones"/>
+        </record>
+
+        <menuitem id="menu_action_catalogo_estaciones" action="action_catalogo_estaciones" sequence="1" parent="menu_carta_porte_catalogos"/>
+
+        <!--<record id="mx_partner_transporte_form" model="ir.ui.view">
+            <field name="name">mx.partner.transporte.form</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="vat"/>
+                        </group>
+                    </group>    
+                </form>
+                
+            </field>
+        </record>-->
+
+        <record model="ir.ui.view" id="catalogo_colonia_form_view">
+            <field name="name">catalogo.colonia.form.view</field>
+            <field name="model">catalogo.colonia</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="code"/> 
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="catalogo_colonia_tree_view">
+            <field name="name">catalogo.colonia.tree.view</field>
+            <field name="model">catalogo.colonia</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="code"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_catalogo_colonia" model="ir.actions.act_window">
+            <field name="name">Colonias</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">catalogo.colonia</field>
+            <field name="view_mode">tree,form,graph,pivot,kanban,activity</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Colonias
+              </p>
+            </field>
+        </record>
+
+        <record id="action_catalogo_colonia_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="catalogo_colonia_tree_view"/>
+            <field name="act_window_id" ref="action_catalogo_colonia"/>
+        </record>
+
+        <record id="action_catalogo_colonia_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="catalogo_colonia_form_view"/>
+            <field name="act_window_id" ref="action_catalogo_colonia"/>
+        </record>
+
+        <menuitem id="menu_action_catalogo_colonia" action="action_catalogo_colonia" sequence="2" parent="menu_carta_porte_catalogos"/>
+
+        <record model="ir.ui.view" id="permiso_sct_form_view">
+            <field name="name">permiso.sct.form.view</field>
+            <field name="model">permiso.sct</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="code"/> 
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="permiso_sct_tree_view">
+            <field name="name">permiso.sct.tree.view</field>
+            <field name="model">permiso.sct</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="code"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_permiso_sct" model="ir.actions.act_window">
+            <field name="name">Permisos</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">permiso.sct</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Permisos
+              </p>
+            </field>
+        </record>
+
+        <record id="action_permiso_sct_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="permiso_sct_tree_view"/>
+            <field name="act_window_id" ref="action_permiso_sct"/>
+        </record>
+
+        <record id="action_permiso_sct_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="permiso_sct_form_view"/>
+            <field name="act_window_id" ref="action_permiso_sct"/>
+        </record>
+
+        <menuitem id="menu_action_permiso_sct" action="action_permiso_sct" sequence="3" parent="menu_carta_porte_catalogos"/>
+
+        <record model="ir.ui.view" id="config_autoparte_form_view">
+            <field name="name">config.autoparte.form.view</field>
+            <field name="model">config.autoparte</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="code"/> 
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="config_autoparte_tree_view">
+            <field name="name">config.autoparte.tree.view</field>
+            <field name="model">config.autoparte</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="code"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_config_autoparte" model="ir.actions.act_window">
+            <field name="name">Configuración vehicular</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">config.autoparte</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Configuración vehicular
+              </p>
+            </field>
+        </record>
+
+        <record id="action_config_autoparte_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="config_autoparte_tree_view"/>
+            <field name="act_window_id" ref="action_config_autoparte"/>
+        </record>
+
+        <record id="action_config_autoparte_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="config_autoparte_form_view"/>
+            <field name="act_window_id" ref="action_config_autoparte"/>
+        </record>
+
+        <menuitem id="menu_action_config_autoparte" action="action_config_autoparte" sequence="4" parent="menu_carta_porte_catalogos"/>
+
+        <record model="ir.ui.view" id="tipo_remolque_form_view">
+            <field name="name">tipo.remolque.form.view</field>
+            <field name="model">tipo.remolque</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="code"/> 
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="tipo_remolque_tree_view">
+            <field name="name">tipo.remolque.tree.view</field>
+            <field name="model">tipo.remolque</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="code"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_tipo_remolque" model="ir.actions.act_window">
+            <field name="name">Tipo de remolque</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">tipo.remolque</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Tipo de remolque
+              </p>
+            </field>
+        </record>
+
+        <record id="action_tipo_remolque_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="tipo_remolque_tree_view"/>
+            <field name="act_window_id" ref="action_tipo_remolque"/>
+        </record>
+
+        <record id="action_tipo_remolque_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="tipo_remolque_form_view"/>
+            <field name="act_window_id" ref="action_tipo_remolque"/>
+        </record>
+
+        <menuitem id="menu_action_tipo_remolque" action="action_tipo_remolque" sequence="5" parent="menu_carta_porte_catalogos"/>
+
+        <record model="ir.ui.view" id="auto_naviera_form_view">
+            <field name="name">auto.naviera.form.view</field>
+            <field name="model">auto.naviera</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="start_date"/>
+                        </group>
+                        <group>
+                            <field name="code"/> 
+                            <field name="end_date"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="auto_naviera_tree_view">
+            <field name="name">auto.naviera.tree.view</field>
+            <field name="model">auto.naviera</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_auto_naviera" model="ir.actions.act_window">
+            <field name="name">N° autorización naviera</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">auto.naviera</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                N° autorización naviera
+              </p>
+            </field>
+        </record>
+
+        <record id="action_auto_naviera_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="auto_naviera_tree_view"/>
+            <field name="act_window_id" ref="action_auto_naviera"/>
+        </record>
+
+        <record id="action_auto_naviera_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="auto_naviera_form_view"/>
+            <field name="act_window_id" ref="action_auto_naviera"/>
+        </record>
+
+        <menuitem id="menu_action_auto_naviera" action="action_auto_naviera" sequence="6" parent="menu_carta_porte_catalogos"/>
+
+        <record model="ir.ui.view" id="transportista_aereo_form_view">
+            <field name="name">transportista.aereo.form.view</field>
+            <field name="model">transportista.aereo</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="region"/>
+                        </group>
+                        <group>
+                            <field name="code"/> 
+                            <field name="oaci"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="transportista_aereo_tree_view">
+            <field name="name">transportista.aereo.tree.view</field>
+            <field name="model">transportista.aereo</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="region"/>
+                    <field name="oaci"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_transportista_aereo" model="ir.actions.act_window">
+            <field name="name">Transportista aereo</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">transportista.aereo</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Transportista aereo
+              </p>
+            </field>
+        </record>
+
+        <record id="action_transportista_aereo_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="transportista_aereo_tree_view"/>
+            <field name="act_window_id" ref="action_transportista_aereo"/>
+        </record>
+
+        <record id="action_transportista_aereo_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="transportista_aereo_form_view"/>
+            <field name="act_window_id" ref="action_transportista_aereo"/>
+        </record>
+
+        <menuitem id="menu_action_transportista_aereo" action="action_transportista_aereo" sequence="7" parent="menu_carta_porte_catalogos"/>
+
+        <menuitem id="menu_action_auto_naviera" action="action_auto_naviera" sequence="8" parent="menu_carta_porte_catalogos"/>
+
+        <record model="ir.ui.view" id="derecho_paso_form_view">
+            <field name="name">derecho.paso.form.view</field>
+            <field name="model">derecho.paso</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="entre"/>
+                            <field name="otorec"/>
+                        </group>
+                        <group>
+                            <field name="code"/> 
+                            <field name="hasta"/>
+                            <field name="concesionario"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="derecho_paso_tree_view">
+            <field name="name">derecho.paso.tree.view</field>
+            <field name="model">derecho.paso</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="entre"/>
+                    <field name="hasta"/>
+                    <field name="otorec"/>
+                    <field name="concesionario"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_derecho_paso" model="ir.actions.act_window">
+            <field name="name">Tipos derechos de paso</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">derecho.paso</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Tipos derechos de paso
+              </p>
+            </field>
+        </record>
+
+        <record id="action_derecho_paso_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="derecho_paso_tree_view"/>
+            <field name="act_window_id" ref="action_derecho_paso"/>
+        </record>
+
+        <record id="action_derecho_paso_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="derecho_paso_form_view"/>
+            <field name="act_window_id" ref="action_derecho_paso"/>
+        </record>
+
+        <menuitem id="menu_action_derecho_paso" action="action_derecho_paso" sequence="9" parent="menu_carta_porte_catalogos"/>
+
+
+        
+
+        <record model="ir.ui.view" id="catalogo_material_form_view">
+            <field name="name">catalogo.material.form.view</field>
+            <field name="model">catalogo.material</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="clase"/>
+                            <field name="tecname"/>
+                        </group>
+                        <group>
+                            <field name="code"/>
+                            <field name="peligro"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="catalogo_material_tree_view">
+            <field name="name">catalogo.material.tree.view</field>
+            <field name="model">catalogo.material</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="clase"/>
+                    <field name="peligro"/>
+                    <field name="tecname"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_catalogo_material" model="ir.actions.act_window">
+            <field name="name">Material peligroso</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">catalogo.material</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Material peligroso
+              </p>
+            </field>
+        </record>
+
+        <record id="action_catalogo_material_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="catalogo_material_tree_view"/>
+            <field name="act_window_id" ref="action_catalogo_material"/>
+        </record>
+
+        <record id="action_catalogo_material_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="catalogo_material_form_view"/>
+            <field name="act_window_id" ref="action_catalogo_material"/>
+        </record>
+
+        <menuitem id="menu_action_catalogo_material" action="action_catalogo_material" sequence="11" parent="menu_carta_porte_catalogos"/>
+
+
+    </data>
+</odoo>
